@@ -115,7 +115,7 @@ test('forward zoom followed by opening both contacts throws rather than dropping
   const first=step(1000,hand(1.09,.85,.85),game,motion);
   assert.equal(first.snapshot.phase,'held');
   const second=step(1100,hand(1.09,.85,.85),game,motion);
-  assert.equal(second.snapshot.phase,'held');
+  assert.equal(second.snapshot.phase,'outbound', 'the same opening evidence confirms both contacts without double debounce');
   const final=step(1200,hand(1.09,.85,.85),game,motion);
   assert.equal(final.snapshot.phase,'outbound');
   assert.equal(final.snapshot.stats.throws,1,'a depth-based forward throw counts');
@@ -162,7 +162,6 @@ test('pulling-back stage fills the visible gauge without granting launch power',
   }
   assert.equal(prepared.metrics.throwStage,'pulling-back');
   assert.ok(prepared.energy>1,'backpull must be visible in the gauge');
-  assert.ok(prepared.metrics.power===prepared.energy/100,
-    'display-only power can be shown without modifying throw authority');
+  assert.equal(prepared.metrics.power,0, 'preparation is displayed separately from launch power');
   assert.equal(game.getSnapshot().stats.throws,0);
 });

@@ -57,7 +57,7 @@ export class CatchFeedback {
     this.lastNow = null;
   }
 
-  update(snapshot, { hands = {}, side = 'right', now, active = true } = {}) {
+  update(snapshot, { hands = {}, side = 'right', now, active = true, inputInterrupted = false } = {}) {
     if (!active || !finite(now) || now < 0 || (this.lastNow !== null && now < this.lastNow)
       || (snapshot.phase === 'paused' && snapshot.pauseKind !== 'tracking')) {
       this.reset();
@@ -105,12 +105,12 @@ export class CatchFeedback {
     const displaySourceTime = captured?.observedAt + (now - (held ? ownerRecord.receivedAt : captured?.receivedAt));
     const expiredWindow = finite(deadline) && displaySourceTime > deadline && !pendingInWindow
       && (natural || ['forward', 'release-window'].includes(captured?.metrics?.throwPhase));
-    const interrupted = held && (staged || natural) && (!currentOwner || !currentOwner.known
+    const interrupted = held && (staged || natural) && (inputInterrupted || !currentOwner || !currentOwner.known
       || (natural && snapshot.phase === 'paused')
       || ['uncertain', 'cancel'].includes(currentOwner.metrics?.throwPhase));
     const current = held ? record : visualHands[side];
     let metrics = current ? copyMetrics(interrupted && currentOwner?.metrics ? currentOwner.metrics : current.metrics) : null;
-    if (interrupted) metrics = { ...metrics, energy: 0, power: 0,
+    if (interrupted) metrics = { ...metrics, energy: 0, power: 0, trackingInterrupted: true,
       ...(staged ? { throwPhase: 'uncertain', laneLocked: false, loadPower: 0, turnPower: 0 } : {}) };
     else if (expiredWindow) metrics = { ...metrics, energy: 0, power: 0,
       ...(staged ? { throwPhase: 'forward', turnPower: 0 } : {}) };
@@ -124,6 +124,8 @@ export class CatchFeedback {
       this.staged = false; this.loadPower = 0; this.handEnergy = 0; this.turnEnergy = 0;
     }
     let target = finite(metrics?.energy) ? clamp(metrics.energy, 0, 100) : 0;
+    if (natural && metrics?.throwStage !== 'pulling-back' && finite(metrics?.power))
+      target = clamp(metrics.power * 100, 0, 100);
     // A smaller palm during PULLING BACK shows preparation energy, not
     // ballistic launch power. It has no release window and must not be hidden
     // by the time-decay envelope used for an actual forward stroke.
@@ -156,9 +158,9 @@ export class CatchFeedback {
       this.staged = false; this.loadPower = 0; this.handEnergy = 0; this.turnEnergy = 0;
       // A retained ball is not retained charge. Falling source power and loss
       // take effect immediately; only rising display values are eased.
-      this.energy = interrupted || expiredWindow ? 0
-        : this.energy + (target - this.energy) * (target >= this.energy
-          ? energyGain : 1 - Math.exp(-elapsed / 260));
+      // The natural meter reports the source calculation directly. Display
+      // refresh frequency cannot turn the same 20% game input into 5% or 18%.
+      this.energy = interrupted || expiredWindow ? 0 : target;
     } else {
       this.staged = false;
       this.energy += (target - this.energy) * energyGain;
@@ -171,7 +173,8 @@ export class CatchFeedback {
       const value = finite(metrics?.aim?.[axis]) ? clamp(metrics.aim[axis], -1, 1) : 0;
       this.aim[axis] += (value - this.aim[axis]) * aimGain;
     }
-    const displayed = { ...metrics, energy: this.energy, power: this.energy / 100, aim: { ...this.aim },
+    const displayed = { ...metrics, energy: this.energy,
+      power: natural && metrics?.throwStage === 'pulling-back' ? 0 : this.energy / 100, aim: { ...this.aim },
       ...(staged ? { loadPower: this.loadPower, turnPower: this.turnEnergy / 100 } : {}) };
     if (staged) {
       displayed.energyBreakdown = { ...metrics?.energyBreakdown,
