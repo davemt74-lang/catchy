@@ -64,6 +64,10 @@ async function tab(page, name) {
   await page.locator(`[data-vision-tab="${name}"]`).click();
   await page.locator(`[data-vision-panel="${name}"]`).waitFor({ state: 'visible' });
 }
+async function stage(page) {
+  if (await page.evaluate(() => matchMedia('(max-width: 900px)').matches && document.querySelector('.vision-shell').dataset.sidebarOpen === 'true'))
+    await page.locator('[data-vision-header] [data-vision-sidebar-toggle]').click();
+}
 async function setting(page, panel, seconds) {
   const input = page.locator(`[data-vision-panel="${panel}"] [data-recording-delay-input]`);
   await input.fill(String(seconds)); await input.dispatchEvent('change');
@@ -123,7 +127,7 @@ try {
           await wait(3200); await page.locator('#active-stop').click();
           await page.waitForFunction(() => !!window.editor.state.pendingReview); await tab(page, 'examples');
           assert.equal(await page.locator('#save-example').isDisabled(), true);
-          await page.locator('#replay-example').click(); await page.waitForFunction(() => window.editor.state.reviewComplete);
+          await stage(page); await page.locator('#replay-example').click(); await page.waitForFunction(() => window.editor.state.reviewComplete);
           await tab(page, 'examples'); await page.locator('#save-example').click();
           await page.waitForFunction(() => document.getElementById('app-status').textContent.includes('saved'));
           checks.push('motion missing-track wait -> actual capture -> full replay -> save');
@@ -178,7 +182,7 @@ try {
           await recordStart(page, '#record-example', { waiting: true }); await wait(1750); await page.locator('#dock-stop').click();
           await page.waitForFunction(() => !!window.editor.state.review); await tab(page, 'examples');
           assert.equal(await page.locator('#save-sample').isDisabled(), true);
-          await page.locator('#replay-sample').click(); await page.waitForFunction(() => window.editor.state.review?.reviewed);
+          await stage(page); await page.locator('#replay-sample').click(); await page.waitForFunction(() => window.editor.state.review?.reviewed);
           await tab(page, 'examples'); await page.locator('#save-sample').click();
           await page.waitForFunction(() => !!window.editor.state.model && window.editor.state.samples.length === 1);
           const taught = await snapshot(page); assert.deepEqual(taught.labels, ['My pinch']);
@@ -199,7 +203,7 @@ try {
           await page.waitForFunction(() => window.editor.state.source === 'simulated' && !window.editor.state.model);
           await page.locator('#record-example').click(); await page.locator('#recording-countdown').waitFor({ state: 'visible' });
           await page.waitForFunction(() => !!window.editor.state.review); await tab(page, 'examples');
-          await page.locator('#replay-sample').click(); await page.waitForFunction(() => window.editor.state.review?.reviewed);
+          await stage(page); await page.locator('#replay-sample').click(); await page.waitForFunction(() => window.editor.state.review?.reviewed);
           await tab(page, 'examples'); await page.locator('#save-sample').click(); await page.waitForFunction(() => window.editor.state.model?.source === 'simulated');
           checks.push('simulated teaching has countdown and separate model');
           await tab(page, 'capture'); await page.locator('#training-source').selectOption('camera');
