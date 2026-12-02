@@ -151,3 +151,18 @@ test('status IDs and four stage labels exist in the existing Catch HUD',()=>{
   for(const stage of ['HOLDING','PULLING BACK','THROWING','RELEASE'])
     assert.ok(app.includes(stage),stage+' stage must be reachable');
 });
+
+test('pulling-back stage fills the visible gauge without granting launch power',()=>{
+  const { game, motion } = setup();
+  const feedback=new CatchFeedback();
+  let prepared=null;
+  for(const [t,scale] of [[400,.90],[500,.80],[600,.72]]){
+    const r=step(t,hand(scale,.18,.18),game,motion);
+    prepared=feedback.update(r.snapshot,{hands:{right:r.right},side:'right',now:t});
+  }
+  assert.equal(prepared.metrics.throwStage,'pulling-back');
+  assert.ok(prepared.energy>1,'backpull must be visible in the gauge');
+  assert.ok(prepared.metrics.power===prepared.energy/100,
+    'display-only power can be shown without modifying throw authority');
+  assert.equal(game.getSnapshot().stats.throws,0);
+});
