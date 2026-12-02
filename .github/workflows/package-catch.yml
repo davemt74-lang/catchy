@@ -1,0 +1,39 @@
+name: Build Catch v1.19.1 full deployment
+on:
+  push:
+    branches: [fix/catch-fast-grip-recovery]
+    paths:
+      - '.github/workflows/package-catch.yml'
+      - 'tools/build_catch_release.py'
+      - 'catch-natural-throw.js'
+      - 'catch-natural-throw-v1.19.0.js'
+      - 'catch-game.js'
+      - 'catch-game-v1.19.0.js'
+      - 'tests/catch-grip-reliability.test.mjs'
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate grip controller before packaging
+        run: node --experimental-default-type=module --test tests/catch-grip-reliability.test.mjs
+      - name: Package and verify complete v1.19.1 release
+        run: python3 tools/build_catch_release.py
+      - name: Commit public direct-download ZIP to this PR branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases/Pinch-Canvas-Catch-v1.19.1-Full-Deployment.zip
+          if git diff --cached --quiet; then
+            echo "Package unchanged"
+          else
+            git commit -m "Package verified Catch v1.19.1 complete deployment"
+            git push
+          fi
