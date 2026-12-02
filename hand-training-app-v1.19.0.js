@@ -519,8 +519,11 @@ $('profile-file').addEventListener('change', () => run(async () => {
 function frameAt(sample, time) {
   let frame = sample.frames[0]; for (const candidate of sample.frames) { if (candidate.t_ms > time) break; frame = candidate; } return frame;
 }
-function tick(now) {
+function tick() {
   if (appClosed) return;
+  // A queued animation timestamp can predate a detector result delivered
+  // before this callback. The recorder and detector share the delivery clock.
+  const now = performance.now();
   recordingDelay.timer.tick(now);
   if (activity) { recorder.tick(now); finishAutomatic(); }
   if (review && replay?.playing && !document.hidden) {

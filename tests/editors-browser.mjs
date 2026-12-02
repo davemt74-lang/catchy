@@ -37,6 +37,10 @@ async function adapter(page, workspace) {
       for (const method of ['stop', 'pauseProcessing', 'resumeProcessing', 'requestFrame']) tracker[method] = () => {};
     }
     if (workspace === 'hand') {
+      // Reproduce a queued paint callback delivered after a newer detector
+      // observation. This must not be treated as a regressing capture clock.
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = callback => raf(timestamp => setTimeout(() => callback(timestamp), 35));
       const { makeHandTrainingDemo } = await import('./personal-hand-training-v1.21.0.js');
       window.feedInterval = setInterval(() => {
         if (!window.feedEnabled) return;
