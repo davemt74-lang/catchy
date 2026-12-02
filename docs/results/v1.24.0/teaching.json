@@ -1,0 +1,130 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "status": "passed",
+    "checks": [
+      "starting a hand session never starts the camera",
+      "canceling a countdown never advances the teaching goal",
+      "three hand recordings require countdown, full replay and explicit Save",
+      "hand session counts distinct reviewed examples and opens Try it when complete",
+      "hand teaching setup and progress restore with camera off",
+      "ending a guided hand session preserves saved learning",
+      "custom body teaching is explicit and never starts a camera automatically",
+      "body teaching learns a named wave without jumping-jack cycles",
+      "three body takes are distinct, reviewed, saved and followed by Test",
+      "fresh custom movement matches the intended name",
+      "other-movement tests stay separate from positive matches",
+      "minimum custom test time waits for two seconds of observed frames",
+      "custom tests never train, change thresholds or publish action events",
+      "custom frozen identity and result summaries restore with camera off",
+      "another named body movement joins the frozen label set",
+      "a wrong learned movement is a miss, never a positive hit",
+      "external teaching edits exclude a stale test and refresh recognition",
+      "original jumping-jack mode remains available",
+      "existing UI and saved countdown remain in use",
+      "responsive layout has no page overflow, page errors or missing assets"
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "chromium",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "status": "passed",
+    "checks": [
+      "starting a hand session never starts the camera",
+      "canceling a countdown never advances the teaching goal",
+      "three hand recordings require countdown, full replay and explicit Save",
+      "hand session counts distinct reviewed examples and opens Try it when complete",
+      "hand teaching setup and progress restore with camera off",
+      "ending a guided hand session preserves saved learning",
+      "custom body teaching is explicit and never starts a camera automatically",
+      "body teaching learns a named wave without jumping-jack cycles",
+      "three body takes are distinct, reviewed, saved and followed by Test",
+      "fresh custom movement matches the intended name",
+      "other-movement tests stay separate from positive matches",
+      "minimum custom test time waits for two seconds of observed frames",
+      "custom tests never train, change thresholds or publish action events",
+      "custom frozen identity and result summaries restore with camera off",
+      "another named body movement joins the frozen label set",
+      "a wrong learned movement is a miss, never a positive hit",
+      "external teaching edits exclude a stale test and refresh recognition",
+      "original jumping-jack mode remains available",
+      "existing UI and saved countdown remain in use",
+      "responsive layout has no page overflow, page errors or missing assets"
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "webkit",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "status": "passed",
+    "checks": [
+      "starting a hand session never starts the camera",
+      "canceling a countdown never advances the teaching goal",
+      "three hand recordings require countdown, full replay and explicit Save",
+      "hand session counts distinct reviewed examples and opens Try it when complete",
+      "hand teaching setup and progress restore with camera off",
+      "ending a guided hand session preserves saved learning",
+      "custom body teaching is explicit and never starts a camera automatically",
+      "body teaching learns a named wave without jumping-jack cycles",
+      "three body takes are distinct, reviewed, saved and followed by Test",
+      "fresh custom movement matches the intended name",
+      "other-movement tests stay separate from positive matches",
+      "minimum custom test time waits for two seconds of observed frames",
+      "custom tests never train, change thresholds or publish action events",
+      "custom frozen identity and result summaries restore with camera off",
+      "another named body movement joins the frozen label set",
+      "a wrong learned movement is a miss, never a positive hit",
+      "external teaching edits exclude a stale test and refresh recognition",
+      "original jumping-jack mode remains available",
+      "existing UI and saved countdown remain in use",
+      "responsive layout has no page overflow, page errors or missing assets"
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "webkit",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "status": "passed",
+    "checks": [
+      "starting a hand session never starts the camera",
+      "canceling a countdown never advances the teaching goal",
+      "three hand recordings require countdown, full replay and explicit Save",
+      "hand session counts distinct reviewed examples and opens Try it when complete",
+      "hand teaching setup and progress restore with camera off",
+      "ending a guided hand session preserves saved learning",
+      "custom body teaching is explicit and never starts a camera automatically",
+      "body teaching learns a named wave without jumping-jack cycles",
+      "three body takes are distinct, reviewed, saved and followed by Test",
+      "fresh custom movement matches the intended name",
+      "other-movement tests stay separate from positive matches",
+      "minimum custom test time waits for two seconds of observed frames",
+      "custom tests never train, change thresholds or publish action events",
+      "custom frozen identity and result summaries restore with camera off",
+      "another named body movement joins the frozen label set",
+      "a wrong learned movement is a miss, never a positive hit",
+      "external teaching edits exclude a stale test and refresh recognition",
+      "original jumping-jack mode remains available",
+      "existing UI and saved countdown remain in use",
+      "responsive layout has no page overflow, page errors or missing assets"
+    ],
+    "errors": [],
+    "missing": []
+  }
+]

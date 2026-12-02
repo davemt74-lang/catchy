@@ -1,0 +1,26 @@
+{
+  "environment": "v22.23.5",
+  "framesPerRun": 20000,
+  "medianMs": 456.8885989999999,
+  "microsecondsPerObservation": 22.844429949999995,
+  "runs": [
+    {
+      "milliseconds": 613.807434,
+      "diagnosticFrames": 240,
+      "historySamples": 16,
+      "throws": 0
+    },
+    {
+      "milliseconds": 456.8885989999999,
+      "diagnosticFrames": 240,
+      "historySamples": 16,
+      "throws": 0
+    },
+    {
+      "milliseconds": 452.79928500000005,
+      "diagnosticFrames": 240,
+      "historySamples": 16,
+      "throws": 0
+    }
+  ]
+}

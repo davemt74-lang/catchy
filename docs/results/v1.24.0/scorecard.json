@@ -1,0 +1,785 @@
+{
+  "version": "1.24.0",
+  "sourceCommit": "394cb82353cc3ac427615a999f37e4c89f1ebd34",
+  "scope": "Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.",
+  "tests": {
+    "tests": 317,
+    "passed": 317,
+    "failed": 0
+  },
+  "rally": {
+    "assistedRallies": 1000,
+    "gentleTosses": 800,
+    "freshPickups": 41,
+    "intentionallyMissed": 40,
+    "simulatedMinutes": 85.974,
+    "stats": {
+      "throws": 1000,
+      "catches": 960,
+      "partnerCatches": 950,
+      "retrievals": 50,
+      "misses": 90,
+      "streak": 0,
+      "bestStreak": 20
+    },
+    "phantomDrops": 0
+  },
+  "archive": {
+    "archive": "Pinch-Canvas-Vision-Lab-v1.24.0-Full-Deployment.zip",
+    "bytes": 23746065,
+    "freshExtraction": "passed",
+    "manifestFiles": 566,
+    "moduleGraphFiles": 67,
+    "sha256": "66e6d134d8b6d451f64f71155fee928c5b19421465345fdd1ad4bc77638a8bbf",
+    "sourceFilesMatched": 457,
+    "version": "1.24.0",
+    "versionedAliases": 106
+  },
+  "performance": {
+    "environment": "v22.23.5",
+    "framesPerRun": 20000,
+    "medianMs": 456.8885989999999,
+    "microsecondsPerObservation": 22.844429949999995,
+    "runs": [
+      {
+        "milliseconds": 613.807434,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      },
+      {
+        "milliseconds": 456.8885989999999,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      },
+      {
+        "milliseconds": 452.79928500000005,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      }
+    ]
+  },
+  "editors": [
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "status": "passed",
+      "checks": [
+        "guided readiness and captured-frame feedback",
+        "motion cancel captures nothing",
+        "body review uses original timing and complete cycles",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "motion retry creates fresh evidence and preserves saved learning",
+        "interrupted capture has a working fresh retry",
+        "quality warnings are advisory and imported evidence remains original",
+        "hand coach checks fresh selected-hand tracking",
+        "hand Stop camera cancels a pending recording",
+        "hand retry preserves setup, resets review, and never saves the discarded example",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "practice guidance and progress; promotion requires explicit full review",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "practice moment replay never saves or trains",
+        "explicit replay and Save can teach a practice take",
+        "learning changes reset scoped practice progress",
+        "comparison review uses observed capture quality without requiring a teaching cycle",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "recording Stop label stays stable between user taps",
+        "body practice explains an observed difference and inspects the relevant phase",
+        "repeat comparisons never inflate fresh session progress",
+        "clearing progress cannot recount an old take",
+        "practice preserves the training reference and saved comparisons",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors",
+        "coach cues preserve responsive editor layout"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        "guided readiness and captured-frame feedback",
+        "motion cancel captures nothing",
+        "body review uses original timing and complete cycles",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "motion retry creates fresh evidence and preserves saved learning",
+        "interrupted capture has a working fresh retry",
+        "quality warnings are advisory and imported evidence remains original",
+        "hand coach checks fresh selected-hand tracking",
+        "hand Stop camera cancels a pending recording",
+        "hand retry preserves setup, resets review, and never saves the discarded example",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "practice guidance and progress; promotion requires explicit full review",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "practice moment replay never saves or trains",
+        "explicit replay and Save can teach a practice take",
+        "learning changes reset scoped practice progress",
+        "comparison review uses observed capture quality without requiring a teaching cycle",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "recording Stop label stays stable between user taps",
+        "body practice explains an observed difference and inspects the relevant phase",
+        "repeat comparisons never inflate fresh session progress",
+        "clearing progress cannot recount an old take",
+        "practice preserves the training reference and saved comparisons",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors",
+        "coach cues preserve responsive editor layout"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "status": "passed",
+      "checks": [
+        "guided readiness and captured-frame feedback",
+        "motion cancel captures nothing",
+        "body review uses original timing and complete cycles",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "motion retry creates fresh evidence and preserves saved learning",
+        "interrupted capture has a working fresh retry",
+        "quality warnings are advisory and imported evidence remains original",
+        "hand coach checks fresh selected-hand tracking",
+        "hand Stop camera cancels a pending recording",
+        "hand retry preserves setup, resets review, and never saves the discarded example",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "practice guidance and progress; promotion requires explicit full review",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "practice moment replay never saves or trains",
+        "explicit replay and Save can teach a practice take",
+        "learning changes reset scoped practice progress",
+        "comparison review uses observed capture quality without requiring a teaching cycle",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "recording Stop label stays stable between user taps",
+        "body practice explains an observed difference and inspects the relevant phase",
+        "repeat comparisons never inflate fresh session progress",
+        "clearing progress cannot recount an old take",
+        "practice preserves the training reference and saved comparisons",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors",
+        "coach cues preserve responsive editor layout"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        "guided readiness and captured-frame feedback",
+        "motion cancel captures nothing",
+        "body review uses original timing and complete cycles",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "motion retry creates fresh evidence and preserves saved learning",
+        "interrupted capture has a working fresh retry",
+        "quality warnings are advisory and imported evidence remains original",
+        "hand coach checks fresh selected-hand tracking",
+        "hand Stop camera cancels a pending recording",
+        "hand retry preserves setup, resets review, and never saves the discarded example",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "practice guidance and progress; promotion requires explicit full review",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "practice moment replay never saves or trains",
+        "explicit replay and Save can teach a practice take",
+        "learning changes reset scoped practice progress",
+        "comparison review uses observed capture quality without requiring a teaching cycle",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "recording Stop label stays stable between user taps",
+        "body practice explains an observed difference and inspects the relevant phase",
+        "repeat comparisons never inflate fresh session progress",
+        "clearing progress cannot recount an old take",
+        "practice preserves the training reference and saved comparisons",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors",
+        "coach cues preserve responsive editor layout"
+      ],
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "teaching": [
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "status": "passed",
+      "checks": [
+        "starting a hand session never starts the camera",
+        "canceling a countdown never advances the teaching goal",
+        "three hand recordings require countdown, full replay and explicit Save",
+        "hand session counts distinct reviewed examples and opens Try it when complete",
+        "hand teaching setup and progress restore with camera off",
+        "ending a guided hand session preserves saved learning",
+        "custom body teaching is explicit and never starts a camera automatically",
+        "body teaching learns a named wave without jumping-jack cycles",
+        "three body takes are distinct, reviewed, saved and followed by Test",
+        "fresh custom movement matches the intended name",
+        "other-movement tests stay separate from positive matches",
+        "minimum custom test time waits for two seconds of observed frames",
+        "custom tests never train, change thresholds or publish action events",
+        "custom frozen identity and result summaries restore with camera off",
+        "another named body movement joins the frozen label set",
+        "a wrong learned movement is a miss, never a positive hit",
+        "external teaching edits exclude a stale test and refresh recognition",
+        "original jumping-jack mode remains available",
+        "existing UI and saved countdown remain in use",
+        "responsive layout has no page overflow, page errors or missing assets"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        "starting a hand session never starts the camera",
+        "canceling a countdown never advances the teaching goal",
+        "three hand recordings require countdown, full replay and explicit Save",
+        "hand session counts distinct reviewed examples and opens Try it when complete",
+        "hand teaching setup and progress restore with camera off",
+        "ending a guided hand session preserves saved learning",
+        "custom body teaching is explicit and never starts a camera automatically",
+        "body teaching learns a named wave without jumping-jack cycles",
+        "three body takes are distinct, reviewed, saved and followed by Test",
+        "fresh custom movement matches the intended name",
+        "other-movement tests stay separate from positive matches",
+        "minimum custom test time waits for two seconds of observed frames",
+        "custom tests never train, change thresholds or publish action events",
+        "custom frozen identity and result summaries restore with camera off",
+        "another named body movement joins the frozen label set",
+        "a wrong learned movement is a miss, never a positive hit",
+        "external teaching edits exclude a stale test and refresh recognition",
+        "original jumping-jack mode remains available",
+        "existing UI and saved countdown remain in use",
+        "responsive layout has no page overflow, page errors or missing assets"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "status": "passed",
+      "checks": [
+        "starting a hand session never starts the camera",
+        "canceling a countdown never advances the teaching goal",
+        "three hand recordings require countdown, full replay and explicit Save",
+        "hand session counts distinct reviewed examples and opens Try it when complete",
+        "hand teaching setup and progress restore with camera off",
+        "ending a guided hand session preserves saved learning",
+        "custom body teaching is explicit and never starts a camera automatically",
+        "body teaching learns a named wave without jumping-jack cycles",
+        "three body takes are distinct, reviewed, saved and followed by Test",
+        "fresh custom movement matches the intended name",
+        "other-movement tests stay separate from positive matches",
+        "minimum custom test time waits for two seconds of observed frames",
+        "custom tests never train, change thresholds or publish action events",
+        "custom frozen identity and result summaries restore with camera off",
+        "another named body movement joins the frozen label set",
+        "a wrong learned movement is a miss, never a positive hit",
+        "external teaching edits exclude a stale test and refresh recognition",
+        "original jumping-jack mode remains available",
+        "existing UI and saved countdown remain in use",
+        "responsive layout has no page overflow, page errors or missing assets"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        "starting a hand session never starts the camera",
+        "canceling a countdown never advances the teaching goal",
+        "three hand recordings require countdown, full replay and explicit Save",
+        "hand session counts distinct reviewed examples and opens Try it when complete",
+        "hand teaching setup and progress restore with camera off",
+        "ending a guided hand session preserves saved learning",
+        "custom body teaching is explicit and never starts a camera automatically",
+        "body teaching learns a named wave without jumping-jack cycles",
+        "three body takes are distinct, reviewed, saved and followed by Test",
+        "fresh custom movement matches the intended name",
+        "other-movement tests stay separate from positive matches",
+        "minimum custom test time waits for two seconds of observed frames",
+        "custom tests never train, change thresholds or publish action events",
+        "custom frozen identity and result summaries restore with camera off",
+        "another named body movement joins the frozen label set",
+        "a wrong learned movement is a miss, never a positive hit",
+        "external teaching edits exclude a stale test and refresh recognition",
+        "original jumping-jack mode remains available",
+        "existing UI and saved countdown remain in use",
+        "responsive layout has no page overflow, page errors or missing assets"
+      ],
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "browsers": [
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": "passed"
+    }
+  ],
+  "scores": [
+    {
+      "section": "Guided hand teaching",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "3–5 distinct reviewed examples per profile, source, name and hand",
+        "countdown and full replay before Save; Cancel never counts",
+        "setup and saved-example progress restore without starting a camera"
+      ]
+    },
+    {
+      "section": "Guided body teaching",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "3–5 distinct reviewed named body examples",
+        "natural speed and position prompts; saved takes remain reusable",
+        "learning refreshes after explicit Save; reaching the goal is not accuracy evidence"
+      ]
+    },
+    {
+      "section": "Custom body recognition",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "frozen multi-label pose33 shape and path templates",
+        "unseen wave and squat fixtures across scale and position",
+        "unknown and ambiguous movements rejected; no jumping-jack cycle required"
+      ]
+    },
+    {
+      "section": "Fresh custom validation",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "correct matches, misses, wrong labels and unwanted matches separated",
+        "two seconds of actual observed frames at the minimum duration",
+        "test skeletons discarded; result summaries only"
+      ]
+    },
+    {
+      "section": "Teaching freshness",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "copied and retimed teaching evidence cannot be a fresh test",
+        "source, extractor and frozen model boundaries",
+        "external example edits exclude a stale test and refresh recognition"
+      ]
+    },
+    {
+      "section": "Teaching persistence",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "stable body model identity reconstructed from reviewed examples",
+        "scoped result history survives reload with camera off",
+        "bounded histories; storage failures preserve exportable current results"
+      ]
+    },
+    {
+      "section": "Action mappings on hold",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "custom tests do not call the action/event preview bridge",
+        "original jumping-jack mode and existing controls retained",
+        "three-finger pickup and assisted toss unchanged"
+      ]
+    },
+    {
+      "section": "Body practice adjustments",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "validated existing jumping-jack report metrics",
+        "one measured 2D difference; inspect original phase",
+        "incomplete evidence receives capture recovery"
+      ]
+    },
+    {
+      "section": "Body session progress",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "exact reference evidence and selected cycle",
+        "distinct locally captured attempts only; bounded summaries",
+        "repeated Compare, imports and saved replays cannot inflate counts"
+      ]
+    },
+    {
+      "section": "Body practice boundaries",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "session-only summaries contain no skeletons",
+        "training reference and saved comparisons remain unchanged",
+        "explicit clear cannot recount old evidence"
+      ]
+    },
+    {
+      "section": "Hand practice adjustments",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "same intended movement and selected hand",
+        "existing normalized feature space; observed replay moment",
+        "one measured adjustment; no physical technique claims"
+      ]
+    },
+    {
+      "section": "Practice progress",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "same frozen model, profile, hand and source",
+        "deduplicated fresh attempts only",
+        "chronological groups and repeated-confusion suggestions"
+      ]
+    },
+    {
+      "section": "Targeted teaching",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "suggestions follow repeated misses",
+        "one explicit Teach action",
+        "original model and thresholds unchanged by practice"
+      ]
+    },
+    {
+      "section": "Reviewed practice promotion",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "practice skeleton stays in memory",
+        "inspect never saves or trains",
+        "explicit full replay and Save required; stale model fenced"
+      ]
+    },
+    {
+      "section": "Guided readiness",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "fresh selected hand/body tracking only",
+        "specific crop, multiple-person, paused and camera-off guidance",
+        "lighting advice requires actual measured metadata"
+      ]
+    },
+    {
+      "section": "Live capture feedback",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "recording time and captured-frame count",
+        "weak tracking and interrupted capture recovery",
+        "delayed animation callbacks cannot regress the hand capture clock",
+        "Stop controls retain stable text nodes between user taps",
+        "compact preview cue; original editor layout retained"
+      ]
+    },
+    {
+      "section": "Recorded quality",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "original observed timestamps and points only",
+        "measured frame rate, visibility and longest gap",
+        "complete body teaching cycles; steady hand poses remain valid"
+      ]
+    },
+    {
+      "section": "Guided Retry",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "fresh countdown and new sample identity",
+        "motion label, selected hand and delay retained",
+        "new replay required; saved examples and models remain unchanged"
+      ]
+    },
+    {
+      "section": "Advisory boundaries",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "quality warning does not add a Save approval gate",
+        "imports and saved examples cannot be overwritten by Retry",
+        "simulated feedback is labeled; no human accuracy claim"
+      ]
+    },
+    {
+      "section": "Recording flow clarity",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "separate in-app approval sections removed in all three editors",
+        "Motion Capture can request recording after camera start",
+        "missing tracking visibly waits, with a bounded timeout"
+      ]
+    },
+    {
+      "section": "Configurable countdown",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "saved whole seconds 1–30; default 3",
+        "shared settings across editors, reload and tabs",
+        "24 timing, cancellation, preference and race tests"
+      ]
+    },
+    {
+      "section": "Countdown lifecycle",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "all body, hand, fresh test and comparison start paths",
+        "Cancel, Stop camera, focus/page loss and context fences",
+        "no early recording or duplicate starts"
+      ]
+    },
+    {
+      "section": "Hand teaching",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "Teach -> record -> full review -> Save",
+        "learning updates automatically after saving and renaming",
+        "import automatically learns in a separate profile; delete clears learning"
+      ]
+    },
+    {
+      "section": "Fresh test separation",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "fresh attempts use countdown and frozen taught examples",
+        "only result summaries retained; sample count and model unchanged",
+        "camera and simulation have separate examples and models"
+      ]
+    },
+    {
+      "section": "Editor persistence and layout",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "profile, learning and countdown restore with camera off",
+        "header navigation stays within the new release",
+        "desktop/mobile Chromium and WebKit; no page overflow or errors"
+      ]
+    },
+    {
+      "section": "Gentle toss guarantee",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "stationary opening always gets 25% power",
+        "immediate release after pickup needs no warmup",
+        "30-second hold cannot disarm a toss"
+      ]
+    },
+    {
+      "section": "Three-finger grip",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "index-only opening retains thumb-middle ownership",
+        "pickup repeated at 10/15/20/30/60 FPS",
+        "image-space grip supports distance and world-model disagreement"
+      ]
+    },
+    {
+      "section": "Release lifecycle",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "one launch per confirmed opening",
+        "frozen visible origin",
+        "canceled/unknown/lost inputs cannot launch"
+      ]
+    },
+    {
+      "section": "Motion boost",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "palm movement only; finger spread adds no boost",
+        "equivalent swings across 10–60 FPS and 270–470ms results",
+        "old boost expires to baseline"
+      ]
+    },
+    {
+      "section": "Assisted trajectory",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "forward arcs across the full release plane",
+        "gentle Orbit targeting with bounded steering",
+        "actual collision, retrieval and return physics"
+      ]
+    },
+    {
+      "section": "Meter and preserved UI",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "original UI tag structure and stylesheet hashes unchanged",
+        "25% baseline and source-derived boost independent of paint rate",
+        "desktop/mobile Chromium and WebKit"
+      ]
+    },
+    {
+      "section": "Tracking continuity",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "source timestamp/stall/duplicate/reordering checks",
+        "camera stop/reset fencing",
+        "100 camera lifecycle cycles retained"
+      ]
+    },
+    {
+      "section": "Rally recovery",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "1000 assisted rallies; zero drops",
+        "800 gentle tosses and 200 boosted tosses",
+        "960 catches, 50 retrievals, 41 fresh pickups"
+      ]
+    },
+    {
+      "section": "Diagnostics and performance",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "base assistance and optional boost labeled separately",
+        "bounded metadata; no video or landmark coordinates",
+        "source processing under 1ms per observation"
+      ]
+    },
+    {
+      "section": "Deployment quality",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "complete source, local models and vendor assets",
+        "CRC and complete SHA256 manifest",
+        "source equality, fresh extraction/imports and tamper tests"
+      ]
+    }
+  ],
+  "limitations": [
+    "No physical webcam/real-person gesture validation",
+    "Assistance and steering are game mappings; no physical depth is reconstructed",
+    "Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue"
+  ]
+}
