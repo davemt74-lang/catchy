@@ -1,0 +1,35 @@
+{
+  "version": "1.14.0",
+  "status": "passed",
+  "environment": "Managed Chrome preview; viewport-sized iframe of the production entry for responsive checks",
+  "camera_started": false,
+  "checks": {
+    "startup_camera_off": true,
+    "tracking_health_first_in_calibration": true,
+    "copy_success_status_after_async_completion": true,
+    "download_completed": true,
+    "practice_explicitly_labeled_simulated": true,
+    "simulated_camera_rate_unknown": true,
+    "timing_details_expand": true,
+    "responsive_widths": [
+      320,
+      360,
+      568,
+      1366
+    ],
+    "page_overflow_at_tested_sizes": false,
+    "single_settings_scroll_container": true,
+    "report_buttons_fit_or_wrap": true,
+    "app_origin_console_errors_observed": false
+  },
+  "limitations": [
+    "Clipboard text was not independently inspected in the browser; report content and success/failure handling are covered by automated tests.",
+    "Browser evidence covers controls and layout without physical camera input.",
+    "Extension-origin metadata errors were excluded from application errors."
+  ],
+  "evidence": [
+    "browser-layouts.json",
+    "tracking-health-mobile.jpg",
+    "tracking-health-desktop.jpg"
+  ]
+}

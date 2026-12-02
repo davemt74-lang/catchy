@@ -1,0 +1,716 @@
+{
+  "baseline_commit": "9d8668a82403f6beafd0ded3a9567f947e5eef46",
+  "immutable_files": [
+    {
+      "path": "contracts/motion-comparison-v1/README.md",
+      "sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/SOURCE.json",
+      "sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/VERIFICATION.md",
+      "sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/bundle.schema.json",
+      "sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/comparison.schema.json",
+      "sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/attempt-body-v2.json",
+      "sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/comparison-bundle.json",
+      "sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/comparison.json",
+      "sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/incomplete-attempt-body-v2.json",
+      "sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/incomplete-comparison.json",
+      "sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/quality-attempt-body-v2.json",
+      "sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/quality-comparison.json",
+      "sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/reference-body-v2.json",
+      "sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/README.md",
+      "sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/SOURCE.json",
+      "sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/VP3-V1-CONTRACT-REFERENCE.md",
+      "sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/event.schema.json",
+      "sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/fixtures/body-v2.json",
+      "sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/fixtures/event-v2.json",
+      "sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/fixtures/legacy-hand-v1.json",
+      "sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-training-v2/sample.schema.json",
+      "sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/README.md",
+      "sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/SOURCE.json",
+      "sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/VERIFICATION.md",
+      "sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/analysis.schema.json",
+      "sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/attachment.schema.json",
+      "sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/bundle.schema.json",
+      "sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/analysis-v1.json",
+      "sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/attachment-v1.json",
+      "sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/bundle-v1.json",
+      "sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/eligible-synthetic-analysis-v1.json",
+      "sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/record-v1.json",
+      "sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/simulated-clip.webm",
+      "sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+      "unchanged": true
+    },
+    {
+      "path": "contracts/motion-video-v1/record.schema.json",
+      "sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/README.md",
+      "sha256": "7794001fd7a068bb6eb67bdd47ace9694691bccfa4b62a32dfb50622c0d725a0",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/SOURCE.json",
+      "sha256": "8bc08074d9aafc9bcdb39762051893b65935f19e1187c8c389ef0d6a37ebf1bb",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/index.js",
+      "sha256": "ef63dadba7e5bfb8fa1323f67abb345eabdd4b84c7b03b34cde5a91a658ec2f8",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-adapter.js",
+      "sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-contract.js",
+      "sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-evaluation.js",
+      "sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-events.js",
+      "sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-recognition.js",
+      "sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-recorder.js",
+      "sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-storage.js",
+      "sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/motion-suggestions.js",
+      "sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.0.0/package.json",
+      "sha256": "218f10be38de2030c61b0176e5ee0c37903eca53a19b474abafb5de5b0af73ac",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/README.md",
+      "sha256": "b30ae8a691c1c1eeb9f7c183fdcffb69fd3796fa79b610ad14ec254c7cd4c651",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/SOURCE.json",
+      "sha256": "1bb4eb192789c541628906367d9f77edf31743ae6b37e61392afad38085a5a98",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/index.js",
+      "sha256": "b0603fd64f0f48f5ad3582154afc6994379e9103afecccc2465da1bbd68691cb",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-adapter.js",
+      "sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-contract.js",
+      "sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-evaluation.js",
+      "sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-events.js",
+      "sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-recognition.js",
+      "sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-recorder.js",
+      "sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-storage.js",
+      "sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-suggestions.js",
+      "sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-video-capture.js",
+      "sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-video-contract.js",
+      "sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-video-media.js",
+      "sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-video-review.js",
+      "sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/motion-video-storage.js",
+      "sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.1.0/package.json",
+      "sha256": "2a02221200ba8660728b66094c470ddd041788800395f9c31bc4eca01bd9bb57",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/README.md",
+      "sha256": "b6c22569d7108d548d13dd2ccfabdffe2df9895a580ca18beaf6c0a4553f09ab",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/SOURCE.json",
+      "sha256": "db65c80f3182eced8064b7ab867d796b40e5e293ec60242d0fd3277b0434034b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/index.js",
+      "sha256": "0923546d56cae1e17cf02f012d7a1c0bd96448fad2235aeee695626d583fa1ce",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-adapter.js",
+      "sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-comparison-session.js",
+      "sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-comparison-storage.js",
+      "sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-comparison.js",
+      "sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-contract.js",
+      "sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-evaluation.js",
+      "sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-events.js",
+      "sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-recognition.js",
+      "sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-recorder.js",
+      "sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-storage.js",
+      "sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-suggestions.js",
+      "sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-capture.js",
+      "sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-contract.js",
+      "sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-media.js",
+      "sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-review.js",
+      "sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-storage.js",
+      "sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+      "unchanged": true
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/package.json",
+      "sha256": "8f88e9f0a5ea47bf283b1fa37d0dd3ddbbd38cc4e9020b8e1d334226706e7982",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/LICENSE",
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/assets.json",
+      "sha256": "a7935c41fe2d3b19caf82f38fbbcbb602fc2e70ef94cdeb24ccb654647e7184e",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/hand_landmarker.task",
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/pose-model.json",
+      "sha256": "0cf35475042dd53a9e682ac30d2033558175d2c3d4a73cc688e3f1d47a27ef6c",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/pose_landmarker_lite.task",
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/LICENSE-models",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/LICENSE-tfjs",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/assets.json",
+      "sha256": "e7922893f15a0af7a107e4c65ec49f02259fb1b1ead565af448b70cdc6e53474",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/detector/group1-shard1of1.bin",
+      "sha256": "8ba46d2152f48320cdb8835854f53d469dc6a33933099ff89929755ca1a88d51",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/detector/model.json",
+      "sha256": "2de2e139e240169c9794c21676b8ca94da2bbc0146a3e0664133ce66e021b1a5",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/detector/source.json",
+      "sha256": "cd554e1f118ec07703686fbea13d3bc03639ee81054841dd822dc8acf177df30",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-constants.js",
+      "sha256": "d4328e19d1f91cdec05eeaf4bf74c74739a92a5be332abcfaeb41aa2201d8d50",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-detection.min.js",
+      "sha256": "f17c3b67bfe4e958e5d5b34c7076015b07c53706a4609acc51dba4b050d7fe59",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-package.json",
+      "sha256": "aef39c3502417dc63ff75e53de3137231b13b868a9a5a137e5ef09bb970fa262",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-types.d.ts",
+      "sha256": "c02657280592c1155ac98c26f80da6622c3c63972c8a91271ca804f118cd5785",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/landmark/group1-shard1of1.bin",
+      "sha256": "444bee1c7d6d330991bd3ce840a95d0c0afcc3a3fcec47c0c3b7f66a3f3533b0",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/landmark/model.json",
+      "sha256": "2d6bd4d3b34a684e96293ff71e31f9fbc1b4922e0a88d82184cb584055ff3783",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/landmark/source.json",
+      "sha256": "fab4058edb3eb7746bbb03fb425c4b4fc7182504bf369e24b2be75e8eb1f17bf",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/tf-backend-wasm.min.js",
+      "sha256": "691bbec0ef8b5a7f17f212e9c5d85832030f90d030b46e99acb4dea1fb16f009",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/tf.min.js",
+      "sha256": "300dfae273d20b4046f46a06d735688f03675a807561e9bcb5f664eb2f3d2831",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/tfjs-backend-wasm-simd.wasm",
+      "sha256": "77ebb28a6d34f371dbbf2086b7f2de8994acd8ea5a3cf1fa24d2c26c840cac7b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/tfjs-backend-wasm-threaded-simd.wasm",
+      "sha256": "c052228d4bef185c27bbe59a9e029570c78bbb9f08b3cb46b597851650373de2",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/tfjs/tfjs-backend-wasm.wasm",
+      "sha256": "70a5d516060464e5269f01c74bac1772d6b8ab6cb612acf16b5cdaf61f78d892",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/vision_bundle.mjs",
+      "sha256": "3252b10e0fd26c4095e4b6ee545c1c898120b3a3813388ecd4876abe6f1399a9",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_internal.js",
+      "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_internal.wasm",
+      "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_nosimd_internal.js",
+      "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_nosimd_internal.wasm",
+      "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "unchanged": true
+    }
+  ],
+  "immutable_file_count": 111,
+  "canonical_motion_files": [
+    {
+      "path": "dist/motion-adapter.js",
+      "sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-app.js",
+      "sha256": "ac0d82fb1f5816d1ee6758c8ee410a459a659f7e14773b1b21b491a8d4e4c5bb",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-camera.js",
+      "sha256": "ea8b014a3cf5385bb9dda2d23580f1356f85909bd88761bd53be59636de180b8",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-comparison-session.js",
+      "sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-comparison-storage.js",
+      "sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-comparison-view.js",
+      "sha256": "a2ab665c6267f23b21a9641b7b3dc6a6aa74401f67ae144da7327d00fda99495",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-comparison.js",
+      "sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-contract.js",
+      "sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-evaluation.js",
+      "sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-events.js",
+      "sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-fixtures.js",
+      "sha256": "ec08c89471d8f43266e5d7eed40c0f4bc826a51d080b27b68dabca190d30e7d0",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-recognition.js",
+      "sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-recorder.js",
+      "sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-storage.js",
+      "sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-suggestions.js",
+      "sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-adapter.js",
+      "sha256": "83857e413694062bbd92f65c93e48937703f7df52c30c3f1468a67569e1336ec",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-capture.js",
+      "sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-contract.js",
+      "sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-media.js",
+      "sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-processing.js",
+      "sha256": "9efb56bb374d392ab87d8cce347fd3d1e28efcf14cb770b5a6c83b0d66e9ee91",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-review.js",
+      "sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-storage.js",
+      "sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-video-worker.js",
+      "sha256": "59bef750e2d4bc65225bb16294714a7d52fa27eda8140ca4cd15ff3f6b498e22",
+      "unchanged": true
+    },
+    {
+      "path": "dist/motion-view.js",
+      "sha256": "396043d4f22247a8d64bf19c4c9ec64c9ca3049cdb1d3c89264a3936e15344fb",
+      "unchanged": true
+    }
+  ],
+  "canonical_motion_file_count": 24,
+  "gesture_detection_files": [
+    {
+      "path": "dist/hand-poses.js",
+      "sha256": "d4bed94b5ee35c8f983d9d5e5f3cb26afaba9749e1b6e28cefb88772d2d8c3c2",
+      "unchanged": true
+    },
+    {
+      "path": "dist/hand-grips.js",
+      "sha256": "8597a30252f66b593ae8560b27c00f90abec019c189553666f7ed86f4a358d7b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/hand-signals.js",
+      "sha256": "37527dd53106ecc41fd67e9675d4e1242fd8ce4b630ab812789bd2c7abf2db9b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/hand-swipes.js",
+      "sha256": "e8a6ff65678a8d33b03464838fb84bdf19019b85d603772dc5c8506339ea3eb1",
+      "unchanged": true
+    },
+    {
+      "path": "dist/hand-frame-quality.js",
+      "sha256": "be60b48617142d38fe08de44c6464d37bb95c9bdb9f4c80ede11dbc8d1d2a765",
+      "unchanged": true
+    },
+    {
+      "path": "dist/gesture-engine.js",
+      "sha256": "974d6537031d986fbfc912d595dd69d25068e0344343241baf6ded7fdaa98b74",
+      "unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "release": "1.18.0",
+  "meaning": "One point per explicit evidenced software acceptance check; not a webcam reliability rating.",
+  "sections": [
+    {
+      "section": "Grip and release",
+      "software_score": 10,
+      "maximum": 10,
+      "status": "passed",
+      "physical_camera": "Pending",
+      "checks": [
+        {
+          "criterion": "Preserve the shared Canvas pointer through ordinary right-hand pickup and hold.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Preserve confirmed first-contact pickup while the hand moves during confirmation.",
+          "status": "passed"
+        },
+        {
+          "criterion": "A smaller projected palm with unchanged fingertip separation must not open a maintained pinch.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Brief pair-boundary jitter must not release a held ball.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Missing, malformed or contradictory contact evidence must not become an opening.",
+          "status": "passed"
+        },
+        {
+          "criterion": "A known-open packet without a qualified release report must not drop the held ball.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Genuine opening still confirms using distinct actual captures.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Finger spreading after release onset cannot add power or change the captured origin.",
+          "status": "passed"
+        },
+        {
+          "criterion": "A continuously closed pinch cannot catch an incoming ball.",
+          "status": "passed"
+        },
+        {
+          "criterion": "A valid timed catch retains original onset point/time and bounded return history.",
+          "status": "passed"
+        }
+      ],
+      "evidence": [
+        "tests/catch-throw-geometry.test.mjs",
+        "tests/catch-throw-motion.test.mjs",
+        "tests/catch-game.test.mjs"
+      ]
+    },
+    {
+      "section": "Loaded throwing",
+      "software_score": 10,
+      "maximum": 10,
+      "status": "passed",
+      "physical_camera": "Pending",
+      "checks": [
+        {
+          "criterion": "Only the right hand already holding the ball can arm loading.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Adding middle finger creates a confirmed second contact; a preexisting closed pose cannot arm an unrelated ball.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Arming preserves attachment continuity and locks only the ball's horizontal lane.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Canceling with middle open and index closed restores ordinary hold without charge.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Coherent backpull builds bounded net load; elapsed holding time cannot accumulate it.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Actual forward motion is required for throw power.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Index-first handoff is optional; coherent reversal also starts the forward phase.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Palm rotation alone cannot launch or create a powered throw.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Unpinch is the only launch edge.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Tracking interruption, ownership change, profile change and cancellation clear charge authority.",
+          "status": "passed"
+        }
+      ],
+      "evidence": [
+        "tests/catch-throw-motion.test.mjs",
+        "tests/catch-camera-game.test.mjs"
+      ]
+    },
+    {
+      "section": "Palm turn and energy",
+      "software_score": 10,
+      "maximum": 10,
+      "status": "passed",
+      "physical_camera": "Pending",
+      "checks": [
+        {
+          "criterion": "Only actual MediaPipe Tasks 3D world landmarks carry rotation provenance.",
+          "status": "passed"
+        },
+        {
+          "criterion": "World coordinates preserve the anatomical hand and mirror once without changing the shared pointer.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Missing, invalid or legacy depth contributes zero rotation power and does not disable pickup.",
+          "status": "passed"
+        },
+        {
+          "criterion": "The rotation estimate uses a 3D palm basis rather than the image-plane fist angle.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Rigid palm translation does not become a turn.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Supported palm-up-to-down rotation speed gives a bounded, increasing contribution.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Unreliable/deformed geometry cannot generate a spike.",
+          "status": "passed"
+        },
+        {
+          "criterion": "The release window uses source time and fades rather than retaining an indefinite peak.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Stationary filtered contact with raw wrist/body noise cannot pump throw energy.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Reported release loft matches the actual launch velocity, with no invented angle for a zero-speed drop.",
+          "status": "passed"
+        }
+      ],
+      "evidence": [
+        "tests/catch-throw-geometry.test.mjs",
+        "tests/hand-tracker.test.mjs",
+        "tests/hand-tracking-worker.test.mjs",
+        "tests/catch-game.test.mjs"
+      ]
+    },
+    {
+      "section": "Partner retrieval and return",
+      "software_score": 10,
+      "maximum": 10,
+      "status": "passed",
+      "physical_camera": "Pending",
+      "checks": [
+        {
+          "criterion": "Weak throws travel shorter distances than stronger throws.",
+          "status": "passed"
+        },
+        {
+          "criterion": "A short throw lands before retrieval begins.",
+          "status": "passed"
+        },
+        {
+          "criterion": "A wide throw remains visible through its landing or court collision.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Orbit moves toward the observed landing location at bounded speed.",
+          "status": "passed"
+        },
+        {
+          "criterion": "The same ball visibly lifts during pickup.",
+          "status": "passed"
+        },
+        {
+          "criterion": "The ball remains attached while Orbit carries it back.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Retrieval counts once and retains the original miss/drop outcome.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Return waits for a fresh open right hand after Orbit gets back.",
+          "status": "passed"
+        },
+        {
+          "criterion": "The returned ball follows a ballistic path and can be caught by a new pinch.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Pause, camera stop, reset and long render stalls cancel pending retrieval/return actions.",
+          "status": "passed"
+        }
+      ],
+      "evidence": [
+        "tests/catch-game.test.mjs",
+        "tests/catch-view.test.mjs",
+        "tests/catch-app-lifecycle.test.mjs"
+      ]
+    },
+    {
+      "section": "Timing and lifecycle",
+      "software_score": 10,
+      "maximum": 10,
+      "status": "passed",
+      "physical_camera": "Pending",
+      "checks": [
+        {
+          "criterion": "Capture time and actual delivery time retain their separate roles and 500 ms bounds.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Duplicate or stale packets cannot renew evidence, generate charge or repeat actions.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Serial 270 ms and 470 ms inference traces preserve their supported behavior.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Render frames cannot supply hand input or invent motion.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Optional body loss never invalidates an otherwise usable hand.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Camera stop ends the exchange before disconnecting and preserves session records.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Late startup/frame callbacks cannot resume a stopped or replaced session.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Settings pause the exchange; Reset closes the drawer before resuming.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Hidden pages and actual viewport changes invalidate stale gesture evidence.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Passive menu hover, visible blur and unchanged geometry do not interrupt a valid hold.",
+          "status": "passed"
+        }
+      ],
+      "evidence": [
+        "tests/catch-app-lifecycle.test.mjs",
+        "tests/catch-camera.test.mjs",
+        "tests/catch-camera-game.test.mjs",
+        "tests/catch-feedback.test.mjs"
+      ]
+    },
+    {
+      "section": "Feedback, calibration and review",
+      "software_score": 10,
+      "maximum": 10,
+      "status": "passed",
+      "physical_camera": "Pending",
+      "checks": [
+        {
+          "criterion": "Desktop and phone layouts fit the viewport; only internal panels scroll.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Main hand/body skeleton remains visible independently of the camera thumbnail.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Load and turn are separate calm display values and never become game input.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Unavailable turn data is labeled honestly; last-release summary uses actual report values.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Calibration accepts only completed distinct camera throws.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Partial load samples cannot fabricate turn anchors; defaults keep gameplay available.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Saved personal profiles are validated and isolated from Canvas settings.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Review is optional, bounded and skeleton-only, with no network or media recording.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Replay/scrub uses original captured frames and distinguishes release onset from confirmation.",
+          "status": "passed"
+        },
+        {
+          "criterion": "Pausing stops recording, disabling/reset/disposal clears review as specified, and replay cannot control the ball.",
+          "status": "passed"
+        }
+      ],
+      "evidence": [
+        "tests/catch-calibration.test.mjs",
+        "tests/catch-skeleton-review.test.mjs",
+        "tests/catch-feedback.test.mjs",
+        "tests/catch-app-lifecycle.test.mjs",
+        "docs/results/v1.18.0/browser-catch.json"
+      ]
+    }
+  ],
+  "software_total": 60,
+  "maximum": 60,
+  "physical_camera_acceptance": "Pending",
+  "artifact_verification": "Final archive CRC, extraction, committed-byte and download checks are recorded separately in the release verification JSON.",
+  "pull_request": "Not submitted: standalone GitHub destination is missing.",
+  "merge": "Not performed."
+}

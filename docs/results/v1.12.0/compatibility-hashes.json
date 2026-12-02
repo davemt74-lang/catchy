@@ -1,0 +1,1407 @@
+{
+  "release": "1.12.0",
+  "baseline_commit": "736bb0b5a89777fd1923b302f92638196e0924c2",
+  "recorded_at": "2026-11-30T23:25:44+00:00",
+  "method": "Read exact baseline Git blobs and current workspace bytes; compare bytes and compute SHA-256. Validate generated SOURCE.json entries against exact current files. No execution or physical-camera accuracy inference.",
+  "physical_evidence": false,
+  "status": "pass",
+  "immutable_baseline_groups": {
+    "dist/modules/pinch-motion/2.0.0": {
+      "baseline_file_count": 12,
+      "unchanged_file_count": 12,
+      "status": "pass",
+      "files": [
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/README.md",
+          "baseline_sha256": "7794001fd7a068bb6eb67bdd47ace9694691bccfa4b62a32dfb50622c0d725a0",
+          "current_sha256": "7794001fd7a068bb6eb67bdd47ace9694691bccfa4b62a32dfb50622c0d725a0",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/SOURCE.json",
+          "baseline_sha256": "8bc08074d9aafc9bcdb39762051893b65935f19e1187c8c389ef0d6a37ebf1bb",
+          "current_sha256": "8bc08074d9aafc9bcdb39762051893b65935f19e1187c8c389ef0d6a37ebf1bb",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/index.js",
+          "baseline_sha256": "ef63dadba7e5bfb8fa1323f67abb345eabdd4b84c7b03b34cde5a91a658ec2f8",
+          "current_sha256": "ef63dadba7e5bfb8fa1323f67abb345eabdd4b84c7b03b34cde5a91a658ec2f8",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-adapter.js",
+          "baseline_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+          "current_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-contract.js",
+          "baseline_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+          "current_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-evaluation.js",
+          "baseline_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+          "current_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-events.js",
+          "baseline_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+          "current_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-recognition.js",
+          "baseline_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+          "current_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-recorder.js",
+          "baseline_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+          "current_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-storage.js",
+          "baseline_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+          "current_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/motion-suggestions.js",
+          "baseline_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+          "current_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.0.0/package.json",
+          "baseline_sha256": "218f10be38de2030c61b0176e5ee0c37903eca53a19b474abafb5de5b0af73ac",
+          "current_sha256": "218f10be38de2030c61b0176e5ee0c37903eca53a19b474abafb5de5b0af73ac",
+          "byte_identical": true,
+          "status": "pass"
+        }
+      ]
+    },
+    "dist/modules/pinch-motion/2.1.0": {
+      "baseline_file_count": 17,
+      "unchanged_file_count": 17,
+      "status": "pass",
+      "files": [
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/README.md",
+          "baseline_sha256": "b30ae8a691c1c1eeb9f7c183fdcffb69fd3796fa79b610ad14ec254c7cd4c651",
+          "current_sha256": "b30ae8a691c1c1eeb9f7c183fdcffb69fd3796fa79b610ad14ec254c7cd4c651",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/SOURCE.json",
+          "baseline_sha256": "1bb4eb192789c541628906367d9f77edf31743ae6b37e61392afad38085a5a98",
+          "current_sha256": "1bb4eb192789c541628906367d9f77edf31743ae6b37e61392afad38085a5a98",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/index.js",
+          "baseline_sha256": "b0603fd64f0f48f5ad3582154afc6994379e9103afecccc2465da1bbd68691cb",
+          "current_sha256": "b0603fd64f0f48f5ad3582154afc6994379e9103afecccc2465da1bbd68691cb",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-adapter.js",
+          "baseline_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+          "current_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-contract.js",
+          "baseline_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+          "current_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-evaluation.js",
+          "baseline_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+          "current_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-events.js",
+          "baseline_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+          "current_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-recognition.js",
+          "baseline_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+          "current_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-recorder.js",
+          "baseline_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+          "current_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-storage.js",
+          "baseline_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+          "current_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-suggestions.js",
+          "baseline_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+          "current_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-video-capture.js",
+          "baseline_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+          "current_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-video-contract.js",
+          "baseline_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+          "current_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-video-media.js",
+          "baseline_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+          "current_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-video-review.js",
+          "baseline_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+          "current_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/motion-video-storage.js",
+          "baseline_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+          "current_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.1.0/package.json",
+          "baseline_sha256": "2a02221200ba8660728b66094c470ddd041788800395f9c31bc4eca01bd9bb57",
+          "current_sha256": "2a02221200ba8660728b66094c470ddd041788800395f9c31bc4eca01bd9bb57",
+          "byte_identical": true,
+          "status": "pass"
+        }
+      ]
+    },
+    "contracts/motion-training-v2": {
+      "baseline_file_count": 8,
+      "unchanged_file_count": 8,
+      "status": "pass",
+      "files": [
+        {
+          "path": "contracts/motion-training-v2/README.md",
+          "baseline_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+          "current_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-training-v2/SOURCE.json",
+          "baseline_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+          "current_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-training-v2/VP3-V1-CONTRACT-REFERENCE.md",
+          "baseline_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+          "current_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-training-v2/event.schema.json",
+          "baseline_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+          "current_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-training-v2/fixtures/body-v2.json",
+          "baseline_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+          "current_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-training-v2/fixtures/event-v2.json",
+          "baseline_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+          "current_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-training-v2/fixtures/legacy-hand-v1.json",
+          "baseline_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+          "current_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-training-v2/sample.schema.json",
+          "baseline_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+          "current_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+          "byte_identical": true,
+          "status": "pass"
+        }
+      ]
+    },
+    "dist/contracts/motion-training-v2": {
+      "baseline_file_count": 8,
+      "unchanged_file_count": 8,
+      "status": "pass",
+      "files": [
+        {
+          "path": "dist/contracts/motion-training-v2/README.md",
+          "baseline_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+          "current_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-training-v2/SOURCE.json",
+          "baseline_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+          "current_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-training-v2/VP3-V1-CONTRACT-REFERENCE.md",
+          "baseline_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+          "current_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-training-v2/event.schema.json",
+          "baseline_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+          "current_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-training-v2/fixtures/body-v2.json",
+          "baseline_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+          "current_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-training-v2/fixtures/event-v2.json",
+          "baseline_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+          "current_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-training-v2/fixtures/legacy-hand-v1.json",
+          "baseline_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+          "current_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-training-v2/sample.schema.json",
+          "baseline_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+          "current_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+          "byte_identical": true,
+          "status": "pass"
+        }
+      ]
+    },
+    "contracts/motion-video-v1": {
+      "baseline_file_count": 13,
+      "unchanged_file_count": 13,
+      "status": "pass",
+      "files": [
+        {
+          "path": "contracts/motion-video-v1/README.md",
+          "baseline_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+          "current_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/SOURCE.json",
+          "baseline_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+          "current_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/VERIFICATION.md",
+          "baseline_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+          "current_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/analysis.schema.json",
+          "baseline_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+          "current_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/attachment.schema.json",
+          "baseline_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+          "current_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/bundle.schema.json",
+          "baseline_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+          "current_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/fixtures/analysis-v1.json",
+          "baseline_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+          "current_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/fixtures/attachment-v1.json",
+          "baseline_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+          "current_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/fixtures/bundle-v1.json",
+          "baseline_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+          "current_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/fixtures/eligible-synthetic-analysis-v1.json",
+          "baseline_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+          "current_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/fixtures/record-v1.json",
+          "baseline_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+          "current_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/fixtures/simulated-clip.webm",
+          "baseline_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+          "current_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "contracts/motion-video-v1/record.schema.json",
+          "baseline_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+          "current_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+          "byte_identical": true,
+          "status": "pass"
+        }
+      ]
+    },
+    "dist/contracts/motion-video-v1": {
+      "baseline_file_count": 13,
+      "unchanged_file_count": 13,
+      "status": "pass",
+      "files": [
+        {
+          "path": "dist/contracts/motion-video-v1/README.md",
+          "baseline_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+          "current_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/SOURCE.json",
+          "baseline_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+          "current_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/VERIFICATION.md",
+          "baseline_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+          "current_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/analysis.schema.json",
+          "baseline_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+          "current_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/attachment.schema.json",
+          "baseline_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+          "current_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/bundle.schema.json",
+          "baseline_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+          "current_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/fixtures/analysis-v1.json",
+          "baseline_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+          "current_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/fixtures/attachment-v1.json",
+          "baseline_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+          "current_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/fixtures/bundle-v1.json",
+          "baseline_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+          "current_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/fixtures/eligible-synthetic-analysis-v1.json",
+          "baseline_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+          "current_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/fixtures/record-v1.json",
+          "baseline_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+          "current_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/fixtures/simulated-clip.webm",
+          "baseline_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+          "current_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+          "byte_identical": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/contracts/motion-video-v1/record.schema.json",
+          "baseline_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+          "current_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+          "byte_identical": true,
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  "canonical_runtime": {
+    "file_count": 24,
+    "unchanged_file_count": 24,
+    "files": [
+      {
+        "path": "dist/motion-recognition.js",
+        "baseline_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+        "current_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-contract.js",
+        "baseline_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+        "current_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-recorder.js",
+        "baseline_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+        "current_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-storage.js",
+        "baseline_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+        "current_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-evaluation.js",
+        "baseline_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+        "current_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-events.js",
+        "baseline_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+        "current_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-camera.js",
+        "baseline_sha256": "ea8b014a3cf5385bb9dda2d23580f1356f85909bd88761bd53be59636de180b8",
+        "current_sha256": "ea8b014a3cf5385bb9dda2d23580f1356f85909bd88761bd53be59636de180b8",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-adapter.js",
+        "baseline_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+        "current_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-app.js",
+        "baseline_sha256": "ac0d82fb1f5816d1ee6758c8ee410a459a659f7e14773b1b21b491a8d4e4c5bb",
+        "current_sha256": "ac0d82fb1f5816d1ee6758c8ee410a459a659f7e14773b1b21b491a8d4e4c5bb",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-capture.js",
+        "baseline_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+        "current_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-contract.js",
+        "baseline_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+        "current_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-storage.js",
+        "baseline_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+        "current_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-processing.js",
+        "baseline_sha256": "9efb56bb374d392ab87d8cce347fd3d1e28efcf14cb770b5a6c83b0d66e9ee91",
+        "current_sha256": "9efb56bb374d392ab87d8cce347fd3d1e28efcf14cb770b5a6c83b0d66e9ee91",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-adapter.js",
+        "baseline_sha256": "83857e413694062bbd92f65c93e48937703f7df52c30c3f1468a67569e1336ec",
+        "current_sha256": "83857e413694062bbd92f65c93e48937703f7df52c30c3f1468a67569e1336ec",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-worker.js",
+        "baseline_sha256": "59bef750e2d4bc65225bb16294714a7d52fa27eda8140ca4cd15ff3f6b498e22",
+        "current_sha256": "59bef750e2d4bc65225bb16294714a7d52fa27eda8140ca4cd15ff3f6b498e22",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-media.js",
+        "baseline_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+        "current_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-video-review.js",
+        "baseline_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+        "current_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/motion-suggestions.js",
+        "baseline_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+        "current_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/hand-grips.js",
+        "baseline_sha256": "8597a30252f66b593ae8560b27c00f90abec019c189553666f7ed86f4a358d7b",
+        "current_sha256": "8597a30252f66b593ae8560b27c00f90abec019c189553666f7ed86f4a358d7b",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/hand-swipes.js",
+        "baseline_sha256": "196b9a21ea3c2d9680ca4fcd8b8bb0889ce178dc662776b8e7f720022546c942",
+        "current_sha256": "196b9a21ea3c2d9680ca4fcd8b8bb0889ce178dc662776b8e7f720022546c942",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/gesture-engine.js",
+        "baseline_sha256": "974d6537031d986fbfc912d595dd69d25068e0344343241baf6ded7fdaa98b74",
+        "current_sha256": "974d6537031d986fbfc912d595dd69d25068e0344343241baf6ded7fdaa98b74",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/calibration.js",
+        "baseline_sha256": "1f371956b9aa2aaa45dff36c0c68dc08b449ad27a0e674b53ef2569faaccf9fe",
+        "current_sha256": "1f371956b9aa2aaa45dff36c0c68dc08b449ad27a0e674b53ef2569faaccf9fe",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/sticky-targets.js",
+        "baseline_sha256": "8c51e5cad4de9ab184f4307a41aa85d74dd8ddb5bd9241eff592fa588fc5c737",
+        "current_sha256": "8c51e5cad4de9ab184f4307a41aa85d74dd8ddb5bd9241eff592fa588fc5c737",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "path": "dist/fist-rotation.js",
+        "baseline_sha256": "7d04c63e053243f8968360f9b52cba72c908b493cc14863357ae7db18a3eb607",
+        "current_sha256": "7d04c63e053243f8968360f9b52cba72c908b493cc14863357ae7db18a3eb607",
+        "byte_identical": true,
+        "status": "pass"
+      }
+    ]
+  },
+  "new_module_2_2_0": {
+    "manifest_validation": {
+      "manifest_path": "dist/modules/pinch-motion/2.2.0/SOURCE.json",
+      "manifest_sha256": "db65c80f3182eced8064b7ab867d796b40e5e293ec60242d0fd3277b0434034b",
+      "listed_file_count": 19,
+      "status": "pass",
+      "files": [
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-contract.js",
+          "manifest_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+          "current_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-recorder.js",
+          "manifest_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+          "current_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-storage.js",
+          "manifest_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+          "current_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-adapter.js",
+          "manifest_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+          "current_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-recognition.js",
+          "manifest_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+          "current_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-suggestions.js",
+          "manifest_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+          "current_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-events.js",
+          "manifest_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+          "current_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-evaluation.js",
+          "manifest_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+          "current_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-video-contract.js",
+          "manifest_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+          "current_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-video-storage.js",
+          "manifest_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+          "current_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-video-capture.js",
+          "manifest_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+          "current_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-video-review.js",
+          "manifest_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+          "current_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-video-media.js",
+          "manifest_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+          "current_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-comparison.js",
+          "manifest_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+          "current_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-comparison-session.js",
+          "manifest_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+          "current_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/motion-comparison-storage.js",
+          "manifest_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+          "current_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/index.js",
+          "manifest_sha256": "0923546d56cae1e17cf02f012d7a1c0bd96448fad2235aeee695626d583fa1ce",
+          "current_sha256": "0923546d56cae1e17cf02f012d7a1c0bd96448fad2235aeee695626d583fa1ce",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/package.json",
+          "manifest_sha256": "8f88e9f0a5ea47bf283b1fa37d0dd3ddbbd38cc4e9020b8e1d334226706e7982",
+          "current_sha256": "8f88e9f0a5ea47bf283b1fa37d0dd3ddbbd38cc4e9020b8e1d334226706e7982",
+          "matches_manifest": true,
+          "status": "pass"
+        },
+        {
+          "path": "dist/modules/pinch-motion/2.2.0/README.md",
+          "manifest_sha256": "b6c22569d7108d548d13dd2ccfabdffe2df9895a580ca18beaf6c0a4553f09ab",
+          "current_sha256": "b6c22569d7108d548d13dd2ccfabdffe2df9895a580ca18beaf6c0a4553f09ab",
+          "matches_manifest": true,
+          "status": "pass"
+        }
+      ],
+      "runtime": null
+    },
+    "canonical_runtime_file_count": 16,
+    "canonical_runtime_parity": [
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-contract.js",
+        "canonical_path": "dist/motion-contract.js",
+        "module_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+        "canonical_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-recorder.js",
+        "canonical_path": "dist/motion-recorder.js",
+        "module_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+        "canonical_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-storage.js",
+        "canonical_path": "dist/motion-storage.js",
+        "module_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+        "canonical_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-adapter.js",
+        "canonical_path": "dist/motion-adapter.js",
+        "module_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+        "canonical_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-recognition.js",
+        "canonical_path": "dist/motion-recognition.js",
+        "module_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+        "canonical_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-suggestions.js",
+        "canonical_path": "dist/motion-suggestions.js",
+        "module_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+        "canonical_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-events.js",
+        "canonical_path": "dist/motion-events.js",
+        "module_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+        "canonical_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-evaluation.js",
+        "canonical_path": "dist/motion-evaluation.js",
+        "module_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+        "canonical_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-video-contract.js",
+        "canonical_path": "dist/motion-video-contract.js",
+        "module_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+        "canonical_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-video-storage.js",
+        "canonical_path": "dist/motion-video-storage.js",
+        "module_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+        "canonical_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-video-capture.js",
+        "canonical_path": "dist/motion-video-capture.js",
+        "module_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+        "canonical_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-video-review.js",
+        "canonical_path": "dist/motion-video-review.js",
+        "module_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+        "canonical_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-video-media.js",
+        "canonical_path": "dist/motion-video-media.js",
+        "module_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+        "canonical_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-comparison.js",
+        "canonical_path": "dist/motion-comparison.js",
+        "module_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+        "canonical_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-comparison-session.js",
+        "canonical_path": "dist/motion-comparison-session.js",
+        "module_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+        "canonical_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "module_path": "dist/modules/pinch-motion/2.2.0/motion-comparison-storage.js",
+        "canonical_path": "dist/motion-comparison-storage.js",
+        "module_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+        "canonical_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+        "byte_identical": true,
+        "status": "pass"
+      }
+    ],
+    "required_comparison_exports": [
+      {
+        "module": "motion-comparison.js",
+        "exported": true
+      },
+      {
+        "module": "motion-comparison-session.js",
+        "exported": true
+      },
+      {
+        "module": "motion-comparison-storage.js",
+        "exported": true
+      }
+    ]
+  },
+  "new_comparison_contract": {
+    "manifest_validations": [
+      {
+        "manifest_path": "contracts/motion-comparison-v1/SOURCE.json",
+        "manifest_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+        "listed_file_count": 12,
+        "status": "pass",
+        "files": [
+          {
+            "path": "contracts/motion-comparison-v1/README.md",
+            "manifest_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+            "current_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/VERIFICATION.md",
+            "manifest_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+            "current_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/bundle.schema.json",
+            "manifest_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+            "current_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/comparison.schema.json",
+            "manifest_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+            "current_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/attempt-body-v2.json",
+            "manifest_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+            "current_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/comparison-bundle.json",
+            "manifest_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+            "current_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/comparison.json",
+            "manifest_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+            "current_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/incomplete-attempt-body-v2.json",
+            "manifest_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+            "current_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/incomplete-comparison.json",
+            "manifest_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+            "current_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/quality-attempt-body-v2.json",
+            "manifest_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+            "current_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/quality-comparison.json",
+            "manifest_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+            "current_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "contracts/motion-comparison-v1/fixtures/reference-body-v2.json",
+            "manifest_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+            "current_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+            "matches_manifest": true,
+            "status": "pass"
+          }
+        ],
+        "runtime": {
+          "path": "dist/motion-comparison.js",
+          "manifest_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+          "current_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+          "matches_manifest": true,
+          "status": "pass"
+        }
+      },
+      {
+        "manifest_path": "dist/contracts/motion-comparison-v1/SOURCE.json",
+        "manifest_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+        "listed_file_count": 12,
+        "status": "pass",
+        "files": [
+          {
+            "path": "dist/contracts/motion-comparison-v1/README.md",
+            "manifest_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+            "current_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/VERIFICATION.md",
+            "manifest_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+            "current_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/bundle.schema.json",
+            "manifest_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+            "current_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/comparison.schema.json",
+            "manifest_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+            "current_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/attempt-body-v2.json",
+            "manifest_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+            "current_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/comparison-bundle.json",
+            "manifest_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+            "current_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/comparison.json",
+            "manifest_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+            "current_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/incomplete-attempt-body-v2.json",
+            "manifest_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+            "current_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/incomplete-comparison.json",
+            "manifest_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+            "current_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/quality-attempt-body-v2.json",
+            "manifest_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+            "current_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/quality-comparison.json",
+            "manifest_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+            "current_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+            "matches_manifest": true,
+            "status": "pass"
+          },
+          {
+            "path": "dist/contracts/motion-comparison-v1/fixtures/reference-body-v2.json",
+            "manifest_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+            "current_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+            "matches_manifest": true,
+            "status": "pass"
+          }
+        ],
+        "runtime": {
+          "path": "dist/motion-comparison.js",
+          "manifest_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+          "current_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+          "matches_manifest": true,
+          "status": "pass"
+        }
+      }
+    ],
+    "deployment_copy_file_count": 13,
+    "deployment_copy_parity": [
+      {
+        "source_path": "contracts/motion-comparison-v1/README.md",
+        "deployment_path": "dist/contracts/motion-comparison-v1/README.md",
+        "source_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+        "deployment_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/SOURCE.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/SOURCE.json",
+        "source_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+        "deployment_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/VERIFICATION.md",
+        "deployment_path": "dist/contracts/motion-comparison-v1/VERIFICATION.md",
+        "source_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+        "deployment_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/bundle.schema.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/bundle.schema.json",
+        "source_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+        "deployment_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/comparison.schema.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/comparison.schema.json",
+        "source_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+        "deployment_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/attempt-body-v2.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/attempt-body-v2.json",
+        "source_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+        "deployment_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/comparison-bundle.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/comparison-bundle.json",
+        "source_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+        "deployment_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/comparison.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/comparison.json",
+        "source_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+        "deployment_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/incomplete-attempt-body-v2.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/incomplete-attempt-body-v2.json",
+        "source_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+        "deployment_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/incomplete-comparison.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/incomplete-comparison.json",
+        "source_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+        "deployment_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/quality-attempt-body-v2.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/quality-attempt-body-v2.json",
+        "source_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+        "deployment_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/quality-comparison.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/quality-comparison.json",
+        "source_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+        "deployment_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+        "byte_identical": true,
+        "status": "pass"
+      },
+      {
+        "source_path": "contracts/motion-comparison-v1/fixtures/reference-body-v2.json",
+        "deployment_path": "dist/contracts/motion-comparison-v1/fixtures/reference-body-v2.json",
+        "source_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+        "deployment_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+        "byte_identical": true,
+        "status": "pass"
+      }
+    ]
+  },
+  "existing_host_version_updates": [
+    {
+      "path": "dist/app.js",
+      "baseline_sha256": "0ca9e32593d2c5cb2c35784c0dd074382dd915a758aed0a63f3d9a37a8f3c361",
+      "current_sha256": "895c90304cfc34657b29838bcb296341daa27b49909197e12f2a5e2aada2394c",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/body-session.js",
+      "baseline_sha256": "89b2f9495755cd76c003db12231a45afe33042dcfead79e0e48e17f2d2aa3204",
+      "current_sha256": "97c2a71b6eea2a60d2964cbe86921d49cf0ac863f55de838a9c47ca3c6948414",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/body-tracker.js",
+      "baseline_sha256": "4f7189a458ca2ca415af9afb59201ae424f773694f14c85b8ac3b700fed0d60e",
+      "current_sha256": "8a946d3c457e4942a8e782d0aef4be2b240653035e4bc6e221643d7b64650869",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/body-view.js",
+      "baseline_sha256": "a6dd47c59ce1cca29fff9d9e50f61f801a66860d4e81788ce8887b3b2319cee6",
+      "current_sha256": "d53458c3a6ea8495524b73c7ec1dfab140a59f1d8ef75c2a33a4fafc8a294f54",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/canvas-app.js",
+      "baseline_sha256": "51d48949803dbe70ae86379748d78a2ca290b477be9410e3d79af78181b5a65d",
+      "current_sha256": "a5f67fd258f4b6262139deb2bffe0f62da3bcf5781281d451ad98b36a4b06932",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/grab-gestures.js",
+      "baseline_sha256": "d3d316c3f204bd07d9ebb971472d637ee1c4df4d0263d153d4a14acd1078dece",
+      "current_sha256": "5e7baa496f1f5ba172c2a0024a7f677ffc18716d3e5525e388b8437198213d1e",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/hand-tracker.js",
+      "baseline_sha256": "026cdba26cb8927cb3b2bfc8d81343c506183c1365c1a4ed4868c182d5a011d0",
+      "current_sha256": "b706bd6d98798d87c430528a27ebbe7b235edad35280478ab9b0d56f630bd520",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/scene-storage.js",
+      "baseline_sha256": "d7910fde9f1dcc6d7cc4fa26046c462ba3d52ca1b286d4b757df9c6b6de2ac3d",
+      "current_sha256": "8d74436e699684d96aab5f10511b116abc13d3c499cd91f61c89c00220d60509",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/selection-gestures.js",
+      "baseline_sha256": "26fc28af5811f2fdfed09975fefb8c930b968a7288d68464a512166bf2343110",
+      "current_sha256": "1f3c49f1d28fcae2258f5557e02958250e33054206df905e0c7b1947ba160e90",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/tracking-worker.js",
+      "baseline_sha256": "ab1189f058ddb6d2bcccaba7328c481e5c518249864cddece7c7c1182a1a0191",
+      "current_sha256": "48da8aa57b03bce88395b86ba1e8cf2f7076fb61a61d3d88740a6c3149277fed",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    },
+    {
+      "path": "dist/workspace-controller.js",
+      "baseline_sha256": "dc624f06ab5476477e0f8048e307241f72de21b22ae20f055059012400fc1e85",
+      "current_sha256": "ee45166ae8047841cb2244900b97c4d0f451509bb18cfbb2a38d4fef4a9fb969",
+      "only_release_version_replacements": true,
+      "status": "pass"
+    }
+  ],
+  "documentation_note": "The only modified v1.11 acceptance-plan text corrects its obsolete future-video statement; this is documentation only. Existing v1/v2/video contract documentation remains byte-identical.",
+  "limitations": [
+    "SHA-256 and byte equality establish source compatibility, not physical tracking accuracy.",
+    "The generated v1.12 filename assets replace v1.11 host entry assets; immutable portable module versions remain intact.",
+    "This audit is a workspace snapshot; rerun source preparation after later edits before packaging."
+  ],
+  "existing_host_version_update_method": "Every changed hunk must consist only of 1.11.0 to 1.12.0 replacements. Unchanged extractor identifiers such as pinch-hand-adapter-v1.11.0 remain unchanged."
+}

@@ -1,0 +1,46 @@
+✔ the host maps opening-onset origin and hand movement without left-hand aiming (4.122074ms)
+✔ the host maps a confirmed closing onset while keeping capture and delivery clocks separate (2.761248ms)
+✔ staged throwing receives the real prior owner, capture timestamp and profile without replacing the shared pointer (0.325521ms)
+✔ skeleton review receives only accepted camera captures before a synchronous release, and no paused callbacks (1.026313ms)
+✔ pausing clears live review history while retaining the last clip; reset and dispose erase it (0.857893ms)
+✔ labeling real last throws in the paused drawer persists only the personal profile and never controls the ball (2.154919ms)
+✔ paused skeleton replay and scrubbing update only the recorded frame and release marker (1.701001ms)
+✔ display smoothing cannot rewrite the live hand or trigger game input during a render gap (0.474028ms)
+✔ the paused Motion panel preserves labeled diagnostic readings without keeping gameplay evidence (1.238633ms)
+✔ Motion energy names the stabilized hand stroke while arm and shoulder values remain diagnostics (0.501676ms)
+✔ Reset closes the settings drawer before resuming camera gameplay (0.631832ms)
+✔ a canceled old camera start cannot clear the replacement Cancel start button or resume its rally (0.510773ms)
+✔ even a late successful prior result cannot resume or rewrite a newer ready session (0.217166ms)
+✔ pausing during startup invalidates completion and keeps the game paused without a UI restart (0.24316ms)
+✔ a fresh explicit start after loading was paused is not overwritten by the first completion (0.192517ms)
+✔ dispose during startup tears down ownership once and prevents every late completion effect (0.195644ms)
+✔ repeated Start while pending or already connected never asks for another camera session (0.136733ms)
+✔ a current failed start restores Start camera without an additional success resume (0.108989ms)
+✔ camera session UI only manages lifecycle; reset, pause, resume and stop never invent hand observations (0.270346ms)
+✔ camera stop cancels a real partner-hold exchange before disconnecting and preserves its session record (9.852584ms)
+✔ camera stop cancels a real outbound exchange before disconnecting and preserves its session record (2.714468ms)
+✔ camera stop cancels a real returning exchange before disconnecting and preserves its session record (13.546677ms)
+✔ camera stop during retrieval approaching cancels the real exchange with no late pickup or return (3.282531ms)
+✔ camera stop during retrieval picking-up cancels the real exchange with no late pickup or return (3.357988ms)
+✔ camera stop during retrieval carrying cancels the real exchange with no late pickup or return (2.965707ms)
+✔ the bound court has no mouse, touch, or keyboard gameplay path (0.397898ms)
+✔ the main tracking overlay stays independent of the optional camera thumbnail (0.365624ms)
+✔ Mirror view toggles presentation while the camera hand input remains the only gameplay source (0.415895ms)
+✔ only a delivered fresh camera observation reaches the game input port (0.367962ms)
+✔ visible browser focus changes neither cancel camera startup nor pause a connected rally (0.251106ms)
+✔ passive logo menu preview never pauses camera processing or resets pinch evidence (0.164256ms)
+✔ actual hidden-page and page-exit events still invalidate the current camera request (0.56517ms)
+✔ repeated pause notifications preserve the original reason and resume the same connected camera (0.207596ms)
+✔ same-geometry resize notifications preserve armed input; actual geometry changes invalidate it (0.465478ms)
+✔ a real held-hand dropout stays unobstructed while intentional pause still exposes Resume (0.713545ms)
+✔ a render stall recovers only from a fresh post-stall capture and cannot reuse that frame as gameplay (0.762248ms)
+✔ automatic timing recovery cannot override a subsequent deliberate pause or hidden page (0.936286ms)
+✔ a lost owning hand clears displayed metrics without crashing the camera callback (0.467358ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.785633

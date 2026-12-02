@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pinch:motion:video-bundle:v1",
+  "title": "Pinch portable private evidence bundle v1",
+  "description": "Import is a review candidate only. JavaScript checks the 70 MiB file limit, bounded base64, exact byte size, MIME and actual SHA-256.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "pinch.motion.video-bundle.v1"
+    },
+    "record": {
+      "$ref": "urn:pinch:motion:video-record:v1"
+    },
+    "media": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "encoding": {
+              "const": "base64"
+            },
+            "data": {
+              "type": "string",
+              "maxLength": 44739244,
+              "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+            }
+          },
+          "required": [
+            "encoding",
+            "data"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "contract",
+    "record",
+    "media"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "source": "https://tfhub.dev/mediapipe/tfjs-model/handpose_3d/landmark/lite/1/model.json?tfjs-format=file",
+  "resolved_url": "https://storage.googleapis.com/kagglesdsdata/models/700/835/model.json"
+}

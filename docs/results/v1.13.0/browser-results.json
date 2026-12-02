@@ -1,0 +1,155 @@
+{
+  "schema": "pinch.browser.evidence.v1",
+  "release": "1.13.0",
+  "tested_on": "2026-11-30 America/Phoenix",
+  "browser": "Remote Chrome, managed Sites preview",
+  "origin": "http://127.0.0.1:4173",
+  "physical_camera_used": false,
+  "method": "Real page controls through browser automation; explicitly simulated hand landmarks; read-only DOM measurements.",
+  "checks": [
+    {
+      "area": "Initial load and catalog",
+      "status": "Pass",
+      "observed": "Camera remained off with no request. All 24 controls rendered. Search, train links and Planned filter worked."
+    },
+    {
+      "area": "Explicit review and saving",
+      "status": "Pass",
+      "observed": "Save disabled until full replay. Five distinct simulated Swipe left examples saved. Leaving the training tab during replay prevented Save. Discard left saved count unchanged."
+    },
+    {
+      "area": "Personal practice recognition",
+      "status": "Pass",
+      "scope": "Simulated browser flow only",
+      "observed": "Prepared five-example model. A fresh Swipe left variant accepted with similarity 98/100. Open-hand negative rejected as Unknown with similarity 3/100. Two separate evaluation summaries; training count remained five."
+    },
+    {
+      "area": "Reload persistence and edits",
+      "status": "Pass",
+      "observed": "Five examples, prepared model and two evaluation summaries survived reload. Relabeled one Left sweep, deleted another; four examples and relabel survived another reload. Consent reset unchecked. Edits invalidated the prepared model."
+    },
+    {
+      "area": "Profile and source isolation",
+      "status": "Pass",
+      "observed": "Second profile contained zero examples and evaluations. Returning to the first restored four examples and two evaluations. Switching from simulation to camera showed zero camera examples/evaluations; returning restored simulation data."
+    },
+    {
+      "area": "Export",
+      "status": "Pass",
+      "observed": "Profile JSON download completed through the Export button."
+    },
+    {
+      "area": "Browser import",
+      "status": "Pass",
+      "observed": "Explicitly approved follow-up restored four examples into a new profile. Replay, reload, original-profile/source isolation and re-export passed. Exact comparison preserved all164frames and every sample field except the intended new profile_id.",
+      "evidence": "browser-import-followup.json",
+      "initial_attempt_blocked": true
+    },
+    {
+      "area": "Full browser process restart",
+      "status": "Pending",
+      "observed": "Page reload and independent iframe IndexedDB connection checked; the browser process was not restarted."
+    },
+    {
+      "area": "No application console errors",
+      "status": "Pass",
+      "observed": "No application-origin errors during the exercised controls, training, reload, source/profile changes and responsive checks. Unrelated browser-extension logs excluded."
+    },
+    {
+      "area": "Replay channel diagnostics",
+      "status": "Pass",
+      "observed": "Final generated build replayed a right-hand sample: left read Not recorded; right read Recorded \u00b721points; source remained Replay \u00b7Simulated."
+    }
+  ],
+  "layouts": [
+    {
+      "page": "Hand controls",
+      "viewport": [
+        360,
+        800
+      ],
+      "client_width": 345,
+      "scroll_width": 345,
+      "horizontal_overflow": false,
+      "nested_scrollers": []
+    },
+    {
+      "page": "My training",
+      "viewport": [
+        360,
+        800
+      ],
+      "client_width": 345,
+      "scroll_width": 345,
+      "horizontal_overflow": false,
+      "nested_scrollers": []
+    },
+    {
+      "page": "My training",
+      "viewport": [
+        1366,
+        768
+      ],
+      "client_width": 1351,
+      "scroll_width": 1351,
+      "horizontal_overflow": false,
+      "nested_scrollers": []
+    },
+    {
+      "page": "Hand controls",
+      "viewport": [
+        1366,
+        768
+      ],
+      "client_width": 1351,
+      "scroll_width": 1351,
+      "horizontal_overflow": false,
+      "nested_scrollers": []
+    },
+    {
+      "page": "Body Motion Lab",
+      "viewport": [
+        360,
+        800
+      ],
+      "client_width": 345,
+      "scroll_width": 345,
+      "horizontal_overflow": false,
+      "nested_scrollers": []
+    },
+    {
+      "page": "Compare movements",
+      "viewport": [
+        360,
+        800
+      ],
+      "client_width": 345,
+      "scroll_width": 345,
+      "horizontal_overflow": false,
+      "nested_scrollers": []
+    },
+    {
+      "page": "Canvas",
+      "viewport": [
+        360,
+        800
+      ],
+      "client_width": 360,
+      "scroll_width": 360,
+      "horizontal_overflow": false,
+      "nested_scrollers": []
+    }
+  ],
+  "layout_note": "A normal vertical scrollbar accounts for the 15px difference where present. No new nested scroller was found.",
+  "pending": [
+    "Physical hand tracking and recognition accuracy",
+    "Dim-light and edge-of-camera performance",
+    "Representative camera distances",
+    "Physical left/right overlay correctness with mirror both ways",
+    "Real camera start/stop, permission and tab behavior",
+    "Frozen-model positive/negative evaluation counts",
+    "Full browser process restart"
+  ],
+  "limitation": "The simulated acceptance and rejection above demonstrate the workflow, not a statistical or physical-camera accuracy result.",
+  "followup": "browser-import-followup.json"
+}

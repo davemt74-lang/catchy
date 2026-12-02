@@ -1,0 +1,128 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.11.0",
+  "baseline_commit": "c497d343f8e1d2e2a93d31c355fb4703acb4ef81",
+  "source_commit_reference": "BUILD-INFO.txt in the completed deployment archive",
+  "module": "modules/pinch-motion/2.1.0/",
+  "module_hashes": "modules/pinch-motion/2.1.0/SOURCE.json",
+  "vp3_reference_commit": "fb927b1102ad2e1c2d1934cf8eac3a74032d6144",
+  "physical_camera_evidence": false,
+  "recognizer_changed": false,
+  "vp3_modified": false,
+  "video_processing_trains_recognizer": false,
+  "automated": {
+    "node_tests": 981,
+    "node_failed": 0,
+    "packaging_tests": 14,
+    "packaging_failed": 0,
+    "controller_tests": 53,
+    "video_capture_tests": 26,
+    "video_contract_storage_tests": 55,
+    "video_processing_adapter_tests": 31,
+    "video_review_tests": 16,
+    "html_wiring_tests": 1,
+    "source_checks": "Pass",
+    "logs": [
+      "results/v1.11.0/node-tests.txt",
+      "results/v1.11.0/packaging-tests.txt",
+      "results/v1.11.0/source-checks.txt"
+    ]
+  },
+  "acceptance": [
+    {
+      "id": 1,
+      "area": "Tracking and performance",
+      "status": "Pending",
+      "evidence": "Anatomical association, mirroring, visibility and quality diagnostics pass deterministic tests; browser display mirror toggle verified.",
+      "remaining": "Target PC: near/mid/far alignment; 60s at >=15 pose updates/s and p95 <=200ms; actual offline model run with WebGL2."
+    },
+    {
+      "id": 2,
+      "area": "Camera and interruption handling",
+      "status": "Pending",
+      "evidence": "Real controller/camera lifecycle sequences cover ownership, 10 controlled start/stop cycles, focus/hidden loss, >600ms gaps, participant changes and video cancellation. Native capture never stops the borrowed owner track.",
+      "remaining": "10 physical camera start/stop cycles, <=1s owned-track shutdown, actual interruptions and restarts."
+    },
+    {
+      "id": 3,
+      "area": "Recording and review",
+      "status": "Pass",
+      "evidence": "2\u201315s bounds, explicit consent, separate Record/review/Save, interruption/discard zero persistence; media-clock replay, slow speed, frame step and optional-video recovery verified.",
+      "remaining": ""
+    },
+    {
+      "id": 4,
+      "area": "Persistent examples",
+      "status": "Pending",
+      "evidence": "Real browser native IndexedDB saves, 20 idempotent retries, exact fresh-connection restore, relabel, delete-video and record deletion pass. Existing five skeleton examples restored after page reload.",
+      "remaining": "Five camera examples across a full browser-process restart; relabel/delete followed by a second restart."
+    },
+    {
+      "id": 5,
+      "area": "Recognition quality",
+      "status": "Pending",
+      "evidence": "Frozen unchanged v1.10 recognizer: synthetic holdout 20/20 positives, 0/20 negative false positives. Original examples alone feed preparation.",
+      "remaining": "20 unseen physical positives and 20 negatives, >=18 hits and <=1 false positive; thresholds frozen first."
+    },
+    {
+      "id": 6,
+      "area": "Repetition counting",
+      "status": "Pending",
+      "evidence": "Fresh synthetic sets finish 10,10,10; stillness, partials, held poses and interruption add no extras. Video processing and replay never call the live counter.",
+      "remaining": "Three fresh physical sets of 10; prescribed stillness, partial, held-open and interruption checks."
+    },
+    {
+      "id": 7,
+      "area": "Existing gesture regressions",
+      "status": "Pass",
+      "evidence": "Drawing/selection;20 grip-drag-drop operations;20 below-threshold swipes produce0 actions;20 valid swipes produce exactly20 actions;left opens/right closes;hold priority and calibration persistence pass.",
+      "remaining": ""
+    },
+    {
+      "id": 8,
+      "area": "Contract and compatibility",
+      "status": "Pass",
+      "evidence": "Exact v1/v2 loading and new video record/bundle round-trips; strict validation, SHA-256 media binding and atomic rollback pass. v1/v2 contracts, recognition core and module2.0.0 unchanged. VP3 endpoint untouched.",
+      "remaining": ""
+    },
+    {
+      "id": 9,
+      "area": "Event preview and source separation",
+      "status": "Pass",
+      "evidence": "Live-route event schema/uniqueness tests pass.20 skeleton replays and20 recorded-media controller replays create0 live events, evaluations or saves. Native browser replay also retains0 live events.",
+      "remaining": ""
+    },
+    {
+      "id": 10,
+      "area": "Usable release",
+      "status": "Pass",
+      "evidence": "981 project tests and14 packaging tests pass;360x800 and1366x768 expanded review fit;canvas v1.11 startup ready; no uncaught app-origin errors observed. Committed full deployment and source archives passed CRC, exact contents, Unix modes, fresh extraction, overwrite of mode-0600 files and restrictive umask checks.",
+      "remaining": "No independent release requirement outstanding. Physical checks remain as listed above."
+    }
+  ],
+  "score": {
+    "pass": 5,
+    "fail": 0,
+    "pending": 5,
+    "total": 10,
+    "complete_10_of_10": false
+  },
+  "browser_evidence": "results/v1.11.0/browser-results.json",
+  "compatibility_evidence": "results/v1.11.0/compatibility-hashes.json",
+  "synthetic_evidence": "results/v1.11.0/synthetic-recognition.json",
+  "archive_gate": "Pass",
+  "additional_video_checks": {
+    "explicit_capture_and_retention": "Pass",
+    "media_clock_review_and_interruption": "Pass",
+    "native_encoder_decoder_storage": "Pass",
+    "recorded_processing_source_isolation": "Pass",
+    "quality_diagnostics_deterministic": "Pass",
+    "actual_mediapipe_recorded_video_runtime": "Pending: WebGL2 unavailable in development browser",
+    "physical_camera_alignment": "Pending",
+    "full_browser_restart": "Pending"
+  },
+  "operating_instructions": "motion-quickstart-v1.11.0.md",
+  "physical_plan": "motion-acceptance-plan-v1.11.0.md",
+  "physical_template": "motion-physical-test-template-v1.11.0.json",
+  "archive_candidate_commit": "707773faf3ef62e54f0d86cd08e96fe26ead530d"
+}

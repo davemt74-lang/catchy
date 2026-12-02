@@ -1,0 +1,118 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.13.0",
+  "feature": "In-app hand controls and per-profile personal hand training",
+  "baseline_commit": "77825e5cb8dc8258951594410013c6464727bfe8",
+  "source_commit_reference": "BUILD-INFO.txt in the complete deployment archive",
+  "physical_camera_evidence": false,
+  "physical_camera_status": "Pending",
+  "status": "usable-candidate-physical-validation-pending",
+  "vp3_modified": false,
+  "new_module": "modules/pinch-hand-training/1.0.0/",
+  "existing_module": "modules/pinch-motion/2.2.0/",
+  "existing_module_unchanged": true,
+  "production_canvas_recognizers_changed": false,
+  "default_swipe_activation_percent": 10,
+  "automatic_calibration_training": false,
+  "catalog_controls": 24,
+  "rotation_threshold_control": "Planned",
+  "automated": {
+    "status": "Pass",
+    "node": {
+      "tests": 1550,
+      "pass": 1550,
+      "fail": 0,
+      "log": "results/v1.13.0/node-tests.txt"
+    },
+    "packaging_unit": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "log": "results/v1.13.0/packaging-tests.txt"
+    },
+    "source_checks": {
+      "status": "Pass",
+      "command": "npm run check",
+      "log": "results/v1.13.0/source-checks.txt"
+    }
+  },
+  "browser_evidence": "results/v1.13.0/browser-results.json",
+  "compatibility_evidence": "results/v1.13.0/compatibility-hashes.json",
+  "archive_gate": {
+    "status": "Pass",
+    "evidence": "results/v1.13.0/archive-candidate-verification.json",
+    "scope": "Committed candidate passed all seven gates; final archive receipt accompanies delivery."
+  },
+  "checks": [
+    {
+      "area": "In-app controls guide",
+      "status": "Pass",
+      "evidence": "24 controls; browser search, training link and planned filter; catalog/UI unit checks."
+    },
+    {
+      "area": "Profiles and source isolation",
+      "status": "Pass",
+      "evidence": "Automated profile/store coverage plus two browser profiles and distinct camera/simulation stores/models."
+    },
+    {
+      "area": "Explicit bounded capture",
+      "status": "Pass",
+      "scope": "Deterministic software behavior",
+      "evidence": "1\u20138 seconds; consent; selected channels; timing and interruption tests. Physical camera reliability is separately Pending."
+    },
+    {
+      "area": "Review and separate Save",
+      "status": "Pass",
+      "evidence": "Browser full-replay gate, leaving-tab gate, five separate Saves and discard with unchanged saved count."
+    },
+    {
+      "area": "Persistence and backups",
+      "status": "Pending",
+      "evidence": "Automated store/import/export tests pass; browser reload, relabel/delete, export and explicitly approved import/re-export now pass. Four examples,164frames preserved exactly except new profile_id. Full browser process restart remains unverified."
+    },
+    {
+      "area": "Recognition quality",
+      "status": "Pending",
+      "evidence": "Deterministic recognizer and browser simulation pass. Fresh simulated swipe accepted98/100 and unrelated open rejected3/100. No physical-camera accuracy or calibrated probability claim."
+    },
+    {
+      "area": "Evaluation/source separation",
+      "status": "Pass",
+      "evidence": "Two browser attempts stored as summaries while five training examples stayed unchanged. Replay/planned poses execute no canvas action. Automated reused-training/profile/source/extractor rejection passes."
+    },
+    {
+      "area": "Camera lifecycle",
+      "status": "Pending",
+      "evidence": "17 deterministic lifecycle checks pass, including10cycles with mocked tracks and existing tracker lifecycle. Actual camera start/stop and physical channel checks await David."
+    },
+    {
+      "area": "Usable release and regression",
+      "status": "Pass",
+      "evidence": "1550 Node checks,14 packaging units, source/generated checks and all seven candidate archive gates pass; desktop/mobile UI fits."
+    },
+    {
+      "area": "Physical camera and low-light performance",
+      "status": "Pending",
+      "evidence": "No physical webcam available for accuracy evidence. Representative distances, lighting, interruptions and frozen positive/negative attempts remain Pending."
+    }
+  ],
+  "prior_acceptance": {
+    "comparison": {
+      "pass": 9,
+      "fail": 0,
+      "pending": 1
+    },
+    "body_milestone": {
+      "pass": 5,
+      "fail": 0,
+      "pending": 5
+    },
+    "physical_results_not_upgraded": true
+  },
+  "no_identity_claim": "Profile selection is manual; tracker labels are not verified identity. Hand-only training does not prove participant ownership.",
+  "limitations": [
+    "Page reload was checked; full browser process restart was not performed.",
+    "Personal templates do not automatically tune or operate existing canvas commands."
+  ],
+  "browser_import_followup": "results/v1.13.0/browser-import-followup.json"
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-pinch-catch-version="1.19.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="description" content="VP3 Vision Lab Catch Lab: pick up a 3D ball, throw to an adaptive partner and catch the return using your camera.">
+  <title>VP3 Vision Lab · Catch Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23253143'/%3E%3Cpath d='M10 28 30 12' stroke='%23c3f5db' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./catch-v1.19.0.css">
+  <link rel="stylesheet" href="./workspace-menu-v1.19.0.css">
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><path d="m2 13 4-1 3-7 5 14 3-8 5-1"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8a3 3 0 0 1 6 1c0 2-3 2-3 5m0 3h.01"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M5 9h14M12 6v8m0 0-5 7m5-7 5 7M3 3v4m0-4h4m14 0h-4m4 0v4M3 21v-4m0 4h4m14 0h-4m4 0v-4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="m9 3-.7 2.1-2 .9-2-.3-1.8 3.2L4 10.6v2.8l-1.5 1.7 1.8 3.2 2-.3 2 .9L9 21h6l.7-2.1 2-.9 2 .3 1.8-3.2-1.5-1.7v-2.8l1.5-1.7-1.8-3.2-2 .3-2-.9L15 3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </defs></svg>
+  <div id="catch-app" class="catch-shell" data-panel-open="false">
+    <main class="catch-main" aria-label="Catch Lab canvas">
+      <div id="court" class="court" tabindex="0" role="group" aria-label="3D catch canvas with live hand and body tracking" aria-describedby="court-instruction">
+        <canvas id="catch-canvas" aria-label="A three-dimensional ball and your adaptive catch partner">Use tracked hand movement to pick up, throw, and catch the ball.</canvas>
+        <canvas id="tracking-overlay" aria-label="Live mirrored MediaPipe hand and body skeleton"></canvas>
+        <div class="court-top glass"><div class="partner-label"><span class="partner-status-dot"></span><div><strong>Orbit</strong><span id="partner-status">Your catch partner</span></div></div><div class="rally-score"><span>RALLY</span><strong id="rally-value">0</strong></div></div>
+        <div id="camera-preview" class="camera-preview glass" hidden><video id="catch-video" muted playsinline></video><canvas id="camera-overlay" aria-hidden="true"></canvas><span>LIVE · MIRRORED</span></div>
+        <div id="pause-overlay" class="pause-overlay" hidden><div><span class="eyebrow">TAKE YOUR TIME</span><h2>Rally paused</h2><p id="pause-reason">Resume when you’re ready.</p><button id="resume-button" type="button">Resume rally</button></div></div>
+        <div id="graphics-error" class="pause-overlay" hidden><div><h2>Graphics unavailable</h2><p>This browser could not create the catch canvas. Reload in a browser with canvas support.</p></div></div>
+      </div>
+    </main>
+    <header class="catch-header">
+      <div class="catch-brand"><div id="catch-navigation"><a class="fallback-brand" href="./launch-v1.19.0.html">VP3 Vision Lab</a></div><h1>Catch Lab <span>· v1.19.0</span></h1></div>
+      <div class="header-actions">
+        <button id="tracking-button" class="tracking-button" type="button" aria-pressed="true" aria-label="Toggle body mirror view" title="Body mirror view"><svg aria-hidden="true"><use href="#i-body"/></svg><span>Mirror view</span></button>
+        <button id="settings-button" class="icon-button quiet" type="button" aria-label="Catch Lab settings" title="Catch Lab settings" aria-expanded="false" aria-controls="catch-sidebar"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+        <button id="guide-button" class="icon-button quiet" type="button" aria-label="Hand controls and help" title="Hand controls and help" aria-expanded="false" aria-controls="catch-sidebar"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+        <button id="camera-button" class="primary camera-button" type="button"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>Start camera</span></button>
+      </div>
+    </header>
+    <div class="catch-left-panels">
+      <section class="hand-status glass" aria-label="Hand tracking">
+        <div class="hand-chip"><span class="hand-dot left-dot"></span><span>Left hand</span><strong id="left-hand-state">Not in view</strong></div><span class="status-divider"></span><div class="hand-chip"><span class="hand-dot right-dot"></span><span>Right hand</span><strong id="right-hand-state">Not in view</strong></div>
+      </section>
+
+    </div>
+    <section id="body-mirror-card" class="body-monitor glass" aria-label="Body tracking status">
+      <div class="body-monitor-heading"><span>Body mirror</span><span class="body-source">ON DEVICE</span></div><strong id="body-mirror-state">Camera off</strong><p id="body-mirror-detail">Keep your hands, elbows, and shoulders in view.</p>
+    </section>
+    <div class="catch-bottom-area">
+      <div class="court-bottom"><span id="phase-badge">CAMERA OFF</span><p id="court-instruction" role="status" aria-live="polite">Start the camera. Use your tracked hands to pick up, throw, and catch.</p><span id="arrival-time" hidden></span>
+        <div class="throw-feedback-slot">
+          <div id="throw-meter" class="throw-meter" aria-label="Throw power" hidden>
+            <div class="throw-meter-part" style="grid-column:1 / -1"><div class="throw-meter-label"><label for="load-meter">Power</label><span id="load-value">0%</span></div><meter id="load-meter" min="0" max="100" value="0" aria-label="Relative throw power">0%</meter></div>
+            <div class="throw-meter-part" hidden><div class="throw-meter-label"><label for="turn-meter">Turn</label><span id="turn-value">—</span></div><meter id="turn-meter" min="0" max="100" value="0" aria-label="Turn contribution">0%</meter></div>
+          </div>
+          <p id="throw-summary" class="throw-summary" hidden><span class="throw-summary-label">Last release</span><span id="throw-summary-text">Power — · Angle —</span></p>
+        </div>
+      </div>
+      <div class="catch-transport glass"><div class="transport-actions"><button id="pause-button" class="icon-button" type="button" aria-label="Pause rally" title="Pause rally"><svg aria-hidden="true"><use href="#i-pause"/></svg></button><button id="reset-button" class="icon-button" type="button" aria-label="Reset rally" title="Reset rally"><svg aria-hidden="true"><use href="#i-reset"/></svg></button><span class="transport-divider"></span><span id="transport-mode">Hands are your controller</span></div><p class="transport-hint"><span>Pinch · hold · throw · catch</span></p></div>
+    </div>
+    <footer class="catch-status"><span id="app-status" role="status">Camera off. Start the camera to play with your hands.</span><span id="source-badge" class="source-badge" data-mode="camera">Camera off</span></footer>
+    <aside id="catch-sidebar" class="catch-sidebar" aria-label="Catch Lab controls">
+      <div class="panel-heading"><div><p class="eyebrow">CATCH LAB</p><h2>Settings &amp; motion</h2></div><button id="panel-close" class="icon-button" type="button" aria-label="Close settings panel"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="catch-tabs" role="tablist" aria-label="Catch Lab settings" aria-orientation="horizontal">
+        <button id="tab-play" role="tab" aria-selected="true" aria-controls="panel-play" tabindex="0" data-tab="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+        <button id="tab-motion" role="tab" aria-selected="false" aria-controls="panel-motion" tabindex="-1" data-tab="motion"><svg aria-hidden="true"><use href="#i-motion"/></svg><span>Motion</span></button>
+        <button id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide"><svg aria-hidden="true"><use href="#i-help"/></svg><span>Guide</span></button>
+      </div>
+      <div id="catch-panels" class="catch-panels">
+          <section id="panel-play" class="catch-panel" role="tabpanel" aria-labelledby="tab-play" tabindex="0">
+            <div><p class="eyebrow">YOUR SESSION</p><h2>Play with your hands.</h2><p class="muted">One ball. You and an adaptive partner.</p></div>
+            <div class="control-section"><h3>Tracked hand controls</h3><p class="small-copy">Pinch the ball with your right thumb and index finger. Move your hand and open the pinch to throw. Pinch as the return arrives to catch.</p><span class="hand-input-note"><span class="status-dot"></span>Hands are your controller</span></div>
+            <div class="control-section"><label for="difficulty">Partner pace</label><select id="difficulty"><option value="gentle">Gentle · more time to catch</option><option value="balanced" selected>Balanced · build a rally</option><option value="sport">Sport · quicker returns</option></select><p class="small-copy">The partner moves to meet your throw and adjusts its returns as you play.</p></div>
+            <div id="camera-settings" class="control-section"><h3>Camera preview</h3><p id="hand-status" class="small-copy">Camera off</p><p id="body-status" class="small-copy">Your full-size hand and body skeleton stays on the canvas while Mirror view is on.</p><label class="check"><input id="show-camera" type="checkbox"> Show small camera preview</label><button id="retry-body" type="button" class="secondary small" hidden>Retry body tracking</button></div>
+            <div class="session-note"><span class="status-dot"></span><p>Game AI and camera processing run on your device. No video is recorded.</p></div>
+          </section>
+          <section id="panel-motion" class="catch-panel" role="tabpanel" aria-labelledby="tab-motion" tabindex="0" hidden>
+            <div><p class="eyebrow">THROW FEEDBACK</p><h2>Read your movement.</h2><p class="muted">Tracking pauses here. Review your last movement or throw.</p></div><div id="motion-live-metrics">      <section class="energy-card glass" aria-labelledby="energy-title">
+            <p id="energy-source-label" class="energy-source-label">Waiting for hands</p><div class="energy-reading"><div class="row"><h2 id="energy-title">Throw power</h2><strong id="energy-value">0<span>%</span></strong></div><meter id="energy-meter" min="0" max="100" value="0" aria-label="Relative throw power">0%</meter><div class="meter-scale"><span>Gentle</span><span>Fast</span></div><p id="energy-hint" class="small-copy">Move the held ball, then open your pinch to throw.</p></div>
+            <p id="energy-breakdown" class="energy-breakdown">Hand movement —</p><div id="energy-card-metrics"><div class="metric-stack live-metrics"><div><span>Throwing hand</span><strong id="metric-hand">—</strong></div><div><span>Arm extension</span><strong id="metric-extension">—</strong></div><div><span>Shoulder movement <small>projected</small></span><strong id="metric-shoulder">—</strong></div><div><span>Release alignment</span><strong id="metric-alignment">—</strong></div><div><span>Observation quality</span><strong id="metric-quality">Waiting for hands</strong></div></div>
+        </div><p class="energy-note">Throw power follows your hand speed.</p>
+      </section></div>
+            <p class="small-copy">Keep your thumb–index pinch closed to hold the ball. Move your hand, then open while it is moving to throw. Your recent movement sets the strength and direction. Opening a still hand drops the ball.</p>
+            <div class="control-section"><p class="eyebrow">LAST THROW</p><strong id="last-throw-title" class="last-throw-title">Your first throw is waiting.</strong><dl class="readout"><div><dt>Power</dt><dd id="last-energy">—</dd></div><div hidden><dt>Load</dt><dd id="last-load">—</dd></div><div hidden><dt>Turn</dt><dd id="last-turn">—</dd></div><div><dt>Release angle</dt><dd id="last-release-angle">—</dd></div><div><dt>Alignment</dt><dd id="last-alignment">—</dd></div><div><dt>Result</dt><dd id="last-outcome">—</dd></div></dl></div>
+            <section id="personal-calibration" class="control-section" aria-labelledby="calibration-title" hidden>
+              <div class="section-title"><h3 id="calibration-title">Personal calibration</h3><span class="optional-label">Optional</span></div>
+              <p class="small-copy">Throw power follows your hand speed.</p>
+              <div class="calibration-labels">
+                <div><button id="calibration-gentle" type="button" class="secondary small" data-calibration-label="gentle" aria-describedby="calibration-gentle-status" disabled>Gentle</button><span id="calibration-gentle-status">No sample</span></div>
+                <div><button id="calibration-normal" type="button" class="secondary small" data-calibration-label="normal" aria-describedby="calibration-normal-status" disabled>Normal</button><span id="calibration-normal-status">No sample</span></div>
+                <div><button id="calibration-fast" type="button" class="secondary small" data-calibration-label="fast" aria-describedby="calibration-fast-status" disabled>Fast</button><span id="calibration-fast-status">No sample</span></div>
+              </div>
+              <p id="calibration-status" class="small-copy" role="status">Calibration is inactive for natural throws.</p>
+              <p id="calibration-profile-status" class="profile-status">Your saved calibration is kept.</p>
+              <button id="calibration-reset" class="secondary small self-start" type="button" disabled>Reset calibration</button>
+            </section>
+            <section id="last-throw-review" class="control-section" aria-labelledby="review-title">
+              <div class="section-title"><h3 id="review-title">Skeleton review</h3><span class="optional-label">Optional</span></div>
+              <label class="check"><input id="review-enabled" type="checkbox"> Keep a short review of my last throw</label>
+              <p id="review-status" class="small-copy">Enable, close Settings and make a throw. Skeleton positions stay in memory; no video is recorded.</p>
+              <div id="review-stage" class="review-stage" hidden><canvas id="throw-review-canvas" width="320" height="240" aria-label="Skeleton-only replay of your last throw"></canvas><span class="review-skeleton-label">SKELETON ONLY</span></div>
+              <div class="review-transport"><button id="review-play" type="button" class="secondary small" disabled>Play review</button><span id="review-time" class="review-time">0.0 / 0.0 s</span></div>
+              <div class="review-timeline"><input id="review-scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Last throw review position" disabled><span id="review-release-marker" class="review-release-marker" aria-hidden="true" hidden><i></i>Release</span></div>
+            </section>
+            <div class="control-section"><h3>This rally</h3><dl class="readout"><div><dt>Throws</dt><dd id="stat-throws">0</dd></div><div><dt>Partner catches</dt><dd id="stat-partner">0</dd></div><div><dt>Your catches</dt><dd id="stat-catches">0</dd></div><div><dt>Misses</dt><dd id="stat-misses">0</dd></div><div><dt>Ball retrievals</dt><dd id="stat-retrievals">0</dd></div><div><dt>Best streak</dt><dd id="stat-best">0</dd></div></dl></div>
+          </section>
+          <section id="panel-guide" class="catch-panel" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden>
+            <div><p class="eyebrow">HOW TO PLAY</p><h2>A simple exchange.</h2></div>
+            <ol class="steps"><li><strong>Pick it up</strong><p>Show your right hand with an open thumb–index pinch. Place its cursor over the ball, then pinch closed. The ball follows your hand.</p></li><li><strong>Move the ball</strong><p>Keep your thumb and index finger pinched while you move your hand. Move gently for a softer throw or faster for a stronger one.</p></li><li><strong>Open to throw</strong><p>Open your thumb–index pinch while your hand is moving. The throw uses your last held position and recent movement. Opening a still hand drops the ball.</p></li><li><strong>Catch the return</strong><p>Open your right hand and follow the return target. Pinch as the ball arrives, then hold for your next throw. If a ball lands short or wide, Orbit walks over to collect it.</p></li></ol>
+            <div class="control-section"><h3>Set up your camera</h3><p class="small-copy">Keep your hands, elbows, and shoulders in view. Face the camera with space to move your arm. If shoulders leave the frame, hand-only play continues.</p><p class="small-copy">A brief tracking gap keeps the last held position while new observations return. A lost hand cannot release a throw. After a longer interruption, open your right pinch and pick up the ball again.</p></div>
+            <div class="control-section"><h3>Your own game space</h3><p class="small-copy">Catch Lab has independent controls. Drawing, swipe menus, and object transforms stay on Pinch Canvas.</p><a href="./launch-v1.19.0.html">Back to Pinch Canvas</a></div>
+          </section>
+      </div>
+      <div class="panel-footer"><span class="status-dot"></span>Tracking and game AI run on your device.</div>
+    </aside>
+  </div>
+  <noscript><div class="no-script">Catch Lab needs JavaScript to run. <a href="./launch-v1.19.0.html">Return to Pinch Canvas</a>.</div></noscript>
+  <script type="module" src="./catch-app-v1.19.0.js"></script>
+</body>
+</html>

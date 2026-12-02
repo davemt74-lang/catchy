@@ -1,0 +1,528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pinch:motion:video-analysis:v1",
+  "title": "Pinch derived recorded-video evidence v1",
+  "description": "Structural schema. JavaScript also enforces exact frame/body/hand timing, original media coverage, finite coordinates, participant ownership, clip binding and conservative eligibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "pinch.motion.video-analysis.v1"
+    },
+    "analysis_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "video_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source": {
+      "const": "recorded-video"
+    },
+    "origin_source": {
+      "enum": [
+        "camera",
+        "simulated"
+      ]
+    },
+    "topology": {
+      "const": "pose33"
+    },
+    "coordinates": {
+      "const": "camera_image_normalized"
+    },
+    "image_aspect": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4
+    },
+    "display_mirrored": {
+      "type": "boolean"
+    },
+    "extractor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "hands": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            },
+            "adapter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "model",
+            "adapter"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "model",
+        "adapter"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "media_duration_ms": {
+      "type": "number",
+      "minimum": 2000,
+      "maximum": 16000
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 961,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "t_ms": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 16000
+          },
+          "body": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "t_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 16000
+                  },
+                  "landmarks": {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": -4,
+                              "maximum": 4
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": -4,
+                              "maximum": 4
+                            },
+                            "z": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": -100,
+                              "maximum": 100
+                            },
+                            "visibility": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "presence": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z",
+                            "visibility",
+                            "presence"
+                          ]
+                        }
+                      ]
+                    },
+                    "minItems": 33,
+                    "maxItems": 33
+                  }
+                },
+                "required": [
+                  "t_ms",
+                  "landmarks"
+                ]
+              }
+            ]
+          },
+          "hands": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "left": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "t_ms": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 16000
+                      },
+                      "landmarks": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "x": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "y": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "z": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "visibility": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "presence": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y",
+                                "z",
+                                "visibility",
+                                "presence"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 21,
+                        "maxItems": 21
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "t_ms",
+                      "landmarks",
+                      "confidence"
+                    ]
+                  }
+                ]
+              },
+              "right": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "t_ms": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 16000
+                      },
+                      "landmarks": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "x": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "y": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "z": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "visibility": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "presence": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y",
+                                "z",
+                                "visibility",
+                                "presence"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 21,
+                        "maxItems": 21
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "t_ms",
+                      "landmarks",
+                      "confidence"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "left",
+              "right"
+            ]
+          },
+          "participant_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "t_ms",
+          "body",
+          "hands",
+          "participant_count"
+        ]
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eligible": {
+          "type": "boolean"
+        },
+        "interrupted": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+          }
+        },
+        "quality_intervals": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start_ms": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16000
+              },
+              "end_ms": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16000
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,79}$"
+              },
+              "missing_joints": {
+                "type": "array",
+                "maxItems": 33,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 32
+                }
+              }
+            },
+            "required": [
+              "start_ms",
+              "end_ms",
+              "reason",
+              "missing_joints"
+            ]
+          }
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 961
+        },
+        "sampled_hz": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 120
+        },
+        "timestamp_source": {
+          "enum": [
+            "media-time",
+            "seek-position"
+          ]
+        },
+        "sampled_not_all_frames": {
+          "const": true
+        }
+      },
+      "required": [
+        "eligible",
+        "interrupted",
+        "reasons",
+        "quality_intervals",
+        "frame_count",
+        "sampled_hz",
+        "timestamp_source",
+        "sampled_not_all_frames"
+      ]
+    }
+  },
+  "required": [
+    "contract",
+    "analysis_id",
+    "sample_id",
+    "clip_id",
+    "video_sha256",
+    "source",
+    "origin_source",
+    "topology",
+    "coordinates",
+    "image_aspect",
+    "display_mirrored",
+    "extractor",
+    "created_at",
+    "media_duration_ms",
+    "frames",
+    "diagnostics"
+  ]
+}

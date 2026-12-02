@@ -1,0 +1,17 @@
+Pinch Canvas v1.15.2
+
+Full production and regression suite:
+node --test --test-concurrency=4 tests/*.test.mjs
+1689 passed, 0 failed, 0 skipped, 0 cancelled (22.91 seconds).
+
+Final drawing-cursor label refinement:
+node --test tests/canvas-tracking-feedback.test.mjs tests/canvas-body-recovery.test.mjs tests/grab-routing.test.mjs
+98 passed, 0 failed, 0 skipped, 0 cancelled.
+
+Packaging tests: python3 tests/test_packaging.py
+14 passed.
+
+JavaScript syntax and all three generated-release checkers: passed.
+Immutable module, contract and vendor files:161 unchanged from aec7175ac2fe69bd2cd9813097d8cdb2bd325c18.
+
+Synthetic grip trace checks: stationary output RMS jitter reduced at least35%; deliberate movement followed at least90% within99ms. Raw landmarks and geometry unchanged. These assertions are software checks, not measured physical-camera accuracy.

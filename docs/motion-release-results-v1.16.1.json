@@ -1,0 +1,29 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.16.1",
+  "feature": "Pinch Canvas layout and full-canvas hand/body tracking for Catch Lab",
+  "baseline_commit": "f27f37d9a56b9d6dd42e78c9eb718ec35136ea7a",
+  "status": "software-and-browser-verified",
+  "automated_tests": {
+    "passed": 1817,
+    "failed": 0,
+    "skipped": 0,
+    "concurrency": 4
+  },
+  "packaging_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "browser": {
+    "cases": 6,
+    "all_passed": true,
+    "report": "results/v1.16.1/browser-catch.json",
+    "physical_camera_used": false
+  },
+  "physical_camera_acceptance": "pending",
+  "gameplay_input": "tracked-hands-only",
+  "manual_gameplay_controls": false,
+  "protected_files_unchanged": 122,
+  "existing_modules_unchanged": true,
+  "vp3_modified": false
+}

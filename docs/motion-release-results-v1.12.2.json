@@ -1,0 +1,87 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.12.2",
+  "feature": "Screen-edge hand navigation and low-light diagnostics",
+  "baseline_commit": "9836bfcde27d1f1a872e29891fe20f26c7c24227",
+  "source_commit_reference": "BUILD-INFO.txt in the completed deployment archive",
+  "physical_camera_evidence": false,
+  "recognizer_changed": false,
+  "vp3_modified": false,
+  "module": "modules/pinch-motion/2.2.0/",
+  "module_unchanged": true,
+  "automated": {
+    "status": "Pass",
+    "node_tests": 1244,
+    "node_passed": 1244,
+    "node_failed": 0,
+    "new_tracking_tests": 76,
+    "packaging_tests": 14,
+    "packaging_failed": 0,
+    "source_checks": "Pass",
+    "logs": [
+      "results/v1.12.2/node-tests.txt",
+      "results/v1.12.2/packaging-tests.txt",
+      "results/v1.12.2/source-checks.txt"
+    ]
+  },
+  "browser_evidence": "results/v1.12.2/browser-results.json",
+  "compatibility_evidence": "results/v1.12.2/compatibility-hashes.json",
+  "physical_camera_status": "Pending",
+  "prior_acceptance": {
+    "comparison": {
+      "pass": 9,
+      "fail": 0,
+      "pending": 1
+    },
+    "body_milestone": {
+      "pass": 5,
+      "fail": 0,
+      "pending": 5
+    },
+    "physical_results_not_upgraded": true
+  },
+  "archive_gate": "Pass",
+  "tracking_checks": [
+    {
+      "area": "Screen-edge camera navigation",
+      "status": "Pass",
+      "evidence": "16 navigation helper tests plus7 added BodySession tests cover portrait/landscape, mirror off/cover/contain, full-page reach, raw-data preservation, grip mapping, interruption gates and demo isolation."
+    },
+    {
+      "area": "Single-hand channel continuity",
+      "status": "Pass",
+      "evidence": "Fast correctly labeled motion no longer switches into an empty hand channel; brief label disagreement, sustained replacement, lost/expired priors and both channels covered."
+    },
+    {
+      "area": "Lighting path and optional assist",
+      "status": "Pass",
+      "evidence": "41 runtime tests, including19 new tests across luminance, main-thread, MediaPipe worker and CPU/WASM fallback paths.2Hz maximum thumbnail sampling,1.6\u00d7 cap, off default, raw fallback and unchanged0.6 thresholds verified. This is software-path evidence only."
+    },
+    {
+      "area": "Cursor loss and target clipping",
+      "status": "Pass",
+      "evidence": "33 production UI/routing tests prove absent input remains null, paused markers cannot click/hold,180ms expiry with a consistent clock, immediate cancellation/resize/hidden/blocked clearing, visible clip intersections and rejection of covered controls."
+    },
+    {
+      "area": "Calibration and responsive browser UI",
+      "status": "Pass",
+      "evidence": "New settings persist across reload; existing energy threshold retained.360\u00d7800 and1366\u00d7768 have no page overflow, reachable controls and one existing settings scroll region. Actual practice pointer label stays inside phone corner."
+    },
+    {
+      "area": "Gesture and motion compatibility",
+      "status": "Pass",
+      "evidence": "Full1,244-test suite passes including20 grip/drop operations and20 below-/20 above-threshold swipe sequences.111 immutable and24 canonical motion files match baseline byte-for-byte. No VP3 change."
+    },
+    {
+      "area": "Release archive",
+      "status": "Pass",
+      "evidence": "Committed candidate passed CRC, exact file bytes,0644/0755 modes, fresh unzip, overwrite of0600 files, restrictive umask and filename-versioned asset checks. Final archives run the same gate after the documentation commit; their receipt identifies final hashes."
+    },
+    {
+      "area": "Physical night-light and edge accuracy",
+      "status": "Pending",
+      "evidence": "No physical webcam is available. David must check both hands, distances, lighting, assist on/off, mirror fits, repeated Layer/footer clicks, losses and target-PC latency."
+    }
+  ],
+  "archive_candidate_commit": "105b7fec38cc495ae66e3d226d5a3a3c3940db53"
+}

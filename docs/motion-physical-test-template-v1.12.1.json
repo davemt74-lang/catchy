@@ -1,0 +1,51 @@
+{
+  "release": "1.12.1",
+  "status": "Pending",
+  "physical_camera_evidence": false,
+  "tester": null,
+  "tested_at": null,
+  "timezone": "America/Phoenix",
+  "source_commit": null,
+  "device": {
+    "pc": null,
+    "os": null,
+    "browser": null,
+    "camera": null,
+    "gpu": null,
+    "tracker": null,
+    "camera_resolution": null,
+    "lighting": null
+  },
+  "distance_measurements": {
+    "near": null,
+    "mid": null,
+    "far": null,
+    "unit": null
+  },
+  "performance_export": null,
+  "reference_sample_id": null,
+  "comparison_attempts": [],
+  "negative_checks": {
+    "standing": null,
+    "ten_partials": null,
+    "held_open_10s": null,
+    "arm_only": null,
+    "occlusion": null,
+    "later_clean_cycle": null,
+    "participant_change": null
+  },
+  "persistence": {
+    "five_ids": [],
+    "first_browser_restart": null,
+    "deleted_id": null,
+    "second_browser_restart": null,
+    "duplicate_import": null
+  },
+  "replay20_live_events": null,
+  "suggestion_auto_actions": null,
+  "back_forward_restore": null,
+  "raw_evidence": [],
+  "notes": "Fill actual observations. Synthetic demos do not qualify as physical evidence; original v1.11 body/recognition acceptance remains separate.",
+  "selection_followup": "Verify either physical hand hovering over visible items in Select mode, selection latch, UI occlusion and no gesture takeover.",
+  "previous_acceptance_release": "1.12.0"
+}

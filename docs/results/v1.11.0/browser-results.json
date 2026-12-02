@@ -1,0 +1,160 @@
+{
+  "schema": "pinch.browser.evidence.v1",
+  "release": "1.11.0",
+  "date": "2026-11-30",
+  "browser": "Chrome/156.0.0.0",
+  "platform": "Linux x86_64 managed test browser",
+  "method": "CUA interaction with production versioned pages and explicit native-media fixtures through Sites preview",
+  "physical_camera_evidence": false,
+  "camera_requested_during_video_checks": false,
+  "initial_page": {
+    "camera_off": true,
+    "record_consent": false,
+    "optional_video": false,
+    "keep_camera_preference_preserved": true,
+    "status": "Pass"
+  },
+  "native_capture": {
+    "status": "Pass",
+    "mime_type": "video/webm;codecs=vp8",
+    "bytes": 49293,
+    "host_duration_ms": 3000.4,
+    "decoded_dimensions": [
+      640,
+      480
+    ],
+    "playback_started": true,
+    "has_audio": false,
+    "owner_track_remained_live": true,
+    "start_event_delay_ms": 36.1,
+    "sync_method": "recorder-start-clock",
+    "exact_sensor_alignment_claim": false
+  },
+  "native_pipeline": {
+    "status": "Pass",
+    "source": "simulated",
+    "analysis_source": "recorded-video",
+    "detector": "injected deterministic generated landmark timetable; does not infer landmarks from pixels",
+    "bytes": 229653,
+    "host_duration_ms": 3200.5,
+    "decoded_frames": 33,
+    "inference_calls": 30,
+    "analysis_frames": 30,
+    "dimensions": [
+      640,
+      480
+    ],
+    "timestamp_sources_observed": [
+      "media-time",
+      "seek-position"
+    ],
+    "aggregate_timestamp_source": "seek-position",
+    "strictly_increasing_original_times": true,
+    "reader_closed": true,
+    "sampled_not_all_frames": true,
+    "recognition_accuracy_claim": false,
+    "storage_checks": [
+      {
+        "check": "Explicit retained-video Save",
+        "status": "Pass"
+      },
+      {
+        "check": "20 repeated saves create one record",
+        "status": "Pass"
+      },
+      {
+        "check": "Fresh IDB connection restores exact sample, attachment, analysis and video hash",
+        "status": "Pass"
+      },
+      {
+        "check": "Relabel survives connection reopen",
+        "status": "Pass"
+      },
+      {
+        "check": "Delete video preserves sample and analysis across reopen",
+        "status": "Pass"
+      },
+      {
+        "check": "Delete record preserves unrelated records",
+        "status": "Pass"
+      }
+    ]
+  },
+  "production_review": {
+    "status": "Pass",
+    "native_encoded_demo_bytes": 248200,
+    "sample_duration_ms": 2200,
+    "continuous_replay_completed": true,
+    "rate_tested": 2,
+    "frame_step_observed_ms": 2150,
+    "mirror_off_video_transform": "none",
+    "mirror_on_restored": true,
+    "live_events": 0,
+    "replay_events": 0,
+    "simulated_events": 0,
+    "incomplete_clip_rejected": {
+      "encoded_end_ms": 2548,
+      "sample_end_ms": 3000,
+      "save_unlocked": false,
+      "timestamps_rescaled": false
+    },
+    "recovery": "Explicit Use original skeleton only; exact original sample, fresh review and separate Save required"
+  },
+  "actual_mediapipe_runtime": {
+    "status": "Pending",
+    "environment_result": "Unsupported graphics reported explicitly",
+    "message": "Recorded-video processing is unavailable: Body processing requires WebGL2. (background: Background body processing requires WebGL2.)",
+    "created_object_urls": 1,
+    "revoked_object_urls": 1,
+    "remaining_decoder_elements": 0,
+    "fabricated_analysis": false,
+    "target_pc_test_required": true
+  },
+  "responsive": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "document_width": 345,
+      "horizontal_overflow": false,
+      "nested_scroll_regions": [],
+      "all_visible_enabled_controls_reachable": true,
+      "expanded_saved_video_review": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "document_width": 1351,
+      "horizontal_overflow": false,
+      "nested_scroll_regions": [],
+      "all_visible_enabled_controls_reachable": true,
+      "expanded_saved_video_review": true
+    }
+  ],
+  "canvas_startup": {
+    "version": "1.11.0",
+    "app_state": "ready",
+    "saved_scene_restored": true,
+    "camera_started": false
+  },
+  "console": {
+    "uncaught_app_origin_errors_observed": 0,
+    "excluded_extension_errors": "Browser metadata extension reported errors from chrome-extension URLs; these are not app-origin failures.",
+    "handled_graphics_failure_reported": true
+  },
+  "fixed_browser_findings": [
+    "Bound native timer receiver for processing and review",
+    "Prepared Infinity-duration recorded WebM for seeking without approving review",
+    "Accepted completed native seeks clamped to an observed frame boundary",
+    "Corrected missing processed-overlay HTML option; added HTML control wiring regression"
+  ],
+  "pending": [
+    "Designated-PC live tracking performance",
+    "Actual webcam and actual recorded-video landmark accuracy",
+    "Physical video/skeleton alignment",
+    "Full browser-process restart persistence"
+  ]
+}

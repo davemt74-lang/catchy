@@ -1,0 +1,10 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pinch-canvas@1.10.0 test:package
+> python3 tests/test_packaging.py
+
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 1.384s
+
+OK

@@ -1,0 +1,18 @@
+VP3 Vision Lab + Pinch Canvas v1.16.0
+Baseline: c6bed592b28de230b784ad4ce70c1bf7fc0b1c11
+
+node --test --test-concurrency=4 tests/*.test.mjs
+Tests1801; pass1801; fail0; skipped0; cancelled0; duration22843.90ms.
+Includes112 Catch Lab tests and6 camera-pipeline integration tests.
+
+python3 tests/test_packaging.py
+14 tests passed.
+
+npm run check
+JavaScript syntax and current generated release graphs verified.
+
+Manual browser validation: final camera-only controls; pointer and keyboard
+negative checks; shared navigation; desktop, phone and landscape viewport fit.
+See browser-catch.json.
+
+Actual webcam evidence: not collected. Physical acceptance remains pending.

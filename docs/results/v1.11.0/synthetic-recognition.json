@@ -1,0 +1,527 @@
+{
+  "schema": "pinch.motion.synthetic-evidence.v1",
+  "source": "simulated",
+  "physical_camera_evidence": false,
+  "evaluation_set_id": "synthetic-jacks-strict-overhead-v2",
+  "seed_plan": {
+    "training": [
+      2101,
+      2102,
+      2103,
+      2104,
+      2105
+    ],
+    "positives": {
+      "first": 2801,
+      "last": 2820
+    },
+    "negatives": {
+      "first": 3201,
+      "last": 3220
+    },
+    "repetition_sets": [
+      9080,
+      9081,
+      9082
+    ]
+  },
+  "supersedes": {
+    "algorithm": "pose33-jumping-jack-cycle-dtw-v1",
+    "training_seeds": {
+      "first": 101,
+      "last": 105
+    },
+    "positive_seeds": {
+      "first": 801,
+      "last": 820
+    },
+    "negative_seeds": {
+      "first": 1201,
+      "last": 1220
+    },
+    "status": "superseded; do not use as evidence for the stricter release"
+  },
+  "freeze_note": "The overhead and bilateral timing settings were fixed before this distinct evaluation seed family. Adversarial partial-amplitude and arm-lag regression fixtures are separate development checks, not held-out positives.",
+  "generated_at": "2026-11-30T22:11:34.876Z",
+  "model_id": "personal-fnv1a64-e70ba0d6cfd9dc2d",
+  "algorithm": "pose33-jumping-jack-cycle-dtw-v2",
+  "settings": {
+    "threshold": 0.72,
+    "margin": 0.06,
+    "minVisibility": 0.55,
+    "maxGapMs": 600,
+    "closedDwellMs": 120,
+    "openDwellMs": 100,
+    "minCycleMs": 650,
+    "maxCycleMs": 5000,
+    "maxOpenMs": 2500,
+    "closedLegRatio": 0.95,
+    "openLegRatio": 1.55,
+    "openArmHeight": 0.65,
+    "maxBilateralLagMs": 250,
+    "closedArmHeight": -0.4,
+    "minKneeAngle": 145,
+    "minElbowAngle": 125
+  },
+  "training": [
+    {
+      "sample_id": "27a40869-7c48-451f-b9c1-f46bb7a1ac16",
+      "label": "Jumping jacks",
+      "source": "simulated",
+      "fingerprint": "fnv1a64-d104eedea61db6bb",
+      "cycles": 3
+    },
+    {
+      "sample_id": "f26e83ed-893c-4ac8-89d2-e5bf0d33a3ff",
+      "label": "Jumping jacks",
+      "source": "simulated",
+      "fingerprint": "fnv1a64-b9fef43d735616d4",
+      "cycles": 3
+    },
+    {
+      "sample_id": "bd37fe71-962f-4072-99e2-d61463c59ae8",
+      "label": "Jumping jacks",
+      "source": "simulated",
+      "fingerprint": "fnv1a64-98e6ec8413429d50",
+      "cycles": 3
+    },
+    {
+      "sample_id": "30b6a1d5-3b89-48d0-aa71-3fc608c8d98a",
+      "label": "Jumping jacks",
+      "source": "simulated",
+      "fingerprint": "fnv1a64-9869309b471cc125",
+      "cycles": 3
+    },
+    {
+      "sample_id": "fb7f1c59-487c-4d7a-ba81-301a5e5ad073",
+      "label": "Jumping jacks",
+      "source": "simulated",
+      "fingerprint": "fnv1a64-480128674f2c4aaf",
+      "cycles": 3
+    }
+  ],
+  "training_frozen": true,
+  "positive_summary": {
+    "correct": 20,
+    "total": 20,
+    "errors": []
+  },
+  "negative_summary": {
+    "false_positives": 0,
+    "total": 20,
+    "errors": []
+  },
+  "repetition_sets": [
+    10,
+    10,
+    10
+  ],
+  "negative_counts": {
+    "standing_30s": 0,
+    "partial_10": 0,
+    "held_open_10s": 0
+  },
+  "adversarial_regressions": {
+    "partial_amplitudes": [
+      {
+        "amplitude": 0.65,
+        "count": 0
+      },
+      {
+        "amplitude": 0.7,
+        "count": 0
+      },
+      {
+        "amplitude": 0.8,
+        "count": 0
+      },
+      {
+        "amplitude": 0.85,
+        "count": 0
+      }
+    ],
+    "late_right_arm_ms": [
+      {
+        "lag": 300,
+        "count": 0
+      },
+      {
+        "lag": 400,
+        "count": 0
+      },
+      {
+        "lag": 600,
+        "count": 0
+      },
+      {
+        "lag": 900,
+        "count": 0
+      }
+    ]
+  },
+  "positives": [
+    {
+      "sample_id": "af20f4a8-d7e3-486c-bed4-3d56e3ed8692",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9741692457147757,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "107c6535-febc-4968-ae04-1053e5a36b4d",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9786558306753042,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "45b3eab1-f1c9-44be-9ef4-1fff8f117464",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9754681105701042,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "4ec4831c-b009-4770-8fa3-6a59e038a1d7",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9744912591979441,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "83fb0898-a316-41c6-bf93-79058aa6aaee",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9810043071424761,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "e4577924-caef-42c2-aec3-4c028d5b8fa9",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9767133270679957,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "198efea0-bdfc-4c19-9fb3-5bad36c998c0",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9773672188442157,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "d234474d-4c6f-4c60-8d65-b74dea0e35c2",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9718441843696161,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "076accc9-3f7c-46b6-bd55-c6f8947c3ed9",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9810302049792716,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "ba44b700-71aa-40a2-a3e6-4e239bb16a4c",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9725392582936896,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "850d3284-7e9e-454c-b3f6-3f77f1436135",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9829145900333804,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "23b1c1f8-57c4-4450-83c5-6c7aef8d7c7b",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9774817633728664,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "ee7b3c7c-64b7-4af9-93d6-5dce451f7364",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9801670604817103,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "e669a310-a577-4748-a226-1274f4f846f0",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9851573928578954,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "b1321e95-b26a-4cf1-b236-03c84a8a3dd9",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9718166854036869,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "50d6ad08-8b91-4bf5-8306-30cb48d5581e",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9731220412696788,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "1ba0288c-9884-419e-9216-21209e664f07",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9885968362595567,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "128e8f21-d944-4eed-a267-d7c54d402294",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9864355484383829,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "dd570aa5-e637-4396-b277-c819a3d2197c",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9834551021963118,
+      "repetitions": 2,
+      "reason": null
+    },
+    {
+      "sample_id": "fa35e085-cb2c-4afb-a5e0-eeb9741ca4d8",
+      "label": "Jumping jacks",
+      "state": "recognized",
+      "accepted": true,
+      "score": 0.9778701063001979,
+      "repetitions": 2,
+      "reason": null
+    }
+  ],
+  "negatives": [
+    {
+      "sample_id": "05240327-ee06-4b7d-ba5b-6237c5dad146",
+      "label": "standing",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "3b6625e0-b81a-4f0c-9b28-5901ea47ea63",
+      "label": "walking",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "7b548b1d-0e64-4c04-8d8a-762a72c6ee54",
+      "label": "waving",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "0bedcddf-3e4e-4cc8-8738-a1b7bc967b28",
+      "label": "squats",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "37b4e547-a376-4d40-9f67-830b30b11896",
+      "label": "partial",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "0e369b93-ad46-4e2f-aa0a-ac911601feb9",
+      "label": "standing",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "32548c75-fada-4c5a-aa79-0ea79921bdef",
+      "label": "walking",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "08d5e8ba-6a0a-44a6-bcfb-0d78cdc3afb2",
+      "label": "waving",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "03db3474-800e-4917-9788-565c6b704eb5",
+      "label": "squats",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "58b60fff-3d7b-4caf-ba95-368fd035117f",
+      "label": "partial",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "da114003-94c1-495d-ae7d-6458d330abe9",
+      "label": "standing",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "2731c91d-6012-4524-8667-fddae15dda35",
+      "label": "walking",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "85443d6c-21b8-4b6a-be71-d583ee10cc70",
+      "label": "waving",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "4e360718-330f-4de6-a349-056571550ec8",
+      "label": "squats",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "61c7a86b-fcbb-4f60-ab44-81ea215c3ef2",
+      "label": "partial",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "79b6cf77-6de7-4761-be4d-905bd17ac62e",
+      "label": "standing",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "30426289-1f52-48d5-b616-4835328407a8",
+      "label": "walking",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "f8c3e0cf-c612-42c8-8f00-3e3592130b12",
+      "label": "waving",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "af9278a4-5ae8-4ee2-937a-d861730bf383",
+      "label": "squats",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    },
+    {
+      "sample_id": "9522646e-6264-4fab-8887-12d2e0da5782",
+      "label": "partial",
+      "state": "unknown",
+      "accepted": false,
+      "score": 0,
+      "repetitions": 0,
+      "reason": "no-complete-movement"
+    }
+  ],
+  "physical_checks": "Pending: designated PC15Hz/60s and p95<=200ms;20 unseen camera positives/20 negatives;three10-repetition sets;distance/mirror trials."
+}

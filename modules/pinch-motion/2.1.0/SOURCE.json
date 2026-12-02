@@ -1,0 +1,28 @@
+{
+  "module": "pinch-motion",
+  "version": "2.1.0",
+  "pinch_release": "1.11.0",
+  "pinch_baseline_commit": "c497d343f8e1d2e2a93d31c355fb4703acb4ef81",
+  "vp3_contract_reference_commit": "fb927b1102ad2e1c2d1934cf8eac3a74032d6144",
+  "body_contract": "vp3.motion.sample.v2",
+  "video_contract": "pinch.motion.video-record.v1",
+  "recognizer": "pinch.motion.recognizer.v1",
+  "sha256": {
+    "motion-contract.js": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+    "motion-recorder.js": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+    "motion-storage.js": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+    "motion-adapter.js": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+    "motion-recognition.js": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+    "motion-suggestions.js": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+    "motion-events.js": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+    "motion-evaluation.js": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+    "motion-video-contract.js": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+    "motion-video-storage.js": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+    "motion-video-capture.js": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+    "motion-video-review.js": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+    "motion-video-media.js": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+    "index.js": "b0603fd64f0f48f5ad3582154afc6994379e9103afecccc2465da1bbd68691cb",
+    "package.json": "2a02221200ba8660728b66094c470ddd041788800395f9c31bc4eca01bd9bb57",
+    "README.md": "b30ae8a691c1c1eeb9f7c183fdcffb69fd3796fa79b610ad14ec254c7cd4c651"
+  }
+}

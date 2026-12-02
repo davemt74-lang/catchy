@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vp3:motion:observation:v2",
+  "title": "VP3 proposed motion observation v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "vp3.motion.observation.v2"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        }
+      },
+      "required": [
+        "label"
+      ]
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "similarity"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "calibrated": {
+          "const": false
+        }
+      },
+      "required": [
+        "kind",
+        "value",
+        "calibrated"
+      ]
+    },
+    "source": {
+      "enum": [
+        "camera",
+        "replay",
+        "simulated"
+      ]
+    },
+    "participant_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+    },
+    "identity_verified": {
+      "const": false
+    },
+    "observation_only": {
+      "const": true
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+    }
+  },
+  "required": [
+    "contract",
+    "event_id",
+    "observed_at",
+    "motion",
+    "score",
+    "source",
+    "participant_ref",
+    "identity_verified",
+    "observation_only",
+    "model_id"
+  ]
+}

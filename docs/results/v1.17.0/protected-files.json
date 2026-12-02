@@ -1,0 +1,10 @@
+{
+  "baseline_commit": "dc7f5dc7c7f2be408b66e465e5174d0e2c2048be",
+  "paths": [
+    "dist/vendor",
+    "dist/modules",
+    "dist/contracts"
+  ],
+  "protected_files": 122,
+  "changed": []
+}

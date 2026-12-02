@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pinch:motion:video-attachment:v1",
+  "title": "Pinch optional video attachment v1",
+  "description": "Structural schema. JavaScript additionally verifies aspect, sample binding, finite values and actual Blob SHA-256.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "pinch.motion.video-attachment.v1"
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "source": {
+      "enum": [
+        "camera",
+        "simulated"
+      ]
+    },
+    "mime_type": {
+      "type": "string",
+      "maxLength": 180,
+      "pattern": "^[Vv][Ii][Dd][Ee][Oo]/(?:[Ww][Ee][Bb][Mm]|[Mm][Pp]4)(?:\\s*;\\s*[Cc][Oo][Dd][Ee][Cc][Ss]=(?:\"[a-zA-Z0-9., _-]+\"|[a-zA-Z0-9.,_-]+))?$"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 33554432
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "duration_ms": {
+      "type": "number",
+      "minimum": 2000,
+      "maximum": 16000
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096
+    },
+    "has_audio": {
+      "const": false
+    },
+    "consent": {
+      "const": true
+    },
+    "sample_offset_ms": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "sync_method": {
+      "const": "recorder-start-clock"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    }
+  },
+  "required": [
+    "contract",
+    "clip_id",
+    "sample_id",
+    "source",
+    "mime_type",
+    "bytes",
+    "sha256",
+    "duration_ms",
+    "width",
+    "height",
+    "has_audio",
+    "consent",
+    "sample_offset_ms",
+    "sync_method",
+    "captured_at"
+  ]
+}

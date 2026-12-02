@@ -1,0 +1,74 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.14.0",
+  "feature": "Tracking health, target caching and adaptive pointer filtering",
+  "baseline_commit": "38cb145249b335ca84c43bcd906cecebe436df25",
+  "source_commit_reference": "BUILD-INFO.txt in full installation",
+  "status": "software-verified-physical-camera-validation-pending",
+  "physical_camera_evidence": false,
+  "physical_camera_status": "Pending",
+  "vp3_modified": false,
+  "existing_modules_unchanged": true,
+  "production_gesture_thresholds_changed": false,
+  "default_swipe_activation_percent": 10,
+  "rotation_threshold_control": "Planned",
+  "automated": {
+    "status": "passed",
+    "tests": 1612,
+    "passed": 1612,
+    "failed": 0,
+    "skipped": 0,
+    "packaging_tests": 14,
+    "packaging_tests_passed": 14,
+    "source_and_generated_asset_checks": "passed",
+    "evidence": "results/v1.14.0/automated-tests.txt"
+  },
+  "browser": {
+    "status": "passed",
+    "physical_camera": false,
+    "sizes": [
+      [
+        360,
+        800
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        568,
+        320
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "evidence": "results/v1.14.0/browser-checks.json"
+  },
+  "performance": {
+    "basis": "deterministic fixtures, not physical camera measurements",
+    "stable_layout_reads": 240,
+    "stable_layout_scans": 1,
+    "stable_layout_cache_hits": 239,
+    "pointer_only_frames": 240,
+    "pointer_only_artwork_redraws": 0,
+    "unchanged_hover_frames": 100,
+    "unchanged_hover_repeated_helper_writes": 0,
+    "filter_benchmark": "results/v1.14.0/pointer-benchmark.json"
+  },
+  "compatibility": {
+    "baseline_commit": "38cb145249b335ca84c43bcd906cecebe436df25",
+    "protected_roots": [
+      "dist/modules",
+      "dist/contracts",
+      "contracts",
+      "dist/vendor"
+    ],
+    "files_compared": 161,
+    "changed_files": [],
+    "all_bytes_match": true,
+    "baseline_manifest_sha256": "ee1357a419d45cbb5c6fb478ca8411c8d34305b15d9f15db4607de7dfec02208"
+  },
+  "archive_verification": "Generated when packaging the clean application commit; see the separately hosted Pinch-Canvas-v1.14.0-verification.json for archive hashes, exact contents, CRC and extraction checks."
+}

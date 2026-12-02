@@ -1,0 +1,14 @@
+✔ left transient grip cannot consume a fresh swipe before any action owns the hand (68.222326ms)
+✔ left transient grip with ambiguous extended-middle contact cannot consume a fresh swipe before any action owns the hand (32.414099ms)
+✔ left transient contact fist cannot consume a fresh swipe before any action owns the hand (30.958086ms)
+✔ right transient grip cannot consume a fresh swipe before any action owns the hand (28.245202ms)
+✔ right transient grip with ambiguous extended-middle contact cannot consume a fresh swipe before any action owns the hand (50.942391ms)
+✔ right transient contact fist cannot consume a fresh swipe before any action owns the hand (42.542876ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 444.046661

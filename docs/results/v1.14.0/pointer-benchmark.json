@@ -1,0 +1,80 @@
+{
+  "kind": "synthetic-pointer-traces",
+  "explanation": "Identical deterministic observations through old fixed and adaptive filters; no physical-camera or end-to-end latency claim.",
+  "smoothingMs": 38,
+  "aspect": 1.3333333333333333,
+  "results": [
+    {
+      "fps": 15,
+      "irregular": false,
+      "fixed": {
+        "stationaryRmsPixelsAt1920": 3.518598601562582,
+        "rampLagMs": 13.947116180271088
+      },
+      "adaptive": {
+        "stationaryRmsPixelsAt1920": 2.65906992125006,
+        "rampLagMs": 7.647286069660448
+      }
+    },
+    {
+      "fps": 15,
+      "irregular": true,
+      "fixed": {
+        "stationaryRmsPixelsAt1920": 3.4235052656043488,
+        "rampLagMs": 14.285778025615414
+      },
+      "adaptive": {
+        "stationaryRmsPixelsAt1920": 2.598362373549006,
+        "rampLagMs": 7.6202122418551035
+      }
+    },
+    {
+      "fps": 30,
+      "irregular": false,
+      "fixed": {
+        "stationaryRmsPixelsAt1920": 2.9378134630804023,
+        "rampLagMs": 23.73913933616799
+      },
+      "adaptive": {
+        "stationaryRmsPixelsAt1920": 2.522753750606268,
+        "rampLagMs": 6.9631196390799035
+      }
+    },
+    {
+      "fps": 30,
+      "irregular": true,
+      "fixed": {
+        "stationaryRmsPixelsAt1920": 2.878778322287434,
+        "rampLagMs": 23.41419829327694
+      },
+      "adaptive": {
+        "stationaryRmsPixelsAt1920": 2.4829650409405692,
+        "rampLagMs": 6.982446590511951
+      }
+    },
+    {
+      "fps": 60,
+      "irregular": false,
+      "fixed": {
+        "stationaryRmsPixelsAt1920": 2.782472011366353,
+        "rampLagMs": 30.273717702516148
+      },
+      "adaptive": {
+        "stationaryRmsPixelsAt1920": 2.697993708090952,
+        "rampLagMs": 6.196553098033016
+      }
+    },
+    {
+      "fps": 60,
+      "irregular": true,
+      "fixed": {
+        "stationaryRmsPixelsAt1920": 2.828447640620094,
+        "rampLagMs": 30.248709642403256
+      },
+      "adaptive": {
+        "stationaryRmsPixelsAt1920": 2.7319818248117507,
+        "rampLagMs": 6.1994252608571
+      }
+    }
+  ]
+}

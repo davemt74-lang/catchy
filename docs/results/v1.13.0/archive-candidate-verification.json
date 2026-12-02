@@ -1,0 +1,42 @@
+{
+  "version": "1.13.0",
+  "commit": "23182ffe732265cc40fa3023da8ab59f56bbcc53",
+  "unzip": "/usr/bin/unzip",
+  "archives": [
+    {
+      "path": "Pinch-Canvas-v1.13.0-Full-Deployment.zip",
+      "files": 393,
+      "directories": 34,
+      "bytes": 23258639,
+      "uncompressed_bytes": 49511823,
+      "sha256": "9d75b395f568ab1531a2d73220c6e27e0e3bef89eb8625490b89c7bf8495c93e",
+      "verification": {
+        "crc": true,
+        "exact_contents": true,
+        "unix_modes": true,
+        "fresh_unzip": true,
+        "overwrite_0600_unzip": true,
+        "unzip_umask_0077": true,
+        "filename_versioned_assets": true
+      }
+    },
+    {
+      "path": "Pinch-Canvas-v1.13.0-Source.zip",
+      "files": 657,
+      "directories": 61,
+      "bytes": 25045143,
+      "uncompressed_bytes": 57579440,
+      "sha256": "ebd9efd4aa28c0066e15c78c85cc419e47bd5a7e62f0a21b988ce485fba15340",
+      "verification": {
+        "crc": true,
+        "exact_contents": true,
+        "unix_modes": true,
+        "fresh_unzip": true,
+        "overwrite_0600_unzip": true,
+        "unzip_umask_0077": true,
+        "filename_versioned_assets": true
+      }
+    }
+  ],
+  "scope": "Committed application candidate; final archive receipt accompanies delivery."
+}

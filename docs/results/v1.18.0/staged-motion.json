@@ -1,0 +1,489 @@
+{
+  "provenance": "Synthetic detector fixtures through the real motion interpreter; not physical camera measurements.",
+  "smoothing_ms": 38,
+  "delivery_delay_ms": 20,
+  "aspect": 1.3333333333333333,
+  "source_sha256": {
+    "dist/catch-motion.js": "84df33801074ef2296569455cc81939ba3eb50bf5d9b0bf8a8873f9125a3059c",
+    "dist/catch-throw-geometry.js": "24daecc1e91d1bef8cb47a24dcf37a7af2bc36656c7b050b935e47b46d2ccf0d",
+    "dist/catch-throw-motion.js": "ccf1f45e37a3acc03248d3d1185bfa62c2419c8ba9d62fa577d17572b4b72177",
+    "dist/catch-game.js": "56d2d356fbfe2f5fb22fb0caf32d5d9195203ffce44c6bc11a46aaba51838962",
+    "tests/catch-throw-fixtures.mjs": "400e68f309524d44d4172c9ee79e012ac3dbce9f596c1fd1652432a69b2e55f7"
+  },
+  "without_turn": {
+    "phases": [
+      {
+        "capture_ms": 0,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": null,
+        "released": false
+      },
+      {
+        "capture_ms": 80,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": false,
+        "released": false
+      },
+      {
+        "capture_ms": 110,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": false,
+        "released": false
+      },
+      {
+        "capture_ms": 190,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 220,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 300,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 340,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 420,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 460,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.0026137456870469387,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 500,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.13886242482941782,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 540,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.4294175363430572,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 580,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 620,
+        "phase": "forward",
+        "energy_percent": 12,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 660,
+        "phase": "forward",
+        "energy_percent": 40,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 700,
+        "phase": "forward",
+        "energy_percent": 49,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 740,
+        "phase": "forward",
+        "energy_percent": 58,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 780,
+        "phase": "forward",
+        "energy_percent": 58,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 860,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": false,
+        "released": true
+      }
+    ],
+    "release": {
+      "power": 0.5809179431014598,
+      "energy": 58,
+      "aim": {
+        "x": 0,
+        "y": 0.3279725248935274
+      },
+      "handVelocity": {
+        "x": 0,
+        "y": 2.295807674254692
+      },
+      "contactSpeed": 2.295807674254692,
+      "motionConfidence": 1,
+      "motionSource": "thumb-middle",
+      "wristSpeed": 0.23815676240618497,
+      "wristVelocity": {
+        "x": 9.042383567536447e-31,
+        "y": -0.23815676240618497
+      },
+      "energyBreakdown": {
+        "hand": 58,
+        "wrist": 0,
+        "arm": null,
+        "shoulders": null,
+        "total": 58,
+        "units": "score-points",
+        "scaleSource": "camera-height",
+        "source": "thumb-middle",
+        "turn": 0
+      },
+      "armExtension": null,
+      "elbowAngle": null,
+      "shoulderTurn": null,
+      "shoulderTilt": null,
+      "shoulderSpeed": null,
+      "alignment": null,
+      "bodyAvailable": false,
+      "scaleSource": "camera-height",
+      "quality": "hand-only",
+      "sampleCount": 5,
+      "durationMs": 160,
+      "observedFrom": 580,
+      "observedTo": 740,
+      "onsetAt": 780,
+      "onsetPoint": {
+        "x": 0.5045220022230819,
+        "y": 0.6120905232977332
+      },
+      "throwPhase": "forward",
+      "loadPower": 0.7437650727725809,
+      "turnPower": 0,
+      "rawLoad": 0.1119961267606846,
+      "rawTurnSpeed": null,
+      "turnAvailable": false,
+      "turnObservedAt": null,
+      "laneLocked": true,
+      "releaseWindowUntil": 1090,
+      "profileId": null,
+      "loadStartedAt": 340,
+      "releaseAngleDeg": 30.87826411979448,
+      "hand": "right",
+      "releasedAt": 860,
+      "sourceTimestamp": 860,
+      "source": "camera",
+      "units": "relative"
+    }
+  },
+  "with_turn": {
+    "phases": [
+      {
+        "capture_ms": 0,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": null,
+        "released": false
+      },
+      {
+        "capture_ms": 80,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": false,
+        "released": false
+      },
+      {
+        "capture_ms": 110,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": false,
+        "released": false
+      },
+      {
+        "capture_ms": 190,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 220,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 300,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 340,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 420,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 460,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.0026137456870469387,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 500,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.13886242482941782,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 540,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.4294175363430572,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 580,
+        "phase": "loading",
+        "energy_percent": 0,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 620,
+        "phase": "forward",
+        "energy_percent": 12,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 660,
+        "phase": "forward",
+        "energy_percent": 40,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 700,
+        "phase": "forward",
+        "energy_percent": 49,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 740,
+        "phase": "forward",
+        "energy_percent": 78,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0.20332128008551092,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 780,
+        "phase": "forward",
+        "energy_percent": 78,
+        "load_power": 0.7437650727725809,
+        "turn_power": 0.20332128008551092,
+        "closed": true,
+        "released": false
+      },
+      {
+        "capture_ms": 860,
+        "phase": "hold",
+        "energy_percent": 0,
+        "load_power": 0,
+        "turn_power": 0,
+        "closed": false,
+        "released": true
+      }
+    ],
+    "release": {
+      "power": 0.7842392231869708,
+      "energy": 78,
+      "aim": {
+        "x": 0,
+        "y": 0.3279725248935274
+      },
+      "handVelocity": {
+        "x": 0,
+        "y": 2.295807674254692
+      },
+      "contactSpeed": 2.295807674254692,
+      "motionConfidence": 1,
+      "motionSource": "thumb-middle",
+      "wristSpeed": 0.23815676240618497,
+      "wristVelocity": {
+        "x": 9.042383567536447e-31,
+        "y": -0.23815676240618497
+      },
+      "energyBreakdown": {
+        "hand": 57.667871991448905,
+        "wrist": 0,
+        "arm": null,
+        "shoulders": null,
+        "total": 78,
+        "units": "score-points",
+        "scaleSource": "camera-height",
+        "source": "thumb-middle",
+        "turn": 20.33212800855109
+      },
+      "armExtension": null,
+      "elbowAngle": null,
+      "shoulderTurn": null,
+      "shoulderTilt": null,
+      "shoulderSpeed": null,
+      "alignment": null,
+      "bodyAvailable": false,
+      "scaleSource": "camera-height",
+      "quality": "hand-only",
+      "sampleCount": 5,
+      "durationMs": 160,
+      "observedFrom": 580,
+      "observedTo": 740,
+      "onsetAt": 780,
+      "onsetPoint": {
+        "x": 0.5045220022230819,
+        "y": 0.6120905232977332
+      },
+      "throwPhase": "forward",
+      "loadPower": 0.7437650727725809,
+      "turnPower": 0.20332128008551092,
+      "rawLoad": 0.1119961267606846,
+      "rawTurnSpeed": 843.75,
+      "turnAvailable": true,
+      "turnObservedAt": 740,
+      "laneLocked": true,
+      "releaseWindowUntil": 1090,
+      "profileId": null,
+      "loadStartedAt": 340,
+      "releaseAngleDeg": 30.87826411979448,
+      "hand": "right",
+      "releasedAt": 860,
+      "sourceTimestamp": 860,
+      "source": "camera",
+      "units": "relative"
+    }
+  },
+  "timing_contract": {
+    "source_gap_ms": 500,
+    "delivery_presence_ms": 500,
+    "release_grace": "max(80ms, upper median of up to three prior closed-source intervals)",
+    "release_fade_end": "min(500ms, max(350ms, grace + 150ms))",
+    "opening_duplicates_render_renew_window": false
+  },
+  "reproduced_regressions": {
+    "continued_backpull_plus_roll_before_direction_gate_percent": 91,
+    "continued_backpull_plus_roll_after_direction_gate_percent": 0,
+    "evidence": "tests/catch-throw-motion.test.mjs: a roll cue during continued backswing cannot spend load before actual forward movement"
+  }
+}

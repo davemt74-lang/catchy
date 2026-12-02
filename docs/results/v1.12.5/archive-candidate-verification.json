@@ -1,0 +1,41 @@
+{
+  "version": "1.12.5",
+  "commit": "5c961e009672b1839622fccfb82732a90a6d05a0",
+  "unzip": "/usr/bin/unzip",
+  "archives": [
+    {
+      "path": "Pinch-Canvas-v1.12.5-Full-Deployment.zip",
+      "files": 337,
+      "directories": 28,
+      "bytes": 22933593,
+      "uncompressed_bytes": 48070491,
+      "sha256": "29d18272ae2629436397534d0d5317792fa476eac5f16202e3cd40c9002cd9da",
+      "verification": {
+        "crc": true,
+        "exact_contents": true,
+        "unix_modes": true,
+        "fresh_unzip": true,
+        "overwrite_0600_unzip": true,
+        "unzip_umask_0077": true,
+        "filename_versioned_assets": true
+      }
+    },
+    {
+      "path": "Pinch-Canvas-v1.12.5-Source.zip",
+      "files": 557,
+      "directories": 51,
+      "bytes": 24459900,
+      "uncompressed_bytes": 54944169,
+      "sha256": "7724d7163f85e08643bea432348f3da0fb296f811c49ec77665261cc4a6f3457",
+      "verification": {
+        "crc": true,
+        "exact_contents": true,
+        "unix_modes": true,
+        "fresh_unzip": true,
+        "overwrite_0600_unzip": true,
+        "unzip_umask_0077": true,
+        "filename_versioned_assets": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "release": "1.17.1",
+  "status": "software-verified-physical-pending",
+  "baseline_commit": "98ed82b985a5d4248b0a5972c930a5872f6ddf00",
+  "physical_camera_acceptance": "pending",
+  "automated": {
+    "syntax_and_release_graph": "passed",
+    "node": {
+      "passed": 1906,
+      "failed": 0,
+      "skipped": 0
+    },
+    "packaging_unit": {
+      "passed": 14
+    },
+    "motion_and_camera_pipeline": {
+      "passed": 44
+    },
+    "protected_files": {
+      "checked": 122,
+      "changed": 0
+    }
+  },
+  "reports": {
+    "energy_regression": "results/v1.17.1/energy-regression.json",
+    "protected_files": "results/v1.17.1/protected-files.json",
+    "node_log": "results/v1.17.1/node-tests.txt",
+    "check_log": "results/v1.17.1/check.txt",
+    "packaging_log": "results/v1.17.1/packaging-tests.txt",
+    "browser": "results/v1.17.1/browser-catch.json"
+  },
+  "behavior": {
+    "active_hand": "right",
+    "left_hand_aiming": false,
+    "power_source": "shared-filtered-contact-current-stroke",
+    "raw_wrist_arm_shoulder_power": false,
+    "manual_throw_catch_controls": false,
+    "source_capture_limit_ms": 500,
+    "distinct_delivery_presence_limit_ms": 500,
+    "pinch_confirmation_ms": 80,
+    "minimum_source_observations": 2,
+    "pickup_and_catch_contact": "confirmed-original-pinch-onset"
+  },
+  "browser_acceptance": {
+    "status": "passed",
+    "scenarios": 7,
+    "checkpoints": 31,
+    "assertions": 142,
+    "failures": 0,
+    "application_errors": 0,
+    "scope": "scripted sensor input through actual application modules; no physical camera",
+    "document_overflow": false,
+    "desktop": [
+      1363,
+      936
+    ],
+    "phone_iframe": [
+      390,
+      844
+    ]
+  }
+}

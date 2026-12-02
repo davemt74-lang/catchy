@@ -1,0 +1,2614 @@
+{
+  "schema": "vp3.catch.natural-trajectory-evidence.v1",
+  "release": "1.19.0",
+  "recordedAt": "2026-12-02T02:40:50.519Z",
+  "scope": "Deterministic software test through synthetic detector geometry, the production pointer smoother, motion classifier, projection adapter, and ballistic game. No live camera was used.",
+  "physicalCameraAcceptance": {
+    "status": "Pending",
+    "claim": "These results do not establish webcam accuracy, latency, or comfort on a physical device."
+  },
+  "reproduction": {
+    "viewport": {
+      "width": 1000,
+      "height": 700
+    },
+    "projection": {
+      "width": 1000,
+      "height": 700,
+      "focal": 630,
+      "horizon": 294,
+      "cameraY": 2.3,
+      "cameraZ": -4.2,
+      "near": 0.2
+    },
+    "readyWorld": {
+      "x": 0,
+      "y": 1.1,
+      "z": 0
+    },
+    "rawFixture": "tests/catch-throw-fixtures.mjs:catchThrowHand",
+    "fixtureArguments": "Each sourceSamples entry contains the exact function arguments used to generate all 21 image landmarks. Undefined dx/dy use fixture defaults of 0. No world landmarks, middle pinch, body pose, profile, or manual gameplay input is supplied.",
+    "sharedPointer": {
+      "module": "dist/pointer-smoothing.js:smoothPointer",
+      "smoothingMs": 38,
+      "aspect": 1.3333333333333333
+    },
+    "adapter": "Use the previous game snapshot heldBy/phase as classifier context; sourceTimestamp=capturedAt and now=receivedAt. Map current or pending onset normalized points through unprojectCatchPoint at z = 0. Map confirmed pinchOnset and release.onsetPoint similarly. Observe mapped hands once at each actual source receipt; tick physics in 20 ms steps after the final source until the first outbound outcome.",
+    "timing": "The movement is six closed samples 30 ms apart. Unpinch begins at 430 ms and confirms at 510 ms. Receipt equals capture for this focused trajectory comparison; separate tests cover serial inference delay.",
+    "controls": "One right thumb-index pinch; left absent and middle remains open. Synthetic detector observations drive all pickup/release actions."
+  },
+  "sourceHashes": {
+    "algorithm": "sha256",
+    "current": {
+      "dist/catch-motion.js": "c56fb7fcb771028508a19d4945aa3c23c478f176d8f2caf68075ba9b5a804952",
+      "dist/catch-natural-throw.js": "4ba59230f4e07ea032916481bd14c60d60a7067752aaeec1f1bc1cc5a1b24a6e",
+      "dist/catch-throw-motion.js": "ccf1f45e37a3acc03248d3d1185bfa62c2419c8ba9d62fa577d17572b4b72177",
+      "dist/catch-throw-geometry.js": "24daecc1e91d1bef8cb47a24dcf37a7af2bc36656c7b050b935e47b46d2ccf0d",
+      "dist/pointer-smoothing.js": "87cee56775798e436cb416e0ffa3b4fdae90b1dd7cf2054f3743952533b8df1a",
+      "dist/catch-game.js": "c1dc94f6e7c5b9db9c6cd76b385619da1ce4d55a19302d78b8d4a04c2fba3f22",
+      "dist/catch-view.js": "c15d4dc4b07a89df1cc8db7c8823463e07b40ded82cc7e2a29c3a756aa6e45f0",
+      "tests/catch-throw-fixtures.mjs": "400e68f309524d44d4172c9ee79e012ac3dbce9f596c1fd1652432a69b2e55f7",
+      "tests/catch-natural-throw.test.mjs": "f9dfabe947b56c94825027707c3ac9f05bc43fed02585c08cef496c1abfdc966",
+      "tests/catch-natural-fixtures.mjs": "b8de04d17e85e38be646cf78932c371bf7b7ff6a63b2ee0643d735711bac3040"
+    },
+    "baseline": {
+      "root": "/workspace/scratch/813ada18fd6b/throw-redesign-baseline",
+      "release": "1.18.0",
+      "files": {
+        "catch-motion.js": "84df33801074ef2296569455cc81939ba3eb50bf5d9b0bf8a8873f9125a3059c",
+        "catch-throw-motion.js": "ccf1f45e37a3acc03248d3d1185bfa62c2419c8ba9d62fa577d17572b4b72177",
+        "catch-throw-geometry.js": "24daecc1e91d1bef8cb47a24dcf37a7af2bc36656c7b050b935e47b46d2ccf0d",
+        "pointer-smoothing.js": "87cee56775798e436cb416e0ffa3b4fdae90b1dd7cf2054f3743952533b8df1a",
+        "catch-game.js": "56d2d356fbfe2f5fb22fb0caf32d5d9195203ffce44c6bc11a46aaba51838962"
+      }
+    },
+    "sharedBetweenComparisons": [
+      "Current unchanged projection functions and fixture generator are used for both branches."
+    ]
+  },
+  "cases": [
+    {
+      "rawUpwardSpeedCameraHeightsPerSecond": 0,
+      "motionOptions": {
+        "naturalThrow": true
+      },
+      "sourceSamples": [
+        {
+          "capturedAt": 0,
+          "receivedAt": 0,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 0,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": false,
+          "closed": null,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 80,
+          "receivedAt": 80,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 80,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 110,
+          "receivedAt": 110,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 110,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5103360084715661,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 190,
+          "receivedAt": 190,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 190,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5021149483584278,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 220,
+          "receivedAt": 220,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 220,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5008783386392812,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 250,
+          "receivedAt": 250,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 250,
+            "indexOpen": false,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5003764596013031,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 280,
+          "receivedAt": 280,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 280,
+            "indexOpen": false,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.500166801549412,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 310,
+          "receivedAt": 310,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 310,
+            "indexOpen": false,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000762617307001,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 340,
+          "receivedAt": 340,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 340,
+            "indexOpen": false,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000358681587233,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 370,
+          "receivedAt": 370,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 370,
+            "indexOpen": false,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000172965178551,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 400,
+          "receivedAt": 400,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 400,
+            "indexOpen": false,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000085242343795,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 430,
+          "receivedAt": 430,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 430,
+            "indexOpen": true,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5142467560898009,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 510,
+          "receivedAt": 510,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 510,
+            "indexOpen": true,
+            "dy": 0
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.523043133713823,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "outbound"
+        }
+      ],
+      "release": {
+        "power": 0,
+        "energy": 0,
+        "handVelocity": {
+          "x": 0,
+          "y": 0
+        },
+        "cameraHeightSpeed": 0,
+        "contactSpeed": 0,
+        "throwMode": "natural",
+        "onsetAt": 430,
+        "releasedAt": 510,
+        "observedFrom": 190,
+        "observedTo": 400,
+        "sourceTimestamp": 510,
+        "releasePoint": {
+          "x": 0.00005682822919652608,
+          "y": 1.0999999999999999,
+          "z": 0
+        },
+        "releaseAngleDegrees": null
+      },
+      "prediction": {
+        "speed": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "timeToFirstBoundarySeconds": 0.5537749241945383,
+        "firstBoundaryPoint": {
+          "x": 0.00005682822919652608,
+          "y": 0.17999999999999994,
+          "z": 0
+        },
+        "reachesPartnerPlane": false
+      },
+      "result": {
+        "phase": "retrieving",
+        "outcome": "dropped",
+        "stats": {
+          "throws": 0,
+          "catches": 0,
+          "partnerCatches": 0,
+          "retrievals": 0,
+          "misses": 0,
+          "streak": 0,
+          "bestStreak": 0
+        }
+      },
+      "events": [
+        {
+          "type": "pickup",
+          "at": 190,
+          "outcome": "held"
+        },
+        {
+          "type": "drop",
+          "at": 510,
+          "outcome": "dropped"
+        },
+        {
+          "type": "retrieve-start",
+          "at": 1062.108257527873,
+          "outcome": "dropped"
+        }
+      ]
+    },
+    {
+      "rawUpwardSpeedCameraHeightsPerSecond": 0.2,
+      "motionOptions": {
+        "naturalThrow": true
+      },
+      "sourceSamples": [
+        {
+          "capturedAt": 0,
+          "receivedAt": 0,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 0,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": false,
+          "closed": null,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 80,
+          "receivedAt": 80,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 80,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 110,
+          "receivedAt": 110,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 110,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5103360084715661,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 190,
+          "receivedAt": 190,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 190,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5021149483584278,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 220,
+          "receivedAt": 220,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 220,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5008783386392812,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 250,
+          "receivedAt": 250,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 250,
+            "indexOpen": false,
+            "dy": -0.006
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6711428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5003743743535375,
+            "y": 0.6737002376573512
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 280,
+          "receivedAt": 280,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 280,
+            "indexOpen": false,
+            "dy": -0.012
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6651428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5001606866963869,
+            "y": 0.6688158042654557
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 310,
+          "receivedAt": 310,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 310,
+            "indexOpen": false,
+            "dy": -0.018000000000000002
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6591428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000678441627261,
+            "y": 0.6632269102311509
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.002937457811183906,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 340,
+          "receivedAt": 340,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 340,
+            "indexOpen": false,
+            "dy": -0.024
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6531428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000278215414085,
+            "y": 0.6572781266971968
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.016241494829597507,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 370,
+          "receivedAt": 370,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 370,
+            "indexOpen": false,
+            "dy": -0.03
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6471428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000110567784753,
+            "y": 0.651170794653749
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.035300971084679826,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 400,
+          "receivedAt": 400,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 400,
+            "indexOpen": false,
+            "dy": -0.036000000000000004
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6411428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000042708647905,
+            "y": 0.6450163149798075
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.052578567570848854,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 430,
+          "receivedAt": 430,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 430,
+            "indexOpen": true,
+            "dy": -0.042
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6351428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5162422732868627,
+            "y": 0.638727997771055
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.052578567570848854,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 510,
+          "receivedAt": 510,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 510,
+            "indexOpen": true,
+            "dy": -0.042
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6351428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5237325194464887,
+            "y": 0.6358273303983649
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "outbound"
+        }
+      ],
+      "release": {
+        "power": 0.052578567570848854,
+        "energy": 5,
+        "handVelocity": {
+          "x": -0.033198630252384884,
+          "y": 0.6002628915532028
+        },
+        "cameraHeightSpeed": 0.16833046884409672,
+        "contactSpeed": 0.601180245871774,
+        "throwMode": "natural",
+        "onsetAt": 430,
+        "releasedAt": 510,
+        "observedFrom": 190,
+        "observedTo": 400,
+        "sourceTimestamp": 510,
+        "releasePoint": {
+          "x": 0.00002847243193665842,
+          "y": 1.249923863427565,
+          "z": 0
+        },
+        "releaseAngleDegrees": 29.97711116612188
+      },
+      "prediction": {
+        "speed": 2.7516020297641584,
+        "velocity": {
+          "x": -0.06431533261317282,
+          "y": 1.3748489482229747,
+          "z": 2.382638797166552
+        },
+        "timeToFirstBoundarySeconds": 0.8687875738854154,
+        "firstBoundaryPoint": {
+          "x": -0.05584788935269529,
+          "y": 0.17999999999999972,
+          "z": 2.070006980035593
+        },
+        "reachesPartnerPlane": false
+      },
+      "result": {
+        "phase": "retrieving",
+        "outcome": "short",
+        "stats": {
+          "throws": 1,
+          "catches": 0,
+          "partnerCatches": 0,
+          "retrievals": 0,
+          "misses": 1,
+          "streak": 0,
+          "bestStreak": 0
+        }
+      },
+      "events": [
+        {
+          "type": "pickup",
+          "at": 190,
+          "outcome": "held"
+        },
+        {
+          "type": "throw",
+          "at": 510,
+          "outcome": "launched"
+        },
+        {
+          "type": "retrieve-start",
+          "at": 1377.1209072187473,
+          "outcome": "short"
+        }
+      ]
+    },
+    {
+      "rawUpwardSpeedCameraHeightsPerSecond": 0.4,
+      "motionOptions": {
+        "naturalThrow": true
+      },
+      "sourceSamples": [
+        {
+          "capturedAt": 0,
+          "receivedAt": 0,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 0,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": false,
+          "closed": null,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 80,
+          "receivedAt": 80,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 80,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 110,
+          "receivedAt": 110,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 110,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5103360084715661,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 190,
+          "receivedAt": 190,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 190,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5021149483584278,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 220,
+          "receivedAt": 220,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 220,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5008783386392812,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 250,
+          "receivedAt": 250,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 250,
+            "indexOpen": false,
+            "dy": -0.012
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6651428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5003685181625157,
+            "y": 0.670177609973278
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.0008461773932300181,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 280,
+          "receivedAt": 280,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 280,
+            "indexOpen": false,
+            "dy": -0.024
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6531428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5001471647806464,
+            "y": 0.6599455494349845
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.04391751548854796,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 310,
+          "receivedAt": 310,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 310,
+            "indexOpen": false,
+            "dy": -0.036000000000000004
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6411428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000543183054532,
+            "y": 0.6480829033874909
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.14979280125321687,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 340,
+          "receivedAt": 340,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 340,
+            "indexOpen": false,
+            "dy": -0.048
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6291428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000186264133153,
+            "y": 0.6356376313560808
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.20599005674616216,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 370,
+          "receivedAt": 370,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 370,
+            "indexOpen": false,
+            "dy": -0.06
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6171428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000060199468597,
+            "y": 0.6231202590215567
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.23471449468757274,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 400,
+          "receivedAt": 400,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 400,
+            "indexOpen": false,
+            "dy": -0.07200000000000001
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6051428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000018585340301,
+            "y": 0.6106930079903249
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.25447618890419144,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 430,
+          "receivedAt": 430,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 430,
+            "indexOpen": true,
+            "dy": -0.084
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.5931428571428572
+          },
+          "sharedPoint": {
+            "x": 0.518031440332148,
+            "y": 0.5982834023453006
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.25447618890419144,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 510,
+          "receivedAt": 510,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 510,
+            "indexOpen": true,
+            "dy": -0.084
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.5931428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5243211442805048,
+            "y": 0.5939542533668586
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "outbound"
+        }
+      ],
+      "release": {
+        "power": 0.25447618890419144,
+        "energy": 25,
+        "handVelocity": {
+          "x": -0.033237173886271926,
+          "y": 1.246087414645786
+        },
+        "cameraHeightSpeed": 0.3490285700137723,
+        "contactSpeed": 1.246530607192044,
+        "throwMode": "natural",
+        "onsetAt": 430,
+        "releasedAt": 510,
+        "observedFrom": 190,
+        "observedTo": 400,
+        "sourceTimestamp": 510,
+        "releasePoint": {
+          "x": 0.000012390226867561675,
+          "y": 1.4100992960451502,
+          "z": 0
+        },
+        "releaseAngleDegrees": 29.994666887314665
+      },
+      "prediction": {
+        "speed": 6.053475960322595,
+        "velocity": {
+          "x": -0.0683129502688599,
+          "y": 3.026249996534781,
+          "z": 5.242300592440534
+        },
+        "timeToFirstBoundarySeconds": 1.1445356660112314,
+        "firstBoundaryPoint": {
+          "x": -0.07817421780629413,
+          "y": 0.9438646790302538,
+          "z": 5.999999999999999
+        },
+        "reachesPartnerPlane": true
+      },
+      "result": {
+        "phase": "partner-hold",
+        "outcome": "partner-caught",
+        "stats": {
+          "throws": 1,
+          "catches": 0,
+          "partnerCatches": 1,
+          "retrievals": 0,
+          "misses": 0,
+          "streak": 0,
+          "bestStreak": 0
+        }
+      },
+      "events": [
+        {
+          "type": "pickup",
+          "at": 190,
+          "outcome": "held"
+        },
+        {
+          "type": "throw",
+          "at": 510,
+          "outcome": "launched"
+        },
+        {
+          "type": "partner-catch",
+          "at": 1652.8689993445646,
+          "outcome": "partner-caught"
+        }
+      ]
+    },
+    {
+      "rawUpwardSpeedCameraHeightsPerSecond": 0.6,
+      "motionOptions": {
+        "naturalThrow": true
+      },
+      "sourceSamples": [
+        {
+          "capturedAt": 0,
+          "receivedAt": 0,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 0,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": false,
+          "closed": null,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 80,
+          "receivedAt": 80,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 80,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 110,
+          "receivedAt": 110,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 110,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5103360084715661,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 190,
+          "receivedAt": 190,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 190,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5021149483584278,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 220,
+          "receivedAt": 220,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 220,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5008783386392812,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 250,
+          "receivedAt": 250,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 250,
+            "indexOpen": false,
+            "dy": -0.018
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6591428571428571
+          },
+          "sharedPoint": {
+            "x": 0.500359849902562,
+            "y": 0.6665173457016388
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.013817059493864343,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 280,
+          "receivedAt": 280,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 280,
+            "indexOpen": false,
+            "dy": -0.036
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6411428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5001321832173486,
+            "y": 0.6504636364800103
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.19403671260635522,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 310,
+          "receivedAt": 310,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 310,
+            "indexOpen": false,
+            "dy": -0.05399999999999999
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6231428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000429713295487,
+            "y": 0.6320245460287245
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.3278595777769707,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 340,
+          "receivedAt": 340,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 340,
+            "indexOpen": false,
+            "dy": -0.072
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6051428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000126740874208,
+            "y": 0.6130714197108713
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.3911576916925822,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 370,
+          "receivedAt": 370,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 370,
+            "indexOpen": false,
+            "dy": -0.09
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.5871428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000034770122386,
+            "y": 0.5942561053306575
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.4325773624286871,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 400,
+          "receivedAt": 400,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 400,
+            "indexOpen": false,
+            "dy": -0.10799999999999998
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.5691428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000009038423341,
+            "y": 0.5756709954699205
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.4600263160053887,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 430,
+          "receivedAt": 430,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 430,
+            "indexOpen": true,
+            "dy": -0.126
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.5511428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5192024102005548,
+            "y": 0.5572006465159701
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.4600263160053887,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 510,
+          "receivedAt": 510,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 510,
+            "indexOpen": true,
+            "dy": -0.126
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.5511428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5246545101724988,
+            "y": 0.5519561523010403
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "outbound"
+        }
+      ],
+      "release": {
+        "power": 0.4600263160053887,
+        "energy": 46,
+        "handVelocity": {
+          "x": -0.03318872224227059,
+          "y": 1.9069386547601923
+        },
+        "cameraHeightSpeed": 0.5340236844048498,
+        "contactSpeed": 1.9072274443030348,
+        "throwMode": "natural",
+        "onsetAt": 430,
+        "releasedAt": 510,
+        "observedFrom": 190,
+        "observedTo": 400,
+        "sourceTimestamp": 510,
+        "releasePoint": {
+          "x": 0.000006025615560550553,
+          "y": 1.5735353544737043,
+          "z": 0
+        },
+        "releaseAngleDegrees": 29.997728722310722
+      },
+      "prediction": {
+        "speed": 8.13902878141956,
+        "velocity": {
+          "x": -0.05994201866304357,
+          "y": 4.0692349718036915,
+          "z": 7.048512126926106
+        },
+        "timeToFirstBoundarySeconds": 0.8512434811709166,
+        "firstBoundaryPoint": {
+          "x": -0.05101922701958071,
+          "y": 2.8635987048663734,
+          "z": 6
+        },
+        "reachesPartnerPlane": true
+      },
+      "result": {
+        "phase": "partner-hold",
+        "outcome": "partner-caught",
+        "stats": {
+          "throws": 1,
+          "catches": 0,
+          "partnerCatches": 1,
+          "retrievals": 0,
+          "misses": 0,
+          "streak": 0,
+          "bestStreak": 0
+        }
+      },
+      "events": [
+        {
+          "type": "pickup",
+          "at": 190,
+          "outcome": "held"
+        },
+        {
+          "type": "throw",
+          "at": 510,
+          "outcome": "launched"
+        },
+        {
+          "type": "partner-catch",
+          "at": 1359.5768145042498,
+          "outcome": "partner-caught"
+        }
+      ]
+    },
+    {
+      "rawUpwardSpeedCameraHeightsPerSecond": 0.9,
+      "motionOptions": {
+        "naturalThrow": true
+      },
+      "sourceSamples": [
+        {
+          "capturedAt": 0,
+          "receivedAt": 0,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 0,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": false,
+          "closed": null,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 80,
+          "receivedAt": 80,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 80,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 110,
+          "receivedAt": 110,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 110,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5103360084715661,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 190,
+          "receivedAt": 190,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 190,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5021149483584278,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 220,
+          "receivedAt": 220,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 220,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5008783386392812,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 250,
+          "receivedAt": 250,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 250,
+            "indexOpen": false,
+            "dy": -0.027
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6501428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5003438490080471,
+            "y": 0.6607127248477207
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.08153282270215274,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 280,
+          "receivedAt": 280,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 280,
+            "indexOpen": false,
+            "dy": -0.054
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6231428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5001116959257307,
+            "y": 0.6353470544930511
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.43720556391454357,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 310,
+          "receivedAt": 310,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 310,
+            "indexOpen": false,
+            "dy": -0.081
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.5961428571428572
+          },
+          "sharedPoint": {
+            "x": 0.500030813195155,
+            "y": 0.6069579927526985
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.5846438930855266,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 340,
+          "receivedAt": 340,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 340,
+            "indexOpen": false,
+            "dy": -0.108
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.5691428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000075602469527,
+            "y": 0.5784210823422571
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.6766289299807602,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 370,
+          "receivedAt": 370,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 370,
+            "indexOpen": false,
+            "dy": -0.135
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.5421428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000017064028068,
+            "y": 0.5503311168244903
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.7342657510491813,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 400,
+          "receivedAt": 400,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 400,
+            "indexOpen": false,
+            "dy": -0.162
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.5151428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000003622984338,
+            "y": 0.5226139251229763
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.7713354492184477,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 430,
+          "receivedAt": 430,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 430,
+            "indexOpen": true,
+            "dy": -0.189
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.48814285714285716
+          },
+          "sharedPoint": {
+            "x": 0.5203610444149935,
+            "y": 0.49508982985638283
+          },
+          "known": true,
+          "closed": true,
+          "power": 0.7713354492184477,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 510,
+          "receivedAt": 510,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 510,
+            "indexOpen": true,
+            "dy": -0.189
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.48814285714285716
+          },
+          "sharedPoint": {
+            "x": 0.5249335608539033,
+            "y": 0.4889085841912262
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "outbound"
+        }
+      ],
+      "release": {
+        "power": 0.7713354492184477,
+        "energy": 77,
+        "handVelocity": {
+          "x": -0.033051631447563026,
+          "y": 2.90767610059785
+        },
+        "cameraHeightSpeed": 0.8142019042966029,
+        "contactSpeed": 2.9078639439164387,
+        "throwMode": "natural",
+        "onsetAt": 430,
+        "releasedAt": 510,
+        "observedFrom": 190,
+        "observedTo": 400,
+        "sourceTimestamp": 510,
+        "releasePoint": {
+          "x": 0.0000024153228919961596,
+          "y": 1.8211350160927768,
+          "z": 0
+        },
+        "releaseAngleDegrees": 29.99903102420431
+      },
+      "prediction": {
+        "speed": 10.539084622843507,
+        "velocity": {
+          "x": -0.0506978740725937,
+          "y": 5.269387954560112,
+          "z": 9.127063328221064
+        },
+        "timeToFirstBoundarySeconds": 0.6573855997523189,
+        "firstBoundaryPoint": {
+          "x": -0.03332563703048755,
+          "y": 3.988687296643773,
+          "z": 6
+        },
+        "reachesPartnerPlane": true
+      },
+      "result": {
+        "phase": "partner-hold",
+        "outcome": "partner-caught",
+        "stats": {
+          "throws": 1,
+          "catches": 0,
+          "partnerCatches": 1,
+          "retrievals": 0,
+          "misses": 0,
+          "streak": 0,
+          "bestStreak": 0
+        }
+      },
+      "events": [
+        {
+          "type": "pickup",
+          "at": 190,
+          "outcome": "held"
+        },
+        {
+          "type": "throw",
+          "at": 510,
+          "outcome": "launched"
+        },
+        {
+          "type": "partner-catch",
+          "at": 1165.7189330856538,
+          "outcome": "partner-caught"
+        }
+      ]
+    }
+  ],
+  "baselineComparison": {
+    "rawUpwardSpeedCameraHeightsPerSecond": 0.4,
+    "baseline": {
+      "rawUpwardSpeedCameraHeightsPerSecond": 0.4,
+      "motionOptions": {
+        "stagedThrow": true
+      },
+      "sourceSamples": [
+        {
+          "capturedAt": 0,
+          "receivedAt": 0,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 0,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": false,
+          "closed": null,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 80,
+          "receivedAt": 80,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 80,
+            "indexOpen": true
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5255,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 110,
+          "receivedAt": 110,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 110,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5103360084715661,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "ready"
+        },
+        {
+          "capturedAt": 190,
+          "receivedAt": 190,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 190,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5021149483584278,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 220,
+          "receivedAt": 220,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 220,
+            "indexOpen": false
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6771428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5008783386392812,
+            "y": 0.6771428571428572
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 250,
+          "receivedAt": 250,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 250,
+            "indexOpen": false,
+            "dy": -0.012
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6651428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5003685181625157,
+            "y": 0.670177609973278
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 280,
+          "receivedAt": 280,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 280,
+            "indexOpen": false,
+            "dy": -0.024
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6531428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5001471647806464,
+            "y": 0.6599455494349845
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 310,
+          "receivedAt": 310,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 310,
+            "indexOpen": false,
+            "dy": -0.036000000000000004
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6411428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000543183054532,
+            "y": 0.6480829033874909
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 340,
+          "receivedAt": 340,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 340,
+            "indexOpen": false,
+            "dy": -0.048
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6291428571428571
+          },
+          "sharedPoint": {
+            "x": 0.5000186264133153,
+            "y": 0.6356376313560808
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 370,
+          "receivedAt": 370,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 370,
+            "indexOpen": false,
+            "dy": -0.06
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6171428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000060199468597,
+            "y": 0.6231202590215567
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 400,
+          "receivedAt": 400,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 400,
+            "indexOpen": false,
+            "dy": -0.07200000000000001
+          },
+          "detectorPoint": {
+            "x": 0.5,
+            "y": 0.6051428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5000018585340301,
+            "y": 0.6106930079903249
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 430,
+          "receivedAt": 430,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 430,
+            "indexOpen": true,
+            "dy": -0.084
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.5931428571428572
+          },
+          "sharedPoint": {
+            "x": 0.518031440332148,
+            "y": 0.5982834023453006
+          },
+          "known": true,
+          "closed": true,
+          "power": 0,
+          "gamePhase": "held"
+        },
+        {
+          "capturedAt": 510,
+          "receivedAt": 510,
+          "fixtureArguments": {
+            "x": 0.4955,
+            "y": 0.6771428571428572,
+            "palm": 0.1,
+            "aspect": 1.3333333333333333,
+            "middleOpen": true,
+            "at": 510,
+            "indexOpen": true,
+            "dy": -0.084
+          },
+          "detectorPoint": {
+            "x": 0.5255,
+            "y": 0.5931428571428572
+          },
+          "sharedPoint": {
+            "x": 0.5243211442805048,
+            "y": 0.5939542533668586
+          },
+          "known": true,
+          "closed": false,
+          "power": 0,
+          "gamePhase": "outbound"
+        }
+      ],
+      "release": {
+        "power": 0,
+        "energy": 0,
+        "handVelocity": {
+          "x": 0,
+          "y": 0
+        },
+        "cameraHeightSpeed": null,
+        "contactSpeed": 1.246530607192044,
+        "throwMode": "staged",
+        "onsetAt": 430,
+        "releasedAt": 510,
+        "observedFrom": 190,
+        "observedTo": 400,
+        "sourceTimestamp": 510,
+        "releasePoint": {
+          "x": 0.12020960221432006,
+          "y": 1.4680107890552638,
+          "z": 0
+        },
+        "releaseAngleDegrees": null
+      },
+      "prediction": {
+        "speed": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "timeToFirstBoundarySeconds": 0.6552380709979297,
+        "firstBoundaryPoint": {
+          "x": 0.12020960221432006,
+          "y": 0.17999999999999972,
+          "z": 0
+        },
+        "reachesPartnerPlane": false
+      },
+      "result": {
+        "phase": "retrieving",
+        "outcome": "dropped",
+        "stats": {
+          "throws": 0,
+          "catches": 0,
+          "partnerCatches": 0,
+          "retrievals": 0,
+          "misses": 0,
+          "streak": 0,
+          "bestStreak": 0
+        }
+      },
+      "events": [
+        {
+          "type": "pickup",
+          "at": 190,
+          "outcome": "held"
+        },
+        {
+          "type": "drop",
+          "at": 510,
+          "outcome": "dropped"
+        },
+        {
+          "type": "retrieve-start",
+          "at": 1163.5714043312637,
+          "outcome": "dropped"
+        }
+      ]
+    },
+    "change": {
+      "baselinePower": 0,
+      "currentPower": 0.25447618890419144,
+      "baselineOutcome": "dropped",
+      "currentOutcome": "partner-caught",
+      "explanation": "The active v1.18 staged ordinary branch zeroed a real thumb-index stroke. Natural mode retains the shared-pointer stroke and maps its normalized heading independently of speed."
+    }
+  },
+  "sameOriginRangeTable": [
+    {
+      "power": 0,
+      "speed": 0,
+      "elevationDegrees": null,
+      "firstBoundary": "floor",
+      "point": {
+        "x": 0,
+        "y": 0.18000000000000016,
+        "z": 0
+      }
+    },
+    {
+      "power": 0.02,
+      "speed": 1.697056274847714,
+      "elevationDegrees": 30,
+      "firstBoundary": "floor",
+      "point": {
+        "x": 0,
+        "y": 0.17999999999999972,
+        "z": 1.0478460969082655
+      }
+    },
+    {
+      "power": 0.15,
+      "speed": 4.6475800154489,
+      "elevationDegrees": 30,
+      "firstBoundary": "floor",
+      "point": {
+        "x": 0,
+        "y": 0.17999999999999927,
+        "z": 4.278772196406344
+      }
+    },
+    {
+      "power": 0.31,
+      "speed": 6.681317235396026,
+      "elevationDegrees": 30,
+      "firstBoundary": "partner-plane",
+      "point": {
+        "x": 0,
+        "y": 1.338295163524851,
+        "z": 5.999999999999999
+      }
+    },
+    {
+      "power": 0.53,
+      "speed": 8.736131867136622,
+      "elevationDegrees": 30,
+      "firstBoundary": "partner-plane",
+      "point": {
+        "x": 0,
+        "y": 2.6773091623075658,
+        "z": 6
+      }
+    },
+    {
+      "power": 0.87,
+      "speed": 11.192854863706577,
+      "elevationDegrees": 30,
+      "firstBoundary": "partner-plane",
+      "point": {
+        "x": 0,
+        "y": 3.4146763277814314,
+        "z": 6
+      }
+    },
+    {
+      "power": 1,
+      "speed": 12,
+      "elevationDegrees": 30,
+      "firstBoundary": "partner-plane",
+      "point": {
+        "x": 0,
+        "y": 3.564101615137754,
+        "z": 6
+      }
+    }
+  ],
+  "verification": {
+    "command": "node --test tests/catch-natural-throw.test.mjs tests/catch-game.test.mjs tests/catch-view.test.mjs",
+    "passed": 137,
+    "failed": 0,
+    "scope": "17 focused natural-motion tests plus 120 game and renderer tests. The natural pipeline includes an actual confirmed release, Orbit catch, source-timed return catch, and an intentional stationary drop. All input observations are synthetic, not a physical webcam."
+  }
+}

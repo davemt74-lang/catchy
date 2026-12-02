@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vp3:motion:sample:v2",
+  "title": "VP3 proposed body motion sample v2",
+  "description": "Structural schema only. motion-contract.js additionally requires finite numbers, strict increasing timestamps, first t_ms=0, gaps <=600ms, duration2\u201315sec, hand/body timing proximity and12MiB bound.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "vp3.motion.sample.v2"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "source": {
+      "enum": [
+        "camera",
+        "simulated"
+      ]
+    },
+    "topology": {
+      "const": "pose33"
+    },
+    "coordinates": {
+      "const": "camera_image_normalized"
+    },
+    "image_aspect": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4
+    },
+    "display_mirrored": {
+      "type": "boolean"
+    },
+    "extractor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+        },
+        "hands": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            },
+            "adapter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "model",
+            "adapter"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "model",
+        "adapter"
+      ]
+    },
+    "participant_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:+/-]+$"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "consent": {
+      "const": true
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 901,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "t_ms": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 15000
+          },
+          "body": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "t_ms": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 15000
+              },
+              "landmarks": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "minimum": -4,
+                          "maximum": 4
+                        },
+                        "y": {
+                          "type": "number",
+                          "minimum": -4,
+                          "maximum": 4
+                        },
+                        "z": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": -100,
+                          "maximum": 100
+                        },
+                        "visibility": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "presence": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z",
+                        "visibility",
+                        "presence"
+                      ]
+                    }
+                  ]
+                },
+                "minItems": 33,
+                "maxItems": 33
+              }
+            },
+            "required": [
+              "t_ms",
+              "landmarks"
+            ]
+          },
+          "hands": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "left": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "t_ms": {
+                        "type": "number",
+                        "minimum": -600,
+                        "maximum": 15600
+                      },
+                      "landmarks": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "x": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "y": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "z": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "visibility": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "presence": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y",
+                                "z",
+                                "visibility",
+                                "presence"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 21,
+                        "maxItems": 21
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "t_ms",
+                      "landmarks",
+                      "confidence"
+                    ]
+                  }
+                ]
+              },
+              "right": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "t_ms": {
+                        "type": "number",
+                        "minimum": -600,
+                        "maximum": 15600
+                      },
+                      "landmarks": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "x": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "y": {
+                                  "type": "number",
+                                  "minimum": -4,
+                                  "maximum": 4
+                                },
+                                "z": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "visibility": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "presence": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y",
+                                "z",
+                                "visibility",
+                                "presence"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 21,
+                        "maxItems": 21
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "t_ms",
+                      "landmarks",
+                      "confidence"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "required": [
+          "t_ms",
+          "body",
+          "hands"
+        ]
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "sample_id",
+    "label",
+    "source",
+    "topology",
+    "coordinates",
+    "image_aspect",
+    "display_mirrored",
+    "extractor",
+    "participant_ref",
+    "captured_at",
+    "consent",
+    "frames"
+  ]
+}

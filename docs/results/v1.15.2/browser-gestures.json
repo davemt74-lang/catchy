@@ -1,0 +1,42 @@
+{
+  "release": "1.15.2",
+  "viewport": {
+    "width": 1363,
+    "height": 936
+  },
+  "source": "simulated-practice-and-presentation-fixture",
+  "physical_camera_used": false,
+  "cases": [
+    {
+      "case": "thumb-index-middle-feedback",
+      "passed": true,
+      "details": "Three rendered states: open hand, ordinary pinch, confirmed two-finger grip. Explicit fingertip rings, dotted waiting middle connection and solid confirmed grip."
+    },
+    {
+      "case": "line-drawing",
+      "passed": true,
+      "details": "Both simulated ordinary pinches with three fingers up joined, held over three seconds, pulled apart and opened. Item count9 to10; neither menu opened."
+    },
+    {
+      "case": "square-drawing",
+      "passed": true,
+      "details": "Joined three-up pinches, held, pulled apart and opened. Item count10 to11."
+    },
+    {
+      "case": "circle-drawing",
+      "passed": true,
+      "details": "Opened both to arm, right hand closed first, left joined, pulled apart and opened. Item count11 to12; held pair did not open a menu."
+    },
+    {
+      "case": "grip-acquire-move-drop-undo",
+      "passed": true,
+      "details": "Foreground practice preview: right two-finger grip acquired Circle3, cursor showed DRAG / OPEN TO DROP plus confirmed double ring; two ArrowUp and one ArrowLeft moved it; opening dropped it; Undo restored16.359375px x and22.46875px y while keeping12 items."
+    },
+    {
+      "case": "release-navigation-and-layout",
+      "passed": true,
+      "details": "All four logo destinations use1.15.2 filenames. No horizontal or vertical document overflow. Practice exited with camera off."
+    }
+  ],
+  "qa_note": "Background-tab attempts exposed expected tracking-loss cancellation. Foreground retest completed the grab/move/drop/undo transaction. No timeout or loss guard was relaxed."
+}

@@ -1,0 +1,49 @@
+{
+  "release": "1.12.2",
+  "entry": "launch-v1.12.2.html",
+  "method": "Native Chrome UI through supported browser controls. Production practice inputs, no injected application state. Responsive frames use the real versioned entry.",
+  "physical_camera_evidence": false,
+  "checks": [
+    {
+      "name": "Current release and initial camera state",
+      "status": "Pass",
+      "observed": "Visible v1.12.2, ready state, Start camera before and after reload; no automatic camera request."
+    },
+    {
+      "name": "Calibration migration and persistence",
+      "status": "Pass",
+      "observed": "New reach default12% and assist off. Existing swipe threshold150% retained. Raised reach to22% and enabled assist; both persisted after reload. Restored reach12% and assist off through controls."
+    },
+    {
+      "name": "Bottom control presentation",
+      "status": "Pass",
+      "observed": "Right production simulated hand targeted tool-select at94.23% page height; visible sticky cursor and label at y834\u2013853 within936px viewport. An ordinary long pinch still opened the right-hand3-second menu."
+    },
+    {
+      "name": "Extreme phone corner",
+      "status": "Pass",
+      "observed": "Right practice pointer at99%,99% remained visible with edge-bottom/edge-right classes; label bounds x311.42\u2013356.39,y744\u2013763 inside360\u00d7800. A four-pixel label overhang found in initial QA was fixed before this observation."
+    },
+    {
+      "name": "360\u00d7800 layout",
+      "status": "Pass",
+      "observed": "Actual iframe viewport and document dimensions360\u00d7800. Settings spans x0\u2013360,y0\u2013800. Close, reach, assist and Reset controls inside viewport. Exactly one settings-scroll region, no extra nested scrolling."
+    },
+    {
+      "name": "1366\u00d7768 layout",
+      "status": "Pass",
+      "observed": "Actual iframe viewport and document dimensions1366\u00d7768. Settings spans x966\u20131366,y0\u2013768. Close, reach, assist and Reset reachable; exactly one settings-scroll region."
+    },
+    {
+      "name": "Browser application errors",
+      "status": "Pass",
+      "observed": "Zero application-origin console errors. Returned errors in the main and responsive QA tabs were browser-extension metadata messages, with chrome-extension source URLs."
+    }
+  ],
+  "limitations": [
+    "No physical webcam or lighting scene was available.",
+    "The browser practice evidence verifies UI presentation, not camera accuracy or latency.",
+    "Actual click/grip/swipe behavior and loss gates are separately exercised by production-code deterministic tests.",
+    "Responsive frames test CSS layout, not a physical phone or mobile camera."
+  ]
+}

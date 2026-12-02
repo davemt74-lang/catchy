@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-pinch-compare-version="1.19.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="description" content="Compare a reviewed jumping-jack reference with a fresh attempt. Inspect original timing, movement phases and visible tracking evidence privately in Pinch.">
+  <title>Compare movements · VP3 Vision Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23253143'/%3E%3Cpath d='M10 28 30 12' stroke='%23c3f5db' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./compare-v1.19.0.css">
+  <link rel="stylesheet" href="./vision-lab-v1.19.0.css">
+  <link rel="stylesheet" href="./workspace-menu-v1.19.0.css">
+</head>
+<body class="vision-lab" data-vision-workspace="compare">
+  <a class="skip-link" href="#main">Skip to movement comparison</a>
+  <div class="vision-shell">
+    <header class="vision-header" data-vision-header></header>
+    <div class="vision-body">
+      <aside class="vision-sidebar" aria-label="Comparison tools">
+        <nav class="vision-tabs" role="tablist" aria-orientation="vertical" aria-label="Comparison sections"><button id="compare-tab-reference" type="button" role="tab" data-vision-tab="reference" aria-controls="compare-panel-reference" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Reference</span></button><button id="compare-tab-capture" type="button" role="tab" data-vision-tab="capture" aria-controls="compare-panel-capture" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1-3h6l1 3"/><circle cx="12" cy="13" r="4"/></svg><span>Capture</span></button><button id="compare-tab-analysis" type="button" role="tab" data-vision-tab="analysis" aria-controls="compare-panel-analysis" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v16h16M8 15v-4M13 15V6M18 15V9"/></svg><span>Analysis</span></button><button id="compare-tab-saved" type="button" role="tab" data-vision-tab="saved" aria-controls="compare-panel-saved" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 9h18"/></svg><span>Saved</span></button><button id="compare-tab-settings" type="button" role="tab" data-vision-tab="settings" aria-controls="compare-panel-settings" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 3-.7 2.2-2 .8-2.1-.5-1.5 2.6L4.3 10l-.1 2-1.4 1.6 1.5 2.6 2.1-.5 1.8 1.1L9 19h3l.8-2.2 1.8-1.1 2.1.5 1.5-2.6-1.4-1.6-.1-2 1.6-1.9-1.5-2.6-2.1.5-2-.8L12 3Z"/><circle cx="10.5" cy="11" r="3"/></svg><span>Settings</span></button></nav>
+        <div class="vision-sidebar-content">
+          <section id="compare-panel-reference" class="vision-panel compare-panel" data-vision-panel="reference" role="tabpanel" aria-labelledby="compare-tab-reference">
+        <div class="card-head"><div><p class="eyebrow reference-ink">YOUR STARTING POINT</p><h2 id="reference-title">Choose a reference</h2></div><span class="role-pill reference-pill">Reference</span></div>
+        <p class="section-copy">Use a reviewed jumping-jack recording from VP3 Vision Lab motion capture. Its original landmarks and timing stay intact.</p>
+        <div class="fields">
+          <label class="field">Reviewed example<select id="reference-select"><option value="">Loading your examples…</option></select></label>
+          <div class="buttons"><button id="load-reference" class="reference-button" disabled>Use selected reference</button><button id="refresh-references">Refresh</button><label class="file-button">Import skeleton<input id="import-reference" type="file" accept="application/json,.json"></label></div>
+        </div>
+        <div class="reference-summary">
+          <span class="sample-marker reference-marker" aria-hidden="true"></span><div><h3 id="reference-name">No reference selected</h3><p id="reference-meta" class="small-copy muted">Choose an example or explore the demo below.</p></div>
+        </div>
+        <p id="reference-status" class="small-copy muted" role="status">Only original, reviewed recordings are used for comparison.</p>
+        <div class="buttons review-actions"><button id="replay-reference" disabled>Review reference</button><button id="accept-reference" class="reference-button" disabled>Use reviewed reference</button></div>
+        <p id="reference-review-status" class="legal-note">Imported references must be replayed before use.</p>
+        <p class="support-link"><a href="./motion-v1.19.0.html">Open motion capture and video tools</a></p>
+        <a id="reference-video-link" class="small-copy" href="./motion-v1.19.0.html" hidden>Review this reference’s original video in VP3 Vision Lab motion capture</a>
+
+
+      </section>
+          <section id="compare-panel-capture" class="vision-panel compare-panel" data-vision-panel="capture" role="tabpanel" aria-labelledby="compare-tab-capture" hidden>
+        <div class="card-head"><div><p class="eyebrow attempt-ink">A NEW PERFORMANCE</p><h2 id="attempt-title">Record a fresh attempt</h2></div></div>
+
+        <div class="divider"></div>
+        <div class="buttons"><button id="start-camera">Start camera</button><button id="stop-camera" disabled>Stop camera</button></div>
+        <div class="pair"><h3>Capture the whole cycle</h3><span id="record-clock" class="capture-clock">0.0 / 15s</span></div>
+        <p class="small-copy muted">Start closed, open fully, then return closed. Record 2–15 seconds with a clear view of your hands and feet.</p>
+        <label class="check consent"><input id="record-consent" type="checkbox"><span>I agree to record this skeleton attempt.<small>Review it before accepting. This attempt stays separate from your training examples. Camera video is not retained here.</small></span></label>
+        <div class="capture-progress" aria-hidden="true"><span id="record-progress"></span></div>
+        <div class="buttons"><button id="record-attempt" class="primary" disabled>Record attempt</button><button id="stop-recording" disabled>Stop recording</button><button id="discard-attempt" class="danger" disabled>Discard attempt</button></div>
+        <p id="record-status" class="small-copy muted" role="status">Start the camera and confirm consent when you are ready.</p>
+        <div class="attempt-summary"><h3 id="attempt-name">No attempt recorded</h3><p id="attempt-meta" class="small-copy muted">A fresh attempt stays separate from the reference and training set.</p></div>
+        <div class="attempt-review"><div class="buttons"><button id="review-attempt" disabled>Replay full attempt</button><button id="pause-attempt" disabled>Stop review</button><button id="accept-attempt" class="attempt-button" disabled>Accept attempt</button><label class="file-button">Import attempt<input id="import-attempt" type="file" accept="application/json,.json"></label></div><p id="attempt-review-status" class="legal-note">Replay the complete attempt before accepting it for comparison. Imported recordings retain their original source; import does not prove they are unseen.</p></div>
+      </section>
+          <section id="compare-panel-analysis" class="vision-panel compare-panel" data-vision-panel="analysis" role="tabpanel" aria-labelledby="compare-tab-analysis" hidden>
+      <div class="card-head comparison-heading"><div><p class="eyebrow">JUMPING JACKS · MOVEMENT COMPARISON</p><h2 id="comparison-title">Comparison analysis</h2></div></div>
+      <div class="comparison-toolbar">
+        <label class="field">Reference cycle<select id="reference-cycle" disabled><option value="0">No complete cycle yet</option></select></label>
+        <label class="field">Attempt cycle<select id="attempt-cycle" disabled><option value="0">No complete cycle yet</option></select></label>
+        <label class="field">Timeline alignment<select id="alignment-mode"><option value="phase">Match movement phases</option><option value="elapsed">Original elapsed time</option></select></label>
+
+      </div>
+
+
+
+
+
+
+      <p id="comparison-status" class="notice" role="status">Choose a reference and accept a fresh attempt to compare them.</p>
+
+      <div class="metric-grid"><div class="metric"><span>Phase-aligned similarity</span><strong id="similarity-value">—</strong><small>A similarity score, not a probability.</small></div><div class="metric"><span>Cycle duration difference</span><strong id="duration-difference">—</strong><small>Attempt compared with reference.</small></div><div class="metric"><span>Tracking evidence</span><strong id="quality-summary">Waiting</strong><small>Only observed, visible landmarks.</small></div></div>
+
+      <div class="evidence-grid">
+        <section class="evidence-section" aria-labelledby="phase-title"><div class="pair"><h3 id="phase-title">Movement phases</h3><span class="small-copy muted">Original timing</span></div><div id="phase-timings" class="phase-timings"><p class="empty-copy">Phase timings appear after comparison.</p></div></section>
+        <section class="evidence-section" aria-labelledby="observations-title"><h3 id="observations-title">What changed</h3><div id="observations" class="observations"><p class="empty-copy">Select an observation to inspect its point in the movement.</p></div></section>
+      </div>
+      <section class="quality-section" aria-labelledby="quality-title"><div class="pair"><h3 id="quality-title">Evidence quality</h3><span class="small-copy muted">Missing evidence stays visible</span></div><div id="quality-intervals" class="quality-intervals"><p class="empty-copy">Tracking gaps and low-visibility intervals will appear here.</p></div></section>
+      <p id="comparison-notes" class="legal-note">Compare recorded skeletons. Original video review is available in VP3 Vision Lab motion capture. This comparison describes 2D recorded movement; it does not change your recognizer, add training examples or produce live actions.</p>
+
+      <aside id="recording-suggestion" class="recording-suggestion" aria-labelledby="suggestion-title" hidden><div><p class="eyebrow">A CLEARER VIEW COULD HELP</p><h3 id="suggestion-title">Try a fresh recording</h3><p id="suggestion-reason" class="small-copy"></p></div><div class="buttons"><button id="accept-suggestion" class="reference-button">Prepare fresh attempt</button><button id="dismiss-suggestion">Dismiss</button></div><p class="legal-note">Preparing an attempt does not start your camera or begin recording.</p></aside>
+
+    </section>
+          <section id="compare-panel-saved" class="vision-panel compare-panel" data-vision-panel="saved" role="tabpanel" aria-labelledby="compare-tab-saved" hidden><div class="card-head"><div><p class="eyebrow">YOUR REVIEW HISTORY</p><h2 id="saved-title">Saved comparisons <span id="comparison-count" class="count-badge">0</span></h2></div></div><div class="report-actions"><div class="buttons"><button id="save-comparison" class="reference-button" disabled>Save comparison</button><button id="export-comparison" disabled>Export comparison</button><label class="file-button">Import comparison<input id="import-comparison" type="file" accept="application/json,.json"></label></div><p class="legal-note">Save is a separate action. Comparison records stay outside your training set.</p></div><div id="saved-comparisons" class="saved-comparisons"><p class="empty-list">Save a reviewed comparison to revisit its evidence here.</p></div><p id="storage-status" class="legal-note" role="status">Opening private comparison storage…</p></section>
+          <section id="compare-panel-settings" class="vision-panel compare-panel" data-vision-panel="settings" role="tabpanel" aria-labelledby="compare-tab-settings" hidden><div class="card-head"><div><p class="eyebrow">INPUT &amp; DISPLAY</p><h2>Comparison settings</h2></div></div><details id="live-camera-panel" class="live-camera-panel" open><summary>Camera and tracking view</summary>
+        <div class="tracking-channels" aria-label="Anatomical tracking channels"><div><span>Body</span><strong id="body-channel">Not tracking</strong></div><div><span class="left-ink">Left hand</span><strong id="left-channel">Not visible</strong></div><div><span class="right-ink">Right hand</span><strong id="right-channel">Not visible</strong></div></div>
+
+        <div class="camera-options"><label class="check"><input id="display-mirror" type="checkbox" checked><span>Mirror display</span></label><label class="check"><input id="keep-camera" type="checkbox" checked><span>Keep camera connected in background</span></label></div>
+        <p id="tracking-status" class="legal-note" role="status">Anatomical left and right stay the same when the display is mirrored.</p>
+        <details class="track-details"><summary>Temporary tracking reference</summary><p id="participant-ref" class="legal-note">No participant</p><p class="legal-note">This reference describes tracking continuity and does not verify identity.</p></details></details><div class="practice-panel">
+          <div class="pair"><h3>Try the comparison</h3><span class="source-tag" data-source="simulated">SIMULATED</span></div>
+          <p class="small-copy muted">Explore a complete movement, a timing difference or missing evidence without starting a camera.</p>
+          <label class="field">Demo attempt<select id="demo-case"><option value="complete">Complete jumping jack</option><option value="slower">Slower complete movement</option><option value="partial">Incomplete movement</option><option value="occluded">Missing joint evidence</option><option value="still">Standing still</option></select></label>
+          <div class="buttons"><button id="load-demo">Load demo comparison</button><button id="leave-demo" hidden>Return to camera</button></div>
+        </div></section>
+        </div>
+      </aside>
+      <main id="main" class="vision-main" tabindex="-1">
+        <div class="vision-stage-toolbar compare-stage-toolbar">
+          <div class="compare-stage-heading"><p class="eyebrow">MOVEMENT COMPARISON</p><h1 id="page-title">Reference &amp; attempt</h1></div>
+          <div class="compare-view-controls" aria-label="Preview source">
+            <button id="view-live" type="button" aria-pressed="false">Live camera</button>
+            <button id="view-comparison" type="button" aria-pressed="true">Compare</button>
+            <label class="check ghost-choice"><input id="show-ghost" type="checkbox"><span>Show ghost overlay</span></label>
+          </div>
+          <button id="compare-button" class="primary" disabled>Compare movements</button>
+        </div>
+        <div class="compare-source-strip"><span id="stage-source-label" class="source-tag">RECORDED COMPARISON</span><span id="source-badge" class="source-tag">CAMERA OFF</span></div>
+        <div id="simulation-banner" class="simulation-banner" hidden><strong>Simulated practice</strong><span>Generated skeletons demonstrate the controls. They are separate from camera recordings and do not establish physical accuracy.</span></div>
+        <div class="vision-stage compare-stage"><div id="live-view" class="live-stage compare-stage-view" hidden>
+          <video id="camera-video" muted playsinline aria-label="Active camera input"></video>
+          <canvas id="live-canvas" width="640" height="360" aria-label="Live body and anatomical left and right hand tracking">Live skeleton tracking.</canvas>
+          <div id="live-empty" class="live-empty"><svg aria-hidden="true" viewBox="0 0 80 96" fill="none"><circle cx="40" cy="15" r="9"/><path d="M40 27v28M22 37l18-8 18 8M40 55 25 82M40 55l15 27M22 37l-9 21M58 37l9 21" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Ready when you are</strong><span>Keep one person’s whole movement in view.</span></div>
+          <span id="live-source" class="stage-source">Camera off</span>
+        </div><div id="comparison-view" class="comparison-stage-wrap compare-stage-view">
+        <div class="comparison-pair">
+          <figure class="comparison-figure reference-figure"><figcaption><span class="role-pill reference-pill">Reference</span><span id="compare-reference-name">Choose a reference</span></figcaption><div class="skeleton-stage"><canvas id="reference-canvas" width="640" height="480" aria-label="Reference movement skeleton">Reference skeleton.</canvas></div><div class="stage-footer"><span>Original recording time</span><strong id="reference-time">0.00 s</strong></div></figure>
+          <figure class="comparison-figure attempt-figure"><figcaption><span class="role-pill attempt-pill">Attempt</span><span id="compare-attempt-name">Record a fresh attempt</span></figcaption><div class="skeleton-stage"><canvas id="attempt-canvas" width="640" height="480" aria-label="Fresh attempt movement skeleton">Attempt skeleton.</canvas></div><div class="stage-footer"><span>Original recording time</span><strong id="attempt-time">0.00 s</strong></div></figure>
+        </div>
+        <div id="comparison-empty" class="comparison-empty"><span class="empty-compare-icon" aria-hidden="true"><i></i><i></i></span><strong>A reference. A fresh attempt.</strong><span>Your two recordings will appear here.</span></div>
+      </div><figure id="ghost-panel" class="ghost-panel compare-stage-view" hidden><figcaption><h3>Ghost overlay</h3><span class="ghost-legend"><span class="reference-ink">● Reference</span><span class="attempt-ink">● Attempt</span></span></figcaption><div class="ghost-stage"><canvas id="ghost-canvas" width="960" height="480" aria-label="Torso-normalized reference and attempt ghost overlay">Normalized ghost comparison.</canvas></div><p class="legal-note ghost-description">Centered at the hips and scaled by torso length. This visual alignment compares body shapes; it is not a shared camera position or a 3D measurement.</p></figure></div>
+        <div id="compare-transport" class="vision-transport compare-transport" aria-label="Comparison transport">
+  <div class="compare-playback"><div class="buttons"><button id="play-comparison" class="primary" aria-label="Play comparison" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7Z"/></svg><span>Play</span></button><button id="pause-comparison" disabled>Pause</button><button id="previous-frame" class="vision-icon-button" aria-label="Previous observed frame" title="Previous observed frame" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 5v14m12-14L8 12l10 7Z"/></svg></button><button id="next-frame" class="vision-icon-button" aria-label="Next observed frame" title="Next observed frame" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5v14M6 5l10 7-10 7Z"/></svg></button></div></div><div id="active-controls" class="active-controls compare-active-controls" hidden><div><strong id="active-title">Capture active</strong><span id="active-detail">Skeleton only</span></div><button id="active-stop">Stop</button></div><label class="speed-field"><span>Playback</span><select id="comparison-speed" aria-label="Comparison playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+</div>
+        <section class="vision-timeline compare-timeline" aria-label="Recorded movement timeline">
+  <div class="compare-timeline-heading"><span class="phase-label">Current phase <strong id="phase-name">Waiting for recordings</strong></span><span id="timeline-domain" class="small-copy muted">Original recording time</span></div>
+  <div id="timeline-ruler" class="compare-timeline-ruler" aria-hidden="true"></div>
+  <div class="compare-track-row"><span class="compare-track-name reference-ink">Reference</span><div id="reference-track" class="compare-track" aria-label="Reference recorded evidence"><span class="compare-track-empty">No reference loaded</span></div></div>
+  <div class="compare-track-row"><span class="compare-track-name attempt-ink">Attempt</span><div id="attempt-track" class="compare-track" aria-label="Attempt recorded evidence"><span class="compare-track-empty">No attempt loaded</span></div></div>
+  <div class="compare-scrubber"><input id="comparison-position" class="comparison-position" type="range" min="0" max="1000" value="0" aria-label="Comparison timeline position" disabled></div>
+  <div class="compare-timeline-foot"><span id="timeline-status" class="small-copy muted">Original timestamps are preserved.</span><span id="timeline-review-note" class="small-copy muted">Replay fully before accepting.</span></div>
+</section>
+      </main>
+    </div>
+    <footer class="vision-status"><p id="app-status" class="notice" role="status">Choose a reviewed reference, then record a fresh attempt. Your camera stays off until you start it.</p></footer>
+  </div>
+  <script type="module" src="./compare-app-v1.19.0.js"></script>
+  <noscript><p class="noscript">Enable JavaScript to record and compare movements locally.</p></noscript>
+</body>
+</html>

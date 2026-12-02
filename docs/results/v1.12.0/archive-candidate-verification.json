@@ -1,0 +1,42 @@
+{
+  "version": "1.12.0",
+  "commit": "845206b879123fbbca51a67f314309dfd897e980",
+  "unzip": "/usr/bin/unzip",
+  "evidence_source": "Exact successful scripts/package-release.py stdout, excluding transient absolute artifact directory",
+  "archives": [
+    {
+      "file": "Pinch-Canvas-v1.12.0-Full-Deployment.zip",
+      "files": 270,
+      "directories": 23,
+      "bytes": 22564384,
+      "uncompressed_bytes": 46947262,
+      "sha256": "ef5bfe9e4bfc19fe7073fbb72ce78790394074e4643b7702589ec73a52083cf1",
+      "verification": {
+        "crc": true,
+        "exact_contents": true,
+        "unix_modes": true,
+        "fresh_unzip": true,
+        "overwrite_0600_unzip": true,
+        "unzip_umask_0077": true,
+        "filename_versioned_assets": true
+      }
+    },
+    {
+      "file": "Pinch-Canvas-v1.12.0-Source.zip",
+      "files": 418,
+      "directories": 41,
+      "bytes": 23688949,
+      "uncompressed_bytes": 52578995,
+      "sha256": "27b31b6f9cb52930015c20428618926cc9a8359f559c5cd2e6315c2e15699043",
+      "verification": {
+        "crc": true,
+        "exact_contents": true,
+        "unix_modes": true,
+        "fresh_unzip": true,
+        "overwrite_0600_unzip": true,
+        "unzip_umask_0077": true,
+        "filename_versioned_assets": true
+      }
+    }
+  ]
+}

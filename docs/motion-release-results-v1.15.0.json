@@ -1,0 +1,31 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.15.0",
+  "feature": "Standalone VP3 Vision Lab full-screen motion, hand training and comparison editors",
+  "baseline_commit": "0724c48fd4f6838e3ffb473975e702abd1d888a5",
+  "status": "software-and-layout-verified",
+  "automated_tests": {
+    "passed": 1656,
+    "failed": 0,
+    "skipped": 0
+  },
+  "packaging_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "browser": {
+    "initial_layout_cases": 15,
+    "all_tool_panel_cases": 32,
+    "final_compact_panel_cases": 16,
+    "all_passed": true,
+    "report": "results/v1.15.0/browser-verification.json",
+    "physical_camera_used": false
+  },
+  "protected_files_unchanged": 161,
+  "physical_camera_evidence": false,
+  "physical_camera_status": "Pending device testing",
+  "existing_modules_unchanged": true,
+  "production_gesture_thresholds_changed": false,
+  "vp3_modified": false,
+  "vp3_navigation_integration": "Deferred to the user"
+}

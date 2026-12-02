@@ -1,0 +1,57 @@
+{
+  "baseline_commit": "c497d343f8e1d2e2a93d31c355fb4703acb4ef81",
+  "files": [
+    {
+      "file": "dist/motion-recognition.js",
+      "unchanged": true,
+      "sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161"
+    },
+    {
+      "file": "dist/motion-contract.js",
+      "unchanged": true,
+      "sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d"
+    },
+    {
+      "file": "dist/motion-recorder.js",
+      "unchanged": true,
+      "sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b"
+    },
+    {
+      "file": "dist/motion-storage.js",
+      "unchanged": true,
+      "sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f"
+    },
+    {
+      "file": "dist/motion-events.js",
+      "unchanged": true,
+      "sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822"
+    },
+    {
+      "file": "dist/gesture-engine.js",
+      "unchanged": true,
+      "sha256": "974d6537031d986fbfc912d595dd69d25068e0344343241baf6ded7fdaa98b74"
+    },
+    {
+      "file": "dist/hand-actions.js",
+      "unchanged": true,
+      "sha256": "8479d89e0e781d0930bfad700a713aac67ddc129acda46923b127f2812e328df"
+    },
+    {
+      "file": "dist/hand-swipes.js",
+      "unchanged": true,
+      "sha256": "196b9a21ea3c2d9680ca4fcd8b8bb0889ce178dc662776b8e7f720022546c942"
+    },
+    {
+      "file": "dist/hand-grips.js",
+      "unchanged": true,
+      "sha256": "8597a30252f66b593ae8560b27c00f90abec019c189553666f7ed86f4a358d7b"
+    },
+    {
+      "file": "dist/calibration.js",
+      "unchanged": true,
+      "sha256": "1f371956b9aa2aaa45dff36c0c68dc08b449ad27a0e674b53ef2569faaccf9fe"
+    }
+  ],
+  "old_portable_module_2_0_0_unchanged": true,
+  "vp3_repository_modified": false
+}

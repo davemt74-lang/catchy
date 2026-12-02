@@ -1,0 +1,7 @@
+Pinch Canvas
+Version: 1.19.0
+Source commit: cede45d02a7378f763727acd5cd94eba4961963b
+Packaged UTC: 2026-12-02T02:51:27+00:00
+ZIP permissions: regular files 0644; explicit directories 0755.
+Release gate: CRC, exact source bytes, Unix ZIP modes, fresh unzip, and overwrite of mode-0600 files.
+Hosted downloads page and earlier release archive copies are excluded from this application package.

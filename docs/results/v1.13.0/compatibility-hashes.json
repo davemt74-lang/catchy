@@ -1,0 +1,1678 @@
+{
+  "report": "pinch.compatibility-hashes.v1",
+  "release": "1.13.0",
+  "baseline_release": "1.12.6",
+  "baseline_commit": "77825e5cb8dc8258951594410013c6464727bfe8",
+  "current_head_commit": "77825e5cb8dc8258951594410013c6464727bfe8",
+  "current_state": "working-tree candidate; hashes identify the exact inspected file bytes",
+  "generated_at": "2026-12-01T04:24:25.291814Z",
+  "method": {
+    "hash": "SHA-256 of original file bytes",
+    "baseline_read": "git show <baseline_commit>:<path>",
+    "current_read": "regular files in the shared candidate checkout",
+    "allowed_runtime_normalization": "Only literal ?v=1.12.6 -> ?v=1.13.0; app.js also permits the exact VERSION constant update.",
+    "immutable_scopes": "No normalization is permitted for the reusable motion module, vendor assets or existing contracts.",
+    "scope": "All baseline canonical top-level JavaScript runtime files and canvas style, immutable motion 2.2.0 module, original source/deployment contracts and vendor models/runtimes.",
+    "exclusions": [
+      "New personal hand module and contract have no baseline counterpart.",
+      "Generated versioned entry copies are checked by their release generators; old entry copies are intentionally replaced.",
+      "Edited HTML navigation, release documentation and packaging metadata are outside this preservation comparison.",
+      "The external VP3 repository is not inspected by this local-file report."
+    ],
+    "interpretation": "Version-reference-only files have different byte hashes and are not reported byte-identical. This static comparison finds no extra canonical implementation edits where normalized bytes match; execution and physical-camera behavior require their separate checks."
+  },
+  "summary": {
+    "files_checked": 174,
+    "byte_identical": 163,
+    "version_reference_only": 10,
+    "bootstrap_version_only": 1,
+    "unexpected_changes": 0,
+    "status": "pass"
+  },
+  "groups": {
+    "existing-source-contracts": {
+      "files": 34,
+      "byte_identical": 34,
+      "version_reference_only": 0,
+      "bootstrap_version_only": 0,
+      "unexpected_changes": 0
+    },
+    "existing-canonical-runtime": {
+      "files": 57,
+      "byte_identical": 46,
+      "version_reference_only": 10,
+      "bootstrap_version_only": 1,
+      "unexpected_changes": 0
+    },
+    "existing-deployment-contracts": {
+      "files": 34,
+      "byte_identical": 34,
+      "version_reference_only": 0,
+      "bootstrap_version_only": 0,
+      "unexpected_changes": 0
+    },
+    "immutable-motion-module": {
+      "files": 20,
+      "byte_identical": 20,
+      "version_reference_only": 0,
+      "bootstrap_version_only": 0,
+      "unexpected_changes": 0
+    },
+    "existing-canvas-style": {
+      "files": 1,
+      "byte_identical": 1,
+      "version_reference_only": 0,
+      "bootstrap_version_only": 0,
+      "unexpected_changes": 0
+    },
+    "vendor-models-and-runtimes": {
+      "files": 28,
+      "byte_identical": 28,
+      "version_reference_only": 0,
+      "bootstrap_version_only": 0,
+      "unexpected_changes": 0
+    }
+  },
+  "unexpected_behavior_changes": [],
+  "files": [
+    {
+      "path": "contracts/motion-comparison-v1/README.md",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+      "current_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+      "baseline_bytes": 11640,
+      "current_bytes": 11640
+    },
+    {
+      "path": "contracts/motion-comparison-v1/SOURCE.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+      "current_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+      "baseline_bytes": 1715,
+      "current_bytes": 1715
+    },
+    {
+      "path": "contracts/motion-comparison-v1/VERIFICATION.md",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+      "current_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+      "baseline_bytes": 3957,
+      "current_bytes": 3957
+    },
+    {
+      "path": "contracts/motion-comparison-v1/bundle.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+      "current_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+      "baseline_bytes": 1188,
+      "current_bytes": 1188
+    },
+    {
+      "path": "contracts/motion-comparison-v1/comparison.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+      "current_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+      "baseline_bytes": 18703,
+      "current_bytes": 18703
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/attempt-body-v2.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+      "current_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+      "baseline_bytes": 521796,
+      "current_bytes": 521796
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/comparison-bundle.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+      "current_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+      "baseline_bytes": 1180852,
+      "current_bytes": 1180852
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/comparison.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+      "current_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+      "baseline_bytes": 7255,
+      "current_bytes": 7255
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/incomplete-attempt-body-v2.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+      "current_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+      "baseline_bytes": 331805,
+      "current_bytes": 331805
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/incomplete-comparison.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+      "current_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+      "baseline_bytes": 3721,
+      "current_bytes": 3721
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/quality-attempt-body-v2.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+      "current_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+      "baseline_bytes": 540327,
+      "current_bytes": 540327
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/quality-comparison.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+      "current_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+      "baseline_bytes": 7184,
+      "current_bytes": 7184
+    },
+    {
+      "path": "contracts/motion-comparison-v1/fixtures/reference-body-v2.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+      "current_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+      "baseline_bytes": 564908,
+      "current_bytes": 564908
+    },
+    {
+      "path": "contracts/motion-training-v2/README.md",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+      "current_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+      "baseline_bytes": 12720,
+      "current_bytes": 12720
+    },
+    {
+      "path": "contracts/motion-training-v2/SOURCE.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+      "current_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+      "baseline_bytes": 507,
+      "current_bytes": 507
+    },
+    {
+      "path": "contracts/motion-training-v2/VP3-V1-CONTRACT-REFERENCE.md",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+      "current_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+      "baseline_bytes": 3800,
+      "current_bytes": 3800
+    },
+    {
+      "path": "contracts/motion-training-v2/event.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+      "current_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+      "baseline_bytes": 1967,
+      "current_bytes": 1967
+    },
+    {
+      "path": "contracts/motion-training-v2/fixtures/body-v2.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+      "current_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+      "baseline_bytes": 107193,
+      "current_bytes": 107193
+    },
+    {
+      "path": "contracts/motion-training-v2/fixtures/event-v2.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+      "current_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+      "baseline_bytes": 452,
+      "current_bytes": 452
+    },
+    {
+      "path": "contracts/motion-training-v2/fixtures/legacy-hand-v1.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+      "current_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+      "baseline_bytes": 18036,
+      "current_bytes": 18036
+    },
+    {
+      "path": "contracts/motion-training-v2/sample.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+      "current_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+      "baseline_bytes": 12861,
+      "current_bytes": 12861
+    },
+    {
+      "path": "contracts/motion-video-v1/README.md",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+      "current_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+      "baseline_bytes": 14408,
+      "current_bytes": 14408
+    },
+    {
+      "path": "contracts/motion-video-v1/SOURCE.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+      "current_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+      "baseline_bytes": 1583,
+      "current_bytes": 1583
+    },
+    {
+      "path": "contracts/motion-video-v1/VERIFICATION.md",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+      "current_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+      "baseline_bytes": 3379,
+      "current_bytes": 3379
+    },
+    {
+      "path": "contracts/motion-video-v1/analysis.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+      "current_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+      "baseline_bytes": 15978,
+      "current_bytes": 15978
+    },
+    {
+      "path": "contracts/motion-video-v1/attachment.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+      "current_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+      "baseline_bytes": 2156,
+      "current_bytes": 2156
+    },
+    {
+      "path": "contracts/motion-video-v1/bundle.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+      "current_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+      "baseline_bytes": 1128,
+      "current_bytes": 1128
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/analysis-v1.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+      "current_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+      "baseline_bytes": 5712,
+      "current_bytes": 5712
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/attachment-v1.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+      "current_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+      "baseline_bytes": 520,
+      "current_bytes": 520
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/bundle-v1.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+      "current_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+      "baseline_bytes": 35881,
+      "current_bytes": 35881
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/eligible-synthetic-analysis-v1.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+      "current_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+      "baseline_bytes": 44141,
+      "current_bytes": 44141
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/record-v1.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+      "current_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+      "baseline_bytes": 53979,
+      "current_bytes": 53979
+    },
+    {
+      "path": "contracts/motion-video-v1/fixtures/simulated-clip.webm",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+      "current_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+      "baseline_bytes": 7714,
+      "current_bytes": 7714
+    },
+    {
+      "path": "contracts/motion-video-v1/record.schema.json",
+      "group": "existing-source-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+      "current_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+      "baseline_bytes": 1186,
+      "current_bytes": 1186
+    },
+    {
+      "path": "dist/app.js",
+      "group": "existing-canonical-runtime",
+      "status": "bootstrap-version-only",
+      "baseline_sha256": "e9c00e787568298d8733b9bc042de0ba002e3d13633c30655bc9781cc9bcacba",
+      "current_sha256": "e6cae40533ea5521e36bd007cd9d923a28238b016a649078262b8a79fca09481",
+      "baseline_bytes": 9217,
+      "current_bytes": 9217,
+      "query_reference_replacements": 1,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0; exact const VERSION = '1.12.6' -> const VERSION = '1.13.0'",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/body-pose.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "712ccbb1d6209cff51d86787bc08417fa250a61712c322c50efd065e13622b7b",
+      "current_sha256": "712ccbb1d6209cff51d86787bc08417fa250a61712c322c50efd065e13622b7b",
+      "baseline_bytes": 15705,
+      "current_bytes": 15705
+    },
+    {
+      "path": "dist/body-session.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "ddf3b6ce2aad3afffe132b5ca130c941b4e3944c4ec040f62e5443775748cfc2",
+      "current_sha256": "4030093a8ab119e62017b665bd662abf538f825c8639b9c9b6aa897219c66f26",
+      "baseline_bytes": 16792,
+      "current_bytes": 16792,
+      "query_reference_replacements": 3,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/body-tracker.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "d95af8d3836a09a5e661d56dd1a43362ed59da15a0cc9eb8764d2aed1313ce3b",
+      "current_sha256": "8cad68fb249dd20bd9a43b2c0dab817dab7ffc6a98563e4de4751439d0488b08",
+      "baseline_bytes": 19611,
+      "current_bytes": 19611,
+      "query_reference_replacements": 1,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/body-view.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "f5bb5252acb7f5b41799d1e0f704faea0feae20a05cf659dc6159e74127f60c6",
+      "current_sha256": "f9fc8625110497bafc6f8df1a961dcf89031f60e49ebec4fac68121c94ff7060",
+      "baseline_bytes": 11108,
+      "current_bytes": 11108,
+      "query_reference_replacements": 1,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/body-worker.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "4c2b1b6924147d86ecec7dda2ae1cdbd30dc58cc15c31ac01e1956dfacaec45a",
+      "current_sha256": "4c2b1b6924147d86ecec7dda2ae1cdbd30dc58cc15c31ac01e1956dfacaec45a",
+      "baseline_bytes": 3953,
+      "current_bytes": 3953
+    },
+    {
+      "path": "dist/calibration.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "1d385d5e8dd0260e0a9bafe2d7680bbd8a6963d131931b33fd4b0595c4bc7866",
+      "current_sha256": "1d385d5e8dd0260e0a9bafe2d7680bbd8a6963d131931b33fd4b0595c4bc7866",
+      "baseline_bytes": 5072,
+      "current_bytes": 5072
+    },
+    {
+      "path": "dist/canvas-app.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "55323f34c43a7ecdcf2817fd0b07caa462ccaf257fe94db691033825f3c82b87",
+      "current_sha256": "2763fb834f2bafeeacef340b16de7043a18ebe58d45ef49f02850116a136b5b1",
+      "baseline_bytes": 114220,
+      "current_bytes": 114220,
+      "query_reference_replacements": 19,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/compare-app.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "f2985425a9b71adb474ab41c9cf4cc3db47970495a8856d805e6b518a6c41ddb",
+      "current_sha256": "f2985425a9b71adb474ab41c9cf4cc3db47970495a8856d805e6b518a6c41ddb",
+      "baseline_bytes": 48801,
+      "current_bytes": 48801
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/README.md",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+      "current_sha256": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+      "baseline_bytes": 11640,
+      "current_bytes": 11640
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/SOURCE.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+      "current_sha256": "da1f0af8bcb0caff4eb50d3a353edca131c97146d315c52b834c09f57dd5c358",
+      "baseline_bytes": 1715,
+      "current_bytes": 1715
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/VERIFICATION.md",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+      "current_sha256": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+      "baseline_bytes": 3957,
+      "current_bytes": 3957
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/bundle.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+      "current_sha256": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+      "baseline_bytes": 1188,
+      "current_bytes": 1188
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/comparison.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+      "current_sha256": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+      "baseline_bytes": 18703,
+      "current_bytes": 18703
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/attempt-body-v2.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+      "current_sha256": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+      "baseline_bytes": 521796,
+      "current_bytes": 521796
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/comparison-bundle.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+      "current_sha256": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+      "baseline_bytes": 1180852,
+      "current_bytes": 1180852
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/comparison.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+      "current_sha256": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+      "baseline_bytes": 7255,
+      "current_bytes": 7255
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/incomplete-attempt-body-v2.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+      "current_sha256": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+      "baseline_bytes": 331805,
+      "current_bytes": 331805
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/incomplete-comparison.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+      "current_sha256": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+      "baseline_bytes": 3721,
+      "current_bytes": 3721
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/quality-attempt-body-v2.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+      "current_sha256": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+      "baseline_bytes": 540327,
+      "current_bytes": 540327
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/quality-comparison.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+      "current_sha256": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+      "baseline_bytes": 7184,
+      "current_bytes": 7184
+    },
+    {
+      "path": "dist/contracts/motion-comparison-v1/fixtures/reference-body-v2.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+      "current_sha256": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f",
+      "baseline_bytes": 564908,
+      "current_bytes": 564908
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/README.md",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+      "current_sha256": "7dba5d1f133b71b8fabe37ca19941584dc9121008fee79366304a87118e3538d",
+      "baseline_bytes": 12720,
+      "current_bytes": 12720
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/SOURCE.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+      "current_sha256": "9d031b183b242b5fbf5221f235d034e02539611a60f9a82efb4a5bdc1f399906",
+      "baseline_bytes": 507,
+      "current_bytes": 507
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/VP3-V1-CONTRACT-REFERENCE.md",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+      "current_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+      "baseline_bytes": 3800,
+      "current_bytes": 3800
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/event.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+      "current_sha256": "d8ebd0819392d1f9b0f484675e63c30ed53b6fb85c4d7742705ad5e925b0df95",
+      "baseline_bytes": 1967,
+      "current_bytes": 1967
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/fixtures/body-v2.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+      "current_sha256": "89a0042af282db042d864a84ea69164fba7432fae13f7b10881c1c6538dfca37",
+      "baseline_bytes": 107193,
+      "current_bytes": 107193
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/fixtures/event-v2.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+      "current_sha256": "698809eb6995c5f2101bacc9be32a6322dc51668ce90bb886b7eda9c2d6682b5",
+      "baseline_bytes": 452,
+      "current_bytes": 452
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/fixtures/legacy-hand-v1.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+      "current_sha256": "59df6a695bcd90f72aa29ead8be31e6cba2573cc7df07a4bf2297eb79cad9eb4",
+      "baseline_bytes": 18036,
+      "current_bytes": 18036
+    },
+    {
+      "path": "dist/contracts/motion-training-v2/sample.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+      "current_sha256": "3df9a37c65e3de7c290578a27c2a6524624c979e1bf328d6f5856a783769352a",
+      "baseline_bytes": 12861,
+      "current_bytes": 12861
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/README.md",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+      "current_sha256": "2eaf6142004171989f1d70ecc2de417d3a200e257a2c98504bc0e2158ac2b53b",
+      "baseline_bytes": 14408,
+      "current_bytes": 14408
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/SOURCE.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+      "current_sha256": "0bdb5a7b4705ae7bd662de8514abf0f91e7293c692a5c16148a118ab71c74db0",
+      "baseline_bytes": 1583,
+      "current_bytes": 1583
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/VERIFICATION.md",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+      "current_sha256": "e33d39f32a29b0e379d45b3aef85624922eacc7131aeea0a53d006ef21488589",
+      "baseline_bytes": 3379,
+      "current_bytes": 3379
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/analysis.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+      "current_sha256": "0236d416e4298ed015c1b65ab38edcaccfa16cec6436c75bbfacfcb8fca5604f",
+      "baseline_bytes": 15978,
+      "current_bytes": 15978
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/attachment.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+      "current_sha256": "9078642be8b4949c5d2bbe379ad41dfb9653afe0116b45a45c892570d3fd29d6",
+      "baseline_bytes": 2156,
+      "current_bytes": 2156
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/bundle.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+      "current_sha256": "d5ec092cec3f3aaf536ea3ba2a649d5721b2b25b8e7de8e736f3a15830fe93cd",
+      "baseline_bytes": 1128,
+      "current_bytes": 1128
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/fixtures/analysis-v1.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+      "current_sha256": "6e0304dfda52a0a410011563938ec5924ace6424794f79022eef72d1f907951e",
+      "baseline_bytes": 5712,
+      "current_bytes": 5712
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/fixtures/attachment-v1.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+      "current_sha256": "f6c822a19a7afe97b5fbf98c003c3976378d1752338c1a4ca0dff52af9638569",
+      "baseline_bytes": 520,
+      "current_bytes": 520
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/fixtures/bundle-v1.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+      "current_sha256": "200d22811f8e575a393783152d4d34172e60951f6d796dc5d4601b93b082104b",
+      "baseline_bytes": 35881,
+      "current_bytes": 35881
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/fixtures/eligible-synthetic-analysis-v1.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+      "current_sha256": "0ddc9a9cc7e44b28672837f806b4edc0b0028d462936ac4e6db8529e1e958600",
+      "baseline_bytes": 44141,
+      "current_bytes": 44141
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/fixtures/record-v1.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+      "current_sha256": "d8c09527401b21c2f90d2475af74aa88b713de5469e904ca46731a42379dff76",
+      "baseline_bytes": 53979,
+      "current_bytes": 53979
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/fixtures/simulated-clip.webm",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+      "current_sha256": "745b39902555421125f816b50da597ffe68c8e99373527d1544f6d2d3fcd7627",
+      "baseline_bytes": 7714,
+      "current_bytes": 7714
+    },
+    {
+      "path": "dist/contracts/motion-video-v1/record.schema.json",
+      "group": "existing-deployment-contracts",
+      "status": "byte-identical",
+      "baseline_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+      "current_sha256": "8429118d9951622616d1ef2936973613195f804e37a3022816abb6c513a41771",
+      "baseline_bytes": 1186,
+      "current_bytes": 1186
+    },
+    {
+      "path": "dist/demo-scene.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "c820fcbfc5b53016276d1b3b23a8b71339461ddb8678847355b120f97bd9462d",
+      "current_sha256": "c820fcbfc5b53016276d1b3b23a8b71339461ddb8678847355b120f97bd9462d",
+      "baseline_bytes": 5876,
+      "current_bytes": 5876
+    },
+    {
+      "path": "dist/demo-signals.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "013d563e4856bf4dbc215ed77ada4482dced341e3effd77a1f04823c8ee51eea",
+      "current_sha256": "013d563e4856bf4dbc215ed77ada4482dced341e3effd77a1f04823c8ee51eea",
+      "baseline_bytes": 2465,
+      "current_bytes": 2465
+    },
+    {
+      "path": "dist/fist-rotation.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "7d04c63e053243f8968360f9b52cba72c908b493cc14863357ae7db18a3eb607",
+      "current_sha256": "7d04c63e053243f8968360f9b52cba72c908b493cc14863357ae7db18a3eb607",
+      "baseline_bytes": 10144,
+      "current_bytes": 10144
+    },
+    {
+      "path": "dist/gesture-engine.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "974d6537031d986fbfc912d595dd69d25068e0344343241baf6ded7fdaa98b74",
+      "current_sha256": "974d6537031d986fbfc912d595dd69d25068e0344343241baf6ded7fdaa98b74",
+      "baseline_bytes": 8643,
+      "current_bytes": 8643
+    },
+    {
+      "path": "dist/grab-gestures.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "ef383d14b58e0a2ec1bf3395fb9b929e9b0e723a6994cf88be788aec53659a48",
+      "current_sha256": "7c4071515dbe033cade480c7aba314fd02996e8ac1174e68fe84dbf8d6d0d03d",
+      "baseline_bytes": 10894,
+      "current_bytes": 10894,
+      "query_reference_replacements": 1,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/hand-actions.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "8479d89e0e781d0930bfad700a713aac67ddc129acda46923b127f2812e328df",
+      "current_sha256": "8479d89e0e781d0930bfad700a713aac67ddc129acda46923b127f2812e328df",
+      "baseline_bytes": 9775,
+      "current_bytes": 9775
+    },
+    {
+      "path": "dist/hand-frame-quality.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "be60b48617142d38fe08de44c6464d37bb95c9bdb9f4c80ede11dbc8d1d2a765",
+      "current_sha256": "be60b48617142d38fe08de44c6464d37bb95c9bdb9f4c80ede11dbc8d1d2a765",
+      "baseline_bytes": 6348,
+      "current_bytes": 6348
+    },
+    {
+      "path": "dist/hand-grips.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "8597a30252f66b593ae8560b27c00f90abec019c189553666f7ed86f4a358d7b",
+      "current_sha256": "8597a30252f66b593ae8560b27c00f90abec019c189553666f7ed86f4a358d7b",
+      "baseline_bytes": 14293,
+      "current_bytes": 14293
+    },
+    {
+      "path": "dist/hand-navigation.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "0d934a01164473689680a6e806db6fe449f442f0fe410fb76400c79e07a92c9f",
+      "current_sha256": "0d934a01164473689680a6e806db6fe449f442f0fe410fb76400c79e07a92c9f",
+      "baseline_bytes": 3917,
+      "current_bytes": 3917
+    },
+    {
+      "path": "dist/hand-poses.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "d4bed94b5ee35c8f983d9d5e5f3cb26afaba9749e1b6e28cefb88772d2d8c3c2",
+      "current_sha256": "d4bed94b5ee35c8f983d9d5e5f3cb26afaba9749e1b6e28cefb88772d2d8c3c2",
+      "baseline_bytes": 9009,
+      "current_bytes": 9009
+    },
+    {
+      "path": "dist/hand-signals.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "37527dd53106ecc41fd67e9675d4e1242fd8ce4b630ab812789bd2c7abf2db9b",
+      "current_sha256": "37527dd53106ecc41fd67e9675d4e1242fd8ce4b630ab812789bd2c7abf2db9b",
+      "baseline_bytes": 14454,
+      "current_bytes": 14454
+    },
+    {
+      "path": "dist/hand-swipes.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "9ae67d6d4c62ccaf6e7b5986bc9b37c0c1c189b0c4de1f6102959a405e443061",
+      "current_sha256": "9ae67d6d4c62ccaf6e7b5986bc9b37c0c1c189b0c4de1f6102959a405e443061",
+      "baseline_bytes": 28018,
+      "current_bytes": 28018
+    },
+    {
+      "path": "dist/hand-tracker.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "b017f6d94e7e55535ff1193639696642d10666fb701a1ba3a538f6003bdef3fa",
+      "current_sha256": "ed9414655d57e8d04cc4d20c76b2587a02957ca6a71f8bdd0ff3230249e6552b",
+      "baseline_bytes": 26907,
+      "current_bytes": 26907,
+      "query_reference_replacements": 2,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/item-ai.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "5c3e4ef5bf8ba34b9373a5611e99361eebb5d974ab4586c230454438c0d019d7",
+      "current_sha256": "5c3e4ef5bf8ba34b9373a5611e99361eebb5d974ab4586c230454438c0d019d7",
+      "baseline_bytes": 18236,
+      "current_bytes": 18236
+    },
+    {
+      "path": "dist/landmark-normalization.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "21e0b8fb3a05a1dd8bb50e7137f38d96c5f63e7d6f85ee394b91afe4da2dd5f2",
+      "current_sha256": "21e0b8fb3a05a1dd8bb50e7137f38d96c5f63e7d6f85ee394b91afe4da2dd5f2",
+      "baseline_bytes": 891,
+      "current_bytes": 891
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/README.md",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "b6c22569d7108d548d13dd2ccfabdffe2df9895a580ca18beaf6c0a4553f09ab",
+      "current_sha256": "b6c22569d7108d548d13dd2ccfabdffe2df9895a580ca18beaf6c0a4553f09ab",
+      "baseline_bytes": 3185,
+      "current_bytes": 3185
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/SOURCE.json",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "db65c80f3182eced8064b7ab867d796b40e5e293ec60242d0fd3277b0434034b",
+      "current_sha256": "db65c80f3182eced8064b7ab867d796b40e5e293ec60242d0fd3277b0434034b",
+      "baseline_bytes": 2316,
+      "current_bytes": 2316
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/index.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "0923546d56cae1e17cf02f012d7a1c0bd96448fad2235aeee695626d583fa1ce",
+      "current_sha256": "0923546d56cae1e17cf02f012d7a1c0bd96448fad2235aeee695626d583fa1ce",
+      "baseline_bytes": 657,
+      "current_bytes": 657
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-adapter.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "current_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "baseline_bytes": 5292,
+      "current_bytes": 5292
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-comparison-session.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+      "current_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+      "baseline_bytes": 10108,
+      "current_bytes": 10108
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-comparison-storage.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+      "current_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+      "baseline_bytes": 15963,
+      "current_bytes": 15963
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-comparison.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+      "current_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+      "baseline_bytes": 25910,
+      "current_bytes": 25910
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-contract.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "current_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "baseline_bytes": 12192,
+      "current_bytes": 12192
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-evaluation.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "current_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "baseline_bytes": 5635,
+      "current_bytes": 5635
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-events.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "current_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "baseline_bytes": 1382,
+      "current_bytes": 1382
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-recognition.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "current_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "baseline_bytes": 26531,
+      "current_bytes": 26531
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-recorder.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "current_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "baseline_bytes": 10870,
+      "current_bytes": 10870
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-storage.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "current_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "baseline_bytes": 7775,
+      "current_bytes": 7775
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-suggestions.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "current_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "baseline_bytes": 5655,
+      "current_bytes": 5655
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-capture.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+      "current_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+      "baseline_bytes": 15186,
+      "current_bytes": 15186
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-contract.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+      "current_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+      "baseline_bytes": 14975,
+      "current_bytes": 14975
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-media.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+      "current_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+      "baseline_bytes": 6982,
+      "current_bytes": 6982
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-review.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+      "current_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+      "baseline_bytes": 7066,
+      "current_bytes": 7066
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/motion-video-storage.js",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+      "current_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+      "baseline_bytes": 11671,
+      "current_bytes": 11671
+    },
+    {
+      "path": "dist/modules/pinch-motion/2.2.0/package.json",
+      "group": "immutable-motion-module",
+      "status": "byte-identical",
+      "baseline_sha256": "8f88e9f0a5ea47bf283b1fa37d0dd3ddbbd38cc4e9020b8e1d334226706e7982",
+      "current_sha256": "8f88e9f0a5ea47bf283b1fa37d0dd3ddbbd38cc4e9020b8e1d334226706e7982",
+      "baseline_bytes": 118,
+      "current_bytes": 118
+    },
+    {
+      "path": "dist/motion-adapter.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "current_sha256": "6af913334a80f040f9379affbfa8a1d7b1a040311ddfe79db6b96e82814c3714",
+      "baseline_bytes": 5292,
+      "current_bytes": 5292
+    },
+    {
+      "path": "dist/motion-app.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "ac0d82fb1f5816d1ee6758c8ee410a459a659f7e14773b1b21b491a8d4e4c5bb",
+      "current_sha256": "ac0d82fb1f5816d1ee6758c8ee410a459a659f7e14773b1b21b491a8d4e4c5bb",
+      "baseline_bytes": 60784,
+      "current_bytes": 60784
+    },
+    {
+      "path": "dist/motion-camera.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "ea8b014a3cf5385bb9dda2d23580f1356f85909bd88761bd53be59636de180b8",
+      "current_sha256": "ea8b014a3cf5385bb9dda2d23580f1356f85909bd88761bd53be59636de180b8",
+      "baseline_bytes": 22303,
+      "current_bytes": 22303
+    },
+    {
+      "path": "dist/motion-comparison-session.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+      "current_sha256": "5272f8a5fa638fbd0319e233562013102cea79763b87da5629fa25a441c6267f",
+      "baseline_bytes": 10108,
+      "current_bytes": 10108
+    },
+    {
+      "path": "dist/motion-comparison-storage.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+      "current_sha256": "b8a7bfbfda0f309376c7a96c5e4d2c1606f0e4765b72c812f4d5088cbc57e01f",
+      "baseline_bytes": 15963,
+      "current_bytes": 15963
+    },
+    {
+      "path": "dist/motion-comparison-view.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "a2ab665c6267f23b21a9641b7b3dc6a6aa74401f67ae144da7327d00fda99495",
+      "current_sha256": "a2ab665c6267f23b21a9641b7b3dc6a6aa74401f67ae144da7327d00fda99495",
+      "baseline_bytes": 10018,
+      "current_bytes": 10018
+    },
+    {
+      "path": "dist/motion-comparison.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+      "current_sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc",
+      "baseline_bytes": 25910,
+      "current_bytes": 25910
+    },
+    {
+      "path": "dist/motion-contract.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "current_sha256": "3e2fbd82c78b6915df71e79efc9932bdb1998bf8da96b9e71ecd64e0af29344d",
+      "baseline_bytes": 12192,
+      "current_bytes": 12192
+    },
+    {
+      "path": "dist/motion-evaluation.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "current_sha256": "5457fcdfd5ca54eaa785757bb103a620ca856e572e4849f66c5dcc16e01d90cc",
+      "baseline_bytes": 5635,
+      "current_bytes": 5635
+    },
+    {
+      "path": "dist/motion-events.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "current_sha256": "a474c85e3c221aff1deb3ee5541ed0fd05d80101fdb6b83e03020dfb4fe11822",
+      "baseline_bytes": 1382,
+      "current_bytes": 1382
+    },
+    {
+      "path": "dist/motion-fixtures.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "ec08c89471d8f43266e5d7eed40c0f4bc826a51d080b27b68dabca190d30e7d0",
+      "current_sha256": "ec08c89471d8f43266e5d7eed40c0f4bc826a51d080b27b68dabca190d30e7d0",
+      "baseline_bytes": 5736,
+      "current_bytes": 5736
+    },
+    {
+      "path": "dist/motion-recognition.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "current_sha256": "ffac73a6eee7dbc243386b300f49bf86e59ccd95f44b98e6a6e166fe6067d161",
+      "baseline_bytes": 26531,
+      "current_bytes": 26531
+    },
+    {
+      "path": "dist/motion-recorder.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "current_sha256": "6af8966aa64492f42b009edcf755c491dcb106c7d08daf6579b679778c12e30b",
+      "baseline_bytes": 10870,
+      "current_bytes": 10870
+    },
+    {
+      "path": "dist/motion-storage.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "current_sha256": "002d5f0ad52e30e1da16bd25b0e216324842c2f48e135f821dd93c74679b533f",
+      "baseline_bytes": 7775,
+      "current_bytes": 7775
+    },
+    {
+      "path": "dist/motion-suggestions.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "current_sha256": "d27f343aca2a128d7e694440f4870ad66714b473a2184ac1f981c49d2f1e5b50",
+      "baseline_bytes": 5655,
+      "current_bytes": 5655
+    },
+    {
+      "path": "dist/motion-video-adapter.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "83857e413694062bbd92f65c93e48937703f7df52c30c3f1468a67569e1336ec",
+      "current_sha256": "83857e413694062bbd92f65c93e48937703f7df52c30c3f1468a67569e1336ec",
+      "baseline_bytes": 18306,
+      "current_bytes": 18306
+    },
+    {
+      "path": "dist/motion-video-capture.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+      "current_sha256": "6ef768734a12c57f85ac95177edad8cda36977024910a657530fbedc52e1ac84",
+      "baseline_bytes": 15186,
+      "current_bytes": 15186
+    },
+    {
+      "path": "dist/motion-video-contract.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+      "current_sha256": "7ef3c8ea8c626ec9b62a46c03b016cfa16f77cfa6d4e68667fe87fdf26d6d21a",
+      "baseline_bytes": 14975,
+      "current_bytes": 14975
+    },
+    {
+      "path": "dist/motion-video-media.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+      "current_sha256": "0e057174e909a751623a49f8d5b6a624e3ffa34c360d293087d2efc84f888b29",
+      "baseline_bytes": 6982,
+      "current_bytes": 6982
+    },
+    {
+      "path": "dist/motion-video-processing.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "9efb56bb374d392ab87d8cce347fd3d1e28efcf14cb770b5a6c83b0d66e9ee91",
+      "current_sha256": "9efb56bb374d392ab87d8cce347fd3d1e28efcf14cb770b5a6c83b0d66e9ee91",
+      "baseline_bytes": 20090,
+      "current_bytes": 20090
+    },
+    {
+      "path": "dist/motion-video-review.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+      "current_sha256": "882578446076f8f1e63c555229bcaeecead4761b8edbe121ebadc21b8a8b37fb",
+      "baseline_bytes": 7066,
+      "current_bytes": 7066
+    },
+    {
+      "path": "dist/motion-video-storage.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+      "current_sha256": "c0ead5636989b7d65b98a4ca0cae2c01bc0e35ec37c15905089a637263ef61cf",
+      "baseline_bytes": 11671,
+      "current_bytes": 11671
+    },
+    {
+      "path": "dist/motion-video-worker.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "59bef750e2d4bc65225bb16294714a7d52fa27eda8140ca4cd15ff3f6b498e22",
+      "current_sha256": "59bef750e2d4bc65225bb16294714a7d52fa27eda8140ca4cd15ff3f6b498e22",
+      "baseline_bytes": 4038,
+      "current_bytes": 4038
+    },
+    {
+      "path": "dist/motion-view.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "396043d4f22247a8d64bf19c4c9ec64c9ca3049cdb1d3c89264a3936e15344fb",
+      "current_sha256": "396043d4f22247a8d64bf19c4c9ec64c9ca3049cdb1d3c89264a3936e15344fb",
+      "baseline_bytes": 7071,
+      "current_bytes": 7071
+    },
+    {
+      "path": "dist/scene-model.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "1ea21cbbca213497bea8ef61220a7bd3edf31e67af001ab0b99063964ce22f59",
+      "current_sha256": "1ea21cbbca213497bea8ef61220a7bd3edf31e67af001ab0b99063964ce22f59",
+      "baseline_bytes": 22278,
+      "current_bytes": 22278
+    },
+    {
+      "path": "dist/scene-storage.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "496acd462f279024f4d39a47efbc2d21fe690d6e6e46d086047b3ba94180e922",
+      "current_sha256": "d6d243117bcd21efaa1cade369636174905d1ef9f2398cbfd6500e6ef4875680",
+      "baseline_bytes": 7062,
+      "current_bytes": 7062,
+      "query_reference_replacements": 1,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/selection-gestures.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "d3fdd64d83e92401bd91b4d69d53b3b55011c4f6638265cfdeaad4dc5ae5ecde",
+      "current_sha256": "e8d52e78b4d4bf13fe7863bb9a93d20a0f9cc5f4a91cef6ecb2781770dcb3a79",
+      "baseline_bytes": 13561,
+      "current_bytes": 13561,
+      "query_reference_replacements": 1,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/sticky-targets.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "8c51e5cad4de9ab184f4307a41aa85d74dd8ddb5bd9241eff592fa588fc5c737",
+      "current_sha256": "8c51e5cad4de9ab184f4307a41aa85d74dd8ddb5bd9241eff592fa588fc5c737",
+      "baseline_bytes": 8623,
+      "current_bytes": 8623
+    },
+    {
+      "path": "dist/style.css",
+      "group": "existing-canvas-style",
+      "status": "byte-identical",
+      "baseline_sha256": "593038bc3616552953ba6986b705e953351259ee10ca81fb98002e663f0d8c59",
+      "current_sha256": "593038bc3616552953ba6986b705e953351259ee10ca81fb98002e663f0d8c59",
+      "baseline_bytes": 80992,
+      "current_bytes": 80992
+    },
+    {
+      "path": "dist/swipe-actions.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "f1eb154c58313c7d8bc755d3a460463d17971f4d62225db89a88fc3ad0322c2b",
+      "current_sha256": "f1eb154c58313c7d8bc755d3a460463d17971f4d62225db89a88fc3ad0322c2b",
+      "baseline_bytes": 2175,
+      "current_bytes": 2175
+    },
+    {
+      "path": "dist/swipe-feedback.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "8bdb6df088e3eef49ed0f9d90641ce64215a237b262520d23d2b866cd54eab52",
+      "current_sha256": "8bdb6df088e3eef49ed0f9d90641ce64215a237b262520d23d2b866cd54eab52",
+      "baseline_bytes": 13649,
+      "current_bytes": 13649
+    },
+    {
+      "path": "dist/tracking-worker.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "76d24558cc1c0966fae8fcbda5e88d9383e1f08eef0e3f1bb097c36407e420d2",
+      "current_sha256": "3a3ec7c4f18c858cfa0f1060d5fd100779472b0086552953d25387e2e8378779",
+      "baseline_bytes": 7935,
+      "current_bytes": 7935,
+      "query_reference_replacements": 2,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/vendor/LICENSE",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "current_sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "baseline_bytes": 12331,
+      "current_bytes": 12331
+    },
+    {
+      "path": "dist/vendor/assets.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "a7935c41fe2d3b19caf82f38fbbcbb602fc2e70ef94cdeb24ccb654647e7184e",
+      "current_sha256": "a7935c41fe2d3b19caf82f38fbbcbb602fc2e70ef94cdeb24ccb654647e7184e",
+      "baseline_bytes": 2067,
+      "current_bytes": 2067
+    },
+    {
+      "path": "dist/vendor/hand_landmarker.task",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "current_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "baseline_bytes": 7819105,
+      "current_bytes": 7819105
+    },
+    {
+      "path": "dist/vendor/pose-model.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "0cf35475042dd53a9e682ac30d2033558175d2c3d4a73cc688e3f1d47a27ef6c",
+      "current_sha256": "0cf35475042dd53a9e682ac30d2033558175d2c3d4a73cc688e3f1d47a27ef6c",
+      "baseline_bytes": 652,
+      "current_bytes": 652
+    },
+    {
+      "path": "dist/vendor/pose_landmarker_lite.task",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "current_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "baseline_bytes": 5777746,
+      "current_bytes": 5777746
+    },
+    {
+      "path": "dist/vendor/tfjs/LICENSE-models",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "current_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "baseline_bytes": 11357,
+      "current_bytes": 11357
+    },
+    {
+      "path": "dist/vendor/tfjs/LICENSE-tfjs",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "current_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "baseline_bytes": 11358,
+      "current_bytes": 11358
+    },
+    {
+      "path": "dist/vendor/tfjs/assets.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "e7922893f15a0af7a107e4c65ec49f02259fb1b1ead565af448b70cdc6e53474",
+      "current_sha256": "e7922893f15a0af7a107e4c65ec49f02259fb1b1ead565af448b70cdc6e53474",
+      "baseline_bytes": 5809,
+      "current_bytes": 5809
+    },
+    {
+      "path": "dist/vendor/tfjs/detector/group1-shard1of1.bin",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "8ba46d2152f48320cdb8835854f53d469dc6a33933099ff89929755ca1a88d51",
+      "current_sha256": "8ba46d2152f48320cdb8835854f53d469dc6a33933099ff89929755ca1a88d51",
+      "baseline_bytes": 1919420,
+      "current_bytes": 1919420
+    },
+    {
+      "path": "dist/vendor/tfjs/detector/model.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "2de2e139e240169c9794c21676b8ca94da2bbc0146a3e0664133ce66e021b1a5",
+      "current_sha256": "2de2e139e240169c9794c21676b8ca94da2bbc0146a3e0664133ce66e021b1a5",
+      "baseline_bytes": 108902,
+      "current_bytes": 108902
+    },
+    {
+      "path": "dist/vendor/tfjs/detector/source.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "cd554e1f118ec07703686fbea13d3bc03639ee81054841dd822dc8acf177df30",
+      "current_sha256": "cd554e1f118ec07703686fbea13d3bc03639ee81054841dd822dc8acf177df30",
+      "baseline_bytes": 205,
+      "current_bytes": 205
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-constants.js",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "d4328e19d1f91cdec05eeaf4bf74c74739a92a5be332abcfaeb41aa2201d8d50",
+      "current_sha256": "d4328e19d1f91cdec05eeaf4bf74c74739a92a5be332abcfaeb41aa2201d8d50",
+      "baseline_bytes": 4766,
+      "current_bytes": 4766
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-detection.min.js",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "f17c3b67bfe4e958e5d5b34c7076015b07c53706a4609acc51dba4b050d7fe59",
+      "current_sha256": "f17c3b67bfe4e958e5d5b34c7076015b07c53706a4609acc51dba4b050d7fe59",
+      "baseline_bytes": 24759,
+      "current_bytes": 24759
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-package.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "aef39c3502417dc63ff75e53de3137231b13b868a9a5a137e5ef09bb970fa262",
+      "current_sha256": "aef39c3502417dc63ff75e53de3137231b13b868a9a5a137e5ef09bb970fa262",
+      "baseline_bytes": 2320,
+      "current_bytes": 2320
+    },
+    {
+      "path": "dist/vendor/tfjs/hand-pose-types.d.ts",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "c02657280592c1155ac98c26f80da6622c3c63972c8a91271ca804f118cd5785",
+      "current_sha256": "c02657280592c1155ac98c26f80da6622c3c63972c8a91271ca804f118cd5785",
+      "baseline_bytes": 1834,
+      "current_bytes": 1834
+    },
+    {
+      "path": "dist/vendor/tfjs/landmark/group1-shard1of1.bin",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "444bee1c7d6d330991bd3ce840a95d0c0afcc3a3fcec47c0c3b7f66a3f3533b0",
+      "current_sha256": "444bee1c7d6d330991bd3ce840a95d0c0afcc3a3fcec47c0c3b7f66a3f3533b0",
+      "baseline_bytes": 2023432,
+      "current_bytes": 2023432
+    },
+    {
+      "path": "dist/vendor/tfjs/landmark/model.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "2d6bd4d3b34a684e96293ff71e31f9fbc1b4922e0a88d82184cb584055ff3783",
+      "current_sha256": "2d6bd4d3b34a684e96293ff71e31f9fbc1b4922e0a88d82184cb584055ff3783",
+      "baseline_bytes": 81452,
+      "current_bytes": 81452
+    },
+    {
+      "path": "dist/vendor/tfjs/landmark/source.json",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "fab4058edb3eb7746bbb03fb425c4b4fc7182504bf369e24b2be75e8eb1f17bf",
+      "current_sha256": "fab4058edb3eb7746bbb03fb425c4b4fc7182504bf369e24b2be75e8eb1f17bf",
+      "baseline_bytes": 205,
+      "current_bytes": 205
+    },
+    {
+      "path": "dist/vendor/tfjs/tf-backend-wasm.min.js",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "691bbec0ef8b5a7f17f212e9c5d85832030f90d030b46e99acb4dea1fb16f009",
+      "current_sha256": "691bbec0ef8b5a7f17f212e9c5d85832030f90d030b46e99acb4dea1fb16f009",
+      "baseline_bytes": 149861,
+      "current_bytes": 149861
+    },
+    {
+      "path": "dist/vendor/tfjs/tf.min.js",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "300dfae273d20b4046f46a06d735688f03675a807561e9bcb5f664eb2f3d2831",
+      "current_sha256": "300dfae273d20b4046f46a06d735688f03675a807561e9bcb5f664eb2f3d2831",
+      "baseline_bytes": 1469843,
+      "current_bytes": 1469843
+    },
+    {
+      "path": "dist/vendor/tfjs/tfjs-backend-wasm-simd.wasm",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "77ebb28a6d34f371dbbf2086b7f2de8994acd8ea5a3cf1fa24d2c26c840cac7b",
+      "current_sha256": "77ebb28a6d34f371dbbf2086b7f2de8994acd8ea5a3cf1fa24d2c26c840cac7b",
+      "baseline_bytes": 424594,
+      "current_bytes": 424594
+    },
+    {
+      "path": "dist/vendor/tfjs/tfjs-backend-wasm-threaded-simd.wasm",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "c052228d4bef185c27bbe59a9e029570c78bbb9f08b3cb46b597851650373de2",
+      "current_sha256": "c052228d4bef185c27bbe59a9e029570c78bbb9f08b3cb46b597851650373de2",
+      "baseline_bytes": 435643,
+      "current_bytes": 435643
+    },
+    {
+      "path": "dist/vendor/tfjs/tfjs-backend-wasm.wasm",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "70a5d516060464e5269f01c74bac1772d6b8ab6cb612acf16b5cdaf61f78d892",
+      "current_sha256": "70a5d516060464e5269f01c74bac1772d6b8ab6cb612acf16b5cdaf61f78d892",
+      "baseline_bytes": 311123,
+      "current_bytes": 311123
+    },
+    {
+      "path": "dist/vendor/vision_bundle.mjs",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "3252b10e0fd26c4095e4b6ee545c1c898120b3a3813388ecd4876abe6f1399a9",
+      "current_sha256": "3252b10e0fd26c4095e4b6ee545c1c898120b3a3813388ecd4876abe6f1399a9",
+      "baseline_bytes": 137809,
+      "current_bytes": 137809
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_internal.js",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+      "current_sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+      "baseline_bytes": 204284,
+      "current_bytes": 204284
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_internal.wasm",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "current_sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "baseline_bytes": 9574032,
+      "current_bytes": 9574032
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_nosimd_internal.js",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+      "current_sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+      "baseline_bytes": 204137,
+      "current_bytes": 204137
+    },
+    {
+      "path": "dist/vendor/wasm/vision_wasm_nosimd_internal.wasm",
+      "group": "vendor-models-and-runtimes",
+      "status": "byte-identical",
+      "baseline_sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "current_sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "baseline_bytes": 9448638,
+      "current_bytes": 9448638
+    },
+    {
+      "path": "dist/workspace-controller.js",
+      "group": "existing-canonical-runtime",
+      "status": "version-reference-only",
+      "baseline_sha256": "9651b75b363dd1b827af69ef0f65218ba4028614072a1fbc572db0e93ba2df8c",
+      "current_sha256": "5f16468df79c526590edad1f8d3738c9374fd7bb03b935f940970531e4a64854",
+      "baseline_bytes": 28234,
+      "current_bytes": 28234,
+      "query_reference_replacements": 5,
+      "normalization": "Literal ?v=1.12.6 -> ?v=1.13.0",
+      "byte_identical": false
+    },
+    {
+      "path": "dist/workspace-ui.js",
+      "group": "existing-canonical-runtime",
+      "status": "byte-identical",
+      "baseline_sha256": "1b65f3a4052ecda80d7e6dee437f99345b4ce24f91d0605cbb69b45dd2af410a",
+      "current_sha256": "1b65f3a4052ecda80d7e6dee437f99345b4ce24f91d0605cbb69b45dd2af410a",
+      "baseline_bytes": 24469,
+      "current_bytes": 24469
+    }
+  ]
+}
