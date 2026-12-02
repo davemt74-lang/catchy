@@ -1,0 +1,10 @@
+{
+  "archive": "Pinch-Canvas-Catch-v1.20.0-Full-Deployment.zip",
+  "bytes": 23204907,
+  "freshExtraction": "passed",
+  "manifestFiles": 446,
+  "moduleGraphFiles": 27,
+  "sha256": "4d0c0f792afb0c773c9e7ab77495de43ceecd6ecdffeacd410ec451b1ad40a3d",
+  "sourceFilesMatched": 434,
+  "version": "1.20.0"
+}
