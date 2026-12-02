@@ -1,0 +1,26 @@
+name: Catch grip and throwing regression checks
+on:
+  push:
+    branches: [fix/catch-fast-grip-recovery]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  catch-reliability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Parse both active and versioned Catch modules
+        run: |
+          node --check catch-natural-throw.js
+          node --check catch-natural-throw-v1.19.0.js
+          node --check catch-game.js
+          node --check catch-game-v1.19.0.js
+          node --check catch-motion.js
+          node --check catch-motion-v1.19.0.js
+      - name: Exercise the actual Catch motion/game modules
+        run: node --experimental-default-type=module --test tests/catch-grip-reliability.test.mjs
