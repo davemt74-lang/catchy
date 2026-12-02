@@ -6,7 +6,7 @@ const samples = Array.from({ length: 120 }, (_, i) => hand({
   x: .5 + .12 * Math.sin(i / 20), y: .5 + .03 * Math.cos(i / 20),
   scale: Math.exp(.10 * Math.sin(i / 30)) }));
 function run(count) {
-  const h = harness(); h.pickup();
+  const h = harness({assisted:true}); h.pickup();
   const start = performance.now();
   for (let i = 0; i < count; i++) h.send(400 + i * (1000 / 30), samples[i % samples.length]);
   return { milliseconds: performance.now() - start, diagnosticFrames: h.app.diagnostics.frames.count,

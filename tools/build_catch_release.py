@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a reproducible complete Catch v1.19.4 deployment from tracked source."""
+"""Build a reproducible complete Catch v1.20.0 deployment from tracked source."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.19.4"
+VERSION = "1.20.0"
 OUTPUT = ROOT / "releases" / f"Pinch-Canvas-Catch-v{VERSION}-Full-Deployment.zip"
 SKIP = {".github", "tools", "tests", "releases"}
 ORIGINAL_ZIP = "Pinch-Canvas-v1.19.0-Full-Deployment (1).zip"
@@ -55,7 +55,7 @@ def build() -> None:
         # main Canvas, styling, AI gateway and other versioned workspaces remain
         # unchanged. This is a Catch hotfix, not a new whole-suite version.
         modules = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
-                   "catch-app", "catch-camera", "catch-diagnostics"]
+                   "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
         for module in modules:
             text = (stage / f"{module}-v1.19.0.js").read_text(encoding="utf-8")
             for dependency in modules:
@@ -67,18 +67,18 @@ def build() -> None:
         ])
         # Other workspaces keep their existing v1.19.0 navigation and assets.
         notes = (
-            "CATCH LAB THROW RELIABILITY PATCH v1.19.4\n"
+            "CATCH LAB ASSISTED TOSS v1.20.0\n"
             "Base full suite: Pinch Canvas / VP3 Vision Lab v1.19.0\n"
-            "Extract this ZIP over the existing Pinch application directory.\n"
-            "Then open /pinch/catch-v1.19.4.html.\n"
-            "All regular source modules and camera settings remain compatible.\n"
-            "Three-finger pickup retained; bounded tracking continuity, one release\n"
-            "lifecycle, coherent palm-scale scoring and direct energy reporting.\n"
-            "Copy Diagnostic Report is in Settings. No video or landmarks exported.\n"
-            "1,000 complete simulated rallies tested. Webcam validation pending.\n"
-            "No unverified promise of 10/10 physical tracking is made.\n"
+            "Extract this complete ZIP over your web-server /pinch/ directory.\n"
+            "Open /pinch/catch-v1.20.0.html. Other workspaces remain included.\n"
+            "Keep the three-finger grip. A confirmed opening always gets a gentle\n"
+            "25% forward toss, including a stationary release. Palm movement adds\n"
+            "a bounded boost and limited steering toward Orbit. No backpull needed.\n"
+            "Tracking loss freezes ownership; it cannot release a toss.\n"
+            "Diagnostics: Settings > Motion > Copy Diagnostic Report.\n"
+            "Software acceptance is separate from physical webcam acceptance.\n"
         )
-        (stage / "CATCH-PATCH-v1.19.4.txt").write_text(notes, encoding="utf-8")
+        (stage / "CATCH-PATCH-v1.20.0.txt").write_text(notes, encoding="utf-8")
         (stage / "BUILD-INFO.txt").write_text(
             f"Pinch Canvas full installation; Catch Lab hotfix v{VERSION}\n"
             f"Underlying suite: v1.19.0\nSource commit: {source_sha}\n"

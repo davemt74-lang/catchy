@@ -1,3 +1,5 @@
+import { assistedPowerAt, ASSISTED_TOSS_RULES } from './catch-assisted-toss-v1.19.0.js';
+
 /**
  * Read-only Catch presentation. A brief gap may retain the last observed held
  * ball/readout, but this object never supplies input to CatchGame or the motion
@@ -95,6 +97,7 @@ export class CatchFeedback {
     const currentOwner = visualHands[owner];
     const staged = !!(currentOwner?.metrics?.throwPhase || record?.metrics?.throwPhase);
     const natural = currentOwner?.metrics?.throwMode === 'natural' || record?.metrics?.throwMode === 'natural';
+    const assisted = currentOwner?.metrics?.throwMode === 'assisted' || record?.metrics?.throwMode === 'assisted';
     const captured = held ? record : currentOwner;
     const deadline = captured?.metrics?.releaseWindowUntil;
     const openingAt = captured?.pendingRelease?.onsetAt;
@@ -105,8 +108,9 @@ export class CatchFeedback {
     const displaySourceTime = captured?.observedAt + (now - (held ? ownerRecord.receivedAt : captured?.receivedAt));
     const expiredWindow = finite(deadline) && displaySourceTime > deadline && !pendingInWindow
       && (natural || ['forward', 'release-window'].includes(captured?.metrics?.throwPhase));
-    const interrupted = held && (staged || natural) && (inputInterrupted || !currentOwner || !currentOwner.known
-      || (natural && snapshot.phase === 'paused')
+    const interrupted = held && (staged || natural || assisted) && (inputInterrupted || !currentOwner || !currentOwner.known
+      || ((natural || assisted) && snapshot.phase === 'paused')
+      || assisted && ['grip-recovering','contact-uncertain','contact-unsettled'].includes(currentOwner?.reason)
       || ['uncertain', 'cancel'].includes(currentOwner.metrics?.throwPhase));
     const current = held ? record : visualHands[side];
     let metrics = current ? copyMetrics(interrupted && currentOwner?.metrics ? currentOwner.metrics : current.metrics) : null;
@@ -124,6 +128,14 @@ export class CatchFeedback {
       this.staged = false; this.loadPower = 0; this.handEnergy = 0; this.turnEnergy = 0;
     }
     let target = finite(metrics?.energy) ? clamp(metrics.energy, 0, 100) : 0;
+    if (assisted && !interrupted) {
+      const power = assistedPowerAt(metrics,displaySourceTime);
+      target=power*100;
+      const boosted=power>ASSISTED_TOSS_RULES.basePower;
+      metrics={...metrics,power,energy:target,
+        throwStage:metrics.assistFrozen ? 'release' : boosted ? 'swinging' : 'holding',
+        energyBreakdown:{...metrics.energyBreakdown,base:25,hand:target-25,total:target}};
+    }
     if (natural && metrics?.throwStage !== 'pulling-back' && finite(metrics?.power))
       target = clamp(metrics.power * 100, 0, 100);
     // A smaller palm during PULLING BACK shows preparation energy, not
@@ -154,7 +166,7 @@ export class CatchFeedback {
         }
         this.energy = this.handEnergy + this.turnEnergy;
       }
-    } else if (natural) {
+    } else if (natural || assisted) {
       this.staged = false; this.loadPower = 0; this.handEnergy = 0; this.turnEnergy = 0;
       // A retained ball is not retained charge. Falling source power and loss
       // take effect immediately; only rising display values are eased.
@@ -179,7 +191,7 @@ export class CatchFeedback {
     if (staged) {
       displayed.energyBreakdown = { ...metrics?.energyBreakdown,
         hand: this.handEnergy, turn: this.turnEnergy, total: this.energy };
-    } else if (metrics?.energyBreakdown) {
+    } else if (!assisted && metrics?.energyBreakdown) {
       const breakdown = metrics.energyBreakdown;
       const sources = ['hand', 'turn', 'wrist', 'arm', 'shoulders'];
       const total = sources.reduce((sum, key) => sum + (finite(breakdown[key]) ? breakdown[key] : 0), 0);

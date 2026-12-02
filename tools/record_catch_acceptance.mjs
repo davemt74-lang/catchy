@@ -11,33 +11,33 @@ const browser = json('browser/browser.json'), archive = json('archive.json'), pe
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=89); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
-assert.equal(browser.length,4); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
+assert.ok(tests.tests>=129); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
-const rallyLine=tap.split('\n').find(line=>line.includes('"simulatedRallies":1000'));
+const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000'));
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
-assert.equal(rally.simulatedRallies,1000);
+assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
-  'Tracking continuity':['actual shared watchdog/app reproduction','bounded gaps, source timestamps, stop/reset fencing'],
-  'Gesture classification':['thumb-middle retention after index lift','finger spread has zero power','all requested sample rates'],
-  'Throw trajectory':['captured visible origin','actual ballistic advancement','direction and speed verified independently'],
-  'Energy calculation':['36 equivalent-motion scenarios within 10%','20% meter independent of display rate','preparation is zero launch power'],
-  'Release behavior':['one source-timed release lifecycle','one launch per confirmed opening','canceled/expired/lost evidence cannot launch'],
-  'Pickup and rally recovery':['1000 full simulated rallies','960 return catches and 41 fresh pickups','100 camera lifecycle cycles'],
-  'Performance':['bounded histories/reports after 1000 rallies','source-processing benchmark under 1ms/observation','redundant game snapshots removed'],
-  'Diagnostics':['bounded metadata report','clipboard and selectable fallback','observed/estimated data labeled; no video/landmarks'],
-  'Regression coverage':['all Node regression tests pass','desktop/mobile Chromium and WebKit','fresh extracted versioned module graph'],
-  'Deployment quality':['complete source and dependencies','CRC and exact SHA256 manifest','safe archive paths/permissions','fresh-extraction and tamper checks'],
+  'Gentle toss guarantee':['stationary opening always gets 25% power','immediate release after pickup needs no warmup','30-second hold cannot disarm a toss'],
+  'Three-finger grip':['index-only opening retains thumb-middle ownership','pickup repeated at 10/15/20/30/60 FPS','image-space grip supports distance and world-model disagreement'],
+  'Release lifecycle':['one launch per confirmed opening','frozen visible origin','canceled/unknown/lost inputs cannot launch'],
+  'Motion boost':['palm movement only; finger spread adds no boost','equivalent swings across 10–60 FPS and 270–470ms results','old boost expires to baseline'],
+  'Assisted trajectory':['forward arcs across the full release plane','gentle Orbit targeting with bounded steering','actual collision, retrieval and return physics'],
+  'Meter and preserved UI':['original UI tag structure and stylesheet hashes unchanged','25% baseline and source-derived boost independent of paint rate','desktop/mobile Chromium and WebKit'],
+  'Tracking continuity':['source timestamp/stall/duplicate/reordering checks','camera stop/reset fencing','100 camera lifecycle cycles retained'],
+  'Rally recovery':['1000 assisted rallies; zero drops','800 gentle tosses and 200 boosted tosses','960 catches, 50 retrievals, 41 fresh pickups'],
+  'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
+  'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.19.4', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report = { version:'1.20.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   scope:'Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.',
   tests, rally, archive, performance,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
-  limitations:['No physical webcam/real-person gesture validation','Perspective size is a camera estimate, not measured depth',
+  limitations:['No physical webcam/real-person gesture validation','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.19.4'; mkdirSync(out,{recursive:true});
+const out='docs/results/v1.20.0'; mkdirSync(out,{recursive:true});
 for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));

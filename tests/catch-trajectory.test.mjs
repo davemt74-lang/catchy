@@ -36,7 +36,7 @@ test('heading and loft depend on observed direction, without solving for Orbit',
 });
 
 test('active and filename-versioned Catch modules are identical apart from import paths', () => {
-  for (const name of ['catch-natural-throw','catch-motion','catch-app','catch-camera','catch-feedback','catch-diagnostics']) {
+  for (const name of ['catch-assisted-toss','catch-game','catch-natural-throw','catch-motion','catch-app','catch-camera','catch-feedback','catch-diagnostics']) {
     const source = readFileSync(new URL(`../${name}.js`, import.meta.url), 'utf8');
     const versioned = readFileSync(new URL(`../${name}-v1.19.0.js`, import.meta.url), 'utf8');
     assert.equal(versioned, source.replace(/(from '\.\/[a-z0-9-]+)(\.js')/g, '$1-v1.19.0$2'), name);

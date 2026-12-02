@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { CatchLabApp } from '../../catch-app.js';
+import { CatchLabApp, createCatchMotionTracker } from '../../catch-app.js';
 import { CatchGame } from '../../catch-game.js';
 import { CatchMotionTracker } from '../../catch-motion.js';
 import { CatchFeedback } from '../../catch-feedback.js';
@@ -22,13 +22,13 @@ export function hand({ x = .5, y = .5, scale = 1, index = .18, middle = .18,
   }
   return { x, y, ratio: index, landmarks: p };
 }
-export function harness() {
+export function harness({ assisted = false } = {}) {
   let now = 0;
   const app = Object.create(CatchLabApp.prototype);
   Object.assign(app, { now: () => now, camera: { running: true, state: 'ready' },
     doc: { hidden: false }, hands: { left: null, right: null }, lastSide: 'right',
     lastInputAt: -Infinity, lastInputReceivedAt: -Infinity, manualPause: false,
-    motion: new CatchMotionTracker({ naturalThrow: true }), feedback: new CatchFeedback(),
+    motion: assisted ? createCatchMotionTracker() : new CatchMotionTracker({ naturalThrow: true }), feedback: new CatchFeedback(),
     diagnostics: new CatchDiagnostics(),
     game: new CatchGame({ activeHand: 'right', onEvent: event => app.diagnostics?.event(event.type, event.at, event) }),
     scene: { width: 1000, height: 800, unproject: p => ({ x: (p.x / 1000 - .5) * 4,

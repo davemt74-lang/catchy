@@ -17,7 +17,7 @@ const server = createServer(async (req,res) => {
   catch { res.writeHead(404); res.end(); }
 });
 await new Promise(r => server.listen(0,'127.0.0.1',r));
-const url = `http://127.0.0.1:${server.address().port}/catch-v1.19.4.html`;
+const url = `http://127.0.0.1:${server.address().port}/catch-v1.20.0.html`;
 const report = [];
 await mkdir(results,{recursive:true});
 try {
@@ -38,7 +38,7 @@ try {
         try {
         await page.goto(url);
         const center = await page.evaluate(async () => {
-          const {catchLabApp:app} = await import('./catch-app-v1.19.4.js');
+          const {catchLabApp:app} = await import('./catch-app-v1.20.0.js');
           if(!app || app.disposed) throw Error('Catch did not boot');
           window.cancelAnimationFrame(app.frame);
           app.camera.dispose();
@@ -48,35 +48,46 @@ try {
           window.catchTestApp=app;
           return {x:projected.x/app.scene.width,y:projected.y/app.scene.height};
         });
-        const samples = [
-          [10,1,.8,.8],[100,1,.8,.8],[200,1,.18,.18],[300,1,.18,.18],[340,1,.18,.18],
-          [400,.9,.18,.18],[500,.8,.18,.18],[600,.72,.18,.18],
-          [700,.84,.18,.18],[800,1.04,.18,.18],[900,1.04,.8,.8],[1000,1.04,.8,.8],
-        ].map(([at,scale,index,middle]) => ({at,raw:hand({...center,scale,index,middle})}));
-        const observed = await page.evaluate(samples => {
-          const app=window.catchTestApp, states=[];
-          app.now=()=>0; app.game.reset(0); app.resetInputs();
-          for(const {at,raw} of samples){
+        const make=(rows)=>rows.map(([at,x,scale,index,middle])=>({at,raw:hand({
+          x:center.x+x,y:center.y,scale,index,middle})}));
+        const gentle=make([[10,0,1,.8,.8],[100,0,1,.8,.8],[200,0,1,.18,.18],
+          [300,0,1,.18,.18],[400,0,1,.18,.18],[500,0,1,.18,.18],
+          [600,0,1,.8,.18],[700,0,1,.8,.18],[800,0,1,.8,.8],[900,0,1,.8,.8]]);
+        const swing=make([[10,0,1,.8,.8],[100,0,1,.8,.8],[200,0,1,.18,.18],
+          [300,0,1,.18,.18],[340,0,1,.18,.18],[400,.04,1,.18,.18],
+          [500,.10,1,.18,.18],[600,.18,1,.18,.18],[700,.18,1,.8,.8],[800,.18,1,.8,.8]]);
+        const exercise=async(samples)=>page.evaluate(samples=>{
+          const app=window.catchTestApp,states=[];
+          app.now=()=>0;app.reset();
+          for(const {at,raw}of samples){
             app.now=()=>at;
             app.onCameraHands({left:null,right:raw},null,{timestamp:at,sessionId:1,width:640,height:480,inferenceMs:20});
-            const snapshot=app.game.getSnapshot(), feedback=app.feedbackFor(snapshot,at);
-            app.updateUi(snapshot,at,feedback);
-            app.scene.render(snapshot,{hands:feedback.hands,now:at});
+            const snapshot=app.game.getSnapshot(),feedback=app.feedbackFor(snapshot,at);
+            app.updateUi(snapshot,at,feedback);app.scene.render(snapshot,{hands:feedback.hands,now:at});
             states.push({at,phase:snapshot.phase,stage:document.getElementById('phase-badge').textContent,
               meter:Number(document.getElementById('load-meter').value),power:app.hands.right?.metrics.power,
-              preparation:document.getElementById('energy-title').textContent});
+              title:document.getElementById('energy-title').textContent,
+              instruction:document.getElementById('court-instruction').textContent});
           }
-          return {states,stats:app.game.getSnapshot().stats,
+          const result=app.game.getSnapshot();
+          return {states,stats:result.stats,release:result.lastThrow,velocity:result.ball.velocity,
             viewport:{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
-              scrollHeight:document.documentElement.scrollHeight},
-            version:document.body.textContent.includes('v1.19.4')};
+              scrollHeight:document.documentElement.scrollHeight},version:document.body.textContent.includes('v1.20.0')};
         },samples);
-        assert.equal(observed.version,true); assert.equal(observed.stats.throws,1);
-        for(const label of ['HOLDING','PULLING BACK','THROWING','RELEASE'])
+        const stationary=await exercise(gentle);
+        assert.equal(stationary.stats.throws,1);assert.equal(stationary.release.power,.25);
+        assert.equal(stationary.release.decision,'gentle-release');assert.ok(stationary.velocity.z>0);
+        for(const at of[400,500,600,700]){
+          const state=stationary.states.find(s=>s.at===at);
+          assert.equal(state.phase,'held');assert.equal(state.meter,25);assert.equal(state.title,'Next toss');
+        }
+        const observed=await exercise(swing);
+        assert.equal(observed.version,true);assert.equal(observed.stats.throws,1);
+        assert.ok(observed.release.power>.25);assert.equal(observed.release.throwMode,'assisted');
+        for(const label of['HOLDING','SWINGING','RELEASE'])
           assert.ok(observed.states.some(s=>s.stage===label),`${engine} missing ${label}`);
-        const prepared=observed.states.find(s=>s.stage==='PULLING BACK');
-        assert.equal(prepared.power,0); assert.ok(prepared.meter>0); assert.equal(prepared.preparation,'Preparation');
-        const throwing=observed.states.find(s=>s.stage==='THROWING');
+        assert.ok(!observed.states.some(s=>s.stage==='PULLING BACK'));
+        const throwing=observed.states.find(s=>s.stage==='SWINGING');
         assert.ok(Math.abs(throwing.meter-throwing.power*100)<=.5);
         assert.ok(observed.viewport.scrollWidth<=viewport.width+1);
         assert.ok(observed.viewport.scrollHeight<=viewport.height+1);
@@ -93,7 +104,7 @@ try {
         assert.equal(JSON.parse(await page.locator('#diagnostic-report').inputValue()).schema,'pinch.catch.diagnostics.v1');
         await page.screenshot({path:join(results,`${engine}-${viewport.width}.png`)});
         assert.deepEqual(errors,[]); assert.deepEqual(missing,[]);
-        report.push({engine,viewport,checks:'passed',states:observed.states,errors,missing});
+        report.push({engine,viewport,checks:'passed',stationary,boosted:observed,errors,missing});
         await page.evaluate(()=>window.catchTestApp.dispose());
         } catch(error) {
           await page.screenshot({path:join(results,`failure-${engine}-${viewport.width}.png`)});

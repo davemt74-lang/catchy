@@ -167,6 +167,8 @@ export class CatchNaturalThrow {
     this.pending = null; this.index.candidate = null; this.middle.candidate = null;
   }
 
+  contactMeasurement(raw, tip, aspect) { return catchContactMeasurement(raw, tip, aspect); }
+
   prepare(rawHands, at, aspect, context) {
     const raw = rawHands?.right;
     if (!raw) { this.lose(); return { hands: rawHands }; }
@@ -187,8 +189,8 @@ export class CatchNaturalThrow {
       }
     }
     this.owned = owned;
-    const index = this.index.update(catchContactMeasurement(raw, 8, aspect), at);
-    const middle = this.middle.update(catchContactMeasurement(raw, 12, aspect), at);
+    const index = this.index.update(this.contactMeasurement(raw, 8, aspect), at);
+    const middle = this.middle.update(this.contactMeasurement(raw, 12, aspect), at);
     if (owned && index.known && index.closed === true && middle.known && middle.closed === true)
       this.middleGrip = true;
     // Start the release candidate at actual separation, BEFORE pair debounce.

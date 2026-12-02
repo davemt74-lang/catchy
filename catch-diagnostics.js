@@ -37,7 +37,8 @@ export class CatchDiagnostics {
       fingertipsVisible: [4, 8, 12].map(i => Number.isFinite(input?.right?.landmarks?.[i]?.x)
         && Number.isFinite(input?.right?.landmarks?.[i]?.y)),
       grip: h?.reason ?? null, closed: h?.closed ?? null, stage: metrics?.throwStage ?? null,
-      lifecycle: metrics?.releaseLifecycle ?? null,
+      lifecycle: metrics?.releaseLifecycle ?? null, throwMode:metrics?.throwMode ?? null,
+      ...fields(metrics,['assistBasePower','assistBoost','assistMotionAt']),
       ...fields(metrics, ['power', 'energy', 'motionConfidence', 'contactSpeed', 'depthLoad', 'depthPower', 'apparentHandSize']),
       palmShape: scalar(d.palmShape), depthConfidence: scalar(d.depthConfidence),
       indexEvidence: d.indexEvidence ?? null, middleEvidence: d.middleEvidence ?? null,
@@ -46,10 +47,11 @@ export class CatchDiagnostics {
       phase: game?.phase ?? null, owner: game?.heldBy ?? null });
   }
   report({ now, camera = null, game = null } = {}) {
-    return { schema: 'pinch.catch.diagnostics.v1', version: '1.19.4', at: scalar(now),
+    return { schema: 'pinch.catch.diagnostics.v1', version: '1.20.0', at: scalar(now),
       privacy: 'Tab-local bounded metadata. No video, images, landmarks, device IDs or skeletons.',
       observations: ['capture/receipt timestamps', 'inference duration', 'sampled video and inference rates', 'grip evidence'],
       estimates: ['apparent palm size/shape', 'perspective movement', 'relative game power', 'depth confidence'],
+      gamePolicy: 'Assisted mode: a confirmed opening receives a 25% gentle toss; palm movement adds an optional boost.',
       unavailable: 'null means unavailable; perspective movement is not measured physical depth',
       limits: { frames: this.frames.limit, events: this.events.limit }, counts: { ...this.counts },
       lastInterruption: this.lastInterruption, camera: camera ? fields(camera,

@@ -1,5 +1,6 @@
 import { CatchThrowMotion } from './catch-throw-motion-v1.19.0.js';
 import { CatchNaturalThrow } from './catch-natural-throw-v1.19.0.js';
+import { CatchAssistedToss } from './catch-assisted-toss-v1.19.0.js';
 
 /**
  * Camera observations for Catch Lab. No camera, DOM, timers or game state live
@@ -11,6 +12,8 @@ import { CatchNaturalThrow } from './catch-natural-throw-v1.19.0.js';
  * Energy is a relative game input, never a physical energy/speed measurement.
  * Arm extension and shoulder angles are projected 2D geometry. The alignment
  * score compares contact travel with the visible forearm, not throw accuracy.
+ * Assisted toss adds an optional palm-motion boost to a fixed gentle launch;
+ * no body or perspective measurement is required to release that launch.
  */
 export const CATCH_MOTION_DEFAULTS = Object.freeze({
   closeRatio: .28,
@@ -24,6 +27,7 @@ export const CATCH_MOTION_DEFAULTS = Object.freeze({
   velocityWindowMs: 220,
   stagedThrow: false,
   naturalThrow: false,
+  assistedToss: false,
   smoothingMs: 38,
 });
 
@@ -66,6 +70,7 @@ function optionsFrom(input = {}) {
     velocityWindowMs: number(input.velocityWindowMs, defaults.velocityWindowMs, 120, 300),
     stagedThrow: input.stagedThrow === true,
     naturalThrow: input.naturalThrow === true,
+    assistedToss: input.assistedToss === true,
     smoothingMs: number(input.smoothingMs, defaults.smoothingMs, 0, 120),
   });
 }
@@ -217,7 +222,8 @@ function contactStroke(history, windowMs, maximumGapMs) {
 export class CatchMotionTracker {
   constructor(options = {}) {
     this.options = optionsFrom(options);
-    this._natural = this.options.naturalThrow ? new CatchNaturalThrow(this.options, CONTACT_REFERENCE) : null;
+    this._natural = this.options.assistedToss ? new CatchAssistedToss(this.options, CONTACT_REFERENCE)
+      : this.options.naturalThrow ? new CatchNaturalThrow(this.options, CONTACT_REFERENCE) : null;
     this._staged = !this._natural && this.options.stagedThrow ? new CatchThrowMotion(this.options, contactStroke) : null;
     this.reset();
   }
