@@ -1,0 +1,204 @@
+{
+  "version": "1.19.4",
+  "sourceCommit": "3b36c3eb12f87e160099bdb59e6c8da33f616d01",
+  "scope": "Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.",
+  "tests": {
+    "tests": 89,
+    "passed": 89,
+    "failed": 0
+  },
+  "rally": {
+    "simulatedRallies": 1000,
+    "freshPickups": 41,
+    "intentionallyMissed": 40,
+    "simulatedMinutes": 99.59466666666667,
+    "stats": {
+      "throws": 666,
+      "catches": 960,
+      "partnerCatches": 499,
+      "retrievals": 501,
+      "misses": 207,
+      "streak": 0,
+      "bestStreak": 6
+    },
+    "diagnosticFrames": 240,
+    "diagnosticEvents": 100
+  },
+  "archive": {
+    "archive": "Pinch-Canvas-Catch-v1.19.4-Full-Deployment.zip",
+    "bytes": 23189795,
+    "freshExtraction": "passed",
+    "manifestFiles": 442,
+    "moduleGraphFiles": 26,
+    "sha256": "0d529f0a1cc540958f1d16ac01c79193766d3adfa624b1677913f2145dd2415f",
+    "sourceFilesMatched": 431,
+    "version": "1.19.4"
+  },
+  "performance": {
+    "environment": "v22.23.5",
+    "framesPerRun": 20000,
+    "medianMs": 320.14703,
+    "microsecondsPerObservation": 16.0073515,
+    "runs": [
+      {
+        "milliseconds": 414.54069300000003,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      },
+      {
+        "milliseconds": 320.14703,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      },
+      {
+        "milliseconds": 319.18554200000005,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      }
+    ]
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": "passed"
+    }
+  ],
+  "scores": [
+    {
+      "section": "Tracking continuity",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "actual shared watchdog/app reproduction",
+        "bounded gaps, source timestamps, stop/reset fencing"
+      ]
+    },
+    {
+      "section": "Gesture classification",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "thumb-middle retention after index lift",
+        "finger spread has zero power",
+        "all requested sample rates"
+      ]
+    },
+    {
+      "section": "Throw trajectory",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "captured visible origin",
+        "actual ballistic advancement",
+        "direction and speed verified independently"
+      ]
+    },
+    {
+      "section": "Energy calculation",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "36 equivalent-motion scenarios within 10%",
+        "20% meter independent of display rate",
+        "preparation is zero launch power"
+      ]
+    },
+    {
+      "section": "Release behavior",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "one source-timed release lifecycle",
+        "one launch per confirmed opening",
+        "canceled/expired/lost evidence cannot launch"
+      ]
+    },
+    {
+      "section": "Pickup and rally recovery",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "1000 full simulated rallies",
+        "960 return catches and 41 fresh pickups",
+        "100 camera lifecycle cycles"
+      ]
+    },
+    {
+      "section": "Performance",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "bounded histories/reports after 1000 rallies",
+        "source-processing benchmark under 1ms/observation",
+        "redundant game snapshots removed"
+      ]
+    },
+    {
+      "section": "Diagnostics",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "bounded metadata report",
+        "clipboard and selectable fallback",
+        "observed/estimated data labeled; no video/landmarks"
+      ]
+    },
+    {
+      "section": "Regression coverage",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "all Node regression tests pass",
+        "desktop/mobile Chromium and WebKit",
+        "fresh extracted versioned module graph"
+      ]
+    },
+    {
+      "section": "Deployment quality",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "complete source and dependencies",
+        "CRC and exact SHA256 manifest",
+        "safe archive paths/permissions",
+        "fresh-extraction and tamper checks"
+      ]
+    }
+  ],
+  "limitations": [
+    "No physical webcam/real-person gesture validation",
+    "Perspective size is a camera estimate, not measured depth",
+    "Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue"
+  ]
+}

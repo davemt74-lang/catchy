@@ -1,0 +1,434 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "checks": "passed",
+    "states": [
+      {
+        "at": 10,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 100,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 200,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 300,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 340,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 400,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 24,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 500,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 600,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 700,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 0.9999999999999982,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 800,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 1,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 900,
+        "phase": "held",
+        "stage": "RELEASE",
+        "meter": 100,
+        "power": 1,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 1000,
+        "phase": "outbound",
+        "stage": "RELEASE",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "chromium",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": "passed",
+    "states": [
+      {
+        "at": 10,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 100,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 200,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 300,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 340,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 400,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 24,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 500,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 600,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 700,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 0.9999999999999993,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 800,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 0.9999999999999993,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 900,
+        "phase": "held",
+        "stage": "RELEASE",
+        "meter": 100,
+        "power": 0.9999999999999993,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 1000,
+        "phase": "outbound",
+        "stage": "RELEASE",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "webkit",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "checks": "passed",
+    "states": [
+      {
+        "at": 10,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 100,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 200,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 300,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 340,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 400,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 24,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 500,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 600,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 700,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 0.9999999999999982,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 800,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 1,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 900,
+        "phase": "held",
+        "stage": "RELEASE",
+        "meter": 100,
+        "power": 1,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 1000,
+        "phase": "outbound",
+        "stage": "RELEASE",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "webkit",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": "passed",
+    "states": [
+      {
+        "at": 10,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 100,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 200,
+        "phase": "ready",
+        "stage": "READY",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 300,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 340,
+        "phase": "held",
+        "stage": "HOLDING",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 400,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 24,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 500,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 600,
+        "phase": "held",
+        "stage": "PULLING BACK",
+        "meter": 55,
+        "power": 0,
+        "preparation": "Preparation"
+      },
+      {
+        "at": 700,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 0.9999999999999993,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 800,
+        "phase": "held",
+        "stage": "THROWING",
+        "meter": 100,
+        "power": 0.9999999999999993,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 900,
+        "phase": "held",
+        "stage": "RELEASE",
+        "meter": 100,
+        "power": 0.9999999999999993,
+        "preparation": "Throw power"
+      },
+      {
+        "at": 1000,
+        "phase": "outbound",
+        "stage": "RELEASE",
+        "meter": 0,
+        "power": 0,
+        "preparation": "Throw power"
+      }
+    ],
+    "errors": [],
+    "missing": []
+  }
+]
