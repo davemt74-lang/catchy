@@ -631,7 +631,7 @@ function interruptPlaybackReview() {
 }
 window.addEventListener('blur',interruptPlaybackReview);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptPlaybackReview();});
-window.addEventListener('pagehide',()=>{recordingDelay.dispose();cancelVideoCapture('page-leave');cancelVideoProcessing('page-leave');mediaPlayer.dispose();videoProcessor.dispose();recorder.interrupt('page-leave');if(testRun)finishTest(true,'page-leave');camera.stop('page-leave');cameraStore.close();practiceStore.close();videoStore.close();practiceVideoStore.close();editorTimeline.dispose();labShell.dispose();});
+window.addEventListener('pagehide',()=>{recordingDelay.timer.cancel('Page closed. Nothing was recorded.');cancelVideoCapture('page-leave');cancelVideoProcessing('page-leave');mediaPlayer.dispose();videoProcessor.dispose();recorder.interrupt('page-leave');if(testRun)finishTest(true,'page-leave');camera.stop('page-leave');cameraStore.close();practiceStore.close();videoStore.close();practiceVideoStore.close();editorTimeline.dispose();labShell.dispose();});
 // A cached document still owns the disposed session; rebuild with the camera off.
 window.addEventListener('pageshow',event=>{if(event.persisted)window.location.reload();});
 

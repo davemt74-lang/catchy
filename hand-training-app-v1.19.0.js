@@ -439,7 +439,9 @@ action('save-sample', async () => {
   const packet = review.sample, id = profileId, version = epoch;
   await store.saveSample(id, packet, { reviewed: true });
   if (version !== epoch || id !== profileId) return;
-  closeReview(); await refreshData(); resetResult(); labShell.select('recognizer'); announce('Example saved. Learning updated automatically. Try a fresh movement, or teach another example.', 'success');
+  closeReview(); await refreshData(); resetResult();
+  if(model?.labels.includes(packet.label))$('expected-motion').value=`label:${encodeURIComponent(packet.label)}`;
+  labShell.select('recognizer'); announce('Example saved. Learning updated automatically. Try a fresh movement, or teach another example.', 'success');
 });
 
 async function evaluate(packet, context) {
@@ -448,7 +450,11 @@ async function evaluate(packet, context) {
   // Storage verifies that this frozen model is still current. Another tab may
   // have edited examples while the attempt was being captured.
   try { await store.saveEvaluation(context.profileId, result); }
-  catch (error) { resetResult(); await refreshData(); throw error; }
+  catch (error) {
+    resetResult(); await refreshData();
+    if(['model-changed','training-changed'].includes(error.code))throw new Error('Your examples changed while testing. Learning updated automatically; record a fresh test attempt.');
+    throw error;
+  }
   if (context.profileId !== profileId || (context.epoch !== undefined && context.epoch !== epoch)) return;
   $('predicted-motion').textContent = result.accepted ? result.label : 'Unknown / rejected';
   const explanation = result.reason === 'ambiguous' ? 'Two learned movements are too similar.' : result.reason === 'hand-not-trained' ? 'This hand channel has no trained examples.' : result.accepted ? 'Matched your reviewed examples.' : 'This attempt did not meet the frozen recognition threshold.';

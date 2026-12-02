@@ -135,7 +135,30 @@ try {
           await page.evaluate(() => window.dispatchEvent(new Event('blur'))); await wait(1200);
           assert.equal((await snapshot(page)).recorder, 'idle'); assert.equal((await snapshot(page)).countdown.phase, 'idle');
           await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-          checks.push('motion focus-loss fences delayed start'); await viewFits(page, viewport);
+          checks.push('motion focus-loss fences delayed start');
+          // A delayed optional-video startup must be canceled too, not just
+          // the visible countdown. Resolve its late promise after Cancel.
+          await page.evaluate(async () => {
+            const { MotionVideoCapture } = await import('./motion-video-capture-v1.20.1.js');
+            window.originalVideoStart = MotionVideoCapture.prototype.start;
+            window.videoStarts = 0;
+            MotionVideoCapture.prototype.start = function () {
+              window.videoStarts++; return new Promise(resolve => { window.resolveVideoStart = resolve; });
+            };
+          });
+          await tab(page, 'capture'); await page.locator('#record-video').check();
+          await page.locator('#record-example').click(); await page.locator('#recording-countdown').waitFor({ state: 'visible' });
+          assert.equal(await page.evaluate(() => window.videoStarts), 0);
+          await page.waitForFunction(() => window.videoStarts === 1); await page.locator('#active-stop').click();
+          assert.equal(await page.locator('#active-controls').isVisible(), false);
+          await page.evaluate(async () => {
+            window.resolveVideoStart({ captureStartMs: performance.now() });
+            const { MotionVideoCapture } = await import('./motion-video-capture-v1.20.1.js');
+            MotionVideoCapture.prototype.start = window.originalVideoStart;
+          });
+          await wait(100); assert.equal((await snapshot(page)).recorder, 'idle');
+          await tab(page, 'capture'); await page.locator('#record-video').uncheck(); checks.push('optional video waits for countdown and late startup is fenced by Cancel');
+          await viewFits(page, viewport);
 
           await page.goto(`${base}/hand-training-v1.20.1.html`); await adapter(page, 'hand');
           await page.waitForFunction(() => document.getElementById('storage-note').textContent.startsWith('Reviewed examples'));
@@ -147,6 +170,11 @@ try {
           await page.locator('#save-profile').click(); await page.waitForFunction(() => !!window.editor.state.profileId);
           await page.locator('#motion-name').fill('My pinch'); await page.locator('#start-camera').click();
           await page.waitForFunction(() => window.editor.camera.running);
+          await page.locator('#record-example').click(); await page.locator('#recording-countdown').waitFor({ state: 'visible' });
+          await tab(page, 'capture'); await page.locator('#stop-camera').focus(); await page.locator('#stop-camera').press('Enter'); await wait(1100);
+          assert.equal((await snapshot(page)).recorder, 'idle'); assert.equal((await snapshot(page)).countdown.phase, 'idle');
+          checks.push('hand Stop camera cancels a pending recording');
+          await page.locator('#start-camera').click(); await page.waitForFunction(() => window.editor.camera.running);
           await recordStart(page, '#record-example', { waiting: true }); await wait(1750); await page.locator('#dock-stop').click();
           await page.waitForFunction(() => !!window.editor.state.review); await tab(page, 'examples');
           assert.equal(await page.locator('#save-sample').isDisabled(), true);
@@ -209,6 +237,13 @@ try {
           checks.push('comparison attempt uses saved timer, Cancel and valid-track wait');
           await viewFits(page, viewport); await page.screenshot({ path: imageName('compare-review') });
           checks.push('approval sections removed in all editors','saved countdown shared across all editors','current workspace navigation and responsive layout');
+          await tab(page, 'capture'); await page.locator('#discard-attempt').click();
+          await page.goto(`${base}/index.html`);
+          await page.waitForFunction(() => document.documentElement.dataset.appState === 'ready');
+          assert.equal(await page.evaluate(() => document.documentElement.dataset.pinchVersion), '1.20.1');
+          assert.equal(await page.evaluate(() => document.documentElement.dataset.pinchStartupVersion), '1.20.1');
+          assert.equal(await page.locator('[data-workspace-link="hands"]').getAttribute('href'), './hand-training-v1.20.1.html');
+          checks.push('default installation entry boots current Canvas and links current editors');
           assert.deepEqual(errors, []); assert.deepEqual(missing, []);
           report.push({ engine, viewport, status: 'passed', checks, errors, missing });
         } catch (error) {

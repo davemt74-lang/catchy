@@ -29,6 +29,16 @@ class ReleaseChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate archive"):
                 verify_release(target)
 
+    def test_public_entry_points_use_the_current_release(self):
+        with zipfile.ZipFile(ARCHIVE) as z:
+            for name, app in {"index.html": "app", "motion.html": "motion-app", "vision-lab.html": "motion-app",
+                              "hand-training.html": "hand-training-app", "compare.html": "compare-app", "catch.html": "catch-app"}.items():
+                with self.subTest(page=name):
+                    html = z.read(name).decode()
+                    self.assertIn(f'src="./{app}-v1.20.1.js"', html)
+                    self.assertNotIn('-v1.19.0.js"', html)
+            self.assertIn("const VERSION = '1.20.1';", z.read('app-v1.20.1.js').decode())
+
     def test_unsafe_path_rejected_before_extraction(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "unsafe.zip"

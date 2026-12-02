@@ -11,6 +11,7 @@ import tempfile
 import zipfile
 
 VERSION = "1.20.1"
+ENTRY_PAGES = {"index.html", "motion.html", "vision-lab.html", "hand-training.html", "compare.html", "catch.html"}
 MODULES = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
            "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
 def release_aliases(names):
@@ -21,6 +22,8 @@ def release_aliases(names):
 def alias_text(name, text, aliases):
     for old, new in aliases.items():
         text = text.replace(old, new)
+    if name.endswith(".js"):
+        text = text.replace("'1.19.0'", f"'{VERSION}'").replace('"1.19.0"', f'"{VERSION}"')
     if name.endswith(".html"):
         text = text.replace('="1.19.0"', f'="{VERSION}"').replace("v1.19.0</", f"v{VERSION}</")
     return text
@@ -71,7 +74,10 @@ def verify_release(archive, source=None, extract_to=None):
             for name in release_source(source):
                 if name not in names: raise ValueError(f"Missing tracked source: {name}")
                 if name in {"BUILD-INFO.txt", "INSTALL.txt"}: continue
-                if z.read(name) != (source / name).read_bytes():
+                expected = (source / name).read_bytes()
+                if name in ENTRY_PAGES:
+                    expected = alias_text(name, expected.decode(), release_aliases(names)).encode()
+                if z.read(name) != expected:
                     raise ValueError(f"Archive differs from source: {name}")
                 source_count += 1
         aliases = release_aliases(names)

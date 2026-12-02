@@ -36,6 +36,7 @@ jobs:
       - name: Benchmark source processing independently of camera inference
         run: node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
       - name: Install browser test dependency
+        timeout-minutes: 5
         run: |
           npm install --prefix /tmp/catch-browser-env --no-save --package-lock=false playwright@1.62.1
           /tmp/catch-browser-env/node_modules/.bin/playwright install --with-deps chromium webkit

@@ -54,10 +54,12 @@ def build() -> None:
         # Publish fresh URLs for the complete suite so shared navigation and
         # every changed editor dependency stay within the same release graph.
         # Keep existing entry points too, for bookmarks and uploaded backups.
-        from verify_catch_release import release_aliases, alias_text
+        from verify_catch_release import release_aliases, alias_text, ENTRY_PAGES
         aliases = release_aliases(p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file())
         for original, destination in aliases.items():
             (stage / destination).write_text(alias_text(original, (stage / original).read_text(encoding="utf-8"), aliases), encoding="utf-8")
+        for entry in ENTRY_PAGES:
+            (stage / entry).write_text(alias_text(entry, (stage / entry).read_text(encoding="utf-8"), aliases), encoding="utf-8")
         notes = (
             "VP3 VISION LAB EDITORS v1.20.1\n"
             "Extract this complete ZIP over your web-server /pinch/ directory.\n"
