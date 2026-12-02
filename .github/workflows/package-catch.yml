@@ -1,7 +1,7 @@
-name: Build Catch v1.19.2 full deployment
+name: Build Catch v1.19.3 full deployment
 on:
   push:
-    branches: [fix/catch-throw-meter-release-v1.19.2]
+    branches: [fix/catch-depth-throw-stages-v1.19.3]
     paths:
       - '.github/workflows/package-catch.yml'
       - 'tools/build_catch_release.py'
@@ -12,6 +12,9 @@ on:
       - 'catch-game.js'
       - 'catch-game-v1.19.0.js'
       - 'tests/catch-grip-reliability.test.mjs'
+      - 'tests/catch-depth-stages.test.mjs'
+      - 'catch-app.js'
+      - 'catch-v1.19.0.html'
 permissions:
   contents: write
 jobs:
@@ -25,17 +28,17 @@ jobs:
         with:
           node-version: '22'
       - name: Validate grip controller before packaging
-        run: node --experimental-default-type=module --test tests/catch-grip-reliability.test.mjs
-      - name: Package and verify complete v1.19.2 release
+        run: node --experimental-default-type=module --test tests/catch-grip-reliability.test.mjs tests/catch-depth-stages.test.mjs
+      - name: Package and verify complete v1.19.3 release
         run: python3 tools/build_catch_release.py
       - name: Commit public direct-download ZIP to this PR branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/Pinch-Canvas-Catch-v1.19.2-Full-Deployment.zip
+          git add releases/Pinch-Canvas-Catch-v1.19.3-Full-Deployment.zip
           if git diff --cached --quiet; then
             echo "Package unchanged"
           else
-            git commit -m "Package verified Catch v1.19.2 complete deployment"
+            git commit -m "Package verified Catch v1.19.3 complete deployment"
             git push
           fi
