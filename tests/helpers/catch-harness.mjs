@@ -35,9 +35,9 @@ export function harness() {
       y: 1.1 + (.5 - p.y / 800) * 4, z: 0 }) },
   });
   app.game.reset(0);
-  const send = (at, raw, meta = {}) => {
+  const send = (at, raw, meta = {}, pose = null) => {
     now = at;
-    app.onCameraHands({ left: null, right: raw }, null,
+    app.onCameraHands({ left: null, right: raw }, pose,
       { timestamp: at, width: 640, height: 480, ...meta });
     return { game: app.game.getSnapshot(), hand: app.hands.right,
       feedback: app.feedbackFor(app.game.getSnapshot(), at) };

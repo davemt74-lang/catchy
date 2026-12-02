@@ -76,6 +76,13 @@ test('Reset rejects in-flight pre-reset captures', () => {
   assert.equal(app.game.getSnapshot().phase, 'ready');
 });
 
+test('a fresh post-Reset hand cannot revive a pre-Reset body pose', () => {
+  const { app, send, pickup } = harness(); pickup();
+  app.resetInputs(); app.game.reset(340);
+  send(400, hand({ index: .8, middle: .8 }), {}, { timestamp: 300, source: 'camera' });
+  assert.equal(app.pose, null);
+});
+
 test('diagnostics retain bounded scalar metadata and distinguish unavailable estimates', () => {
   const d = new CatchDiagnostics({ frames: 4, events: 3 });
   for (let at = 0; at < 1000; at++) {
