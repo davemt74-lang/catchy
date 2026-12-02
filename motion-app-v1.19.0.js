@@ -1,3 +1,6 @@
+import { TeachingSession, renderTeachingSession } from './teaching-session-v1.19.0.js';
+import { prepareCustomBodyRecognizer, classifyCustomBodyAttempt, customBodyEvidence, CUSTOM_BODY_VERSION } from './custom-body-recognition-v1.19.0.js';
+import { CustomBodyEvaluation } from './custom-body-evaluation-v1.19.0.js';
 import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback-v1.19.0.js';
 import { mountRecordingCountdown } from './recording-countdown-v1.19.0.js';
 import { initVisionLabShell } from './vision-lab-shell-v1.19.0.js';
@@ -27,11 +30,12 @@ const showEditorStage = () => {if(window.matchMedia?.('(max-width: 900px)')?.mat
 const formatEditorTime = value => {const ms=Math.max(0,Number(value)||0),seconds=Math.floor(ms/1000);return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}.${String(Math.floor(ms%1000/10)).padStart(2,'0')}`;};
 const clone = value => structuredClone(value);
 const preferencesKey = 'pinch-motion-preferences-v1';
-let preferences = { mirror:true,video:true,keepCamera:true,device:'',mode:'camera' };
+let preferences = { mirror:true,video:true,keepCamera:true,device:'',mode:'camera',recognizerKind:'cycles' };
 try { const saved=JSON.parse(localStorage.getItem(preferencesKey)||'{}');
   for(const key of ['mirror','video','keepCamera'])if(typeof saved[key]==='boolean')preferences[key]=saved[key];
   if(typeof saved.device==='string')preferences.device=saved.device.slice(0,120);
   if(saved.mode==='simulated')preferences.mode='simulated';
+  if(saved.recognizerKind==='custom')preferences.recognizerKind='custom';
 } catch { /* The default settings work without preference storage. */ }
 function savePreferences() { try {localStorage.setItem(preferencesKey,JSON.stringify(preferences));}catch{status('Settings could not be saved. They will apply for this visit.','warning');} }
 function status(message,tone='') { text('app-status',message);$('app-status').dataset.tone=tone; }
@@ -47,6 +51,9 @@ const practiceVideoStore = new MotionVideoStore({allowSimulated:true});
 let sourceMode=preferences.mode, rows=[], model=null, currentFrame=null, cameraStatus={state:'idle'}, pendingReview=null, reviewSaved=false, reviewComplete=false, importQueue=[];
 let recordingDelay, reviewFeedback=null, reviewCanRetry=false, captureIssue=null;
 const feedbackView=new TrainingFeedbackView();
+const teaching=new TeachingSession({key:'pinch-body-teaching-session-v1'});
+const customResults=new CustomBodyEvaluation();
+let recognizerKind=preferences.recognizerKind,customGuideEntries=[],customGeneration=0;
 let playing=null, testRun=null, saving=false, preparing=false, switching=false, unknownAttempts=0, lastUI=0;
 let editorReviewFrame=null,editorReviewPosition=0,editorTimelineKey='';
 const editorTimeline=new VisionMotionTimeline({canvas:$('motion-timeline'),playhead:$('timeline-playhead'),onSeek:guard(target=>seekReview(target))});
@@ -72,12 +79,14 @@ const camera = new MotionCamera({video:$('motion-video'),onFrame:receiveCameraFr
     else if(state.state==='ready'&&!testRun&&recorder.state!=='recording')status('Camera ready. Wait for one clear full-body track, then press Start recording. A countdown gives you time to get into position.');
   }refreshButtons();}});
 camera.configure({keepCameraOnBlur:preferences.keepCamera,displayMirrored:preferences.mirror});
+$('recognizer-kind').value=recognizerKind;
+if(teaching.plan?.context.source===sourceMode){$('motion-label').value=teaching.plan.context.label;$('model-motion-label').value=teaching.plan.context.label;}
 $('display-mirror').checked=preferences.mirror;$('show-video').checked=preferences.video;$('keep-camera').checked=preferences.keepCamera;$('test-device').value=preferences.device;
 
 function liveReady() {
   return sourceMode==='camera' && camera.isRunning && camera.active && currentFrame?.source==='camera'
     && currentFrame.participant_count===1 && currentFrame.participant_ref && currentFrame.body
-    && time()-currentFrame.body.timestamp_ms<=600 && bodyFeatures(currentFrame).valid && !document.hidden && document.hasFocus();
+    && time()>=currentFrame.body.timestamp_ms && time()-currentFrame.body.timestamp_ms<=600 && bodyFeatures(currentFrame).valid && !document.hidden && document.hasFocus();
 }
 function cameraReady() {return sourceMode==='camera'&&camera.isRunning&&camera.active&&!document.hidden&&document.hasFocus();}
 recordingDelay=mountRecordingCountdown({
@@ -118,8 +127,8 @@ function refreshButtons() {
   $('measure-performance').disabled=!live||probe.active||occupied||!!playing;
   $('export-performance').disabled=!probe.result;
   $('export-examples').disabled=!rows.length;
-  $('export-evaluation').disabled=!ledger.runs.length;
-  $('practice-jacks').disabled=sourceMode!=='simulated'||!model||occupied||!!playing;
+  $('export-evaluation').disabled=recognizerKind==='custom'?!customResults.rows.length:!ledger.runs.length;
+  $('practice-jacks').disabled=recognizerKind==='custom'||sourceMode!=='simulated'||!model||occupied||!!playing;
   $('practice-negative').disabled=$('practice-jacks').disabled;
   $('load-practice').disabled=occupied||!!playing||unsavedReview();
   $('leave-practice').hidden=sourceMode!=='simulated';
@@ -149,11 +158,18 @@ function refreshButtons() {
   else if(countdown?.phase==='waiting')text('record-status',countdown.message);
   const recording=recorder.state==='recording';
   $('active-controls').hidden=!recording&&!testRun&&!playing&&!videoStarting&&!videoFinalizing&&!videoProcessing;
-  text('active-title',videoStarting?'Starting optional video':videoFinalizing?'Finishing recorded clip':videoProcessing?'Processing recorded frames':recording?videoSession?'Recording video + skeleton':'Recording skeleton':testRun?`Fresh attempt · ${testRun.count} reps`:playing?.kind==='simulation'?`Simulation · ${playing.run.count} reps`:'Recorded review');
+  text('active-title',videoStarting?'Starting optional video':videoFinalizing?'Finishing recorded clip':videoProcessing?'Processing recorded frames':recording?videoSession?'Recording video + skeleton':'Recording skeleton':testRun?(testRun.kind==='custom'?'Fresh named movement':`Fresh attempt · ${testRun.count} reps`):playing?.kind==='simulation'?`Simulation · ${playing.run.count} reps`:'Recorded review');
   text('active-detail',recording?`${(recorder.durationMs/1000).toFixed(1)} / 15 seconds · not saved`:testRun?'Evaluation only · separate from training':'Local review · no live actions');
   text('active-stop',videoStarting||videoFinalizing||videoProcessing?'Cancel':'Stop');
   $('active-controls').hidden=!pending&&!recording&&!testRun&&(!playing||playing.paused||playing.scrubbed)&&!videoStarting&&!videoFinalizing&&!videoProcessing;
   if(pending){text('active-title',countdown.phase==='waiting'?'Waiting for tracking':`Recording in ${countdown.remaining}`);text('active-detail',countdown.message);text('active-stop','Cancel');}
+  $('recognizer-kind').disabled=occupied||!!playing||!!pendingReview;
+  $('custom-expected').disabled=occupied;$('custom-test-duration').disabled=occupied;
+  $('custom-test-fields').hidden=recognizerKind!=='custom';
+  for(const id of ['expected-motion','expected-reps','test-duration'])$(id).closest('label').hidden=recognizerKind==='custom';
+  text('repetition-title',recognizerKind==='custom'?'Recognized attempt · 0 or 1':'Accepted full reps');
+  text('capture-movement-hint',recognizerKind==='custom'?'Teach a named body movement, such as a wave, reach or squat. Record one natural take with your whole body visible.':'Jumping-jack mode: begin standing closed, open fully, then return closed.');
+  renderTeachingSession($('body-teaching-session'),bodyTeachingState(),{busy:occupied||!!playing||!!pendingReview});
   syncEditorState();renderTrainingFeedback();
 }
 
@@ -161,7 +177,7 @@ function renderTrainingFeedback() {
   const readiness=trainingReadiness({mode:'body',source:sourceMode,running:camera.isRunning,active:camera.active&&!document.hidden&&document.hasFocus(),frame:currentFrame,now:time()});
   const recording=recorder.state==='recording'||!!testRun;
   feedbackView.render('live',trainingLiveFeedback({readiness,countdown:recordingDelay?.timer.snapshot(),recording,
-    snapshot:testRun?{frameCount:testRun.frameCount||0,durationMs:time()-testRun.startedAt}:recorder.snapshot(),issue:captureIssue,reviewing:!!pendingReview}));
+    snapshot:testRun?{frameCount:testRun.frameCount||0,durationMs:testRun.kind==='custom'?testRun.recorder.durationMs:time()-testRun.startedAt}:recorder.snapshot(),issue:captureIssue,reviewing:!!pendingReview}));
   feedbackView.render('review',pendingReview?reviewFeedback:null);
   $('retry-example').hidden=!pendingReview||reviewSaved||!reviewCanRetry;
   $('retry-example').disabled=busy();$('coach-replay').disabled=$('replay-example').disabled;
@@ -208,7 +224,11 @@ function receiveCameraFrame(frame) {
   }
   if(testRun && testRun.source==='camera') {
     if(frame.session_id!==testRun.sessionId||frame.participant_ref!==testRun.participantRef){finishTest(true,'participant-or-session-changed');return;}
-    testRun.frameCount=(testRun.frameCount||0)+(bodyFeatures(frame).valid?1:0);updateTest(frame);
+    if(testRun.kind==='custom'){
+      testRun.recorder.observe(frame);testRun.frameCount=testRun.recorder.frames.length;
+      if(testRun.recorder.state==='invalid')finishTest(true,testRun.recorder.reason);
+      else if(testRun.recorder.state==='review')finishTest();
+    }else{testRun.frameCount=(testRun.frameCount||0)+(bodyFeatures(frame).valid?1:0);updateTest(frame);}
   }
 }
 
@@ -260,7 +280,7 @@ async function beginRecording() {
     recorder.begin({label:$('motion-label').value.trim(),consent:true,source:'camera',sampleId,sessionId:frame.session_id,
       participantRef:frame.participant_ref,imageAspect:frame.image_aspect,displayMirrored:preferences.mirror,extractor:frame.extractor,now:time()});
   }catch(error){cancelVideoCapture('skeleton-start-failed');throw error;}
-  reviewComplete=false;reviewSaved=false;showEditorStage();syncRecording();status(`Recording a new ${videoSession?'video and skeleton':'skeleton'} example. Start closed, complete your movement, and return closed.`);
+  reviewComplete=false;reviewSaved=false;showEditorStage();syncRecording();status(`Recording a new ${videoSession?'video and skeleton':'skeleton'} example. ${recognizerKind==='custom'?'Perform the named movement naturally, then Stop.':'Start closed, complete your movement, and return closed.'}`);
 }
 
 function cancelVideoCapture(reason='discarded') {
@@ -282,7 +302,7 @@ async function finalizeVideoRecording() {
   finally{if(session.generation===videoGeneration)videoFinalizing=false;refreshButtons();}
 }
 function showReview(sample,saved,evidence=null,{retry=false}={}) {
-  reviewFeedback=inspectTrainingRecording(sample,{requireCompleteCycle:true});reviewCanRetry=retry;captureIssue=null;
+  reviewFeedback=inspectTrainingRecording(sample,{requireCompleteCycle:recognizerKind!=='custom'});reviewCanRetry=retry;captureIssue=null;
   const generation=++reviewGeneration;mediaPlayer.unload();mediaView.clear();media=evidence;mediaReady=false;analysisReviewed=false;analysisSaved=!!evidence?.analysis&&saved;
   pendingReview=sample;reviewSaved=saved;reviewComplete=saved;$('review-box').hidden=false;
   editorReviewFrame=replayFrame(sample,0);editorReviewPosition=0;editorTimeline.setSample(sample,{hasVideo:!!evidence?.blob,mirrored:preferences.mirror});
@@ -382,6 +402,7 @@ async function refreshExamples() {
     button('Delete',async()=>{if(busy())throw new Error('Finish the current capture before deleting examples.');if(unsavedReview())throw new Error('Save or discard the current review before deleting examples.');saving=true;refreshButtons();try{await rowStore(row).delete(row.sample_id);if(pendingReview?.sample_id===row.sample_id){saving=false;discardReview();saving=true;}invalidateModel();await refreshExamples();status('Example and any retained clip deleted from this browser.','success');}finally{saving=false;refreshButtons();}},true);
     item.append(title,meta,buttons);host.append(item);
   }
+  if(recognizerKind==='custom')await rebuildCustomModel();
   text('storage-status',sourceMode==='simulated'?'Separate practice database. These are never camera training examples.':'Saved privately in this browser profile. Export a backup before clearing site data.');refreshButtons();
 }
 
@@ -394,11 +415,92 @@ async function saveReviewedExample() {
     if(media?.analysis&&!analysisReviewed&&!analysisSaved)throw new Error('Replay the processed overlay before saving its analysis, or switch back and discard the processed analysis.');
     const receipt=media?await activeVideoStore().save({sample,...media},{reviewed:true,keepVideo:!!media.blob&&$('keep-recorded-video').checked}):await activeStore().save(sample,{reviewed:true});
     reviewSaved=true;invalidateModel();text('review-status',receipt.duplicate?'This sample was already saved. No duplicate was created.':'Saved. This skeleton example is now available after reopening this browser.');
-    recorder.discard();pendingReview=null;reviewGeneration++;mediaPlayer.unload();mediaView.clear();media=null;mediaReady=false;$('review-box').hidden=true;editorReviewFrame=null;editorReviewPosition=0;editorTimeline.setSample(null);$('review-media').hidden=true;await refreshExamples();nextImportedReview();status(importQueue.length||pendingReview?'Example saved. Review the next imported example before saving it.':'Reviewed example saved. You can record another or prepare the recognizer.','success');
+    recorder.discard();pendingReview=null;reviewGeneration++;mediaPlayer.unload();mediaView.clear();media=null;mediaReady=false;$('review-box').hidden=true;editorReviewFrame=null;editorReviewPosition=0;editorTimeline.setSample(null);$('review-media').hidden=true;await refreshExamples();nextImportedReview();
+    const plan=bodyTeachingState();
+    if(plan.active&&!pendingReview){labShell.select(plan.complete&&model?'test':'capture');status(plan.complete&&model?'Teaching examples ready. Test fresh named movements and other movements.':`Example ${Math.min(plan.count,plan.target)} of ${plan.target} saved. Follow the next prompt in Capture.`,'success');}
+    else status(importQueue.length||pendingReview?'Example saved. Review the next imported example before saving it.':'Reviewed example saved. You can record another or prepare the recognizer.','success');
   } finally {saving=false;refreshButtons();}
 }
 
+function bodyTeachingContext(){return {kind:'body',source:sourceMode,label:$('motion-label').value.trim()};}
+function bodyTeachingState(){const value=teaching.status(recognizerKind==='custom'?bodyTeachingContext():null,customGuideEntries);if(value.complete&&!model){value.title=preparing||saving?'Preparing recognition':'Examples saved; recognition needs attention';value.hint=preparing||saving?'Your examples are saved. Recognition is preparing before you test.':'Your examples are saved. Open Train to resolve the recognition preparation issue before testing.';}return value;}
+async function readCustomExamples(){
+  const source=sourceMode,plain=activeStore(),video=activeVideoStore();
+  const [a,b]=await Promise.all([plain.list(),video.list()]);
+  if(a.some(row=>b.some(other=>other.sample_id===row.sample_id)))throw new Error('One sample ID exists in both stores. Keep one copy before preparing.');
+  const samples=await Promise.all([...a.map(row=>plain.get(row.sample_id)),...b.map(async row=>(await video.get(row.sample_id))?.sample)]);
+  if(source!==sourceMode)throw new Error('Training source changed.');return samples;
+}
+async function rebuildCustomModel({required=false}={}){
+  const generation=++customGeneration,source=sourceMode,previousModelId=model?.model_id;
+  try{
+    const samples=await readCustomExamples();
+    if(generation!==customGeneration||source!==sourceMode||recognizerKind!=='custom')return;
+    customGuideEntries=samples.map(sample=>({kind:'body',source:sample.source,label:sample.label,evidence:customBodyEvidence(sample,{timing:false}),reviewed:true}));
+    model=samples.length?prepareCustomBodyRecognizer(samples):null;
+    const selected=$('custom-expected').value;
+    $('custom-expected').replaceChildren(new Option('Other movement · negative check','negative'));
+    for(const label of model?.labels||[])$('custom-expected').append(new Option(label,'positive:'+encodeURIComponent(label)));
+    const preferred='positive:'+encodeURIComponent($('motion-label').value.trim());
+    if(previousModelId!==model?.model_id&&model?.labels.length)$('custom-expected').value=[...$('custom-expected').options].some(o=>o.value===preferred)?preferred:$('custom-expected').options[1].value;
+    else if([...$('custom-expected').options].some(o=>o.value===selected))$('custom-expected').value=selected;
+    else if([...$('custom-expected').options].some(o=>o.value===preferred))$('custom-expected').value=preferred;
+    else if(model?.labels.length)$('custom-expected').selectedIndex=1;
+    text('model-status',model?`Custom movements ready: ${model.labels.length} movement(s), ${model.training.length} distinct examples. Saving, relabeling or deleting an example refreshes this frozen model.`:'Save a reviewed body example to teach your first named movement.');
+    text('model-preview',model?JSON.stringify({contract:model.contract,model_id:model.model_id,labels:model.labels,threshold:model.settings.threshold,margin:model.settings.margin,training:model.training.map(row=>({sample_id:row.sample_id,label:row.label,fingerprint:row.fingerprint}))},null,2):'No custom recognizer prepared.');
+    updateLedger();if(required&&!model)throw new Error('Save at least one reviewed custom body example first.');
+  }catch(error){if(generation===customGeneration&&source===sourceMode&&recognizerKind==='custom'){model=null;text('model-status',`Your saved examples are safe. Custom recognition could not prepare: ${error.message}`);updateLedger();}if(required)throw error;}
+}
+$('recognizer-kind').addEventListener('change',guard(async()=>{
+  if(busy()||playing||pendingReview)throw new Error('Finish the current capture or review first.');
+  recognizerKind=$('recognizer-kind').value;preferences.recognizerKind=recognizerKind;customGeneration++;invalidateModel();savePreferences();
+  if(recognizerKind==='custom'){preparing=true;try{await rebuildCustomModel();}finally{preparing=false;}}
+  refreshButtons();
+}));
+$('body-teaching-start').addEventListener('click',guard(async()=>{
+  if(busy()||playing||pendingReview)throw new Error('Finish the current capture or review first.');
+  teaching.start(bodyTeachingContext(),$('body-teaching-goal').value);
+  recognizerKind='custom';preferences.recognizerKind='custom';$('recognizer-kind').value='custom';savePreferences();
+  preparing=true;try{await rebuildCustomModel();}finally{preparing=false;}
+  status('Guided session started. Record, replay and Save each natural example.');refreshButtons();
+}));
+$('body-teaching-stop').addEventListener('click',guard(()=>{if(busy())return;teaching.end();status('Teaching session ended. Saved examples and recognition remain available.');refreshButtons();}));
+function beginCustomTest(){
+  if(!liveReady()||!model||model.contract!==CUSTOM_BODY_VERSION||model.source!=='camera')throw new Error('Show one clear full-body track and prepare camera examples first.');
+  if(busy()||playing||pendingReview)throw new Error('Finish the current operation first.');
+  const duration=Number($('custom-test-duration').value);if(!Number.isInteger(duration)||duration<2||duration>15)throw new Error('Choose a custom test time from 2 to 15 seconds.');
+  const value=$('custom-expected').value;if(value!=='negative'&&!value.startsWith('positive:'))throw new Error('Choose the intended movement before testing.');const expectedLabel=value.startsWith('positive:')?decodeURIComponent(value.slice(9)):null;
+  if(expectedLabel!==null&&!model.labels.includes(expectedLabel))throw new Error('Choose a movement from this frozen model.');
+  const frame=currentFrame,attemptRecorder=new MotionRecorder({clock:time});
+  attemptRecorder.begin({label:expectedLabel||'Other movement test',consent:true,source:'camera',sessionId:frame.session_id,participantRef:frame.participant_ref,imageAspect:frame.image_aspect,displayMirrored:frame.display_mirrored,extractor:frame.extractor,now:time()});
+  testRun={kind:'custom',id:attemptRecorder.snapshot().sampleId,source:'camera',model:clone(model),recorder:attemptRecorder,expectedLabel,sessionId:frame.session_id,participantRef:frame.participant_ref,startedAt:time(),limitMs:duration*1000,count:0,frameCount:0};
+  resetResult();text('motion-phase','Named movement');text('stage-phase','Custom movement test · no actions');text('test-status','Perform one fresh take, then Finish. This test never becomes a teaching example.');showEditorStage();refreshButtons();
+}
+async function finishCustomTest(run,interrupted,reason){
+  preparing=true;text('test-status','Comparing this fresh take with your frozen examples…');status('Scoring the fresh named movement…');refreshButtons();let result=null,packet=null,trainingChanged=false;
+  try{
+    if(!interrupted){
+      try{packet=run.recorder.finish(time());let current;try{current=prepareCustomBodyRecognizer(await readCustomExamples());}catch(error){trainingChanged=true;throw error;}if(current.model_id!==run.model.model_id){trainingChanged=true;throw new Error('Teaching examples changed during this test.');}result=classifyCustomBodyAttempt(run.model,packet);}
+      catch(error){interrupted=true;reason=error.message;}
+    }
+    customResults.record({attemptId:run.id,modelId:run.model.model_id,source:run.source,expectedKind:run.expectedLabel===null?'negative':'positive',expectedLabel:run.expectedLabel,recognizedLabel:interrupted?null:result.label,nearestLabel:result?.predictedLabel||null,similarity:result?.similarity||0,interrupted,reason:String(interrupted?reason||'interrupted':result?.reason||reason||'finished').slice(0,300),durationMs:Math.min(15000,Math.max(0,time()-run.startedAt))});
+    text('prediction',interrupted?'Attempt interrupted':result.label||'Unknown movement');text('score-value',result?result.similarity.toFixed(3):'—');$('score-fill').style.width=`${(result?.similarity||0)*100}%`;
+    text('repetition-count',result?.accepted&&!interrupted?1:0);text('motion-phase','Named movement');setRecognitionState(interrupted?'rejected':result.accepted?'recognized':'unknown');
+    const outcome=interrupted?`Test excluded: ${reason}`:run.expectedLabel===null?(result.accepted?'Unwanted match in an other-movement test.':'Other movement stayed separate.'):(result.label===run.expectedLabel?'Correct named movement matched.':`Missed the intended movement${result.label?'; recognized '+result.label:''}.`);
+    text('recognition-reason',outcome+(result?.reason==='ambiguous'?' Two learned movements are too similar.':result?.reason==='below-threshold'?' Similarity was below the frozen threshold.':'')+' Similarity is not a calibrated probability. No action was triggered.');text('test-status',outcome);status(outcome,!interrupted&&(run.expectedLabel===null?!result.accepted:result.label===run.expectedLabel)?'success':'warning');
+    updateLedger();
+    if(customResults.summary(run.model).suggestion)text('recognition-reason',outcome+' '+customResults.summary(run.model).suggestion);
+    if(trainingChanged){invalidateModel('Examples changed. Refreshing custom recognition for a new test.');await refreshExamples();}
+  }finally{run.recorder.discard();packet=null;preparing=false;refreshButtons();}
+}
+function renderCustomResults(){
+  const summary=customResults.summary(model);text('positive-result',`${summary.positiveHits} / ${summary.positiveAttempts}`);text('negative-result',`${summary.falsePositives} / ${summary.negativeAttempts}`);text('invalid-result',summary.interrupted);text('missed-result',summary.missed);text('confused-result',summary.confused);
+  text('evaluation-target',`Custom recognition results use this frozen model and source only. Test unseen positive and other-movement takes. ${customResults.error?'Result storage is unavailable; Export preserves the current visit results.':''}`);
+  const host=$('evaluation-history');host.replaceChildren();for(const result of [...summary.rows].reverse()){const li=document.createElement('li');li.textContent=`${result.interrupted?'Interrupted · excluded':result.expectedKind==='negative'?(result.recognizedLabel?'Unwanted match':'Other movement separated'):result.recognizedLabel===result.expectedLabel?'Correct match':'Missed match'} · ${result.expectedLabel||'Other movement'} · ${result.recognizedLabel||'Unknown'} · ${result.source}`;host.append(li);}
+}
+
 async function prepareModel() {
+  if(recognizerKind==='custom'){if(busy()||playing)throw new Error('Finish the current operation first.');preparing=true;refreshButtons();try{await rebuildCustomModel({required:true});}finally{preparing=false;refreshButtons();}return;}
   if(busy()||playing)throw new Error('Finish the current operation first.');preparing=true;refreshButtons();
   try {const label=$('motion-label').value.trim(), selected=rows.filter(row=>row.label===label);
     if(!selected.length)throw new Error(`No saved examples are named “${label}”. Choose the motion name used by your examples.`);
@@ -413,6 +515,7 @@ async function prepareModel() {
 }
 
 function beginTest() {
+  if(recognizerKind==='custom')return beginCustomTest();
   if(!liveReady()||!model||model.source!=='camera')throw new Error('A clear live body track and a prepared camera recognizer are required.');
   if(busy()||playing)throw new Error('Finish the current recording or replay first.');
   const expected=$('expected-motion').value, expectedReps=Number($('expected-reps').value);
@@ -445,6 +548,7 @@ function updateTest(frame,run=testRun) {
 }
 
 function finishTest(wasInterrupted=false,reason='finished') {
+  if(testRun?.kind==='custom'){const run=testRun;testRun=null;finishCustomTest(run,wasInterrupted,reason).catch(fail);return;}
   const run=testRun;if(!run)return;testRun=null;run.session.interrupt(reason);
   const durationMs=Math.min(120000,time()-run.startedAt),accepted=!wasInterrupted&&run.count>0;
   ledger.record({attemptId:run.id,expected:run.expected,expectedReps:run.expectedReps,count:run.count,accepted,score:run.score,state:wasInterrupted?'rejected':accepted?'recognized':'unknown',reason,durationMs,source:run.source,interrupted:wasInterrupted});
@@ -456,6 +560,8 @@ function finishTest(wasInterrupted=false,reason='finished') {
 }
 
 function updateLedger() {
+  if(recognizerKind==='custom'){renderCustomResults();return;}
+  text('missed-result','—');text('confused-result','—');
   const result=ledger.summary();text('positive-result',`${result.positiveHits} / ${result.positiveAttempts}`);text('negative-result',`${result.falsePositives} / ${result.negativeAttempts}`);text('invalid-result',result.interrupted);
   text('evaluation-target',result.source==='simulated'?'SIMULATION ONLY. These results are excluded from physical-camera acceptance.':'Physical target: at least 18 / 20 positive hits, at most 1 / 20 negative false hits.');
   const host=$('evaluation-history');host.replaceChildren();
@@ -465,7 +571,7 @@ function updateLedger() {
 
 async function loadPractice() {
   if(busy()||unsavedReview())throw new Error('Save or discard the current review first.');switching=true;
-  try{camera.stop('switch-to-simulation');stopPlayback();importQueue=[];discardReview();sourceMode='simulated';currentFrame=null;
+  try{camera.stop('switch-to-simulation');stopPlayback();importQueue=[];discardReview();sourceMode='simulated';recognizerKind='cycles';preferences.recognizerKind='cycles';$('recognizer-kind').value='cycles';currentFrame=null;
     for(let i=0;i<5;i++)await practiceStore.save(makeMotionSample({seed:101+i,cycles:3,scale:.83+i*.035}),{reviewed:true});
     preferences.mode='simulated';savePreferences();$('motion-label').value='Jumping jacks';await refreshExamples();
   }finally{switching=false;refreshButtons();}
@@ -580,9 +686,9 @@ $('replay-example').addEventListener('click',guard(startReplay));$('stop-replay'
 $('restart-review').addEventListener('click',guard(restartReview));
 $('save-example').addEventListener('click',guard(saveReviewedExample));
 $('prepare-recognizer').addEventListener('click',guard(prepareModel));
-$('export-model').addEventListener('click',()=>{if(model)download(`pinch-${model.model_id}.json`,exportRecognizer(model));});
+$('export-model').addEventListener('click',()=>{if(model)download(`pinch-${model.model_id}.json`,model.contract===CUSTOM_BODY_VERSION?JSON.stringify(model,null,2):exportRecognizer(model));});
 $('start-test').addEventListener('click',guard(()=>requestRecording('attempt')));$('stop-test').addEventListener('click',guard(()=>{if(!recordingDelay.timer.cancel())finishTest();}));
-$('export-evaluation').addEventListener('click',()=>download('pinch-motion-evaluation-results.json',ledger.export()));
+$('export-evaluation').addEventListener('click',()=>download('pinch-motion-evaluation-results.json',recognizerKind==='custom'?customResults.export():ledger.export()));
 $('load-practice').addEventListener('click',guard(loadPractice));
 $('practice-jacks').addEventListener('click',()=>startPractice('jumping-jacks'));
 $('practice-negative').addEventListener('click',()=>startPractice('standing'));
@@ -703,11 +809,13 @@ document.addEventListener('workspacemenu:change',event=>{
   text('review-status','Review paused while the menu covers the preview. Replay the whole recording before Save.');refreshButtons();
 });
 
-function animate(now) {
+function animate() {
+  const now=time();
   try {
     camera.tick(now);recordingDelay.timer.tick(now);
     if(recorder.state==='recording'){recorder.tick(now);syncRecording();}
-    if(testRun) {text('attempt-time',`${((now-testRun.startedAt)/1000).toFixed(1)}s`);if(now-testRun.startedAt>=testRun.limitMs)finishTest();}
+    if(testRun?.kind==='custom'){testRun.recorder.tick(now);if(testRun.recorder.state==='invalid')finishTest(true,testRun.recorder.reason);else if(testRun.recorder.state==='review'||testRun.recorder.durationMs>=testRun.limitMs)finishTest();}
+    if(testRun) {text('attempt-time',`${((now-testRun.startedAt)/1000).toFixed(1)}s`);if(testRun.kind!=='custom'&&now-testRun.startedAt>=testRun.limitMs)finishTest();}
     if(playing&&!playing.scrubbed&&!playing.paused)tickPlayback(now);
     renderMediaReview(now);
     renderTracking(now);
@@ -718,4 +826,4 @@ requestAnimationFrame(animate);
 refreshExamples().then(()=>{status(sourceMode==='simulated'?'Practice examples restored. Your camera is off. Review them or prepare a new practice recognizer.':'Ready. Your camera is off. Start tracking, or explore the separate simulated practice.');refreshButtons();}).catch(error=>{text('storage-status',error.message);fail(error);});
 
 // Read-only state and the real camera adapter support diagnostics and synthetic UI verification.
-export const motionEditor = { camera, recorder, get state() { return { sourceMode, model, pendingReview, reviewComplete, testRun, countdown:recordingDelay.timer.snapshot() }; } };
+export const motionEditor = { camera, recorder, get state() { return { sourceMode, recognizerKind, model, teaching:bodyTeachingState(), customValidation:customResults.summary(model), pendingReview, reviewComplete, testRun, countdown:recordingDelay.timer.snapshot() }; } };
