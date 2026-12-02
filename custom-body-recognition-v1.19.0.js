@@ -55,6 +55,8 @@ function distance(a,b){
   return .75*costs[32][32]/lengths[32][32]+.25*(pointDistance(a.frames[0],b.frames[0])+pointDistance(a.frames[31],b.frames[31]))/2+.35*motion;
 }
 function validFeatures(f){return exact(f,['duration_ms','frames'])&&finite(f.duration_ms)&&f.duration_ms>=2000&&f.duration_ms<=15000&&Array.isArray(f.frames)&&f.frames.length===32&&Object.keys(f.frames).length===32&&Array.from(f.frames).every(row=>Array.isArray(row)&&row.length===29&&Object.keys(row).length===29&&Array.from(row).every(v=>finite(v)&&Math.abs(v)<=100));}
+/** Read-only distance for the teaching conflict review; same metric as recognition. */
+export function customBodyDistance(a,b){if(!validFeatures(a)||!validFeatures(b))fail('Invalid bounded body features.');return distance(a,b);}
 export function validateCustomBodyModel(input){
   if(!exact(input,['contract','algorithm','model_id','source','extractor','settings','labels','training'])||input.contract!==CUSTOM_BODY_VERSION||input.algorithm!==CUSTOM_BODY_ALGORITHM||!['camera','simulated'].includes(input.source)
     ||!exact(input.settings,['threshold','margin','frames'])||!finite(input.settings.threshold)||input.settings.threshold<.5||input.settings.threshold>.99||!finite(input.settings.margin)||input.settings.margin<0||input.settings.margin>.3||input.settings.frames!==32

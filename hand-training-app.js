@@ -1,4 +1,5 @@
 import { TeachingSession, renderTeachingSession } from './teaching-session.js';
+import { reliabilityEvidence, buildReliabilityReport, teachingConflicts, renderReliabilityReport, setReliabilityBusy } from './movement-reliability.js';
 import { analyzeHandPractice, handPracticeProgress, handPracticeValidation } from './hand-practice.js';
 import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback.js';
 import { mountRecordingCountdown } from './recording-countdown.js';
@@ -11,6 +12,7 @@ import { HandReplayTimeline } from './hand-replay-timeline.js';
 import { initVisionLabShell } from './vision-lab-shell.js';
 
 const $ = id => document.getElementById(id);
+const controlLabel = (id, value) => { const button=$(id); if(button.textContent!==value)button.textContent=value; };
 const element = (tag, text, className) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; };
 const seconds = ms => `${(ms / 1000).toFixed(1)} s`;
 const sourceName = source => source === 'camera' ? 'Camera' : 'Simulated';
@@ -224,11 +226,11 @@ function updateControls() {
   for (const id of ['replay-toggle', 'replay-position', 'replay-speed']) $(id).disabled = busy || !review;
   $('replay-previous').disabled = busy || !review || review.position <= 0;
   $('replay-next').disabled = busy || !review || review.position >= (replay?.duration || 0);
-  $('replay-toggle').textContent = replay?.playing ? 'Pause' : 'Play';
+  controlLabel('replay-toggle',replay?.playing ? 'Pause' : 'Play');
   for (const button of document.querySelectorAll('[data-sample-action]')) button.disabled = locked;
   $('capture-dock').hidden = !activity;
-  $('record-example').textContent = source === 'simulated' ? 'Load simulated example' : 'Start recording';
-  $('record-attempt').textContent = source === 'simulated' ? 'Test simulated attempt' : 'Start test recording';
+  controlLabel('record-example',source === 'simulated' ? 'Load simulated example' : 'Start recording');
+  controlLabel('record-attempt',source === 'simulated' ? 'Test simulated attempt' : 'Start test recording');
   $('demo-options').hidden = source !== 'simulated';
   $('source-note').textContent = source === 'simulated'
     ? 'Simulated examples and results are kept separate from your camera training. They test software behavior only.'
@@ -237,6 +239,7 @@ function updateControls() {
   renderTrainingFeedback();
   renderPractice();
   $('practice-teach-next').disabled=busy||!!activity||!!review||!!recordingDelay?.timer.active;
+  setReliabilityBusy($('hand-reliability'), locked || !ready);
   if (!activity && !review && !recordingDelay?.timer.active) $('record-status').textContent = !profileId ? 'Choose or create your profile to begin.' : source === 'camera' && !captureReady ? 'Start the camera and show the selected hand channel fully.' : 'Ready. Press Start recording, wait for the countdown, then perform one movement.';
 }
 
@@ -493,7 +496,7 @@ action('save-sample', async () => {
 async function evaluate(packet, context) {
   if (context.profileId !== profileId || (context.epoch !== undefined && context.epoch !== epoch)) return;
   const feedback = analyzeHandPractice(context.model, packet, context);
-  const result = { ...feedback.result, expectedLabel: context.expectedLabel, expectedKind: context.expectedKind, origin: context.origin };
+  const result = { ...feedback.result, expectedLabel: context.expectedLabel, expectedKind: context.expectedKind, origin: context.origin, reliability: reliabilityEvidence('hand', context.model, packet) };
   // Storage verifies that this frozen model is still current. Another tab may
   // have edited examples while the attempt was being captured.
   try { await store.saveEvaluation(context.profileId, result); }
@@ -530,6 +533,7 @@ function renderPractice() {
   $('practice-teach').hidden=f.expectedKind!=='positive';$('practice-teach').disabled=locked;
 }
 function renderPracticeProgress() {
+  renderHandReliability();
   const expected=expectedMovement();
   const progress=handPracticeProgress(evaluations,model,{hand:$('training-hand').value,expectedLabel:expected.expectedLabel});
   const validation=handPracticeValidation(evaluations,model,{hand:$('training-hand').value});
@@ -538,6 +542,24 @@ function renderPracticeProgress() {
   $('practice-suggestion').textContent=progress.suggestion?.detail||'Progress uses fresh attempts with the same examples, source and hand. Similarity is not an accuracy percentage.';
   $('practice-teach-next').hidden=!progress.suggestion;
   $('practice-teach-next').disabled=busy||!!activity||!!review||!!recordingDelay?.timer.active;
+}
+function renderHandReliability() {
+  const hand=$('training-hand').value, report=buildReliabilityReport({kind:'hand',model,rows:evaluations,hand});
+  renderReliabilityReport($('hand-reliability'),report,model?teachingConflicts('hand',model,hand):null,{
+    busy:busy||!!activity||!!review||!!recordingDelay?.timer.active,
+    onReview:id=>run(async()=>{
+      if(activity||review||recordingDelay.timer.active)throw new Error('Finish or discard the current recording first.');
+      const version=epoch,person=profileId,value=await store.getSample(person,id);
+      if(version!==epoch||person!==profileId)return;if(!value)throw new Error('That example is no longer available. Refresh your saved examples.');
+      if(value.source!==preferences.source||value.hand!==hand)throw new Error('The example belongs to another source or hand channel.');
+      openReview(value,{saved:true});startReplay();
+    }),
+    onTeach:label=>run(()=>{
+      if(activity||review||recordingDelay.timer.active)throw new Error('Finish or discard the current recording first.');
+      $('motion-name').value=label;labShell.select('capture');announce('Record a clearer distinction, replay it, then Save. Your existing examples are preserved.');
+    }),
+    onExport:report=>download(report,'pinch-hand-reliability.json')
+  });
 }
 async function currentPractice() {
   if(!practiceCurrent())throw new Error('Record a fresh practice attempt first.');

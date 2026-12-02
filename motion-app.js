@@ -1,4 +1,5 @@
 import { TeachingSession, renderTeachingSession } from './teaching-session.js';
+import { reliabilityEvidence, buildReliabilityReport, teachingConflicts, renderReliabilityReport, setReliabilityBusy } from './movement-reliability.js';
 import { prepareCustomBodyRecognizer, classifyCustomBodyAttempt, customBodyEvidence, CUSTOM_BODY_VERSION } from './custom-body-recognition.js';
 import { CustomBodyEvaluation } from './custom-body-evaluation.js';
 import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback.js';
@@ -166,6 +167,8 @@ function refreshButtons() {
   $('recognizer-kind').disabled=occupied||!!playing||!!pendingReview;
   $('custom-expected').disabled=occupied;$('custom-test-duration').disabled=occupied;
   $('custom-test-fields').hidden=recognizerKind!=='custom';
+  $('body-reliability').hidden=recognizerKind!=='custom';
+  setReliabilityBusy($('body-reliability'),occupied||!!playing||!!pendingReview);
   for(const id of ['expected-motion','expected-reps','test-duration'])$(id).closest('label').hidden=recognizerKind==='custom';
   text('repetition-title',recognizerKind==='custom'?'Recognized attempt · 0 or 1':'Accepted full reps');
   text('capture-movement-hint',recognizerKind==='custom'?'Teach a named body movement, such as a wave, reach or squat. Record one natural take with your whole body visible.':'Jumping-jack mode: begin standing closed, open fully, then return closed.');
@@ -483,7 +486,7 @@ async function finishCustomTest(run,interrupted,reason){
       try{packet=run.recorder.finish(time());let current;try{current=prepareCustomBodyRecognizer(await readCustomExamples());}catch(error){trainingChanged=true;throw error;}if(current.model_id!==run.model.model_id){trainingChanged=true;throw new Error('Teaching examples changed during this test.');}result=classifyCustomBodyAttempt(run.model,packet);}
       catch(error){interrupted=true;reason=error.message;}
     }
-    customResults.record({attemptId:run.id,modelId:run.model.model_id,source:run.source,expectedKind:run.expectedLabel===null?'negative':'positive',expectedLabel:run.expectedLabel,recognizedLabel:interrupted?null:result.label,nearestLabel:result?.predictedLabel||null,similarity:result?.similarity||0,interrupted,reason:String(interrupted?reason||'interrupted':result?.reason||reason||'finished').slice(0,300),durationMs:Math.min(15000,Math.max(0,time()-run.startedAt))});
+    customResults.record({attemptId:run.id,modelId:run.model.model_id,source:run.source,expectedKind:run.expectedLabel===null?'negative':'positive',expectedLabel:run.expectedLabel,recognizedLabel:interrupted?null:result.label,nearestLabel:result?.predictedLabel||null,similarity:result?.similarity||0,interrupted,reason:String(interrupted?reason||'interrupted':result?.reason||reason||'finished').slice(0,300),durationMs:Math.min(15000,Math.max(0,time()-run.startedAt)),...(!interrupted&&packet?{reliability:reliabilityEvidence('body',run.model,packet)}:{})});
     text('prediction',interrupted?'Attempt interrupted':result.label||'Unknown movement');text('score-value',result?result.similarity.toFixed(3):'—');$('score-fill').style.width=`${(result?.similarity||0)*100}%`;
     text('repetition-count',result?.accepted&&!interrupted?1:0);text('motion-phase','Named movement');setRecognitionState(interrupted?'rejected':result.accepted?'recognized':'unknown');
     const outcome=interrupted?`Test excluded: ${reason}`:run.expectedLabel===null?(result.accepted?'Unwanted match in an other-movement test.':'Other movement stayed separate.'):(result.label===run.expectedLabel?'Correct named movement matched.':`Missed the intended movement${result.label?'; recognized '+result.label:''}.`);
@@ -494,9 +497,28 @@ async function finishCustomTest(run,interrupted,reason){
   }finally{run.recorder.discard();packet=null;preparing=false;refreshButtons();}
 }
 function renderCustomResults(){
+  renderBodyReliability();
   const summary=customResults.summary(model);text('positive-result',`${summary.positiveHits} / ${summary.positiveAttempts}`);text('negative-result',`${summary.falsePositives} / ${summary.negativeAttempts}`);text('invalid-result',summary.interrupted);text('missed-result',summary.missed);text('confused-result',summary.confused);
   text('evaluation-target',`Custom recognition results use this frozen model and source only. Test unseen positive and other-movement takes. ${customResults.error?'Result storage is unavailable; Export preserves the current visit results.':''}`);
   const host=$('evaluation-history');host.replaceChildren();for(const result of [...summary.rows].reverse()){const li=document.createElement('li');li.textContent=`${result.interrupted?'Interrupted · excluded':result.expectedKind==='negative'?(result.recognizedLabel?'Unwanted match':'Other movement separated'):result.recognizedLabel===result.expectedLabel?'Correct match':'Missed match'} · ${result.expectedLabel||'Other movement'} · ${result.recognizedLabel||'Unknown'} · ${result.source}`;host.append(li);}
+}
+function renderBodyReliability(){
+  const current=model?.contract===CUSTOM_BODY_VERSION?model:null;
+  const report=buildReliabilityReport({kind:'body',model:current,rows:customResults.rows});
+  renderReliabilityReport($('body-reliability'),report,current?teachingConflicts('body',current):null,{
+    busy:busy()||!!playing||!!pendingReview,
+    onReview:id=>guard(async()=>{
+      if(busy()||playing||pendingReview)throw new Error('Finish or discard the current capture or review first.');
+      const row=rows.find(row=>row.sample_id===id);if(!row)throw new Error('That example is no longer available. Refresh the saved examples.');
+      preparing=true;refreshButtons();try{const value=await rowStore(row).get(id);if(!value)throw new Error('This example was removed in another page.');showReview(row.storage==='video'?value.sample:value,true,row.storage==='video'?value:null);}
+      finally{preparing=false;refreshButtons();}if(!media?.blob)await startReplay();
+    })(),
+    onTeach:label=>guard(()=>{
+      if(busy()||playing||pendingReview)throw new Error('Finish or discard the current capture or review first.');
+      $('motion-label').value=label;labShell.select('capture');status('Record a clearer distinction, replay it, then Save. Your existing examples are preserved.');
+    })(),
+    onExport:report=>download('pinch-body-reliability.json',JSON.stringify(report,null,2))
+  });
 }
 
 async function prepareModel() {
