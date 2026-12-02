@@ -20,10 +20,15 @@ export class CatchNaturalThrow {
   reset() {
     this.index = new CatchContactPair({ closeRatio: this.options.closeRatio,
       releaseRatio: this.options.releaseRatio, stabilityMs: 80 });
+    // Preserve a three-finger grip: if thumb-middle contact is confirmed while
+    // holding, lifting the index alone cannot release the ball.
+    this.middle = new CatchContactPair({ closeRatio: this.options.closeRatio,
+      releaseRatio: this.options.releaseRatio, stabilityMs: 80 });
+    this.middleGrip = false;
     this.current = null; this.owned = false; this.verifiedClosedAt = null; this.clearMotion();
   }
 
-  clearMotion() { this.lastClosed = null; this.closedTimes = []; this.pending = null; }
+  clearMotion() { this.lastClosed = null; this.closedTimes = []; this.pending = null; this.lastStroke = null; }
 
   lose() {
     // Keep only the contact geometry hint. The base classifier separately
@@ -39,6 +44,7 @@ export class CatchNaturalThrow {
     const changedOwner = owned !== this.owned;
     if (changedOwner) {
       if (!owned) this.verifiedClosedAt = null;
+      this.middleGrip = false;
       const pickup = owned && this.lastClosed && at - this.lastClosed.at <= this.options.maxGapMs
         ? this.lastClosed : null;
       this.clearMotion();
@@ -49,14 +55,22 @@ export class CatchNaturalThrow {
     }
     this.owned = owned;
     const index = this.index.update(catchContactMeasurement(raw, 8, aspect), at);
+    const middle = this.middle.update(catchContactMeasurement(raw, 12, aspect), at);
+    if (owned && index.known && index.closed === true && middle.known && middle.closed === true)
+      this.middleGrip = true;
+    const bothOpen = !this.middleGrip || middle.known && middle.closed === false
+      && middle.evidence === 'open';
+    const eligibleOpen = index.evidence === 'open' && bothOpen;
     if (owned && index.known && index.closed === true && index.evidence === 'closed') this.verifiedClosedAt = at;
     const uncertain = !index.measurement || !index.known;
     const recovering = owned && this.verifiedClosedAt !== null
       && at >= this.verifiedClosedAt && at - this.verifiedClosedAt <= 450;
-    const cancelledOpening = !!this.pending && index.evidence !== 'open';
+    const cancelledOpening = !!this.pending && !eligibleOpen;
     if (uncertain || cancelledOpening) this.clearMotion();
-    this.current = { index, at };
-    const ratio = index.measurement ? index.ratio
+    this.current = { index, middle, at, eligibleOpen };
+    const ratio = this.middleGrip && !bothOpen && index.evidence === 'open'
+      ? this.options.closeRatio - .02
+      : index.measurement ? index.ratio
       : (this.options.closeRatio + this.options.releaseRatio) / 2;
     return { hands: { ...rawHands, right: { ...raw, ratio } },
       clearAuthority: uncertain && !recovering,
@@ -87,19 +101,48 @@ export class CatchNaturalThrow {
       energyBreakdown: { ...base.energyBreakdown, hand: energy, total: energy } };
   }
 
+
+  /** A short, bounded energy envelope shows a real fast stroke on a slow camera.
+   * This never creates movement evidence; it only retains measured stroke power
+   * and direction for a brief release window. Stationary holds decay to zero. */
+  recentStroke(base, at) {
+    const validStroke = Number.isFinite(base?.power) && base.power > .01
+      && Number.isFinite(base?.contactSpeed) && base.contactSpeed > 0
+      && Number.isFinite(base?.motionConfidence) && base.motionConfidence >= .06;
+    if (validStroke && (!this.lastStroke || base.power >= this.lastStroke.metrics.power * .65
+      || at - this.lastStroke.at > 180)) {
+      this.lastStroke = { at, metrics: this.metrics(base) };
+    }
+    const recent = this.lastStroke;
+    if (!recent) return this.metrics(base, 0);
+    const elapsed = at - recent.at;
+    if (elapsed < 0 || elapsed > 440) {
+      this.lastStroke = null;
+      return this.metrics(base, 0);
+    }
+    const weight = elapsed < 120 ? 1 : 1 - ramp(120, 440, elapsed);
+    const carried = recent.metrics.power * weight;
+    // The strongest actual current stroke wins, without reusing a stale
+    // directional reading as if it were a new camera observation.
+    if (validStroke && base.power >= carried) return this.metrics(base);
+    return this.metrics({ ...base, handVelocity: recent.metrics.handVelocity,
+      aim: recent.metrics.aim, contactSpeed: recent.metrics.contactSpeed,
+      motionConfidence: recent.metrics.motionConfidence }, carried);
+  }
+
   decorate(frame) {
     const hand = frame.right;
     if (!hand || !this.current) return frame;
-    const { index, at } = this.current;
+    const { index, at, eligibleOpen } = this.current;
     // Camera blur can lose the fingertips while the shared pointer remains
     // perfectly usable. This bridge is only available to the owner of a ball,
     // never to a hand trying to pick one up or catch an incoming ball.
     const recovering = this.owned && this.verifiedClosedAt !== null
       && at >= this.verifiedClosedAt && at - this.verifiedClosedAt <= 450;
-    const holdOnly = (reason, frozenPoint = null) => {
+    const holdOnly = (reason, frozenPoint = null, heldMetrics = null) => {
       frame.right = { ...hand, ...(frozenPoint ? { point: { ...frozenPoint } } : {}),
         known: true, closed: true, release: null, pendingRelease: null,
-        metrics: this.metrics(hand.metrics, 0), reason };
+        metrics: heldMetrics ? copy(heldMetrics) : this.metrics(hand.metrics, 0), reason };
       return frame;
     };
     const unknown = reason => {
@@ -115,7 +158,7 @@ export class CatchNaturalThrow {
     // underlying gesture interpreter may see an opening sooner; game authority
     // stays CLOSED until three consecutive measured open observations confirm
     // it. Capture power and origin BEFORE finger spreading moves the midpoint.
-    if (this.owned && index.evidence === 'open' && (this.lastClosed || this.pending)) {
+    if (this.owned && eligibleOpen && (this.lastClosed || this.pending)) {
       if (!this.pending) {
         const previous = this.lastClosed;
         const timing = previous.timing;
@@ -130,7 +173,8 @@ export class CatchNaturalThrow {
         return recovering ? holdOnly('grip-recovering') : unknown('release-not-continuous');
       }
       const pending = this.pending;
-      if (index.closed === false && pending.samples >= 3 && at - pending.at >= 80
+      if (index.closed === false && pending.samples >= (this.middleGrip ? 2 : 3)
+        && at - pending.at >= 80
         && at - pending.at <= this.options.maxGapMs * 2) {
         const release = { ...copy(pending.metrics), hand: 'right', onsetAt: pending.at,
           onsetPoint: { ...pending.point }, releasedAt: at, sourceTimestamp: at,
@@ -141,30 +185,44 @@ export class CatchNaturalThrow {
           metrics: this.metrics(hand.metrics, 0), reason: 'confirmed-unpinch' };
         return frame;
       }
-      return holdOnly('confirming-unpinch', pending.point);
+      return holdOnly('confirming-unpinch', pending.point, pending.metrics);
     }
 
     // If the first reliable observation after a dropout is already open, it
     // cannot retroactively authorize a throw. Require a new closed stroke.
-    if (this.owned && index.evidence === 'open') {
+    if (this.owned && this.middleGrip && index.evidence === 'open' && !eligibleOpen) {
+      // The index has lifted, but thumb-middle still owns the three-finger
+      // grip. Keep the held ball and real hand stroke active.
+      const motion = this.recentStroke(hand.metrics, at);
+      this.closedTimes.push(at);
+      this.closedTimes = this.closedTimes.slice(-4);
+      const timing = this.timing(at);
+      const heldMetrics = this.metrics(motion, motion.power, timing);
+      this.lastClosed = { at, point: { ...hand.point }, timing, metrics: heldMetrics };
+      frame.right = { ...hand, known: true, closed: true, release: null, pendingRelease: null,
+        metrics: heldMetrics, reason: 'three-finger-grip-held' };
+      return frame;
+    }
+    if (this.owned && eligibleOpen) {
       return recovering ? holdOnly('grip-recovering') : unknown('unverified-unpinch');
     }
     if (this.owned && index.closed !== true) {
       return recovering ? holdOnly('grip-recovering') : unknown('contact-unsettled');
     }
 
-    const power = this.owned && hand.known && hand.closed === true && index.closed === true
-      ? hand.metrics.power : 0;
+    const stroke = this.owned && hand.known && hand.closed === true
+      ? this.recentStroke(hand.metrics, at) : this.metrics(hand.metrics, 0);
+    const power = stroke.power;
     let timing = null;
     if (hand.known && hand.closed === true && index.closed === true && index.evidence === 'closed') {
       this.closedTimes.push(at);
       this.closedTimes = this.closedTimes.slice(-4);
       timing = this.timing(at);
       this.lastClosed = { at, point: { ...hand.point }, timing,
-        metrics: this.metrics(hand.metrics, power, timing) };
+        metrics: this.metrics(stroke, power, timing) };
     } else if (hand.closed === false) this.clearMotion();
     frame.right = { ...hand, release: null, pendingRelease: null,
-      metrics: this.metrics(hand.metrics, power, timing) };
+      metrics: this.metrics(stroke, power, timing) };
     return frame;
   }
 }

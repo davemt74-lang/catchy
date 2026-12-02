@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CatchMotionTracker } from '../catch-motion.js';
 import { CatchGame, CATCH_GAME_RULES } from '../catch-game.js';
+import { CatchFeedback } from '../catch-feedback.js';
 
 const aspect = 4 / 3;
 function hand(x = .5, y = .5, ratio = .18) {
@@ -26,7 +27,7 @@ function step(t, raw, game, motion) {
     release: h.release ? { ...h.release, releasePoint: point(h.release.onsetPoint) } : null,
     observedAt: t, receivedAt: t } : null;
   game.observe({ right }, t);
-  return { game: game.getSnapshot(), hand: h };
+  return { game: game.getSnapshot(), hand: h, right };
 }
 function make() {
   const game = new CatchGame({ activeHand: 'right' }); game.reset(0);
@@ -125,4 +126,71 @@ test('bounded recovery tolerates serial-camera cadence',()=>{
   assert.ok(CATCH_GAME_RULES.heldLossGraceMs>=1000);
   assert.ok(CATCH_GAME_RULES.handPresenceMs>500);
   assert.ok(CATCH_GAME_RULES.handFreshMs>=650);
+});
+
+
+function threeFinger(x=.5,y=.5,indexRatio=.18,middleRatio=.18) {
+  const raw=hand(x,y,indexRatio);
+  const palm=(.20+.10*aspect)/2;
+  raw.landmarks[12]={x:raw.landmarks[4].x+palm*middleRatio/aspect,
+    y:raw.landmarks[4].y,z:0};
+  return raw;
+}
+function pickupThree(game,motion,start=0){
+  step(start+10,threeFinger(.5,.5,.78,.18),game,motion);
+  step(start+100,threeFinger(.5,.5,.78,.18),game,motion);
+  step(start+200,threeFinger(.5,.5,.18,.18),game,motion);
+  const result=step(start+300,threeFinger(.5,.5,.18,.18),game,motion);
+  assert.equal(result.game.phase,'held','the existing three-finger hold picks up normally');
+}
+test('three-finger grip remains owned when the index finger lifts',()=>{
+  const {game,motion}=make();pickupThree(game,motion);
+  const moves=[[400,.55],[480,.65],[560,.75]];
+  for(const [t,x] of moves){
+    const result=step(t,threeFinger(x,.48,.18,.18),game,motion);
+    assert.equal(result.game.phase,'held');
+  }
+  for(const [t,x] of [[640,.79],[720,.82],[800,.86]]){
+    const result=step(t,threeFinger(x,.46,.78,.18),game,motion);
+    assert.equal(result.game.phase,'held','thumb-middle still owns the three-finger grip');
+    assert.equal(result.game.stats.throws,0);
+  }
+  const outputs=[880,960,1040,1120].map((t,i)=>step(t,
+    threeFinger(.87+i*.005,.46,.78,.85),game,motion));
+  assert.ok(outputs.some(r=>r.game.phase==='outbound'),
+    'opening the last two contacts intentionally releases the held ball');
+  assert.equal(game.getSnapshot().stats.throws,1);
+});
+test('recent fast movement produces visible power and holds through release confirmation',()=>{
+  const {game,motion}=make();pickupThree(game,motion);
+  const feedback=new CatchFeedback();
+  let visible=0,observed=0;
+  for(const [t,x] of [[400,.55],[480,.67],[560,.81]]){
+    const r=step(t,threeFinger(x,.49,.18,.18),game,motion);
+    const f=feedback.update(r.game,{hands:{right:r.right},side:'right',now:t});
+    visible=f.energy;observed=r.hand.metrics.power;
+  }
+  assert.ok(observed>.06,'real motion must generate scored energy');
+  assert.ok(visible>3,'the on-screen gauge must display measured energy');
+  const firstOpen=step(640,threeFinger(.84,.48,.78,.85),game,motion);
+  const shown=feedback.update(firstOpen.game,{hands:{right:firstOpen.right},side:'right',now:640});
+  assert.equal(firstOpen.game.phase,'held');
+  assert.ok(shown.energy>3,'the gauge must not instantly blank while release is confirmed');
+});
+test('large but physically coherent fast movement is not treated as a detector jump',()=>{
+  const {game,motion}=make();pickupThree(game,motion);
+  step(400,threeFinger(.57,.5,.18,.18),game,motion);
+  const fast=step(480,threeFinger(.86,.48,.18,.18),game,motion);
+  assert.equal(fast.game.phase,'held');
+  assert.ok(fast.hand.metrics.power>.02,'fast coherent hand motion must charge the power meter');
+});
+test('stationary three-finger hold does not accumulate throw energy',()=>{
+  const {game,motion}=make();pickupThree(game,motion);
+  const feedback=new CatchFeedback();
+  let last;
+  for(const t of [400,480,560,640,720,800]){
+    last=step(t,threeFinger(.5,.5,.18,.18),game,motion);
+    const ui=feedback.update(last.game,{hands:{right:last.right},side:'right',now:t});
+    assert.ok(ui.energy<.01,'stationary hand cannot gain energy');
+  }
 });

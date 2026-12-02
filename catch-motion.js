@@ -360,9 +360,11 @@ export class CatchMotionTracker {
       // stroke. A cancelled opening starts new motion evidence at its return.
       if (wasOpening) state.history = [];
       const previous = state.history.at(-1);
-      if (previous && at - previous.at <= 80 && distance(previous, observation.contact) > .35) {
-        // A large detector discontinuity clears only throw motion. A valid
-        // tracked pinch keeps the same control state as the main Canvas.
+      if (previous && at - previous.at <= 80 && distance(previous, observation.contact) > .85) {
+        // Extremely large jumps can be detector identity swaps, but ordinary
+        // fast arm movement must remain measurable. Earlier .35 cutoffs
+        // silently reset genuine throw strokes and flattened the energy meter.
+        // This only clears motion; a stable grip retains ball ownership.
         state.history = [];
       }
       state.history.push({ ...observation.contact, wrist: observation.wrist, at });

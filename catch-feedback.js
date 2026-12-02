@@ -153,7 +153,8 @@ export class CatchFeedback {
       // A retained ball is not retained charge. Falling source power and loss
       // take effect immediately; only rising display values are eased.
       this.energy = interrupted || expiredWindow ? 0
-        : Math.min(target, this.energy + (target - this.energy) * energyGain);
+        : this.energy + (target - this.energy) * (target >= this.energy
+          ? energyGain : 1 - Math.exp(-elapsed / 260));
     } else {
       this.staged = false;
       this.energy += (target - this.energy) * energyGain;
