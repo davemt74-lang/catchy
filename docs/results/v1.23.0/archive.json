@@ -1,0 +1,11 @@
+{
+  "archive": "Pinch-Canvas-Vision-Lab-v1.23.0-Full-Deployment.zip",
+  "bytes": 23706217,
+  "freshExtraction": "passed",
+  "manifestFiles": 556,
+  "moduleGraphFiles": 64,
+  "sha256": "86372fe39be33638bb7efb3794c3faae5dd00ccc0cb8855e73168ee465a8332b",
+  "sourceFilesMatched": 450,
+  "version": "1.23.0",
+  "versionedAliases": 103
+}

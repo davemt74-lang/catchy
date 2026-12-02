@@ -1,7 +1,7 @@
-name: Verify and package Vision Lab v1.22.0
+name: Verify and package Vision Lab v1.23.0
 on:
   push:
-    branches: [feature/guided-hand-practice-v1.22.0]
+    branches: [feature/guided-body-practice-v1.23.0]
   pull_request:
     branches: [main]
 permissions:
@@ -27,11 +27,11 @@ jobs:
           node --experimental-default-type=module --test --test-reporter=tap tests/*.test.mjs | tee /tmp/catch-build-results/node-tests.tap
       - name: Check the committed deployment on the final PR revision
         if: github.event_name == 'pull_request'
-        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.22.0-Full-Deployment.zip --source .
+        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.23.0-Full-Deployment.zip --source .
       - name: Build complete reproducible ZIP and verify fresh extraction
         run: |
           python3 tools/build_catch_release.py
-          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.22.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.23.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
           python3 -m unittest discover -s tests -p 'test_catch_release.py'
       - name: Benchmark source processing independently of camera inference
         run: node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
@@ -72,17 +72,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Vision-Lab-v1.22.0-full-deployment-and-verification
+          name: Vision-Lab-v1.23.0-full-deployment-and-verification
           path: |
-            releases/Pinch-Canvas-Vision-Lab-v1.22.0-Full-Deployment.zip
+            releases/Pinch-Canvas-Vision-Lab-v1.23.0-Full-Deployment.zip
             /tmp/catch-build-results
       - name: Save verified ZIP and evidence on the release branch
         if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/Pinch-Canvas-Vision-Lab-v1.22.0-Full-Deployment.zip docs/results/v1.22.0/archive.json docs/results/v1.22.0/browser.json docs/results/v1.22.0/performance.json docs/results/v1.22.0/scorecard.json docs/results/v1.22.0/editors.json
+          git add releases/Pinch-Canvas-Vision-Lab-v1.23.0-Full-Deployment.zip docs/results/v1.23.0/archive.json docs/results/v1.23.0/browser.json docs/results/v1.23.0/performance.json docs/results/v1.23.0/scorecard.json docs/results/v1.23.0/editors.json
           if ! git diff --cached --quiet; then
-            git commit -m "Package verified Vision Lab v1.22.0 and software acceptance evidence"
+            git commit -m "Package verified Vision Lab v1.23.0 and software acceptance evidence"
             git push origin HEAD:${{ github.ref_name }}
           fi
