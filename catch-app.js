@@ -275,12 +275,13 @@ export class CatchLabApp {
       hands[side] = hand && point ? { ...hand, point, release, pinchOnset,
         observedAt: result.timestamp, receivedAt: now } : null;
     }
-    this.hands = hands; this.game.observe(hands, now);
-    this.diagnostics?.observe(meta, now, result, rawHands, this.game.getSnapshot(), this.motion);
-    const held = this.game.getSnapshot().heldBy;
+    this.hands = hands;
+    const gameSnapshot = this.game.observe(hands, now);
+    this.diagnostics?.observe(meta, now, result, rawHands, gameSnapshot, this.motion);
+    const held = gameSnapshot.heldBy;
     const side = held || SIDES.find(key => hands[key]?.closed) || (hands[this.lastSide] ? this.lastSide : SIDES.find(key => hands[key]));
     if (side) { this.lastSide = side; this.latestMetrics = hands[side]?.metrics ?? null; } else this.latestMetrics = null;
-    this.feedbackFor(this.game.getSnapshot(), now);
+    this.feedbackFor(gameSnapshot, now);
   }
   pause(reason) {
     if (this.disposed || this.manualPause) return;
@@ -521,8 +522,9 @@ export class CatchLabApp {
   }
 }
 
+export let catchLabApp = null;
 if (typeof document !== 'undefined' && document.getElementById('catch-app')) {
-  try { new CatchLabApp(); }
+  try { catchLabApp = new CatchLabApp(); }
   catch (error) {
     const status = document.getElementById('app-status');
     if (status) status.textContent = `Catch Lab could not start: ${error?.message || 'unknown error'}. Reload the complete release.`;

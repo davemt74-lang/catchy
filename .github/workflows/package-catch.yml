@@ -1,44 +1,66 @@
-name: Build Catch v1.19.3 full deployment
+name: Verify and package Catch v1.19.4
 on:
   push:
-    branches: [fix/catch-depth-throw-stages-v1.19.3]
-    paths:
-      - '.github/workflows/package-catch.yml'
-      - 'tools/build_catch_release.py'
-      - 'catch-natural-throw.js'
-      - 'catch-feedback.js'
-      - 'catch-motion.js'
-      - 'catch-natural-throw-v1.19.0.js'
-      - 'catch-game.js'
-      - 'catch-game-v1.19.0.js'
-      - 'tests/catch-grip-reliability.test.mjs'
-      - 'tests/catch-depth-stages.test.mjs'
-      - 'catch-app.js'
-      - 'catch-v1.19.0.html'
+    branches: [fix/catch-release-v1.19.4]
+  pull_request:
+    branches: [main]
 permissions:
   contents: write
+concurrency:
+  group: catch-package-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate grip controller before packaging
-        run: node --experimental-default-type=module --test tests/catch-grip-reliability.test.mjs tests/catch-depth-stages.test.mjs
-      - name: Package and verify complete v1.19.3 release
-        run: python3 tools/build_catch_release.py
-      - name: Commit public direct-download ZIP to this PR branch
+      - name: Run motion, app, physics, lifecycle and 1000-rally regressions
+        run: |
+          mkdir -p /tmp/catch-build-results
+          node --experimental-default-type=module --test --test-reporter=tap tests/*.test.mjs | tee /tmp/catch-build-results/node-tests.tap
+      - name: Check the committed deployment on the final PR revision
+        if: github.event_name == 'pull_request'
+        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Catch-v1.19.4-Full-Deployment.zip --source .
+      - name: Build complete reproducible ZIP and verify fresh extraction
+        run: |
+          python3 tools/build_catch_release.py
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Catch-v1.19.4-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
+          python3 -m unittest discover -s tests -p 'test_catch_release.py'
+      - name: Benchmark source processing independently of camera inference
+        run: node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
+      - name: Install browser test dependency
+        run: |
+          npm install --prefix /tmp/catch-browser-env --no-save --package-lock=false playwright@1.62.1
+          /tmp/catch-browser-env/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Test the fresh ZIP in desktop and mobile Chromium and WebKit
+        env:
+          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
+          CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
+          CATCH_BROWSER_RESULTS: /tmp/catch-build-results/browser
+        run: node tests/catch-browser.mjs
+      - name: Record software acceptance evidence and scorecard
+        run: node tools/record_catch_acceptance.mjs /tmp/catch-build-results
+      - name: Upload complete release and verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: Catch-v1.19.4-full-deployment-and-verification
+          path: |
+            releases/Pinch-Canvas-Catch-v1.19.4-Full-Deployment.zip
+            /tmp/catch-build-results
+      - name: Save verified ZIP and evidence on the release branch
+        if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/Pinch-Canvas-Catch-v1.19.3-Full-Deployment.zip
-          if git diff --cached --quiet; then
-            echo "Package unchanged"
-          else
-            git commit -m "Package verified Catch v1.19.3 complete deployment"
-            git push
+          git add releases/Pinch-Canvas-Catch-v1.19.4-Full-Deployment.zip docs/results/v1.19.4/archive.json docs/results/v1.19.4/browser.json docs/results/v1.19.4/performance.json docs/results/v1.19.4/scorecard.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Package verified Catch v1.19.4 and software acceptance evidence"
+            git push origin HEAD:${{ github.ref_name }}
           fi
