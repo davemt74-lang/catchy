@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from verify_catch_release import verify_release
 
-ARCHIVE = ROOT / "releases/Pinch-Canvas-Vision-Lab-v1.20.1-Full-Deployment.zip"
+ARCHIVE = ROOT / "releases/Pinch-Canvas-Vision-Lab-v1.21.0-Full-Deployment.zip"
 
 class ReleaseChecks(unittest.TestCase):
     def test_complete_source_and_fresh_extraction(self):
@@ -25,7 +25,7 @@ class ReleaseChecks(unittest.TestCase):
             target = Path(temp) / "duplicate.zip"
             shutil.copyfile(ARCHIVE, target)
             with zipfile.ZipFile(target, "a") as z:
-                z.writestr("catch-app-v1.20.1.js", b"modified")
+                z.writestr("catch-app-v1.21.0.js", b"modified")
             with self.assertRaisesRegex(ValueError, "Duplicate archive"):
                 verify_release(target)
 
@@ -35,9 +35,9 @@ class ReleaseChecks(unittest.TestCase):
                               "hand-training.html": "hand-training-app", "compare.html": "compare-app", "catch.html": "catch-app"}.items():
                 with self.subTest(page=name):
                     html = z.read(name).decode()
-                    self.assertIn(f'src="./{app}-v1.20.1.js"', html)
+                    self.assertIn(f'src="./{app}-v1.21.0.js"', html)
                     self.assertNotIn('-v1.19.0.js"', html)
-            self.assertIn("const VERSION = '1.20.1';", z.read('app-v1.20.1.js').decode())
+            self.assertIn("const VERSION = '1.21.0';", z.read('app-v1.21.0.js').decode())
 
     def test_unsafe_path_rejected_before_extraction(self):
         with tempfile.TemporaryDirectory() as temp:

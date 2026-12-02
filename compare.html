@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./vision-lab-v1.19.0.css">
   <link rel="stylesheet" href="./workspace-menu-v1.19.0.css">
   <link rel="stylesheet" href="./recording-countdown-v1.19.0.css">
+<link rel="stylesheet" href="./training-feedback-v1.19.0.css">
 </head>
 <body class="vision-lab" data-vision-workspace="compare">
   <a class="skip-link" href="#main">Skip to movement comparison</a>
@@ -48,9 +49,9 @@
         <label class="recording-delay">Countdown (seconds)<input data-recording-delay-input type="number" min="1" max="30" step="1" value="3" inputmode="numeric"><small>1–30 seconds to get into position. Your choice is saved.</small></label>
         <div class="capture-progress" aria-hidden="true"><span id="record-progress"></span></div>
         <div class="buttons"><button id="record-attempt" class="primary" disabled>Start recording</button><button id="stop-recording" disabled>Stop recording</button><button id="discard-attempt" class="danger" disabled>Discard attempt</button></div>
-        <p id="record-status" class="small-copy muted" role="status">Start the camera, then choose Start recording. The countdown gives you time to get into position.</p>
+        <p id="record-status" class="small-copy muted" role="status">Start the camera, then choose Start recording. The countdown gives you time to get into position.</p><section class="training-feedback" data-training-feedback="live" aria-label="Guided training feedback"><strong data-feedback-title role="status" aria-live="polite">Capture coach</strong><p data-feedback-detail>Start the camera to check tracking.</p><div data-feedback-facts aria-live="off" hidden></div><ul data-feedback-hints hidden></ul></section><button id="retry-capture" type="button" hidden>Retry recording</button>
         <div class="attempt-summary"><h3 id="attempt-name">No attempt recorded</h3><p id="attempt-meta" class="small-copy muted">A fresh attempt stays separate from the reference and training set.</p></div>
-        <div class="attempt-review"><div class="buttons"><button id="review-attempt" disabled>Replay full attempt</button><button id="pause-attempt" disabled>Stop review</button><button id="accept-attempt" class="attempt-button" disabled>Accept attempt</button><label class="file-button">Import attempt<input id="import-attempt" type="file" accept="application/json,.json"></label></div><p id="attempt-review-status" class="legal-note">Replay the complete attempt before accepting it for comparison. Imported recordings retain their original source; import does not prove they are unseen.</p></div>
+        <div class="attempt-review"><div class="buttons"><button id="review-attempt" disabled>Replay full attempt</button><button id="pause-attempt" disabled>Stop review</button><button id="accept-attempt" class="attempt-button" disabled>Accept attempt</button><label class="file-button">Import attempt<input id="import-attempt" type="file" accept="application/json,.json"></label></div><section class="training-feedback" data-training-feedback="review" aria-label="Guided training feedback" hidden><strong data-feedback-title role="status" aria-live="polite">Capture coach</strong><p data-feedback-detail>Start the camera to check tracking.</p><div data-feedback-facts aria-live="off" hidden></div><ul data-feedback-hints hidden></ul></section><button id="retry-example" type="button" hidden>Retry recording</button><p id="attempt-review-status" class="legal-note">Replay the complete attempt before accepting it for comparison. Imported recordings retain their original source; import does not prove they are unseen.</p></div>
       </section>
           <section id="compare-panel-analysis" class="vision-panel compare-panel" data-vision-panel="analysis" role="tabpanel" aria-labelledby="compare-tab-analysis" hidden>
       <div class="card-head comparison-heading"><div><p class="eyebrow">JUMPING JACKS · MOVEMENT COMPARISON</p><h2 id="comparison-title">Comparison analysis</h2></div></div>
@@ -107,7 +108,7 @@
         <div class="compare-source-strip"><span id="stage-source-label" class="source-tag">RECORDED COMPARISON</span><span id="source-badge" class="source-tag">CAMERA OFF</span></div>
         <div id="simulation-banner" class="simulation-banner" hidden><strong>Simulated practice</strong><span>Generated skeletons demonstrate the controls. They are separate from camera recordings and do not establish physical accuracy.</span></div>
         <div class="vision-stage compare-stage"><div id="live-view" class="live-stage compare-stage-view" hidden>
-          <video id="camera-video" muted playsinline aria-label="Active camera input"></video>
+          <div id="training-cue" class="training-cue" aria-hidden="true"><strong>Capture coach</strong><span>Start the camera to check tracking.</span></div><video id="camera-video" muted playsinline aria-label="Active camera input"></video>
           <canvas id="live-canvas" width="640" height="360" aria-label="Live body and anatomical left and right hand tracking">Live skeleton tracking.</canvas>
           <div id="live-empty" class="live-empty"><svg aria-hidden="true" viewBox="0 0 80 96" fill="none"><circle cx="40" cy="15" r="9"/><path d="M40 27v28M22 37l18-8 18 8M40 55 25 82M40 55l15 27M22 37l-9 21M58 37l9 21" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Ready when you are</strong><span>Keep one person’s whole movement in view.</span></div>
           <span id="live-source" class="stage-source">Camera off</span>

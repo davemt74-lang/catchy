@@ -1,3 +1,4 @@
+import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback-v1.19.0.js';
 import { mountRecordingCountdown } from './recording-countdown-v1.19.0.js';
 import { MotionCamera } from './motion-camera-v1.19.0.js';
 import { MotionView } from './motion-view-v1.19.0.js';
@@ -18,7 +19,8 @@ import { initVisionLabShell } from './vision-lab-shell-v1.19.0.js';
 // recognizer, live-event publisher, evaluation ledger, or training-store writes.
 const $ = id => document.getElementById(id);
 let labShell = initVisionLabShell({ workspace: 'compare', initial: 'reference' });
-const text = (id, value) => { $(id).textContent = String(value); };
+// Preserve the text node between status refreshes so WebKit can finish a tap.
+const text = (id, value) => { const node = $(id), next = String(value); if (node.textContent !== next) node.textContent = next; };
 const now = () => performance.now();
 const clone = value => structuredClone(value);
 const seconds = ms => `${(ms / 1000).toFixed(2)} s`;
@@ -41,7 +43,8 @@ function download(name, content) { const url = URL.createObjectURL(new Blob([con
 const trainingStores = { camera: new MotionStore(), simulated: new MotionStore({ allowSimulated: true }) };
 const videoStores = { camera: new MotionVideoStore(), simulated: new MotionVideoStore({ allowSimulated: true }) };
 const comparisonStores = { camera: new ComparisonStore(), simulated: new ComparisonStore({ allowSimulated: true }) };
-let recordingDelay;
+let recordingDelay,reviewFeedback=null,captureIssue=null,canRetryAttempt=false;
+const feedbackView=new TrainingFeedbackView();
 let sourceMode = 'camera', session = new ComparisonSession({ clock: now });
 let referenceSample = null, attemptSample = null, report = null, referenceCandidate = null, pendingImportBundle = null;
 let referenceReview = null, playback = null, currentFrame = null, referenceRows = [], comparisonRows = [];
@@ -70,6 +73,7 @@ recordingDelay=mountRecordingCountdown({
   onCancel:message=>{text('record-status',message);status(message);refreshButtons();},onError:fail,
 });
 function requestRecording() {
+  captureIssue=null;
   if(blocked()||playback||!referenceSample||attemptSample||referenceCandidate||!cameraReady()||recordingDelay.timer.active)
     throw new Error('Choose a reviewed reference, start the camera, and finish the current item first.');
   recordingDelay.timer.request({seconds:recordingDelay.seconds,kind:'attempt',context:{generation,sessionId:camera.sessionId,referenceId:referenceSample.sample_id}});
@@ -85,10 +89,12 @@ function syncSession() {
   referenceSample = session.reference; attemptSample = session.attempt; report = session.report;
   referenceAnalysis = referenceSample ? analyzeComparisonSample(referenceSample) : null;
   attemptAnalysis = attemptSample ? analyzeComparisonSample(attemptSample) : null;
+  reviewFeedback=attemptSample?inspectTrainingRecording(attemptSample):null;
   renderSelection(); renderReport(); refreshButtons();
 }
 function resetSession(mode) {
   if (mode !== sourceMode) camera.stop('source-change');
+  captureIssue=null;reviewFeedback=null;canRetryAttempt=false;
   generation++; pausePlayback(); session.clear({ discard: true }); recorder.discard();
   // Remove the old source's actionable entries immediately. Asynchronous reads
   // may still be finishing, including from an earlier visit to this same mode.
@@ -149,7 +155,7 @@ function refreshButtons() {
   text('active-stop', captureBusy() ? 'Stop recording' : 'Pause');
   for (const button of $('saved-comparisons').querySelectorAll?.('button') || []) button.disabled = busy || unsaved();
   if(recordingDelay?.timer.active){const countdown=recordingDelay.timer.snapshot();$('active-controls').hidden=false;text('active-title',countdown.phase==='waiting'?'Waiting for tracking':`Recording in ${countdown.remaining}`);text('active-detail',countdown.message);text('active-stop','Cancel');text('record-status',countdown.message);}
-  updateStageControls(); updateEvidenceTimeline();
+  updateStageControls(); updateEvidenceTimeline();renderTrainingFeedback();
 }
 
 
@@ -278,6 +284,22 @@ function cycleChoices(id, analysis) {
   if (!analysis?.cycles.length) { const option = element('option', 'No complete cycle'); option.value = '0'; select.append(option); }
   select.value = String(Math.min(previous, Math.max(0, (analysis?.cycles.length || 1) - 1)));
 }
+function renderTrainingFeedback() {
+  const readiness=trainingReadiness({mode:'body',source:sourceMode,running:camera.isRunning,active:camera.active&&focused(),frame:currentFrame,now:now()});
+  feedbackView.render('live',trainingLiveFeedback({readiness,countdown:recordingDelay?.timer.snapshot(),recording:captureBusy(),snapshot:recorder.snapshot(),issue:captureIssue,reviewing:!!attemptSample}));
+  feedbackView.render('review',attemptSample?reviewFeedback:null);
+  $('retry-example').hidden=!attemptSample||!canRetryAttempt||session.snapshot().saved;
+  $('retry-example').disabled=!!operation||captureBusy()||!!recordingDelay?.timer.active;
+  $('retry-capture').hidden=!captureIssue||!!attemptSample;
+  $('retry-capture').disabled=!!operation||captureBusy()||!!recordingDelay?.timer.active;
+}
+function retryRecording() {
+  if(operation||captureBusy()||recordingDelay.timer.active)throw new Error('Finish the current operation before Retry.');
+  if(attemptSample&&(!canRetryAttempt||session.snapshot().saved))throw new Error('Start a new comparison to keep saved evidence unchanged.');
+  discardAttempt();captureIssue=null;labShell.select('capture');
+  if(cameraReady())requestRecording();else status('Start the camera, then choose Start recording to try again.');
+}
+
 function renderSelection() {
   const ref = referenceCandidate || referenceSample;
   text('reference-name', ref?.label || 'Choose a reviewed reference');
@@ -401,11 +423,12 @@ function syncRecording() {
   const snapshot = recorder.snapshot(); text('record-clock', `${(snapshot.durationMs / 1000).toFixed(1)} / 15 s`);
   $('record-progress').style.width = `${Math.min(100, snapshot.durationMs / 150)}%`;
   if (snapshot.state === 'review' && !attemptSample) {
-    session.setAttempt(recorder.packet(), { origin: 'live-capture' }); attemptOrigin = 'Recorded here · comparison only';
+    canRetryAttempt=true;captureIssue=null;session.setAttempt(recorder.packet(), { origin: 'live-capture' }); attemptOrigin = 'Recorded here · comparison only';
     syncSession(); selectStage('comparison', { force: true }); renderPair(0, 0);
     text('record-status', 'Capture stopped. The original skeleton is ready for review.');
     text('attempt-review-status', 'Replay the full attempt, then Accept attempt.'); status('Attempt recorded. Review and acceptance are separate from saving.');
   } else if (snapshot.state === 'invalid') {
+    captureIssue=snapshot.reason;
     text('record-status', `Discarded: ${human(snapshot.reason)}. No example or comparison was saved.`);
     status(`Capture interrupted: ${human(snapshot.reason)}. Start a fresh attempt when tracking is clear.`, 'warning');
   }
@@ -419,6 +442,7 @@ function interrupted(event) {
   currentFrame = null; liveView.clear(); refreshButtons();
 }
 function discardAttempt() {
+  captureIssue=null;canRetryAttempt=false;reviewFeedback=null;
   if (operation) throw new Error('Wait for the current save or load to finish.');
   generation++; pausePlayback(); pauseReviews('discarded'); recorder.discard(); timelineReview = false;
   session.discardAttempt(); referenceCandidate = referenceReview = pendingImportBundle = null;
@@ -462,7 +486,7 @@ function renderComparison() {
   const times = pairTimes(); renderPair(times.reference_ms, times.attempt_ms);
   text('phase-name', human(times.phase)); $('comparison-position').value = String(Math.round(position * 1000));
   text('timeline-status', `${Math.round(position * 100)}% · ${$('alignment-mode').value === 'phase' && report.status === 'compared' ? 'Matching movement phases; original timestamps preserved' : 'Both recordings at the same elapsed time; finished recordings become empty'}`);
-  updateStageControls(); updateEvidenceTimeline(); if (leavingReview) refreshButtons();
+  updateStageControls(); updateEvidenceTimeline();renderTrainingFeedback(); if (leavingReview) refreshButtons();
 }
 function playbackDuration() {
   if ($('alignment-mode').value === 'phase' && report?.status === 'compared') return Math.max(report.reference.cycles[report.selected.reference_cycle].duration_ms, report.attempt.cycles[report.selected.attempt_cycle].duration_ms);
@@ -671,6 +695,7 @@ $('stop-camera').addEventListener('click', () => { camera.stop('camera-stopped')
 $('record-attempt').addEventListener('click', guard(requestRecording));
 $('stop-recording').addEventListener('click', guard(stopRecording));
 $('discard-attempt').addEventListener('click', guard(discardAttempt));
+$('retry-example').addEventListener('click',guard(retryRecording));$('retry-capture').addEventListener('click',guard(retryRecording));
 $('refresh-references').addEventListener('click', guard(refreshReferences));
 $('reference-select').addEventListener('change', refreshButtons);
 $('load-reference').addEventListener('click', guard(loadReference));
