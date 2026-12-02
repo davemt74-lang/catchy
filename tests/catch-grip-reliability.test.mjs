@@ -93,7 +93,11 @@ test('three observed open samples release preopening momentum exactly once',()=>
   const outputs=toss(game,motion);
   assert.equal(outputs[3].game.phase,'held');
   assert.equal(outputs[4].game.phase,'held');
+  assert.equal(outputs[3].game.ball.x, outputs[4].game.ball.x,
+    'opening confirmation must keep the ball at the release onset');
   assert.equal(outputs[5].game.phase,'outbound');
+  assert.equal(outputs[4].game.ball.x, outputs[5].game.lastThrow.releasePoint.x,
+    'release must continue from the same visible ball position');
   assert.equal(outputs[5].game.stats.throws,1);
   assert.ok(outputs[5].game.lastThrow.power>.01);
   assert.ok(outputs[5].game.lastThrow.releasePoint.x < point(outputs[5].hand.point).x);
