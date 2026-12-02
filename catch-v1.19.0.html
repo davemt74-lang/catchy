@@ -101,6 +101,13 @@
               <p id="calibration-profile-status" class="profile-status">Your saved calibration is kept.</p>
               <button id="calibration-reset" class="secondary small self-start" type="button" disabled>Reset calibration</button>
             </section>
+            <section class="control-section" aria-labelledby="diagnostic-title">
+              <h3 id="diagnostic-title">Throw diagnostics</h3>
+              <p class="small-copy">Recent timing, grip, throw stages and game decisions stay in this tab. No video or skeleton data is included.</p>
+              <button id="copy-diagnostic-report" type="button" class="secondary small">Copy Diagnostic Report</button>
+              <p id="diagnostic-status" class="small-copy" role="status">Ready to explain your next throw.</p>
+              <textarea id="diagnostic-report" rows="8" readonly hidden aria-label="Diagnostic report"></textarea>
+            </section>
             <section id="last-throw-review" class="control-section" aria-labelledby="review-title">
               <div class="section-title"><h3 id="review-title">Skeleton review</h3><span class="optional-label">Optional</span></div>
               <label class="check"><input id="review-enabled" type="checkbox"> Keep a short review of my last throw</label>

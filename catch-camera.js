@@ -46,9 +46,15 @@ export class CatchCameraSession {
       },
       onFrame: (hands, meta = {}) => {
         if (!current() || this.state !== 'ready') return;
-        this.onHands(hands, this.pose, { ...meta, receivedAt: this.now() });
+        const receivedAt = this.now(), diagnostic = hand.diagnostics?.(receivedAt);
+        const interruptionReason = !Number.isFinite(meta.timestamp)
+          ? diagnostic?.cameraAgeMs > 700 ? 'video-stall'
+            : diagnostic?.pendingAgeMs > 700 ? 'inference-stall' : 'inference-interruption'
+          : meta.stale ? 'stale-result' : null;
+        this.onHands(hands, this.pose, { ...meta, receivedAt, sessionId: generation,
+          cameraRate: diagnostic?.cameraRate, handRate: diagnostic?.handRate, interruptionReason });
         // Hand work always goes first. No second camera or independent body loop.
-        this.body?.requestFrame();
+        if (Number.isFinite(meta.timestamp) && !meta.stale) this.body?.requestFrame();
       },
     });
     const body = this.body = new this.BodyTrackerClass({ video: this.video, intervalMs: 125,
@@ -94,6 +100,8 @@ export class CatchCameraSession {
       return false;
     }
   }
+
+  diagnostics() { return this.hand?.diagnostics?.(this.now()) ?? null; }
   pause(reason = 'Paused') {
     if (this.state === 'loading') { this.stop(); return; }
     if (!this.running) return;

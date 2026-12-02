@@ -246,6 +246,22 @@ export class CatchMotionTracker {
       ? { ...hint } : null;
   }
 
+  interrupt() {
+    this._natural?.interrupt();
+    for (const side of SIDES) {
+      this._hands[side].candidate = null;
+      this._hands[side].releaseCandidate = null;
+    }
+  }
+
+  diagnostics() {
+    const n = this._natural, current = n?.current;
+    return { indexEvidence: current?.index?.evidence ?? null,
+      middleEvidence: current?.middle?.evidence ?? null,
+      releaseSamples: n?.pending?.samples ?? 0, onsetAt: n?.pending?.at ?? null,
+      palmShape: n?.depth?.last?.shape ?? null, depthConfidence: n?.depth?.confidence ?? null };
+  }
+
   _loseHand(side, at) {
     // Only a previously confirmed closed pose can be remembered, and this
     // hint is not forwarded as input. Unknown packets never renew its clock.
