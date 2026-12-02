@@ -423,7 +423,7 @@ async function saveReviewedExample() {
 }
 
 function bodyTeachingContext(){return {kind:'body',source:sourceMode,label:$('motion-label').value.trim()};}
-function bodyTeachingState(){const value=teaching.status(recognizerKind==='custom'?bodyTeachingContext():null,customGuideEntries);if(value.complete&&!model){value.title='Examples saved; recognition needs attention';value.hint='Your examples are saved. Open Train to resolve the recognition preparation issue before testing.';}return value;}
+function bodyTeachingState(){const value=teaching.status(recognizerKind==='custom'?bodyTeachingContext():null,customGuideEntries);if(value.complete&&!model){value.title=preparing||saving?'Preparing recognition':'Examples saved; recognition needs attention';value.hint=preparing||saving?'Your examples are saved. Recognition is preparing before you test.':'Your examples are saved. Open Train to resolve the recognition preparation issue before testing.';}return value;}
 async function readCustomExamples(){
   const source=sourceMode,plain=activeStore(),video=activeVideoStore();
   const [a,b]=await Promise.all([plain.list(),video.list()]);
@@ -483,11 +483,11 @@ async function finishCustomTest(run,interrupted,reason){
       try{packet=run.recorder.finish(time());let current;try{current=prepareCustomBodyRecognizer(await readCustomExamples());}catch(error){trainingChanged=true;throw error;}if(current.model_id!==run.model.model_id){trainingChanged=true;throw new Error('Teaching examples changed during this test.');}result=classifyCustomBodyAttempt(run.model,packet);}
       catch(error){interrupted=true;reason=error.message;}
     }
-    customResults.record({attemptId:run.id,modelId:run.model.model_id,source:run.source,expectedKind:run.expectedLabel===null?'negative':'positive',expectedLabel:run.expectedLabel,recognizedLabel:interrupted?null:result.label,nearestLabel:result?.predictedLabel||null,similarity:result?.similarity||0,interrupted,reason:String(reason||result?.reason||'finished').slice(0,300),durationMs:Math.min(15000,Math.max(0,time()-run.startedAt))});
+    customResults.record({attemptId:run.id,modelId:run.model.model_id,source:run.source,expectedKind:run.expectedLabel===null?'negative':'positive',expectedLabel:run.expectedLabel,recognizedLabel:interrupted?null:result.label,nearestLabel:result?.predictedLabel||null,similarity:result?.similarity||0,interrupted,reason:String(interrupted?reason||'interrupted':result?.reason||reason||'finished').slice(0,300),durationMs:Math.min(15000,Math.max(0,time()-run.startedAt))});
     text('prediction',interrupted?'Attempt interrupted':result.label||'Unknown movement');text('score-value',result?result.similarity.toFixed(3):'—');$('score-fill').style.width=`${(result?.similarity||0)*100}%`;
     text('repetition-count',result?.accepted&&!interrupted?1:0);text('motion-phase','Named movement');setRecognitionState(interrupted?'rejected':result.accepted?'recognized':'unknown');
     const outcome=interrupted?`Test excluded: ${reason}`:run.expectedLabel===null?(result.accepted?'Unwanted match in an other-movement test.':'Other movement stayed separate.'):(result.label===run.expectedLabel?'Correct named movement matched.':`Missed the intended movement${result.label?'; recognized '+result.label:''}.`);
-    text('recognition-reason',outcome+' Similarity is not a calibrated probability. No action was triggered.');text('test-status',outcome);status(outcome,!interrupted&&(run.expectedLabel===null?!result.accepted:result.label===run.expectedLabel)?'success':'warning');
+    text('recognition-reason',outcome+(result?.reason==='ambiguous'?' Two learned movements are too similar.':result?.reason==='below-threshold'?' Similarity was below the frozen threshold.':'')+' Similarity is not a calibrated probability. No action was triggered.');text('test-status',outcome);status(outcome,!interrupted&&(run.expectedLabel===null?!result.accepted:result.label===run.expectedLabel)?'success':'warning');
     updateLedger();
     if(customResults.summary(run.model).suggestion)text('recognition-reason',outcome+' '+customResults.summary(run.model).suggestion);
     if(trainingChanged){invalidateModel('Examples changed. Refreshing custom recognition for a new test.');await refreshExamples();}

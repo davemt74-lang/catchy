@@ -241,7 +241,7 @@ function updateControls() {
 }
 
 function teachingContext(){return {kind:'hand',source:preferences.source,profileId,label:$('motion-name').value.trim(),hand:$('training-hand').value};}
-function teachingState(){const state=teaching.status(teachingContext(),teachingEntries);if(state.complete&&!model){state.title='Examples saved; learning needs attention';state.hint='Your reviewed examples are safe. Open Try it for the learning issue before testing.';}return state;}
+function teachingState(){const state=teaching.status(teachingContext(),teachingEntries);if(state.complete&&!model){state.title=busy?'Finishing learning':'Examples saved; learning needs attention';state.hint=busy?'Your reviewed examples are saved. Learning is finishing before you test.':'Your reviewed examples are safe. Open Try it for the learning issue before testing.';}return state;}
 action('hand-teaching-start',()=>{
   if(!profileId||activity||review||recordingDelay.timer.active)throw new Error('Choose a profile and finish the current recording first.');
   teaching.start(teachingContext(),$('hand-teaching-goal').value);labShell.select('capture');
