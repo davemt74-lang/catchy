@@ -12,6 +12,104 @@ const ramp = (low, high, value) => {
  * It does not filter the pointer, inspect other fingers, add energy, or own
  * physics. Only an explicit, confirmed opening can return a release report.
  */
+
+/**
+ * A perspective-size proxy for moving a held hand toward/away from the camera.
+ * This is NOT measured physical depth. Only palm/wrist/base-knuckle landmarks
+ * contribute: fingertips never charge a throw when the grip opens.
+ */
+export function catchApparentPalm(raw, aspect = 4 / 3) {
+  const p = raw?.landmarks;
+  const valid = index => Number.isFinite(p?.[index]?.x) && Number.isFinite(p?.[index]?.y)
+    && p[index].x >= 0 && p[index].x <= 1 && p[index].y >= 0 && p[index].y <= 1;
+  if (![0, 5, 9, 17].every(valid) || !Number.isFinite(aspect) || aspect <= 0) return null;
+  const dist = (a, b) => Math.hypot((p[a].x - p[b].x) * aspect, p[a].y - p[b].y);
+  const length = dist(0, 9), width = dist(5, 17);
+  if (length < .025 || width < .018 || length > .9 || width > .9) return null;
+  const shape = width / length;
+  if (shape < .22 || shape > 3.3) return null;
+  return { size: Math.sqrt(length * width), shape, length, width };
+}
+
+export class CatchDepthGesture {
+  constructor() { this.reset(); }
+  reset() {
+    this.baseline = null; this.last = null; this.min = null;
+    this.stage = 'holding'; this.load = 0; this.power = 0; this.lastForwardAt = null;
+  }
+  lose() {
+    // Tracking loss may retain ball ownership elsewhere, but never restores
+    // made-up depth motion or keeps a previously armed throw indefinitely.
+    this.reset();
+  }
+  observe(raw, at, owned, aspect, opening = false) {
+    if (!owned) { this.reset(); return this.read(at); }
+    if (opening) return this.read(at); // Finger separation cannot add movement.
+    const sample = catchApparentPalm(raw, aspect);
+    if (!sample || !Number.isFinite(at)) return this.read(at);
+    const log = Math.log(sample.size);
+    if (!this.last || at - this.last.at > 600 || at <= this.last.at) {
+      // A new segment cannot inherit velocity from an interrupted camera.
+      this.baseline = log; this.last = { at, log, shape: sample.shape };
+      this.min = log; this.stage = 'holding'; this.load = 0;
+      this.power = 0; this.lastForwardAt = null;
+      return this.read(at);
+    }
+    const dt = (at - this.last.at) / 1000;
+    const rawDelta = log - this.last.log;
+    const shapeChange = Math.abs(Math.log(sample.shape / this.last.shape));
+    if (shapeChange > .3 || Math.abs(rawDelta) > .32 + dt * .4) {
+      // A rotating/occluded palm can change its projected area abruptly.
+      // Reject that frame rather than score a large false release impulse.
+      this.last = { at, log, shape: sample.shape };
+      this.power = 0;
+      if (this.stage === 'throwing') this.stage = 'holding';
+      return this.read(at);
+    }
+    const speed = rawDelta / dt;
+    const previousLog = this.last.log;
+    const filteredLog = previousLog + rawDelta * .68;
+    this.last = { at, log: filteredLog, shape: sample.shape };
+    if (this.stage === 'holding' || this.stage === 'pulling-back') {
+      this.min = Math.min(this.min, filteredLog);
+      const pullDistance = Math.max(0, this.baseline - this.min);
+      this.load = clamp((pullDistance - .018) / .20, 0, 1);
+      if (pullDistance >= .045 && this.stage === 'holding') this.stage = 'pulling-back';
+      if (this.stage === 'pulling-back' && speed > .11
+        && filteredLog - this.min >= .042) {
+        this.stage = 'throwing';
+      }
+    }
+    if (this.stage === 'throwing') {
+      if (speed > .09) {
+        const forwardSpeed = ramp(.10, .95, speed);
+        const available = clamp(Math.max(.12, .16 + .55 * forwardSpeed + .29 * this.load), 0, 1);
+        this.power = Math.max(this.power, available);
+        this.lastForwardAt = at;
+      }
+      if (!Number.isFinite(this.lastForwardAt) || at - this.lastForwardAt > 620) {
+        this.stage = 'holding'; this.power = 0; this.baseline = filteredLog;
+        this.min = filteredLog; this.load = 0;
+      }
+    }
+    return this.read(at);
+  }
+  read(at) {
+    const recent = this.lastForwardAt !== null && Number.isFinite(at)
+      && at >= this.lastForwardAt ? at - this.lastForwardAt : Infinity;
+    const active = this.stage === 'throwing' && recent <= 620;
+    const multiplier = recent <= 280 ? 1 : 1 - ramp(280, 620, recent);
+    const power = active ? this.power * multiplier : 0;
+    // Backswing can move the gauge while still preparing, but this is not
+    // launch power: opening before the forward movement drops the ball.
+    const energy = this.stage === 'pulling-back'
+      ? Math.round(55 * this.load)
+      : this.stage === 'throwing' ? Math.round(power * 100) : 0;
+    return { stage: this.stage, power, energy, load: this.load,
+      available: this.baseline !== null, size: this.last ? Math.exp(this.last.log) : null };
+  }
+}
+
 export class CatchNaturalThrow {
   constructor(options, contactReference = .28) {
     this.options = options; this.contactReference = contactReference; this.reset();
@@ -25,6 +123,7 @@ export class CatchNaturalThrow {
     this.middle = new CatchContactPair({ closeRatio: this.options.closeRatio,
       releaseRatio: this.options.releaseRatio, stabilityMs: 80 });
     this.middleGrip = false;
+    this.depth = new CatchDepthGesture();
     this.current = null; this.owned = false; this.verifiedClosedAt = null; this.clearMotion();
   }
 
@@ -33,7 +132,7 @@ export class CatchNaturalThrow {
   lose() {
     // Keep only the contact geometry hint. The base classifier separately
     // bounds nearby closed recovery; no motion or release survives a loss.
-    this.index.unknown(); this.current = null; this.clearMotion();
+    this.index.unknown(); this.middle.unknown(); this.current = null; this.clearMotion(); this.depth.lose();
   }
 
   prepare(rawHands, at, aspect, context) {
@@ -45,6 +144,7 @@ export class CatchNaturalThrow {
     if (changedOwner) {
       if (!owned) this.verifiedClosedAt = null;
       this.middleGrip = false;
+      this.depth.reset();
       const pickup = owned && this.lastClosed && at - this.lastClosed.at <= this.options.maxGapMs
         ? this.lastClosed : null;
       this.clearMotion();
@@ -61,13 +161,14 @@ export class CatchNaturalThrow {
     const bothOpen = !this.middleGrip || middle.known && middle.closed === false
       && middle.evidence === 'open';
     const eligibleOpen = index.evidence === 'open' && bothOpen;
+    const depth = this.depth.observe(raw, at, owned, aspect, eligibleOpen);
     if (owned && index.known && index.closed === true && index.evidence === 'closed') this.verifiedClosedAt = at;
     const uncertain = !index.measurement || !index.known;
     const recovering = owned && this.verifiedClosedAt !== null
       && at >= this.verifiedClosedAt && at - this.verifiedClosedAt <= 450;
     const cancelledOpening = !!this.pending && !eligibleOpen;
     if (uncertain || cancelledOpening) this.clearMotion();
-    this.current = { index, middle, at, eligibleOpen };
+    this.current = { index, middle, at, eligibleOpen, depth };
     const ratio = this.middleGrip && !bothOpen && index.evidence === 'open'
       ? this.options.closeRatio - .02
       : index.measurement ? index.ratio
@@ -91,7 +192,8 @@ export class CatchNaturalThrow {
   }
 
   metrics(base, power = base.power, timing = null) {
-    const energy = Math.round(power * 100);
+    const energy = base.throwStage === 'pulling-back' && power === 0
+      ? base.energy : Math.round(power * 100);
     return { ...base, throwMode: 'natural', power, energy,
       handVelocity: power > 0 ? { ...base.handVelocity } : { x: 0, y: 0 },
       aim: power > 0 ? { ...base.aim } : { x: 0, y: 0 },
@@ -128,6 +230,27 @@ export class CatchNaturalThrow {
     return this.metrics({ ...base, handVelocity: recent.metrics.handVelocity,
       aim: recent.metrics.aim, contactSpeed: recent.metrics.contactSpeed,
       motionConfidence: recent.metrics.motionConfidence }, carried);
+  }
+
+
+  throwStroke(base, at) {
+    const planar = this.recentStroke(base, at);
+    const depth = this.depth.read(at);
+    const inThrow = depth.stage === 'throwing' && depth.power > 0;
+    const planarPower = planar.power;
+    // Sideways/upward tosses still work when apparent hand scale is unavailable.
+    // A recognized backpull alone never grants launch power.
+    const power = depth.stage === 'pulling-back' ? 0
+      : Math.max(planarPower, inThrow ? depth.power : 0);
+    const scored = this.metrics(planar, power);
+    const energy = depth.stage === 'pulling-back' ? depth.energy : Math.round(power * 100);
+    const throwStage = inThrow || planarPower > .10 && depth.stage !== 'pulling-back'
+      ? 'throwing' : depth.stage;
+    return { ...scored, energy, throwStage, depthAvailable: depth.available,
+      apparentHandSize: depth.size,
+      depthLoad: depth.load, depthPower: depth.power,
+      energyBreakdown: { ...scored.energyBreakdown, hand: energy,
+        depth: Math.round(depth.power * 100), total: energy } };
   }
 
   decorate(frame) {
@@ -176,7 +299,7 @@ export class CatchNaturalThrow {
       if (index.closed === false && pending.samples >= (this.middleGrip ? 2 : 3)
         && at - pending.at >= 80
         && at - pending.at <= this.options.maxGapMs * 2) {
-        const release = { ...copy(pending.metrics), hand: 'right', onsetAt: pending.at,
+        const release = { ...copy(pending.metrics), throwStage: 'release', hand: 'right', onsetAt: pending.at,
           onsetPoint: { ...pending.point }, releasedAt: at, sourceTimestamp: at,
           source: 'camera', units: 'relative' };
         this.clearMotion();
@@ -185,7 +308,7 @@ export class CatchNaturalThrow {
           metrics: this.metrics(hand.metrics, 0), reason: 'confirmed-unpinch' };
         return frame;
       }
-      return holdOnly('confirming-unpinch', pending.point, pending.metrics);
+      return holdOnly('confirming-unpinch', pending.point, { ...pending.metrics, throwStage: 'release' });
     }
 
     // If the first reliable observation after a dropout is already open, it
@@ -193,7 +316,7 @@ export class CatchNaturalThrow {
     if (this.owned && this.middleGrip && index.evidence === 'open' && !eligibleOpen) {
       // The index has lifted, but thumb-middle still owns the three-finger
       // grip. Keep the held ball and real hand stroke active.
-      const motion = this.recentStroke(hand.metrics, at);
+      const motion = this.throwStroke(hand.metrics, at);
       this.closedTimes.push(at);
       this.closedTimes = this.closedTimes.slice(-4);
       const timing = this.timing(at);
@@ -211,7 +334,7 @@ export class CatchNaturalThrow {
     }
 
     const stroke = this.owned && hand.known && hand.closed === true
-      ? this.recentStroke(hand.metrics, at) : this.metrics(hand.metrics, 0);
+      ? this.throwStroke(hand.metrics, at) : this.metrics(hand.metrics, 0);
     const power = stroke.power;
     let timing = null;
     if (hand.known && hand.closed === true && index.closed === true && index.evidence === 'closed') {
