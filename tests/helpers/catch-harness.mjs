@@ -30,7 +30,7 @@ export function harness() {
     lastInputAt: -Infinity, lastInputReceivedAt: -Infinity, manualPause: false,
     motion: new CatchMotionTracker({ naturalThrow: true }), feedback: new CatchFeedback(),
     diagnostics: new CatchDiagnostics(),
-    game: new CatchGame({ activeHand: 'right' }),
+    game: new CatchGame({ activeHand: 'right', onEvent: event => app.diagnostics?.event(event.type, event.at, event) }),
     scene: { width: 1000, height: 800, unproject: p => ({ x: (p.x / 1000 - .5) * 4,
       y: 1.1 + (.5 - p.y / 800) * 4, z: 0 }) },
   });

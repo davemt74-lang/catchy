@@ -161,6 +161,7 @@ export class CatchLabApp {
   resetInputs() {
     this.inputAfter = this.now();
     this.diagnostics?.event('input-reset', this.inputAfter);
+    this.inputInterrupted = false;
     this.motion.reset(); this.hands = { left: null, right: null };
     this.rawHands = null; this.pose = null; this.latestMetrics = null; this.lastInputAt = -Infinity;
     this.lastInputReceivedAt = -Infinity;
@@ -221,6 +222,7 @@ export class CatchLabApp {
       // Watchdog/error notifications contain no new camera observation. Keep
       // bounded closed motion; never renew delivery age or confirm a release.
       this.motion.interrupt();
+      this.inputInterrupted = true;
       this.diagnostics?.interruption(meta.interruptionReason || 'untimestamped-interruption', now);
       this.diagnostics?.observe(meta, now, null, rawHands, this.game.getSnapshot(), this.motion);
       return;
@@ -253,6 +255,7 @@ export class CatchLabApp {
     this.review?.observe({ hands: rawHands, pose, capturedAt: result.timestamp, receivedAt: now, source: 'camera',
       aspect: meta.width > 0 && meta.height > 0 ? meta.width / meta.height : 4 / 3 });
     this.rawHands = rawHands; this.pose = pose; this.lastInputAt = result.timestamp; this.lastInputReceivedAt = now;
+    this.inputInterrupted = false;
     const hands = {};
     for (const side of SIDES) {
       const hand = result[side];
@@ -357,6 +360,7 @@ export class CatchLabApp {
   feedbackFor(snapshot, now) {
     this.feedback ??= new CatchFeedback();
     return this.feedback.update(snapshot, { hands: this.hands, side: 'right', now,
+      inputInterrupted: this.inputInterrupted,
       active: this.camera.running && !this.manualPause && !this.doc.hidden });
   }
   diagnosticReport() {
@@ -380,6 +384,7 @@ export class CatchLabApp {
     if (!this.camera.running && snapshot.phase !== 'paused') return 'Start the camera. Use your tracked hands to pick up, throw, and catch.';
     if (snapshot.phase === 'paused' && snapshot.pauseKind === 'timing') return 'Camera is catching up. A fresh exchange starts when tracking returns.';
     if (feedback?.held) {
+      if (feedback.metrics?.trackingInterrupted) return 'Tracking interrupted. Keep your grip in view while fresh results arrive.';
       if (snapshot.phase === 'paused' && snapshot.pauseKind === 'tracking') return 'Keep your grip in view while tracking recovers.';
       const stage = feedback.metrics?.throwStage;
       if (stage === 'pulling-back') return 'Pull your hand back: it should look smaller in the camera.';
@@ -420,6 +425,7 @@ export class CatchLabApp {
     const diagnostic = this.manualPause ? this.diagnosticSnapshot : null;
     const metrics = diagnostic?.metrics || feedback.metrics;
     const energy = diagnostic ? Math.round(diagnostic.energy) : feedback.held ? Math.round(feedback.energy) : 0;
+    this.text('energy-title', metrics?.throwStage === 'pulling-back' ? 'Preparation' : 'Throw power');
     this.$('throw-meter').hidden = !feedback.held;
     this.text('throw-stage', feedback.held ? stageText : 'HOLDING');
     this.$('load-meter').value = energy; this.text('load-value', `${energy}%`);

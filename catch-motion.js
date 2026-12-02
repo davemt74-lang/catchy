@@ -163,7 +163,12 @@ function contactStroke(history, windowMs, maximumGapMs) {
   const last = history.at(-1);
   // At a slow serial inference cadence, use the latest two real points. Do
   // not demand three frames inside a window shorter than one inference job.
-  let candidates = history.filter(sample => last.at - sample.at <= windowMs);
+  let firstInWindow = history.findIndex(sample => last.at - sample.at <= windowMs);
+  // Keep the real observation immediately before the window boundary. An
+  // irregular 410ms result followed by a 40ms result must not lose a coherent
+  // stroke merely because the terminal pair traveled less than 35px.
+  if (firstInWindow > 0) firstInWindow -= 1;
+  let candidates = history.slice(Math.max(0, firstInWindow));
   if (candidates.length < 2) candidates = history.slice(-2);
   if (last.at - candidates[0].at > maximumGapMs) return still;
   let movingAt = null;
@@ -198,6 +203,7 @@ function contactStroke(history, windowMs, maximumGapMs) {
   const rest = 1 - ramp(45, 150, last.at - movingAt);
   const gain = clamp((observed.speed * CONTACT_REFERENCE - .12) / .9, 0, 1);
   return { ...observed, power: gain * quality * rest, confidence,
+    movementAt: movingAt,
     sampleCount: candidates.length, observedFrom: candidates[0].at, observedTo: last.at };
 }
 
@@ -464,6 +470,7 @@ export class CatchMotionTracker {
       ? clamp((handVelocity.x * arm.forearm.x + handVelocity.y * arm.forearm.y) / headingSpeed, 0, 1) * 100 : null;
     return {
       power, energy, aim, handVelocity, contactSpeed: stroke.speed, motionConfidence: stroke.confidence,
+      motionAt: stroke.movementAt ?? null,
       motionSource: 'shared-pointer', wristSpeed: wrist?.speed ?? null, wristVelocity,
       energyBreakdown: { hand: energy, wrist: wrist ? 0 : null, arm: arm ? 0 : null, shoulders: shoulders ? 0 : null,
         total: energy, units: 'score-points', scaleSource: 'camera-height', source: 'shared-pointer' },
