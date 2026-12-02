@@ -1,4 +1,5 @@
 import { validateHandSample, validateHandRecognizer, handSampleFingerprint, handTrainingId } from './personal-hand-training.js';
+import { validReliabilityEvidence } from './movement-reliability.js';
 
 export const HAND_PROFILE_BUNDLE_VERSION = 'pinch.hand-training.profile.v1';
 export const HAND_PROFILE_STORAGE_LIMITS = Object.freeze({ profiles: 20, samples: 100, evaluations: 200, backupBytes: 16 * 1024 * 1024 });
@@ -52,6 +53,7 @@ function sampleRow(sample, { now = new Date().toISOString(), origin = sample.sou
     created_at: now, updated_at: now, origin };
 }
 function evaluationData(profileId, result) {
+  if (Object.hasOwn(result || {}, 'reliability') && !validReliabilityEvidence(result.reliability)) fail('The reliability evidence summary is invalid.');
   if (!result || typeof result !== 'object' || Array.isArray(result)) fail('A completed recognition result is required.', 'invalid-evaluation');
   let serialized;
   try { serialized = JSON.stringify(result); } catch { fail('The recognition result cannot be stored.', 'invalid-evaluation'); }

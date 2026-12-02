@@ -10,12 +10,12 @@ const json = name => JSON.parse(readFileSync(join(directory,name),'utf8'));
 const browser = json('browser/browser.json'), archive = json('archive.json'), performance = json('performance.json');
 const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
-assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=20&&!r.errors.length&&!r.missing.length));
+assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=32&&!r.errors.length&&!r.missing.length));
 assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=37&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=317); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=370); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -23,6 +23,11 @@ const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
+  'Per-movement reliability':['scoped camera/simulation, profile and hand reports','correct, unknown, wrong-name and unwanted matches with denominators','fresh visible hand and body tests; export contains summaries only'],
+  'Confusion review':['actual intended and accepted movement pairs','unknown results remain distinct from wrong learned names','nearest rejected labels never count as accepted confusion'],
+  'Teaching conflict review':['bounded 24-pair DTW shortlist with disclosed coverage','saved original replay and explicit targeted recapture','no automatic relabel, deletion, promotion or threshold change'],
+  'Independent revision comparison':['same source, extractor, profile and hand with shared movement names','copied, overlapping, interrupted, promoted teaching and legacy evidence excluded','new current cohort after baseline; actual counts and minimum evidence shown'],
+  'Reliability persistence and export':['new evidence keys restore alongside older result summaries','bounded 200-result histories and larger metadata-aware body limit','desktop/mobile Chromium/WebKit; camera remains off on reload'],
   'Guided hand teaching':['3–5 distinct reviewed examples per profile, source, name and hand','countdown and full replay before Save; Cancel never counts','setup and saved-example progress restore without starting a camera'],
   'Guided body teaching':['3–5 distinct reviewed named body examples','natural speed and position prompts; saved takes remain reusable','learning refreshes after explicit Save; reaching the goal is not accuracy evidence'],
   'Custom body recognition':['frozen multi-label pose33 shape and path templates','unseen wave and squat fixtures across scale and position','unknown and ambiguous movements rejected; no jumping-jack cycle required'],
@@ -59,14 +64,14 @@ const evidence = {
   'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
   'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.24.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report = { version:'1.25.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   scope:'Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.',
   tests, rally, archive, performance, editors, teaching,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
   limitations:['No physical webcam/real-person gesture validation','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.24.0'; mkdirSync(out,{recursive:true});
+const out='docs/results/v1.25.0'; mkdirSync(out,{recursive:true});
 for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors,teaching}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));

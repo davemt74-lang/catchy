@@ -1,4 +1,5 @@
 import { TeachingSession, renderTeachingSession } from './teaching-session-v1.19.0.js';
+import { reliabilityEvidence, buildReliabilityReport, teachingConflicts, renderReliabilityReport, setReliabilityBusy } from './movement-reliability-v1.19.0.js';
 import { analyzeHandPractice, handPracticeProgress, handPracticeValidation } from './hand-practice-v1.19.0.js';
 import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback-v1.19.0.js';
 import { mountRecordingCountdown } from './recording-countdown-v1.19.0.js';
@@ -237,6 +238,7 @@ function updateControls() {
   renderTrainingFeedback();
   renderPractice();
   $('practice-teach-next').disabled=busy||!!activity||!!review||!!recordingDelay?.timer.active;
+  setReliabilityBusy($('hand-reliability'), locked || !ready);
   if (!activity && !review && !recordingDelay?.timer.active) $('record-status').textContent = !profileId ? 'Choose or create your profile to begin.' : source === 'camera' && !captureReady ? 'Start the camera and show the selected hand channel fully.' : 'Ready. Press Start recording, wait for the countdown, then perform one movement.';
 }
 
@@ -493,7 +495,7 @@ action('save-sample', async () => {
 async function evaluate(packet, context) {
   if (context.profileId !== profileId || (context.epoch !== undefined && context.epoch !== epoch)) return;
   const feedback = analyzeHandPractice(context.model, packet, context);
-  const result = { ...feedback.result, expectedLabel: context.expectedLabel, expectedKind: context.expectedKind, origin: context.origin };
+  const result = { ...feedback.result, expectedLabel: context.expectedLabel, expectedKind: context.expectedKind, origin: context.origin, reliability: reliabilityEvidence('hand', context.model, packet) };
   // Storage verifies that this frozen model is still current. Another tab may
   // have edited examples while the attempt was being captured.
   try { await store.saveEvaluation(context.profileId, result); }
@@ -530,6 +532,7 @@ function renderPractice() {
   $('practice-teach').hidden=f.expectedKind!=='positive';$('practice-teach').disabled=locked;
 }
 function renderPracticeProgress() {
+  renderHandReliability();
   const expected=expectedMovement();
   const progress=handPracticeProgress(evaluations,model,{hand:$('training-hand').value,expectedLabel:expected.expectedLabel});
   const validation=handPracticeValidation(evaluations,model,{hand:$('training-hand').value});
@@ -538,6 +541,24 @@ function renderPracticeProgress() {
   $('practice-suggestion').textContent=progress.suggestion?.detail||'Progress uses fresh attempts with the same examples, source and hand. Similarity is not an accuracy percentage.';
   $('practice-teach-next').hidden=!progress.suggestion;
   $('practice-teach-next').disabled=busy||!!activity||!!review||!!recordingDelay?.timer.active;
+}
+function renderHandReliability() {
+  const hand=$('training-hand').value, report=buildReliabilityReport({kind:'hand',model,rows:evaluations,hand});
+  renderReliabilityReport($('hand-reliability'),report,model?teachingConflicts('hand',model,hand):null,{
+    busy:busy||!!activity||!!review||!!recordingDelay?.timer.active,
+    onReview:id=>run(async()=>{
+      if(activity||review||recordingDelay.timer.active)throw new Error('Finish or discard the current recording first.');
+      const version=epoch,person=profileId,value=await store.getSample(person,id);
+      if(version!==epoch||person!==profileId)return;if(!value)throw new Error('That example is no longer available. Refresh your saved examples.');
+      if(value.source!==preferences.source||value.hand!==hand)throw new Error('The example belongs to another source or hand channel.');
+      openReview(value,{saved:true});startReplay();
+    }),
+    onTeach:label=>run(()=>{
+      if(activity||review||recordingDelay.timer.active)throw new Error('Finish or discard the current recording first.');
+      $('motion-name').value=label;labShell.select('capture');announce('Record a clearer distinction, replay it, then Save. Your existing examples are preserved.');
+    }),
+    onExport:report=>download(report,'pinch-hand-reliability.json')
+  });
 }
 async function currentPractice() {
   if(!practiceCurrent())throw new Error('Record a fresh practice attempt first.');
