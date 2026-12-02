@@ -9,11 +9,11 @@ const directory = process.argv[2];
 const json = name => JSON.parse(readFileSync(join(directory,name),'utf8'));
 const browser = json('browser/browser.json'), archive = json('archive.json'), performance = json('performance.json');
 const editors = json('editors/editors.json');
-assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=26&&!r.errors.length&&!r.missing.length));
+assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=33&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=196); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=229); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -21,6 +21,10 @@ const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
+  'Hand practice adjustments':['same intended movement and selected hand','existing normalized feature space; observed replay moment','one measured adjustment; no physical technique claims'],
+  'Practice progress':['same frozen model, profile, hand and source','deduplicated fresh attempts only','chronological groups and repeated-confusion suggestions'],
+  'Targeted teaching':['suggestions follow repeated misses','one explicit Teach action','original model and thresholds unchanged by practice'],
+  'Reviewed practice promotion':['practice skeleton stays in memory','inspect never saves or trains','explicit full replay and Save required; stale model fenced'],
   'Guided readiness':['fresh selected hand/body tracking only','specific crop, multiple-person, paused and camera-off guidance','lighting advice requires actual measured metadata'],
   'Live capture feedback':['recording time and captured-frame count','weak tracking and interrupted capture recovery','delayed animation callbacks cannot regress the hand capture clock','Stop controls retain stable text nodes between user taps','compact preview cue; original editor layout retained'],
   'Recorded quality':['original observed timestamps and points only','measured frame rate, visibility and longest gap','complete body teaching cycles; steady hand poses remain valid'],
@@ -43,14 +47,14 @@ const evidence = {
   'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
   'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.21.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report = { version:'1.22.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   scope:'Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.',
   tests, rally, archive, performance, editors,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
   limitations:['No physical webcam/real-person gesture validation','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.21.0'; mkdirSync(out,{recursive:true});
+const out='docs/results/v1.22.0'; mkdirSync(out,{recursive:true});
 for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));
