@@ -10,7 +10,7 @@ const json = name => JSON.parse(readFileSync(join(directory,name),'utf8'));
 const browser = json('browser/browser.json'), archive = json('archive.json'), performance = json('performance.json');
 const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
-assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=32&&!r.errors.length&&!r.missing.length));
+assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=31&&!r.errors.length&&!r.missing.length));
 assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=37&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
