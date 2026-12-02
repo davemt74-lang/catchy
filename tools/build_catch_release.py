@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a reproducible complete Vision Lab v1.20.1 deployment from tracked source."""
+"""Build a reproducible complete Vision Lab v1.21.0 deployment from tracked source."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.20.1"
+VERSION = "1.21.0"
 OUTPUT = ROOT / "releases" / f"Pinch-Canvas-Vision-Lab-v{VERSION}-Full-Deployment.zip"
 SKIP = {".github", "tools", "tests", "releases"}
 ORIGINAL_ZIP = "Pinch-Canvas-v1.19.0-Full-Deployment (1).zip"
@@ -61,20 +61,22 @@ def build() -> None:
         for entry in ENTRY_PAGES:
             (stage / entry).write_text(alias_text(entry, (stage / entry).read_text(encoding="utf-8"), aliases), encoding="utf-8")
         notes = (
-            "VP3 VISION LAB EDITORS v1.20.1\n"
+            "VP3 VISION LAB GUIDED TRAINING v1.21.0\n"
             "Extract this complete ZIP over your web-server /pinch/ directory.\n"
-            "Motion capture: /pinch/motion-v1.20.1.html\n"
-            "Hand training: /pinch/hand-training-v1.20.1.html\n"
-            "Pinch Canvas: /pinch/launch-v1.20.1.html\n"
-            "Catch Lab: /pinch/catch-v1.20.1.html (assisted toss retained)\n"
+            "Motion capture: /pinch/motion-v1.21.0.html\n"
+            "Hand training: /pinch/hand-training-v1.21.0.html\n"
+            "Pinch Canvas: /pinch/launch-v1.21.0.html\n"
+            "Catch Lab: /pinch/catch-v1.21.0.html (assisted toss retained)\n"
             "Record and test flows have a saved 1-30 second countdown, default 3.\n"
             "Press Cancel to stop a countdown; no recording has started yet.\n"
             "Hand training: Teach -> record -> review -> Save learns automatically.\n"
             "Try it records a separate fresh test, never a teaching example.\n"
             "The browser still requests camera access when Start camera is pressed.\n"
+            "Capture coach: readiness, live tracking, observed-frame quality and fresh Retry.\n"
+            "Feedback is advisory; it never changes original examples or recognition thresholds.\n"
             "Software acceptance is separate from physical webcam acceptance.\n"
         )
-        (stage / "VISION-LAB-v1.20.1.txt").write_text(notes, encoding="utf-8")
+        (stage / "VISION-LAB-v1.21.0.txt").write_text(notes, encoding="utf-8")
         (stage / "BUILD-INFO.txt").write_text(
             f"Pinch Canvas / VP3 Vision Lab full installation v{VERSION}\n"
             f"Source commit: {source_sha}\n"
@@ -93,13 +95,13 @@ def build() -> None:
             for p in sorted(stage.rglob("*")):
                 name = p.relative_to(stage).as_posix()
                 if p.is_dir():
-                    info = zipfile.ZipInfo(name + "/", date_time=(2026, 12, 1, 0, 0, 0))
+                    info = zipfile.ZipInfo(name + "/", date_time=(2026, 12, 2, 0, 0, 0))
                     info.create_system = 3
                     info.external_attr = 0o40755 << 16
                     info.compress_type = zipfile.ZIP_STORED
                     out.writestr(info, b"")
                 else:
-                    info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
+                    info = zipfile.ZipInfo(name, date_time=(2026, 12, 2, 0, 0, 0))
                     info.create_system = 3
                     info.external_attr = 0o100644 << 16
                     info.compress_type = zipfile.ZIP_DEFLATED

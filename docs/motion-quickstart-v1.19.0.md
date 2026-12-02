@@ -25,6 +25,14 @@ Prepare saved examples in Train, then record a fresh attempt in Test. Body recog
 
 Renaming, deleting or importing saved examples updates learning automatically. Saved learning is restored when you reopen the editor. Camera and simulated practice always use separate examples, models and results. Profiles organize local browser data; they do not identify a person automatically. Export a profile before clearing site data or changing devices.
 
+## Capture coach
+
+Before recording, the coach tells you what needs to be visible. During capture, it shows tracked frame count and time, and explains weak or interrupted tracking. A compact cue remains in the preview; the full advice is in the tools panel.
+
+After recording, review **Clear capture** or **Needs another try** and its measured frame timing and visibility. Body teaching needs a complete jumping jack; steady hand poses can still be useful examples. These checks assess the original observed skeleton, not recognition accuracy or unmeasured lighting.
+
+For a new local recording, **Retry recording** starts fresh with the same setup and countdown. It does not overwrite saved examples or models. Replay the new recording before Save. Quality warnings are advisory and add no extra approval step. Imported and saved originals remain available for inspection without a Retry overwrite action.
+
 ## Compare movements
 
 Choose a previously reviewed reference, or import and replay a reference before accepting it. In Capture, start the camera and choose Start recording. After the countdown, record a separate attempt, replay and accept it, then Compare. Saving and exporting a comparison remain separate actions. Comparison never changes training examples or fires live canvas controls.

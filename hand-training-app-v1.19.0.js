@@ -1,3 +1,4 @@
+import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback-v1.19.0.js';
 import { mountRecordingCountdown } from './recording-countdown-v1.19.0.js';
 import { HAND_CONTROLS } from './hand-control-catalog-v1.19.0.js';
 import { HandTrainingRecorder, prepareHandRecognizer, classifyHandAttempt, makeHandTrainingDemo, handTrainingId } from './personal-hand-training-v1.19.0.js';
@@ -28,6 +29,8 @@ let profiles = [], samples = [], evaluations = [], profileId = '', model = null;
 let busy = false, epoch = 0, storageReady = false, activity = null, review = null, replay = null;
 let liveFrame = null, lastMeta = {}, editorMode = null, deleteArmed = false;
 let relabelSampleId = null, lastUI = 0, lastPaint = 0, appClosed = false;
+let reviewFeedback=null,captureIssue=null;
+const feedbackView=new TrainingFeedbackView();
 let recordingDelay, dataGeneration = 0, renderedModelId = null;
 const view = new PersonalHandView($('hand-view'), $('hand-video'));
 const labShell = initVisionLabShell({ workspace: 'hands', initial: location.hash === '#controls' ? 'controls' : 'capture' });
@@ -224,7 +227,26 @@ function updateControls() {
   $('source-note').textContent = source === 'simulated'
     ? 'Simulated examples and results are kept separate from your camera training. They test software behavior only.'
     : 'Record your hands, review the skeleton, then choose Save. Keep one person in view.';
+  renderTrainingFeedback();
   if (!activity && !review && !recordingDelay?.timer.active) $('record-status').textContent = !profileId ? 'Choose or create your profile to begin.' : source === 'camera' && !captureReady ? 'Start the camera and show the selected hand channel fully.' : 'Ready. Press Start recording, wait for the countdown, then perform one movement.';
+}
+
+function renderTrainingFeedback() {
+  const readiness=trainingReadiness({mode:'hand',source:preferences.source,running:camera.running,active:camera.active&&!document.hidden&&document.hasFocus(),frame:camera.latest,
+    now:performance.now(),hand:$('training-hand').value,lighting:lastMeta.quality?.level,profileReady:!!profileId});
+  feedbackView.render('live',trainingLiveFeedback({readiness,countdown:recordingDelay?.timer.snapshot(),recording:!!activity,snapshot:recorder.snapshot(),issue:captureIssue,reviewing:!!review}));
+  feedbackView.render('review',review?reviewFeedback:null);
+  $('retry-example').hidden=!review||review.saved;$('retry-example').disabled=busy;
+  $('retry-capture').hidden=!captureIssue||!!review;$('retry-capture').disabled=busy||!!activity||!!recordingDelay?.timer.active;
+}
+function retryRecording() {
+  if(activity||recordingDelay.timer.active)throw new Error('Finish the current recording before Retry.');
+  if(review?.saved)throw new Error('Teach another example to keep the saved example unchanged.');
+  const sample=review?.sample;
+  if(sample){$('motion-name').value=sample.label;$('training-hand').value=sample.hand;}
+  closeReview();captureIssue=null;labShell.select('capture');
+  if(preferences.source==='simulated'||camera.running&&camera.active)requestCapture('example');
+  else announce('Start the camera, then choose Start recording to try again.');
 }
 
 action('new-profile', () => { editorMode = 'new'; deleteArmed = false; $('profile-editor-title').textContent = 'New profile'; $('profile-name').value = ''; $('save-profile').textContent = 'Create profile'; $('delete-profile').hidden = true; $('delete-profile-note').hidden = true; $('profile-editor').hidden = false; labShell.select('settings'); $('profile-name').focus({ preventScroll: true }); });
@@ -249,14 +271,14 @@ action('delete-profile', async () => {
 async function switchProfile(id) {
   if (activity || review) throw new Error('Finish or discard the current recording before switching profiles.');
   recordingDelay?.timer.cancel('Profile changed. Nothing was recorded.');
-  epoch += 1; camera.stop('profile-changed'); liveFrame = null; profileId = id; model = null; resetResult(); recorder.discard();
+  captureIssue=null;reviewFeedback=null;epoch += 1; camera.stop('profile-changed'); liveFrame = null; profileId = id; model = null; resetResult(); recorder.discard();
 
   await refreshData(); savePreferences();
 }
 $('profile-select').addEventListener('change', () => run(async () => { await switchProfile($('profile-select').value); $('profile-editor').hidden = true; editorMode = null; announce('Profile selected. Start the camera when you are ready.'); }));
 $('training-source').addEventListener('change', () => run(async () => {
   recordingDelay?.timer.cancel('Source changed. Nothing was recorded.');
-  epoch += 1; camera.stop('source-changed'); liveFrame = null; preferences.source = $('training-source').value;
+  captureIssue=null;reviewFeedback=null;epoch += 1; camera.stop('source-changed'); liveFrame = null; preferences.source = $('training-source').value;
   recorder.discard(); resetResult(); await refreshData(); savePreferences();
 }));
 action('try-demo', async () => {
@@ -293,6 +315,7 @@ recordingDelay = mountRecordingCountdown({
   onError:error=>{announce(error.message,'error');updateControls();},
 });
 function requestCapture(kind) {
+  captureIssue=null;
   if(activity||review||editorMode||recordingDelay.timer.active)throw new Error('Finish or discard the current item first.');
   if(!profileId)throw new Error('Choose a profile first.');
   if(kind==='attempt'&&!model)throw new Error('Teach and save a movement before trying a fresh attempt.');
@@ -344,6 +367,7 @@ function finishAutomatic() {
   else if (recorder.state === 'invalid') invalidCapture(`Recording interrupted: ${recorder.reason?.replaceAll('-', ' ') || 'tracking unavailable'}. Begin a fresh recording.`);
 }
 function invalidCapture(message) {
+  captureIssue=message;reviewFeedback=null;
   const previous = activity; activity = null; recorder.discard();
   if (!previous) return;
   if (previous.kind === 'attempt') {
@@ -359,6 +383,7 @@ function interrupt(reason) {
 }
 
 function openReview(sample, { saved = false } = {}) {
+  captureIssue=null;reviewFeedback=inspectTrainingRecording(sample);
   review = { sample, saved, reviewed: false, position: 0 }; replay = new HandReplayTimeline(sample.frames);
   replay.setSpeed(Number($('replay-speed').value), performance.now());
   $('review-box').hidden = false; $('review-title').textContent = saved ? 'Replay saved example' : 'Review before saving';
@@ -432,7 +457,8 @@ $('replay-speed').addEventListener('change', () => {
   if (!review || !replay || busy) return;
   replay.setSpeed(Number($('replay-speed').value), performance.now()); updateReplayTime(); updateControls();
 });
-function closeReview() { review = null; replay = null; recorder.discard(); $('review-box').hidden = true; updateReplayTime(); updateControls(); }
+function closeReview() { reviewFeedback=null;captureIssue=null;review = null; replay = null; recorder.discard(); $('review-box').hidden = true; updateReplayTime(); updateControls(); }
+action('retry-example',retryRecording);action('retry-capture',retryRecording);
 action('discard-sample', () => { const saved = review?.saved; closeReview(); announce(saved ? 'Replay closed. The saved example is unchanged.' : 'Recording discarded. No example was saved.'); });
 action('save-sample', async () => {
   if (!review?.reviewed || review.saved) throw new Error('Replay the whole recording before Save.');
