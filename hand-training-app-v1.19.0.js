@@ -495,6 +495,7 @@ async function evaluate(packet, context) {
   if(context.profileId!==profileId||context.model.model_id!==model?.model_id||(context.epoch!==undefined&&context.epoch!==epoch))return;
   practice={packet:structuredClone(packet),feedback,modelId:model.model_id,profileId,source:preferences.source,epoch};
   renderPractice(); renderPracticeProgress(); labShell.select('recognizer');
+  $('practice-coach').scrollIntoView({block:'start'});
   announce('Practice feedback is ready. Only the result summary was saved. The skeleton stays in memory for replay until another test, a context change or reload.', 'success');
 }
 

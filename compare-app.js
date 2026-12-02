@@ -1,3 +1,4 @@
+import { guideBodyPractice, BodyPracticeSession } from './body-practice.js';
 import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback.js';
 import { mountRecordingCountdown } from './recording-countdown.js';
 import { MotionCamera } from './motion-camera.js';
@@ -45,6 +46,7 @@ const videoStores = { camera: new MotionVideoStore(), simulated: new MotionVideo
 const comparisonStores = { camera: new ComparisonStore(), simulated: new ComparisonStore({ allowSimulated: true }) };
 let recordingDelay,reviewFeedback=null,captureIssue=null,canRetryAttempt=false;
 const feedbackView=new TrainingFeedbackView();
+const practiceSession=new BodyPracticeSession();
 let sourceMode = 'camera', session = new ComparisonSession({ clock: now });
 let referenceSample = null, attemptSample = null, report = null, referenceCandidate = null, pendingImportBundle = null;
 let referenceReview = null, playback = null, currentFrame = null, referenceRows = [], comparisonRows = [];
@@ -156,6 +158,10 @@ function refreshButtons() {
   for (const button of $('saved-comparisons').querySelectorAll?.('button') || []) button.disabled = busy || unsaved();
   if(recordingDelay?.timer.active){const countdown=recordingDelay.timer.snapshot();$('active-controls').hidden=false;text('active-title',countdown.phase==='waiting'?'Waiting for tracking':`Recording in ${countdown.remaining}`);text('active-detail',countdown.message);text('active-stop','Cancel');text('record-status',countdown.message);}
   updateStageControls(); updateEvidenceTimeline();renderTrainingFeedback();
+  $('body-practice-moment').disabled=busy||!report;
+  $('body-practice-retry').disabled=busy||!attemptSample||!canRetryAttempt||snapshot.saved;
+  $('body-practice-teach').disabled=busy||unsaved();
+  $('body-practice-clear').disabled=busy||!report;
 }
 
 
@@ -455,6 +461,7 @@ function discardAttempt() {
 function compare() {
   if (blocked()) throw new Error('Finish the current operation before comparing.');
   pausePlayback(); report = session.compare({ referenceCycle: Number($('reference-cycle').value || 0), attemptCycle: Number($('attempt-cycle').value || 0) });
+  practiceSession.record(report,session.snapshot());
   position = 0; renderReport(); selectStage('comparison', { force: true }); renderComparison(); refreshButtons();
   labShell.select('analysis');
   status(report.status === 'compared' ? 'Comparison ready. Timing and joint differences describe the selected observed cycles.' : 'The evidence does not support a complete cycle comparison. Review the quality notes.', report.status === 'compared' ? 'success' : 'warning');
@@ -486,7 +493,11 @@ function renderComparison() {
   const times = pairTimes(); renderPair(times.reference_ms, times.attempt_ms);
   text('phase-name', human(times.phase)); $('comparison-position').value = String(Math.round(position * 1000));
   text('timeline-status', `${Math.round(position * 100)}% · ${$('alignment-mode').value === 'phase' && report.status === 'compared' ? 'Matching movement phases; original timestamps preserved' : 'Both recordings at the same elapsed time; finished recordings become empty'}`);
-  updateStageControls(); updateEvidenceTimeline();renderTrainingFeedback(); if (leavingReview) refreshButtons();
+  updateStageControls(); updateEvidenceTimeline();renderTrainingFeedback();
+  $('body-practice-moment').disabled=busy||!report;
+  $('body-practice-retry').disabled=busy||!attemptSample||!canRetryAttempt||snapshot.saved;
+  $('body-practice-teach').disabled=busy||unsaved();
+  $('body-practice-clear').disabled=busy||!report; if (leavingReview) refreshButtons();
 }
 function playbackDuration() {
   if ($('alignment-mode').value === 'phase' && report?.status === 'compared') return Math.max(report.reference.cycles[report.selected.reference_cycle].duration_ms, report.attempt.cycles[report.selected.attempt_cycle].duration_ms);
@@ -515,6 +526,7 @@ function seekObservation(side, time) {
   $('alignment-mode').value = 'elapsed'; position = Math.max(0, Math.min(1, cycleProgressFor(side, time))); renderComparison();
 }
 function renderReport() {
+  renderBodyPractice();
   timeline = report ? createComparisonTimeline(report) : null;
   for (const id of ['phase-timings', 'observations', 'quality-intervals']) $(id).replaceChildren();
   $('recording-suggestion').hidden = true; suggestion = null;
@@ -723,6 +735,30 @@ $('accept-suggestion').addEventListener('click', guard(acceptSuggestion)); $('di
 $('save-comparison').addEventListener('click', guard(saveComparison));
 $('export-comparison').addEventListener('click', guard(() => download(`pinch-comparison-${report.comparison_id}.json`, exportComparisonBundle(session.bundle()))));
 $('import-comparison').addEventListener('change', guard(async event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) await importComparison(file); }));
+
+function renderBodyPractice(){
+  $('body-practice').hidden=!report;if(!report)return;
+  const cue=guideBodyPractice(report),progress=practiceSession.progress(report);
+  text('body-practice-title',cue.title);text('body-practice-observation',cue.observation);text('body-practice-adjustment',cue.adjustment);
+  text('body-practice-boundary',`${cue.source==='simulated'?'Simulated practice. ':''}${cue.boundary}`);
+  text('body-practice-progress',progress.text+' Counts stay in this tab, with up to 100 fresh comparisons per visit, and use this exact reference and selected reference cycle.');
+  text('body-practice-suggestion',progress.suggestion||'Practice summaries never add training examples. Imported and saved replays are excluded from fresh-attempt counts.');
+  $('body-practice-moment').hidden=cue.timeMs===null;
+  $('body-practice-teach').hidden=!progress.suggestion;
+}
+$('body-practice-moment').addEventListener('click',guard(()=>{
+  if(!report||blocked())return;const cue=guideBodyPractice(report);
+  if(cue.timeMs!==null){seekObservation(cue.side,cue.timeMs);selectStage('comparison',{force:true});exposeStage();status(cue.observation);}
+}));
+$('body-practice-retry').addEventListener('click',guard(retryRecording));
+$('body-practice-teach').addEventListener('click',guard(()=>{
+  if(blocked()||unsaved())throw new Error('Save or discard this comparison before teaching a new reference.');
+  location.assign('./motion-v1.19.0.html');
+}));
+$('body-practice-clear').addEventListener('click',guard(()=>{
+  if(!report||blocked())return;practiceSession.clear(report);renderBodyPractice();status('This reference’s session progress was cleared. Recordings and saved comparisons are unchanged.');
+}));
+
 $('active-stop').addEventListener('click', guard(() => { if(recordingDelay.timer.cancel())return;if (captureBusy()) stopRecording(); else { pauseReviews(); pausePlayback(); } }));
 function pageInterrupted(reason) { recordingDelay?.timer.cancel(`Recording canceled: ${human(reason)}. Nothing was recorded.`);pauseReviews(reason); pausePlayback(); if (captureBusy()) { recorder.interrupt(reason); syncRecording(); } }
 window.addEventListener('blur', () => pageInterrupted('focus-loss'));

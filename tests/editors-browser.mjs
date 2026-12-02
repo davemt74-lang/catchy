@@ -27,7 +27,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function adapter(page, workspace) {
   await page.evaluate(async workspace => {
     const name = workspace === 'hand' ? 'hand-training' : workspace === 'compare' ? 'compare' : 'motion';
-    const module = await import(`./${name}-app-v1.22.0.js`);
+    const module = await import(`./${name}-app-v1.23.0.js`);
     window.editor = module.handTrainingEditor || module.comparisonEditor || module.motionEditor;
     window.feedEnabled = false; window.handVariant = 4;
     window.stopTaps = []; document.addEventListener('click', event => { if (event.target.closest?.('#active-stop')) window.stopTaps.push({ state: window.editor.recorder.state, at: performance.now() }); }, true);
@@ -42,7 +42,7 @@ async function adapter(page, workspace) {
       // observation. This must not be treated as a regressing capture clock.
       const raf = window.requestAnimationFrame.bind(window);
       window.requestAnimationFrame = callback => raf(timestamp => setTimeout(() => callback(timestamp), 35));
-      const { makeHandTrainingDemo } = await import('./personal-hand-training-v1.22.0.js');
+      const { makeHandTrainingDemo } = await import('./personal-hand-training-v1.23.0.js');
       window.feedInterval = setInterval(() => {
         if (!window.feedEnabled) return;
         const sample = makeHandTrainingDemo({ kind: 'pinch', variant: window.handVariant });
@@ -53,14 +53,15 @@ async function adapter(page, workspace) {
         camera.accept(hands, { timestamp: performance.now(), width: 640, height: 480, fps: 20, inferenceMs: 4 });
       }, 50);
     } else {
-      const { makeMotionFrames } = await import('./motion-fixtures-v1.22.0.js');
+      const { makeMotionFrames } = await import('./motion-fixtures-v1.23.0.js');
       const frames = makeMotionFrames({ seed: 6, cycles: 1 });
       window.feedInterval = setInterval(() => {
         if (!window.feedEnabled) return;
         const start = window.editor.recorder.state === 'recording' ? window.editor.recorder.startedAt : window.editor.state.testRun?.startedAt;
         const elapsed = start ? performance.now() - start : 0;
         const frame = frames[Math.min(frames.length - 1, Math.floor(elapsed / 50))];
-        camera._acceptBody({ landmarks: [frame.body.landmarks] }, { timestamp: performance.now(), width: 640, height: 480 });
+        const points=structuredClone(frame.body.landmarks);if(workspace==='compare')points[13].x+=.03;
+        camera._acceptBody({ landmarks: [points] }, { timestamp: performance.now(), width: 640, height: 480 });
       }, 50);
     }
   }, workspace);
@@ -121,7 +122,7 @@ try {
         page.on('response', response => { if (response.status() >= 400) missing.push(response.url()); });
         const imageName = name => join(results, `${engine}-${viewport.width}-${name}.png`);
         try {
-          await page.goto(`${base}/motion-v1.22.0.html`); await adapter(page, 'motion');
+          await page.goto(`${base}/motion-v1.23.0.html`); await adapter(page, 'motion');
           assert.equal(await page.locator('#record-consent, #test-consent').count(), 0);
           await tab(page, 'capture');
           assert.equal(await page.locator('[data-vision-panel="capture"] [data-recording-delay-input]').inputValue(), '3');
@@ -158,7 +159,7 @@ try {
           // A delayed optional-video startup must be canceled too, not just
           // the visible countdown. Resolve its late promise after Cancel.
           await page.evaluate(async () => {
-            const { MotionVideoCapture } = await import('./motion-video-capture-v1.22.0.js');
+            const { MotionVideoCapture } = await import('./motion-video-capture-v1.23.0.js');
             window.originalVideoStart = MotionVideoCapture.prototype.start;
             window.videoStarts = 0;
             MotionVideoCapture.prototype.start = function () {
@@ -172,7 +173,7 @@ try {
           assert.equal(await page.locator('#active-controls').isVisible(), false);
           await page.evaluate(async () => {
             window.resolveVideoStart({ captureStartMs: performance.now() });
-            const { MotionVideoCapture } = await import('./motion-video-capture-v1.22.0.js');
+            const { MotionVideoCapture } = await import('./motion-video-capture-v1.23.0.js');
             MotionVideoCapture.prototype.start = window.originalVideoStart;
           });
           await wait(100); assert.equal((await snapshot(page)).recorder, 'idle');
@@ -194,7 +195,7 @@ try {
           await page.locator('#retry-capture').click(); await page.locator('#recording-countdown').waitFor({ state: 'visible' });
           await page.locator('#cancel-countdown').click(); checks.push('interrupted capture has a working fresh retry');
           const standing = await page.evaluate(async () => {
-            const { makeMotionSample } = await import('./motion-fixtures-v1.22.0.js');
+            const { makeMotionSample } = await import('./motion-fixtures-v1.23.0.js');
             return makeMotionSample({ source: 'camera', kind: 'standing', durationMs: 2200, seed: 9876, label: 'Stationary capture check' });
           });
           await tab(page, 'examples');
@@ -207,7 +208,7 @@ try {
           await page.locator('#discard-recording').click(); checks.push('quality warnings are advisory and imported evidence remains original');
           await viewFits(page, viewport);
 
-          await page.goto(`${base}/hand-training-v1.22.0.html`); await adapter(page, 'hand');
+          await page.goto(`${base}/hand-training-v1.23.0.html`); await adapter(page, 'hand');
           await page.waitForFunction(() => document.getElementById('storage-note').textContent.startsWith('Reviewed examples'));
           assert.equal(await page.locator('#record-consent, #test-consent, #prepare-recognizer').count(), 0);
           assert.equal(await page.locator('#tab-capture').innerText(), 'Teach'); assert.equal(await page.locator('#tab-recognizer').innerText(), 'Try it');
@@ -251,6 +252,7 @@ try {
           assert.equal((await snapshot(page)).samples, 1); assert.equal((await snapshot(page)).model, taught.model);
           checks.push('hand fresh test countdown; results never become training examples');
           await tab(page,'recognizer');await page.locator('#practice-coach').waitFor({state:'visible'});
+          await page.screenshot({path:imageName('practice-adjustment')});
           assert.match(await page.locator('#practice-progress').innerText(),/1 fresh attempts/);
           assert.match(await page.locator('#practice-adjustment').innerText(),/./);
           await page.locator('#practice-teach').click();await tab(page,'examples');
@@ -307,7 +309,7 @@ try {
 
           // Use the reviewed body example just captured in this same browser.
           await page.locator('[data-vision-workspace-select]').selectOption('compare');
-          await page.waitForURL('**/compare-v1.22.0.html'); await adapter(page, 'compare');
+          await page.waitForURL('**/compare-v1.23.0.html'); await adapter(page, 'compare');
           assert.equal(await page.locator('#record-consent').count(), 0);
           await page.waitForFunction(() => document.querySelectorAll('#reference-select option[value]:not([value=""])').length > 0);
           await tab(page, 'reference');
@@ -328,14 +330,34 @@ try {
           assert.equal(await page.locator('#retry-example').isVisible(), true);
           checks.push('comparison review uses observed capture quality without requiring a teaching cycle');
           checks.push('comparison attempt uses saved timer, Cancel and valid-track wait','recording Stop label stays stable between user taps');
+          const originalReference=await page.evaluate(()=>JSON.stringify(window.editor.state.referenceSample));
+          await tab(page,'capture');await page.locator('#review-attempt').click();
+          await page.waitForFunction(()=>!document.getElementById('accept-attempt').disabled);
+          await tab(page,'capture');await page.locator('#accept-attempt').click();await stage(page);await page.locator('#compare-button').click();
+          await tab(page,'analysis');await page.locator('#body-practice').waitFor({state:'visible'});
+          assert.match(await page.locator('#body-practice-adjustment').innerText(),/./);
+          assert.match(await page.locator('#body-practice-progress').innerText(),/1 fresh camera attempt/);
+          assert.equal(await page.locator('#body-practice-moment').isVisible(),true);
+          await page.locator('#body-practice-moment').click();
+          assert.ok(Number(await page.locator('#comparison-position').inputValue())>0);
+          await stage(page);await page.locator('#compare-button').click();await tab(page,'analysis');
+          assert.match(await page.locator('#body-practice-progress').innerText(),/1 fresh camera attempt/);
+          await page.locator('#body-practice-clear').click();assert.match(await page.locator('#body-practice-progress').innerText(),/0 fresh camera attempts/);
+          await stage(page);await page.locator('#compare-button').click();await tab(page,'analysis');
+          assert.match(await page.locator('#body-practice-progress').innerText(),/0 fresh camera attempts/);
+          await tab(page,'saved');await page.locator('#save-comparison').click();
+          await page.waitForFunction(()=>document.getElementById('comparison-count').textContent==='1');
+          await tab(page,'analysis');assert.equal(await page.locator('#body-practice-retry').isDisabled(),true);
+          assert.equal(await page.evaluate(()=>JSON.stringify(window.editor.state.referenceSample)),originalReference);
+          checks.push('body practice explains an observed difference and inspects the relevant phase','repeat comparisons never inflate fresh session progress','clearing progress cannot recount an old take','practice preserves the training reference and saved comparisons');
           await viewFits(page, viewport); await page.screenshot({ path: imageName('compare-review') });
           checks.push('approval sections removed in all editors','saved countdown shared across all editors','current workspace navigation and responsive layout');
           await tab(page, 'capture'); await page.locator('#discard-attempt').click();
           await page.goto(`${base}/index.html`);
           await page.waitForFunction(() => document.documentElement.dataset.appState === 'ready');
-          assert.equal(await page.evaluate(() => document.documentElement.dataset.pinchVersion), '1.22.0');
-          assert.equal(await page.evaluate(() => document.documentElement.dataset.pinchStartupVersion), '1.22.0');
-          assert.equal(await page.locator('[data-workspace-link="hands"]').getAttribute('href'), './hand-training-v1.22.0.html');
+          assert.equal(await page.evaluate(() => document.documentElement.dataset.pinchVersion), '1.23.0');
+          assert.equal(await page.evaluate(() => document.documentElement.dataset.pinchStartupVersion), '1.23.0');
+          assert.equal(await page.locator('[data-workspace-link="hands"]').getAttribute('href'), './hand-training-v1.23.0.html');
           checks.push('default installation entry boots current Canvas and links current editors');
           checks.push('coach cues preserve responsive editor layout');
           assert.deepEqual(errors, []); assert.deepEqual(missing, []);
