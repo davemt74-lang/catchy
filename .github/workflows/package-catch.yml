@@ -38,6 +38,13 @@ jobs:
       - name: Install browser test dependency
         timeout-minutes: 5
         run: |
+          # The EC2 mirror stalled on individual packages for several minutes.
+          # Keep signed Ubuntu packages, using alternate official mirrors and
+          # bounded network retries on this ephemeral test runner.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'http://azure.archive.ubuntu.com/ubuntu' 'http://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf '%s\n' 'Acquire::Retries "1";' 'Acquire::http::Timeout "15";' 'Acquire::https::Timeout "15";' | sudo tee /etc/apt/apt.conf.d/zz-vision-test-network >/dev/null
           npm install --prefix /tmp/catch-browser-env --no-save --package-lock=false playwright@1.62.1
           /tmp/catch-browser-env/node_modules/.bin/playwright install --with-deps chromium webkit
       - name: Test the fresh ZIP in desktop and mobile Chromium and WebKit
