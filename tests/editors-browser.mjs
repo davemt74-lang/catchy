@@ -81,7 +81,16 @@ async function setting(page, panel, seconds) {
 async function recordStart(page, button, { waiting = false } = {}) {
   const panel = await page.locator(button).evaluate(node => node.closest('[data-vision-panel]')?.dataset.visionPanel);
   if (panel) await tab(page, panel);
-  await page.locator(button).click();
+  await page.locator(button).evaluate(node=>{
+    window.startLabelMutations=0;window.startLabelObserver=new MutationObserver(records=>{window.startLabelMutations+=records.length;});
+    window.startLabelObserver.observe(node,{childList:true,subtree:true});
+    window.startClickEvidence={button:node.id,clicks:0};node.addEventListener('click',()=>window.startClickEvidence.clicks++,{once:true});
+  });
+  // A human press spans a UI refresh. Replacing the target's text node during
+  // pointer down/up can swallow a click in mobile WebKit.
+  await page.locator(button).click({delay:220});
+  assert.equal(await page.evaluate(()=>{window.startLabelObserver.disconnect();return window.startLabelMutations;}),0,'Start label must remain stable across a held click');
+  assert.equal(await page.evaluate(()=>window.startClickEvidence.clicks),1,'The held click must reach the Start button once');
   await page.locator('#recording-countdown').waitFor({ state: 'visible' });
   assert.equal(await page.evaluate(() => window.editor.recorder.state === 'recording' || !!window.editor.state.testRun), false);
   if (waiting) {
@@ -106,6 +115,7 @@ async function snapshot(page) {
     samples: state.samples?.length, evaluations: state.evaluations?.length, profile: state.profileId,
     review: !!state.review || !!state.pendingReview, attempt: !!state.attemptSample,
     recorderDetail: window.editor.recorder.snapshot(), stopTaps: window.stopTaps,
+    startClick:window.startClickEvidence,camera:window.editor.camera.snapshot?.(),focused:document.hasFocus(),
   }; });
 }
 
@@ -306,6 +316,7 @@ try {
           await tab(page,'recognizer');await page.screenshot({path:imageName('guided-hand-practice')});
           assert.match(await page.locator('#practice-progress').innerText(),/Record a fresh attempt/);
           checks.push('practice moment replay never saves or trains','explicit replay and Save can teach a practice take','learning changes reset scoped practice progress');
+          checks.push('Start recording labels remain stable across held clicks and UI refreshes');
 
           // Use the reviewed body example just captured in this same browser.
           await page.locator('[data-vision-workspace-select]').selectOption('compare');

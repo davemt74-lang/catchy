@@ -12,6 +12,7 @@ import { HandReplayTimeline } from './hand-replay-timeline-v1.19.0.js';
 import { initVisionLabShell } from './vision-lab-shell-v1.19.0.js';
 
 const $ = id => document.getElementById(id);
+const controlLabel = (id, value) => { const button=$(id); if(button.textContent!==value)button.textContent=value; };
 const element = (tag, text, className) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; };
 const seconds = ms => `${(ms / 1000).toFixed(1)} s`;
 const sourceName = source => source === 'camera' ? 'Camera' : 'Simulated';
@@ -225,11 +226,11 @@ function updateControls() {
   for (const id of ['replay-toggle', 'replay-position', 'replay-speed']) $(id).disabled = busy || !review;
   $('replay-previous').disabled = busy || !review || review.position <= 0;
   $('replay-next').disabled = busy || !review || review.position >= (replay?.duration || 0);
-  $('replay-toggle').textContent = replay?.playing ? 'Pause' : 'Play';
+  controlLabel('replay-toggle',replay?.playing ? 'Pause' : 'Play');
   for (const button of document.querySelectorAll('[data-sample-action]')) button.disabled = locked;
   $('capture-dock').hidden = !activity;
-  $('record-example').textContent = source === 'simulated' ? 'Load simulated example' : 'Start recording';
-  $('record-attempt').textContent = source === 'simulated' ? 'Test simulated attempt' : 'Start test recording';
+  controlLabel('record-example',source === 'simulated' ? 'Load simulated example' : 'Start recording');
+  controlLabel('record-attempt',source === 'simulated' ? 'Test simulated attempt' : 'Start test recording');
   $('demo-options').hidden = source !== 'simulated';
   $('source-note').textContent = source === 'simulated'
     ? 'Simulated examples and results are kept separate from your camera training. They test software behavior only.'

@@ -99,8 +99,10 @@ export function compareReliabilityRevisions(report, baselineId) {
   const oldKeys = new Set(baseline.rows.map(r => r.evidence.evidenceKey));
   const currentKeys = new Set(report.currentRows.filter(r => r.evidence).map(r => r.evidence.evidenceKey));
   const overlaps = new Set([...oldKeys].filter(k => currentKeys.has(k)));
+  const baselineIds = new Set(baseline.rows.map(r => r.id));
+  const overlappingIds = new Set(report.currentRows.filter(r => baselineIds.has(r.id)).map(r => r.id));
   const eligible = (r, revision) => r.evidence?.revisionKey === revision && r.evidence.extractorKey === report.extractorKey
-    && !training.has(r.evidence.evidenceKey) && !overlaps.has(r.evidence.evidenceKey)
+    && !training.has(r.evidence.evidenceKey) && !overlaps.has(r.evidence.evidenceKey) && !overlappingIds.has(r.id)
     && (r.expected === null || labels.includes(r.expected));
   const before = unique(baseline.rows.filter(r => eligible(r, meta.revisionKey)));
   const after = unique(report.currentRows.filter(r => eligible(r, report.revisionKey) && r.date > baseline.date));

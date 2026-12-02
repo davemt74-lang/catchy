@@ -11,11 +11,11 @@ const browser = json('browser/browser.json'), archive = json('archive.json'), pe
 const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
 assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=31&&!r.errors.length&&!r.missing.length));
-assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=37&&!r.errors.length&&!r.missing.length));
+assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=38&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=370); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=372); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -43,7 +43,7 @@ const evidence = {
   'Targeted teaching':['suggestions follow repeated misses','one explicit Teach action','original model and thresholds unchanged by practice'],
   'Reviewed practice promotion':['practice skeleton stays in memory','inspect never saves or trains','explicit full replay and Save required; stale model fenced'],
   'Guided readiness':['fresh selected hand/body tracking only','specific crop, multiple-person, paused and camera-off guidance','lighting advice requires actual measured metadata'],
-  'Live capture feedback':['recording time and captured-frame count','weak tracking and interrupted capture recovery','delayed animation callbacks cannot regress the hand capture clock','Stop controls retain stable text nodes between user taps','compact preview cue; original editor layout retained'],
+  'Live capture feedback':['recording time and captured-frame count','weak tracking and interrupted capture recovery','delayed animation callbacks cannot regress the hand capture clock','Start, Stop and replay controls retain stable text nodes between user taps','compact preview cue; original editor layout retained'],
   'Recorded quality':['original observed timestamps and points only','measured frame rate, visibility and longest gap','complete body teaching cycles; steady hand poses remain valid'],
   'Guided Retry':['fresh countdown and new sample identity','motion label, selected hand and delay retained','new replay required; saved examples and models remain unchanged'],
   'Advisory boundaries':['quality warning does not add a Save approval gate','imports and saved examples cannot be overwritten by Retry','simulated feedback is labeled; no human accuracy claim'],
