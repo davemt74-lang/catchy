@@ -222,6 +222,7 @@ function evidence(value, timing = true) {
 }
 export function handSampleFingerprint(sample) { return fingerprint(canonical(evidence(validateHandSample(sample)))); }
 function geometryFingerprint(sample) { return fingerprint(canonical(evidence(sample, false))); }
+export function handTeachingEvidence(input) { return geometryFingerprint(validateHandSample(input)); }
 const pointDistance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const shortestAngle = value => Math.atan2(Math.sin(value), Math.cos(value));
 

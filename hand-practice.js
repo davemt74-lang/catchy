@@ -85,3 +85,16 @@ export function handPracticeProgress(evaluations, modelInput, { hand = 'right', 
     suggestion: rows.length >= 3 && failures >= 2 ? { label: expectedLabel, confusedWith: frequent?.[1] >= 2 ? frequent[0] : null,
       detail: frequent?.[1] >= 2 ? `Several attempts resembled ${frequent[0]}. Teach a clearly distinct example of ${expectedLabel}, then test again.` : `Several attempts did not match ${expectedLabel}. Teach another clear, natural example, then test again.` } : null };
 }
+
+/** Fresh-test outcomes, separated from similarity and teaching progress. */
+export function handPracticeValidation(evaluations,modelInput,{hand='right'}={}){
+  if(!modelInput)return {positive:0,correct:0,missed:0,negative:0,unwanted:0,confused:0};
+  const model=validateHandRecognizer(modelInput),seen=new Set();
+  const rows=(Array.isArray(evaluations)?evaluations:[]).filter(row=>{
+    if(!row||row.profileId!==model.profile_id||row.modelId!==model.model_id||row.source!==model.source||row.hand!==hand||!['positive','negative'].includes(row.expectedKind)||row.origin!==(model.source==='camera'?'live-capture':'simulated')||typeof row.accepted!=='boolean'||!finite(row.similarity)||row.similarity<0||row.similarity>1||typeof row.sampleId!=='string'||seen.has(row.sampleId))return false;
+    seen.add(row.sampleId);return true;
+  });
+  const positive=rows.filter(r=>r.expectedKind==='positive'&&model.labels.includes(r.expectedLabel)),negative=rows.filter(r=>r.expectedKind==='negative');
+  const correct=positive.filter(r=>r.accepted&&r.label===r.expectedLabel).length;
+  return {positive:positive.length,correct,missed:positive.length-correct,negative:negative.length,unwanted:negative.filter(r=>r.accepted).length,confused:positive.filter(r=>r.accepted&&r.label!==r.expectedLabel).length};
+}
