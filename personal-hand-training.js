@@ -297,6 +297,14 @@ function sequenceDistance(first, second) {
   const endpoints = (vectorDistance(a[0], b[0]) + vectorDistance(a.at(-1), b.at(-1))) / 2;
   return aligned * .75 + endpoints * .25;
 }
+
+/** Read-only practice measurements use the recognizer's existing feature space. */
+export function handPracticeFeatures(sample) { return sampleFeatures(validateHandSample(sample)); }
+export function handPracticeDistance(first, second) {
+  const hand = first?.sides?.length === 2 ? 'both' : first?.sides?.[0];
+  validateFeatures(first, hand); validateFeatures(second, hand);
+  return sequenceDistance(first, second);
+}
 function validateFeatures(value, hand) {
   keys(value, ['sides', 'duration_ms', 'frames'], 'Template features');
   if (canonical(value.sides) !== canonical(selectedSides(hand)) || !finite(value.duration_ms)
