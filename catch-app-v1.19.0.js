@@ -344,8 +344,12 @@ export class CatchLabApp {
     if (!this.camera.running && snapshot.phase !== 'paused') return 'Start the camera. Use your tracked hands to pick up, throw, and catch.';
     if (snapshot.phase === 'paused' && snapshot.pauseKind === 'timing') return 'Camera is catching up. A fresh exchange starts when tracking returns.';
     if (feedback?.held) {
-      if (snapshot.phase === 'paused' && snapshot.pauseKind === 'tracking') return 'Keep your pinch closed in view. Throw when tracking returns.';
-      return 'Move your right hand and open your thumb–index pinch to throw.';
+      if (snapshot.phase === 'paused' && snapshot.pauseKind === 'tracking') return 'Keep your grip in view while tracking recovers.';
+      const stage = feedback.metrics?.throwStage;
+      if (stage === 'pulling-back') return 'Pull your hand back: it should look smaller in the camera.';
+      if (stage === 'throwing') return 'Move your hand toward the camera, then open the grip to release.';
+      if (stage === 'release') return 'Release detected. Confirming the open grip.';
+      return 'Holding. Move your hand back to load the throw.';
     }
     if (snapshot.phase === 'ready') return 'Pinch the ball with your right hand to pick it up.';
     return snapshot.message;
@@ -359,9 +363,15 @@ export class CatchLabApp {
     this.$('pause-button').disabled = !paused && !this.camera.running && !this.cameraStarting;
     this.$('pause-button').title = paused ? 'Resume rally' : 'Pause rally';
     this.$('pause-button').querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+    const motionStage = feedback.metrics?.throwStage;
+    const stageText = motionStage === 'pulling-back' ? 'PULLING BACK'
+      : motionStage === 'throwing' ? 'THROWING'
+      : motionStage === 'release' ? 'RELEASE' : 'HOLDING';
     this.text('phase-badge', !this.camera.running && !paused ? this.cameraStarting ? 'CONNECTING' : 'CAMERA OFF'
-      : feedback.held ? 'HOLD'
-        : recovering ? snapshot.pauseKind === 'timing' ? 'CAMERA CATCHING UP' : 'FINDING YOUR HAND' : PHASE_LABELS[snapshot.phase] || 'READY');
+      : feedback.held ? stageText
+        : recovering ? snapshot.pauseKind === 'timing' ? 'CAMERA CATCHING UP' : 'FINDING YOUR HAND'
+          : snapshot.phase === 'outbound' ? 'RELEASE'
+            : PHASE_LABELS[snapshot.phase] || 'READY');
     this.text('source-badge', this.cameraStarting ? 'Connecting' : this.manualPause ? 'Tracking paused' : this.camera.running
       ? this.bodyState === 'ready' ? 'Hands + body · on device' : 'Hand tracking · on device' : 'Camera off');
     this.text('court-instruction', this.instruction(snapshot, feedback));
@@ -375,6 +385,7 @@ export class CatchLabApp {
     const metrics = diagnostic?.metrics || feedback.metrics;
     const energy = diagnostic ? Math.round(diagnostic.energy) : feedback.held ? Math.round(feedback.energy) : 0;
     this.$('throw-meter').hidden = !feedback.held;
+    this.text('throw-stage', feedback.held ? stageText : 'HOLDING');
     this.$('load-meter').value = energy; this.text('load-value', `${energy}%`);
     this.text('energy-value', `${energy}%`); this.$('energy-meter').value = energy;
     this.text('energy-hint', diagnostic ? 'Last observed before pausing.' : recovering ? snapshot.pauseKind === 'timing'
