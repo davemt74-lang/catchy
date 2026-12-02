@@ -124,7 +124,11 @@ export class CatchFeedback {
       this.staged = false; this.loadPower = 0; this.handEnergy = 0; this.turnEnergy = 0;
     }
     let target = finite(metrics?.energy) ? clamp(metrics.energy, 0, 100) : 0;
-    if (natural && !pendingInWindow) target *= naturalEnvelopeRatio(metrics, captured.observedAt, displaySourceTime);
+    // A smaller palm during PULLING BACK shows preparation energy, not
+    // ballistic launch power. It has no release window and must not be hidden
+    // by the time-decay envelope used for an actual forward stroke.
+    if (natural && !pendingInWindow && metrics?.throwStage !== 'pulling-back'
+      && finite(deadline)) target *= naturalEnvelopeRatio(metrics, captured.observedAt, displaySourceTime);
     const energyGain = 1 - Math.exp(-elapsed / CATCH_FEEDBACK_RULES.energySmoothingMs);
     const aimGain = 1 - Math.exp(-elapsed / CATCH_FEEDBACK_RULES.aimSmoothingMs);
     if (staged) {
