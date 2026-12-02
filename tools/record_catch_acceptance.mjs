@@ -22,7 +22,7 @@ const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
   'Guided readiness':['fresh selected hand/body tracking only','specific crop, multiple-person, paused and camera-off guidance','lighting advice requires actual measured metadata'],
-  'Live capture feedback':['recording time and captured-frame count','weak tracking and interrupted capture recovery','delayed animation callbacks cannot regress the hand capture clock','compact preview cue; original editor layout retained'],
+  'Live capture feedback':['recording time and captured-frame count','weak tracking and interrupted capture recovery','delayed animation callbacks cannot regress the hand capture clock','Stop controls retain stable text nodes between user taps','compact preview cue; original editor layout retained'],
   'Recorded quality':['original observed timestamps and points only','measured frame rate, visibility and longest gap','complete body teaching cycles; steady hand poses remain valid'],
   'Guided Retry':['fresh countdown and new sample identity','motion label, selected hand and delay retained','new replay required; saved examples and models remain unchanged'],
   'Advisory boundaries':['quality warning does not add a Save approval gate','imports and saved examples cannot be overwritten by Retry','simulated feedback is labeled; no human accuracy claim'],

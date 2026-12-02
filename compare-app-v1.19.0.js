@@ -19,7 +19,8 @@ import { initVisionLabShell } from './vision-lab-shell-v1.19.0.js';
 // recognizer, live-event publisher, evaluation ledger, or training-store writes.
 const $ = id => document.getElementById(id);
 let labShell = initVisionLabShell({ workspace: 'compare', initial: 'reference' });
-const text = (id, value) => { $(id).textContent = String(value); };
+// Preserve the text node between status refreshes so WebKit can finish a tap.
+const text = (id, value) => { const node = $(id), next = String(value); if (node.textContent !== next) node.textContent = next; };
 const now = () => performance.now();
 const clone = value => structuredClone(value);
 const seconds = ms => `${(ms / 1000).toFixed(2)} s`;

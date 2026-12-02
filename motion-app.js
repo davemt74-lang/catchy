@@ -19,7 +19,8 @@ import { MotionVideoReview, mediaTimeFromSample, sampleTimeFromMedia, frameAtTim
 import { VideoMotionProcessor } from './motion-video-processing.js';
 
 const $ = id => document.getElementById(id);
-const text = (id,value) => { $(id).textContent = String(value); };
+// Preserve the text node between status refreshes so WebKit can finish a tap.
+const text = (id, value) => { const node = $(id), next = String(value); if (node.textContent !== next) node.textContent = next; };
 const time = () => performance.now();
 const labShell = initVisionLabShell({workspace:'motion',initial:'capture'});
 const showEditorStage = () => {if(window.matchMedia?.('(max-width: 900px)')?.matches)labShell.setSidebarOpen(false);};

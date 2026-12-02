@@ -30,6 +30,7 @@ async function adapter(page, workspace) {
     const module = await import(`./${name}-app-v1.21.0.js`);
     window.editor = module.handTrainingEditor || module.comparisonEditor || module.motionEditor;
     window.feedEnabled = false; window.handVariant = 4;
+    window.stopTaps = []; document.addEventListener('click', event => { if (event.target.closest?.('#active-stop')) window.stopTaps.push({ state: window.editor.recorder.state, at: performance.now() }); }, true);
     const camera = window.editor.camera;
     const trackers = workspace === 'hand' ? [camera.tracker] : [camera.handTracker, camera.bodyTracker];
     for (const tracker of trackers) {
@@ -103,6 +104,7 @@ async function snapshot(page) {
     countdown: state.countdown, model: state.model?.model_id, labels: state.model?.labels,
     samples: state.samples?.length, evaluations: state.evaluations?.length, profile: state.profileId,
     review: !!state.review || !!state.pendingReview, attempt: !!state.attemptSample,
+    recorderDetail: window.editor.recorder.snapshot(), stopTaps: window.stopTaps,
   }; });
 }
 
@@ -290,13 +292,16 @@ try {
           await page.locator('#start-camera').click(); await page.waitForFunction(() => window.editor.camera.isRunning);
           await page.locator('#record-attempt').click(); await page.locator('#recording-countdown').waitFor({ state: 'visible' });
           await page.locator('#active-stop').click(); await wait(1100); assert.equal((await snapshot(page)).recorder, 'idle');
-          await tab(page, 'capture'); await recordStart(page, '#record-attempt', { waiting: true }); await wait(2600);
+          await tab(page, 'capture'); await recordStart(page, '#record-attempt', { waiting: true });
+          await page.evaluate(() => { window.stopLabelMutations = 0; window.stopLabelObserver = new MutationObserver(records => { window.stopLabelMutations += records.length; }); window.stopLabelObserver.observe(document.getElementById('active-stop'), { childList: true, subtree: true }); });
+          await wait(2600);
+          assert.equal(await page.evaluate(() => { window.stopLabelObserver.disconnect(); return window.stopLabelMutations; }), 0, 'Stop label must remain stable while a user taps');
           await page.locator('#active-stop').click(); await page.waitForFunction(() => !!window.editor.state.attemptSample);
           await tab(page, 'capture');
           assert.equal(await page.locator('[data-training-feedback="review"]').getAttribute('data-state'), 'clear');
           assert.equal(await page.locator('#retry-example').isVisible(), true);
           checks.push('comparison review uses observed capture quality without requiring a teaching cycle');
-          checks.push('comparison attempt uses saved timer, Cancel and valid-track wait');
+          checks.push('comparison attempt uses saved timer, Cancel and valid-track wait','recording Stop label stays stable between user taps');
           await viewFits(page, viewport); await page.screenshot({ path: imageName('compare-review') });
           checks.push('approval sections removed in all editors','saved countdown shared across all editors','current workspace navigation and responsive layout');
           await tab(page, 'capture'); await page.locator('#discard-attempt').click();
