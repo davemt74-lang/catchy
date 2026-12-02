@@ -1,0 +1,391 @@
+{
+  "version": "1.20.1",
+  "sourceCommit": "99cae91c9dd75eede4f42c58c8dd76f2cab4dbd1",
+  "scope": "Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.",
+  "tests": {
+    "tests": 153,
+    "passed": 153,
+    "failed": 0
+  },
+  "rally": {
+    "assistedRallies": 1000,
+    "gentleTosses": 800,
+    "freshPickups": 41,
+    "intentionallyMissed": 40,
+    "simulatedMinutes": 85.974,
+    "stats": {
+      "throws": 1000,
+      "catches": 960,
+      "partnerCatches": 950,
+      "retrievals": 50,
+      "misses": 90,
+      "streak": 0,
+      "bestStreak": 20
+    },
+    "phantomDrops": 0
+  },
+  "archive": {
+    "archive": "Pinch-Canvas-Vision-Lab-v1.20.1-Full-Deployment.zip",
+    "bytes": 23653417,
+    "freshExtraction": "passed",
+    "manifestFiles": 541,
+    "moduleGraphFiles": 61,
+    "sha256": "04f4e35277fd098b0576316d2ef8949db6149728e080b1736165caa76caf302a",
+    "sourceFilesMatched": 439,
+    "version": "1.20.1",
+    "versionedAliases": 99
+  },
+  "performance": {
+    "environment": "v22.23.5",
+    "framesPerRun": 20000,
+    "medianMs": 303.88923,
+    "microsecondsPerObservation": 15.1944615,
+    "runs": [
+      {
+        "milliseconds": 419.80435199999994,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      },
+      {
+        "milliseconds": 303.88923,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      },
+      {
+        "milliseconds": 292.9386410000001,
+        "diagnosticFrames": 240,
+        "historySamples": 16,
+        "throws": 0
+      }
+    ]
+  },
+  "editors": [
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "status": "passed",
+      "checks": [
+        "motion cancel captures nothing",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "hand Stop camera cancels a pending recording",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        "motion cancel captures nothing",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "hand Stop camera cancels a pending recording",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "status": "passed",
+      "checks": [
+        "motion cancel captures nothing",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "hand Stop camera cancels a pending recording",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        "motion cancel captures nothing",
+        "motion missing-track wait -> actual capture -> full replay -> save",
+        "motion test has its own countdown",
+        "motion focus-loss fences delayed start",
+        "optional video waits for countdown and late startup is fenced by Cancel",
+        "hand Stop camera cancels a pending recording",
+        "hand Teach -> review -> Save automatically learns",
+        "hand fresh test countdown; results never become training examples",
+        "hand rename rebuilds learning",
+        "simulated teaching has countdown and separate model",
+        "camera learning preserved across source changes",
+        "profile, learned examples and timer restored without camera restart",
+        "import learns into separate profile automatically",
+        "deleting last example clears learning and disables test",
+        "comparison attempt uses saved timer, Cancel and valid-track wait",
+        "approval sections removed in all editors",
+        "saved countdown shared across all editors",
+        "current workspace navigation and responsive layout",
+        "default installation entry boots current Canvas and links current editors"
+      ],
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "browsers": [
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": "passed"
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": "passed"
+    }
+  ],
+  "scores": [
+    {
+      "section": "Recording flow clarity",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "separate in-app approval sections removed in all three editors",
+        "Motion Capture can request recording after camera start",
+        "missing tracking visibly waits, with a bounded timeout"
+      ]
+    },
+    {
+      "section": "Configurable countdown",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "saved whole seconds 1–30; default 3",
+        "shared settings across editors, reload and tabs",
+        "24 timing, cancellation, preference and race tests"
+      ]
+    },
+    {
+      "section": "Countdown lifecycle",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "all body, hand, fresh test and comparison start paths",
+        "Cancel, Stop camera, focus/page loss and context fences",
+        "no early recording or duplicate starts"
+      ]
+    },
+    {
+      "section": "Hand teaching",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "Teach -> record -> full review -> Save",
+        "learning updates automatically after saving and renaming",
+        "import automatically learns in a separate profile; delete clears learning"
+      ]
+    },
+    {
+      "section": "Fresh test separation",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "fresh attempts use countdown and frozen taught examples",
+        "only result summaries retained; sample count and model unchanged",
+        "camera and simulation have separate examples and models"
+      ]
+    },
+    {
+      "section": "Editor persistence and layout",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "profile, learning and countdown restore with camera off",
+        "header navigation stays within the new release",
+        "desktop/mobile Chromium and WebKit; no page overflow or errors"
+      ]
+    },
+    {
+      "section": "Gentle toss guarantee",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "stationary opening always gets 25% power",
+        "immediate release after pickup needs no warmup",
+        "30-second hold cannot disarm a toss"
+      ]
+    },
+    {
+      "section": "Three-finger grip",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "index-only opening retains thumb-middle ownership",
+        "pickup repeated at 10/15/20/30/60 FPS",
+        "image-space grip supports distance and world-model disagreement"
+      ]
+    },
+    {
+      "section": "Release lifecycle",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "one launch per confirmed opening",
+        "frozen visible origin",
+        "canceled/unknown/lost inputs cannot launch"
+      ]
+    },
+    {
+      "section": "Motion boost",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "palm movement only; finger spread adds no boost",
+        "equivalent swings across 10–60 FPS and 270–470ms results",
+        "old boost expires to baseline"
+      ]
+    },
+    {
+      "section": "Assisted trajectory",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "forward arcs across the full release plane",
+        "gentle Orbit targeting with bounded steering",
+        "actual collision, retrieval and return physics"
+      ]
+    },
+    {
+      "section": "Meter and preserved UI",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "original UI tag structure and stylesheet hashes unchanged",
+        "25% baseline and source-derived boost independent of paint rate",
+        "desktop/mobile Chromium and WebKit"
+      ]
+    },
+    {
+      "section": "Tracking continuity",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "source timestamp/stall/duplicate/reordering checks",
+        "camera stop/reset fencing",
+        "100 camera lifecycle cycles retained"
+      ]
+    },
+    {
+      "section": "Rally recovery",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "1000 assisted rallies; zero drops",
+        "800 gentle tosses and 200 boosted tosses",
+        "960 catches, 50 retrievals, 41 fresh pickups"
+      ]
+    },
+    {
+      "section": "Diagnostics and performance",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "base assistance and optional boost labeled separately",
+        "bounded metadata; no video or landmark coordinates",
+        "source processing under 1ms per observation"
+      ]
+    },
+    {
+      "section": "Deployment quality",
+      "score": 10,
+      "outOf": 10,
+      "evidence": [
+        "complete source, local models and vendor assets",
+        "CRC and complete SHA256 manifest",
+        "source equality, fresh extraction/imports and tamper tests"
+      ]
+    }
+  ],
+  "limitations": [
+    "No physical webcam/real-person gesture validation",
+    "Assistance and steering are game mappings; no physical depth is reconstructed",
+    "Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue"
+  ]
+}
