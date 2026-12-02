@@ -1,0 +1,126 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "status": "passed",
+    "checks": [
+      "motion cancel captures nothing",
+      "motion missing-track wait -> actual capture -> full replay -> save",
+      "motion test has its own countdown",
+      "motion focus-loss fences delayed start",
+      "optional video waits for countdown and late startup is fenced by Cancel",
+      "hand Stop camera cancels a pending recording",
+      "hand Teach -> review -> Save automatically learns",
+      "hand fresh test countdown; results never become training examples",
+      "hand rename rebuilds learning",
+      "simulated teaching has countdown and separate model",
+      "camera learning preserved across source changes",
+      "profile, learned examples and timer restored without camera restart",
+      "import learns into separate profile automatically",
+      "deleting last example clears learning and disables test",
+      "comparison attempt uses saved timer, Cancel and valid-track wait",
+      "approval sections removed in all editors",
+      "saved countdown shared across all editors",
+      "current workspace navigation and responsive layout",
+      "default installation entry boots current Canvas and links current editors"
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "chromium",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "status": "passed",
+    "checks": [
+      "motion cancel captures nothing",
+      "motion missing-track wait -> actual capture -> full replay -> save",
+      "motion test has its own countdown",
+      "motion focus-loss fences delayed start",
+      "optional video waits for countdown and late startup is fenced by Cancel",
+      "hand Stop camera cancels a pending recording",
+      "hand Teach -> review -> Save automatically learns",
+      "hand fresh test countdown; results never become training examples",
+      "hand rename rebuilds learning",
+      "simulated teaching has countdown and separate model",
+      "camera learning preserved across source changes",
+      "profile, learned examples and timer restored without camera restart",
+      "import learns into separate profile automatically",
+      "deleting last example clears learning and disables test",
+      "comparison attempt uses saved timer, Cancel and valid-track wait",
+      "approval sections removed in all editors",
+      "saved countdown shared across all editors",
+      "current workspace navigation and responsive layout",
+      "default installation entry boots current Canvas and links current editors"
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "webkit",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "status": "passed",
+    "checks": [
+      "motion cancel captures nothing",
+      "motion missing-track wait -> actual capture -> full replay -> save",
+      "motion test has its own countdown",
+      "motion focus-loss fences delayed start",
+      "optional video waits for countdown and late startup is fenced by Cancel",
+      "hand Stop camera cancels a pending recording",
+      "hand Teach -> review -> Save automatically learns",
+      "hand fresh test countdown; results never become training examples",
+      "hand rename rebuilds learning",
+      "simulated teaching has countdown and separate model",
+      "camera learning preserved across source changes",
+      "profile, learned examples and timer restored without camera restart",
+      "import learns into separate profile automatically",
+      "deleting last example clears learning and disables test",
+      "comparison attempt uses saved timer, Cancel and valid-track wait",
+      "approval sections removed in all editors",
+      "saved countdown shared across all editors",
+      "current workspace navigation and responsive layout",
+      "default installation entry boots current Canvas and links current editors"
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "engine": "webkit",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "status": "passed",
+    "checks": [
+      "motion cancel captures nothing",
+      "motion missing-track wait -> actual capture -> full replay -> save",
+      "motion test has its own countdown",
+      "motion focus-loss fences delayed start",
+      "optional video waits for countdown and late startup is fenced by Cancel",
+      "hand Stop camera cancels a pending recording",
+      "hand Teach -> review -> Save automatically learns",
+      "hand fresh test countdown; results never become training examples",
+      "hand rename rebuilds learning",
+      "simulated teaching has countdown and separate model",
+      "camera learning preserved across source changes",
+      "profile, learned examples and timer restored without camera restart",
+      "import learns into separate profile automatically",
+      "deleting last example clears learning and disables test",
+      "comparison attempt uses saved timer, Cancel and valid-track wait",
+      "approval sections removed in all editors",
+      "saved countdown shared across all editors",
+      "current workspace navigation and responsive layout",
+      "default installation entry boots current Canvas and links current editors"
+    ],
+    "errors": [],
+    "missing": []
+  }
+]

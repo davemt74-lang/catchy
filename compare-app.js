@@ -1,3 +1,4 @@
+import { mountRecordingCountdown } from './recording-countdown.js';
 import { MotionCamera } from './motion-camera.js';
 import { MotionView } from './motion-view.js';
 import { MotionRecorder } from './motion-recorder.js';
@@ -40,6 +41,7 @@ function download(name, content) { const url = URL.createObjectURL(new Blob([con
 const trainingStores = { camera: new MotionStore(), simulated: new MotionStore({ allowSimulated: true }) };
 const videoStores = { camera: new MotionVideoStore(), simulated: new MotionVideoStore({ allowSimulated: true }) };
 const comparisonStores = { camera: new ComparisonStore(), simulated: new ComparisonStore({ allowSimulated: true }) };
+let recordingDelay;
 let sourceMode = 'camera', session = new ComparisonSession({ clock: now });
 let referenceSample = null, attemptSample = null, report = null, referenceCandidate = null, pendingImportBundle = null;
 let referenceReview = null, playback = null, currentFrame = null, referenceRows = [], comparisonRows = [];
@@ -60,9 +62,22 @@ function liveReady() { return sourceMode === 'camera' && camera.isRunning && cam
   && currentFrame?.source === 'camera' && currentFrame.participant_count === 1 && currentFrame.ownership !== 'ambiguous'
   && currentFrame.participant_ref && currentFrame.body && now() >= currentFrame.body.timestamp_ms
   && now() - currentFrame.body.timestamp_ms <= 600 && bodyFeatures(currentFrame).valid; }
+function cameraReady() { return sourceMode==='camera'&&camera.isRunning&&camera.active&&focused(); }
+recordingDelay=mountRecordingCountdown({
+  isCurrent:context=>!disposed&&generation===context.generation&&cameraReady()&&camera.sessionId===context.sessionId&&referenceSample?.sample_id===context.referenceId,
+  readiness:()=>({ready:!!liveReady(),message:'Show one person’s full body, including hands and feet. Recording starts when tracking is clear.'}),
+  onStart:()=>beginRecording(),onChange:()=>refreshButtons(),
+  onCancel:message=>{text('record-status',message);status(message);refreshButtons();},onError:fail,
+});
+function requestRecording() {
+  if(blocked()||playback||!referenceSample||attemptSample||referenceCandidate||!cameraReady()||recordingDelay.timer.active)
+    throw new Error('Choose a reviewed reference, start the camera, and finish the current item first.');
+  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind:'attempt',context:{generation,sessionId:camera.sessionId,referenceId:referenceSample.sample_id}});
+  selectStage('live',{force:true});exposeStage();status('Countdown started. Get into position; nothing is recording yet.');
+}
 function captureBusy() { return recorder.state === 'recording'; }
 function reviewBusy() { return !!referenceReview?.active || session.snapshot().reviewing; }
-function blocked() { return !!operation || captureBusy() || reviewBusy(); }
+function blocked() { return !!operation || captureBusy() || reviewBusy() || !!recordingDelay?.timer.pending; }
 function unsaved() { return session.hasUnsavedAttempt || !!referenceCandidate; }
 function requireReplaceable() { if (blocked()) throw new Error('Finish the current operation first.');
   if (unsaved()) throw new Error('Save or discard the current attempt, or discard the imported reference, before replacing this comparison.'); }
@@ -88,7 +103,7 @@ function resetSession(mode) {
   referenceCandidate = referenceReview = pendingImportBundle = null;
   referenceSample = attemptSample = report = referenceAnalysis = attemptAnalysis = null;
   attemptOrigin = ''; suggestion = null; position = 0; currentFrame = null;
-  $('record-consent').checked = false; $('recording-suggestion').hidden = true;
+  $('recording-suggestion').hidden = true;
   $('simulation-banner').hidden = mode !== 'simulated'; $('leave-demo').hidden = mode !== 'simulated';
   comparisonView.clear(); liveView.clear(); renderSelection(); renderReport(); refreshButtons();
 }
@@ -98,8 +113,8 @@ function refreshButtons() {
   const replacing = busy || unsaved();
   $('start-camera').disabled = !!operation || captureBusy() || review || sourceMode !== 'camera' || camera.isRunning || camera.isStarting;
   $('stop-camera').disabled = !camera.isRunning && !camera.isStarting;
-  $('record-attempt').disabled = busy || !!playback || !referenceSample || hasAttempt || !!referenceCandidate || !liveReady() || !$('record-consent').checked;
-  $('stop-recording').disabled = !captureBusy();
+  $('record-attempt').disabled = busy || !!playback || !referenceSample || hasAttempt || !!referenceCandidate || !cameraReady();
+  $('stop-recording').disabled = !captureBusy() && !recordingDelay?.timer.active;
   $('discard-attempt').disabled = !!operation || !hasAttempt && !referenceCandidate && !captureBusy() && recorder.state !== 'invalid';
   text('discard-attempt', snapshot.saved ? 'Close comparison' : 'Discard attempt');
   $('reference-select').disabled = replacing;
@@ -124,7 +139,7 @@ function refreshButtons() {
   $('import-comparison').disabled = replacing;
   $('load-demo').disabled = busy || unsaved();
   $('leave-demo').disabled = busy || unsaved();
-  $('display-mirror').disabled = captureBusy();
+  $('display-mirror').disabled = captureBusy() || !!recordingDelay?.timer.active;
   $('accept-suggestion').disabled = !!operation || captureBusy() || review;
   $('active-controls').hidden = !captureBusy() && !review && !playback;
   $('compare-transport').dataset.active = String(captureBusy() || review || !!playback);
@@ -133,6 +148,7 @@ function refreshButtons() {
   text('active-detail', captureBusy() ? `${seconds(recorder.durationMs)} / 15 s · not saved` : 'Local replay · no live actions');
   text('active-stop', captureBusy() ? 'Stop recording' : 'Pause');
   for (const button of $('saved-comparisons').querySelectorAll?.('button') || []) button.disabled = busy || unsaved();
+  if(recordingDelay?.timer.active){const countdown=recordingDelay.timer.snapshot();$('active-controls').hidden=false;text('active-title',countdown.phase==='waiting'?'Waiting for tracking':`Recording in ${countdown.remaining}`);text('active-detail',countdown.message);text('active-stop','Cancel');text('record-status',countdown.message);}
   updateStageControls(); updateEvidenceTimeline();
 }
 
@@ -366,8 +382,8 @@ function acceptAttempt() {
   status(report ? 'Imported comparison restored after review. Save remains a separate action.' : 'Attempt accepted. Compare the movements when ready.');
 }
 function beginRecording() {
-  if (blocked() || playback || !referenceSample || attemptSample || referenceCandidate || !liveReady() || !$('record-consent').checked)
-    throw new Error('Choose a reviewed reference, confirm recording consent, and wait for one clear live body track.');
+  if (blocked() || playback || !referenceSample || attemptSample || referenceCandidate || !liveReady())
+    throw new Error('Choose a reviewed reference and show one clear full-body track before recording starts.');
   recorder.discard(); const frame = currentFrame;
   recorder.begin({ label: referenceSample.label, consent: true, source: 'camera', sessionId: frame.session_id,
     participantRef: frame.participant_ref, imageAspect: frame.image_aspect, displayMirrored: preferences.mirror,
@@ -386,18 +402,19 @@ function syncRecording() {
   $('record-progress').style.width = `${Math.min(100, snapshot.durationMs / 150)}%`;
   if (snapshot.state === 'review' && !attemptSample) {
     session.setAttempt(recorder.packet(), { origin: 'live-capture' }); attemptOrigin = 'Recorded here · comparison only';
-    $('record-consent').checked = false; syncSession(); selectStage('comparison', { force: true }); renderPair(0, 0);
+    syncSession(); selectStage('comparison', { force: true }); renderPair(0, 0);
     text('record-status', 'Capture stopped. The original skeleton is ready for review.');
     text('attempt-review-status', 'Replay the full attempt, then Accept attempt.'); status('Attempt recorded. Review and acceptance are separate from saving.');
   } else if (snapshot.state === 'invalid') {
-    $('record-consent').checked = false; text('record-status', `Discarded: ${human(snapshot.reason)}. No example or comparison was saved.`);
+    text('record-status', `Discarded: ${human(snapshot.reason)}. No example or comparison was saved.`);
     status(`Capture interrupted: ${human(snapshot.reason)}. Start a fresh attempt when tracking is clear.`, 'warning');
   }
   refreshButtons();
 }
-function stopRecording() { if (!captureBusy()) return; try { recorder.finish(now()); } finally { syncRecording(); } }
+function stopRecording() { if(recordingDelay.timer.cancel())return;if (!captureBusy()) return; try { recorder.finish(now()); } finally { syncRecording(); } }
 function interrupted(event) {
   const reason = event?.reason || 'tracking-interrupted';
+  if(!['tracking-gap','ambiguous-participants','participant-discontinuity'].includes(reason))recordingDelay?.timer.cancel(`Recording canceled: ${human(reason)}. Nothing was recorded.`);
   if (captureBusy()) { recorder.interrupt(reason); syncRecording(); }
   currentFrame = null; liveView.clear(); refreshButtons();
 }
@@ -405,7 +422,7 @@ function discardAttempt() {
   if (operation) throw new Error('Wait for the current save or load to finish.');
   generation++; pausePlayback(); pauseReviews('discarded'); recorder.discard(); timelineReview = false;
   session.discardAttempt(); referenceCandidate = referenceReview = pendingImportBundle = null;
-  attemptOrigin = ''; suggestion = null; position = 0; $('record-consent').checked = false; $('recording-suggestion').hidden = true;
+  attemptOrigin = ''; suggestion = null; position = 0; $('recording-suggestion').hidden = true;
   syncSession(); renderPair(0, null); text('record-clock', '0.0 / 15 s'); $('record-progress').style.width = '0%';
   text('attempt-review-status', 'No pending attempt. Record a fresh one when ready.');
   status('Pending evidence discarded. Existing saved comparisons and training examples are unchanged.');
@@ -600,11 +617,11 @@ async function leaveDemo() { requireReplaceable(); camera.stop('source-change');
   status('Camera mode. Start the camera explicitly when ready.'); await Promise.allSettled([refreshReferences(), refreshHistory()]); }
 function acceptSuggestion() {
   if (!suggestion || blocked()) return;
-  $('record-consent').checked = false; $('recording-suggestion').hidden = true;
+  $('recording-suggestion').hidden = true;
   if (suggestion.side === 'reference') status('Choose a clearer reviewed reference, or record one in VP3 Vision Lab motion capture. Save or discard this attempt before replacing it.');
-  else status('A fresh attempt is suggested. Save or discard this attempt, then confirm consent and press Record when ready.');
+  else status('A fresh attempt is suggested. Save or discard this attempt, then press Start recording when ready.');
   labShell.select(suggestion.side === 'reference' ? 'reference' : 'capture');
-  $(suggestion.side === 'reference' ? 'reference-select' : 'record-consent').focus({ preventScroll: true }); refreshButtons();
+  $(suggestion.side === 'reference' ? 'reference-select' : 'record-attempt').focus({ preventScroll: true }); refreshButtons();
 }
 
 function tickReview(time) {
@@ -631,7 +648,7 @@ function animate() {
   // rAF's queued frame timestamp may predate the click that starts review.
   // Use the same monotonic host clock as beginReview/recording at delivery time.
   const time = now();
-  camera.tick(time);
+  camera.tick(time);recordingDelay.timer.tick(time);
   if (captureBusy()) { recorder.tick(time); syncRecording(); }
   tickReview(time);
   if (playback) {
@@ -651,8 +668,7 @@ function animate() {
 
 $('start-camera').addEventListener('click', guard(async () => { if (sourceMode !== 'camera' || blocked()) throw new Error('Finish the current operation before starting the camera.'); await camera.start(); if (disposed) return; selectStage('live'); labShell.select('capture'); refreshButtons(); }));
 $('stop-camera').addEventListener('click', () => { camera.stop('camera-stopped'); interrupted({ reason: 'camera-stopped' }); });
-$('record-consent').addEventListener('change', () => { if (!$('record-consent').checked && captureBusy()) { recorder.interrupt('consent-withdrawn'); syncRecording(); } refreshButtons(); });
-$('record-attempt').addEventListener('click', guard(beginRecording));
+$('record-attempt').addEventListener('click', guard(requestRecording));
 $('stop-recording').addEventListener('click', guard(stopRecording));
 $('discard-attempt').addEventListener('click', guard(discardAttempt));
 $('refresh-references').addEventListener('click', guard(refreshReferences));
@@ -682,8 +698,8 @@ $('accept-suggestion').addEventListener('click', guard(acceptSuggestion)); $('di
 $('save-comparison').addEventListener('click', guard(saveComparison));
 $('export-comparison').addEventListener('click', guard(() => download(`pinch-comparison-${report.comparison_id}.json`, exportComparisonBundle(session.bundle()))));
 $('import-comparison').addEventListener('change', guard(async event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) await importComparison(file); }));
-$('active-stop').addEventListener('click', guard(() => { if (captureBusy()) stopRecording(); else { pauseReviews(); pausePlayback(); } }));
-function pageInterrupted(reason) { pauseReviews(reason); pausePlayback(); if (captureBusy()) { recorder.interrupt(reason); syncRecording(); } }
+$('active-stop').addEventListener('click', guard(() => { if(recordingDelay.timer.cancel())return;if (captureBusy()) stopRecording(); else { pauseReviews(); pausePlayback(); } }));
+function pageInterrupted(reason) { recordingDelay?.timer.cancel(`Recording canceled: ${human(reason)}. Nothing was recorded.`);pauseReviews(reason); pausePlayback(); if (captureBusy()) { recorder.interrupt(reason); syncRecording(); } }
 window.addEventListener('blur', () => pageInterrupted('focus-loss'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) pageInterrupted('page-hidden'); });
 window.addEventListener('pagehide', () => { pageInterrupted('page-leave'); generation++; disposed = true;
@@ -727,3 +743,5 @@ status('Choose a reviewed reference or try the demo. The camera is off until you
 renderSelection(); renderReport(); refreshButtons();
 Promise.allSettled([refreshReferences(), refreshHistory()]).then(() => { document.documentElement.dataset.compareState = 'ready'; });
 scheduleFrame();
+
+export const comparisonEditor = { camera, recorder, get state() { return { sourceMode, referenceSample, attemptSample, countdown:recordingDelay.timer.snapshot() }; } };

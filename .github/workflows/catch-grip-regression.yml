@@ -26,5 +26,12 @@ jobs:
           node --check catch-feedback-v1.19.0.js
           node --check catch-assisted-toss.js
           node --check catch-assisted-toss-v1.19.0.js
+          node --check motion-app.js
+          node --check motion-app-v1.19.0.js
+          node --check hand-training-app.js
+          node --check hand-training-app-v1.19.0.js
+          node --check compare-app.js
+          node --check compare-app-v1.19.0.js
+          node --check recording-countdown.js
       - name: Exercise the actual Catch motion/game modules
         run: node --experimental-default-type=module --test tests/*.test.mjs

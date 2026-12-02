@@ -1,3 +1,4 @@
+import { mountRecordingCountdown } from './recording-countdown-v1.19.0.js';
 import { HAND_CONTROLS } from './hand-control-catalog-v1.19.0.js';
 import { HandTrainingRecorder, prepareHandRecognizer, classifyHandAttempt, makeHandTrainingDemo, handTrainingId } from './personal-hand-training-v1.19.0.js';
 import { PersonalHandStore } from './personal-hand-storage-v1.19.0.js';
@@ -27,6 +28,7 @@ let profiles = [], samples = [], evaluations = [], profileId = '', model = null;
 let busy = false, epoch = 0, storageReady = false, activity = null, review = null, replay = null;
 let liveFrame = null, lastMeta = {}, editorMode = null, deleteArmed = false;
 let relabelSampleId = null, lastUI = 0, lastPaint = 0, appClosed = false;
+let recordingDelay, dataGeneration = 0, renderedModelId = null;
 const view = new PersonalHandView($('hand-view'), $('hand-video'));
 const labShell = initVisionLabShell({ workspace: 'hands', initial: location.hash === '#controls' ? 'controls' : 'capture' });
 const showStage = () => { if (window.matchMedia?.('(max-width: 900px)').matches) labShell.setSidebarOpen(false); };
@@ -72,7 +74,7 @@ function renderCatalog() {
     const footer = element('div', undefined, 'control-footer');
     footer.append(element('span', control.hand === 'either' ? 'Either hand' : handName(control.hand), 'hand-tag'));
     if (control.trainable) {
-      const button = element('button', 'Train this movement'); button.type = 'button'; button.setAttribute('aria-label', `Train ${control.name}`);
+      const button = element('button', 'Teach this movement'); button.type = 'button'; button.setAttribute('aria-label', `Teach ${control.name}`);
       button.addEventListener('click', () => {
         if (activity || review || busy) { labShell.select('capture'); announce('Finish or discard the current recording before choosing another movement.'); return; }
         $('training-control').value = control.id; chooseControl(); labShell.select('capture'); $('training-control').focus({ preventScroll: true });
@@ -103,7 +105,7 @@ function chooseControl() {
   updateControls();
 }
 $('training-control').addEventListener('change', chooseControl);
-for (const id of ['motion-name', 'training-hand', 'record-consent', 'test-consent', 'expected-motion']) $(id).addEventListener('input', updateControls);
+for (const id of ['motion-name', 'training-hand', 'expected-motion']) $(id).addEventListener('input', updateControls);
 
 async function run(task) {
   if (busy || appClosed) return;
@@ -115,7 +117,7 @@ const action = (id, task) => $(id).addEventListener('click', () => run(task));
 
 function resetResult() {
   $('predicted-motion').textContent = 'Waiting for a fresh attempt';
-  $('recognition-detail').textContent = 'Prepare your examples first. Scores describe similarity, not calibrated probability.';
+  $('recognition-detail').textContent = model ? 'Ready. Record a fresh movement to try what you taught.' : 'Teach a movement: record, review, and save an example first.';
   $('recognition-meter').value = 0; delete $('recognition-result').dataset.accepted;
 }
 function renderProfiles() {
@@ -124,11 +126,29 @@ function renderProfiles() {
   $('profile-select').value = profileId;
 }
 async function refreshData() {
-  const currentEpoch = epoch, currentProfile = profileId, source = preferences.source;
+  const currentEpoch = epoch, currentProfile = profileId, source = preferences.source, generation = ++dataGeneration;
+  const current = () => generation === dataGeneration && currentEpoch === epoch && currentProfile === profileId && source === preferences.source && !appClosed;
   if (!profileId) { samples = []; evaluations = []; model = null; renderData(); return; }
   const data = await Promise.all([store.listSamples(currentProfile, { source }), store.getModel(currentProfile, source), store.listEvaluations(currentProfile, { source })]);
-  if (currentEpoch !== epoch || currentProfile !== profileId || source !== preferences.source || appClosed) return;
-  [samples, model, evaluations] = data; renderData();
+  if (!current()) return;
+  [samples, model, evaluations] = data;
+  // Saving, renaming, deleting or importing invalidates only this source's
+  // model. Rebuild automatically; the store fences concurrent example edits.
+  if (!model && samples.length) {
+    try {
+      const examples = await Promise.all(samples.map(row => store.getSample(currentProfile, row.sample_id)));
+      if (!current()) return;
+      const prepared = prepareHandRecognizer(examples, { profileId: currentProfile });
+      await store.saveModel(currentProfile, prepared);
+      if (!current()) return;
+      model = prepared;
+    } catch (error) {
+      if (!current()) return;
+      model = null; renderData();
+      throw new Error(`Your saved examples are safe, but learning could not update: ${error.message}`);
+    }
+  }
+  renderData();
 }
 function renderData() {
   $('sample-count').textContent = String(samples.length);
@@ -141,7 +161,7 @@ function renderData() {
     for (const [title, handler] of [
       ['Replay', async () => { if (activity || review) throw new Error('Finish or discard the current recording first.'); const id = profileId, version = epoch; const value = await store.getSample(id, sample.sample_id); if (version !== epoch || id !== profileId) return; if (!value) throw new Error('That example is no longer available.'); openReview(value, { saved: true }); startReplay(); }],
       ['Rename', () => { relabelSampleId = sample.sample_id; $('relabel-name').value = sample.label; $('relabel-dialog').returnValue = ''; $('relabel-dialog').showModal(); $('relabel-name').focus(); }],
-      ['Delete', async () => { await store.deleteSample(profileId, sample.sample_id); await refreshData(); resetResult(); announce('Example deleted. Prepare again before a new evaluation.', 'success'); }],
+      ['Delete', async () => { await store.deleteSample(profileId, sample.sample_id); await refreshData(); resetResult(); announce('Example deleted. Learning updated automatically.', 'success'); }],
     ]) {
       const button = element('button', title); button.type = 'button'; button.dataset.sampleAction = title; button.setAttribute('aria-label', `${title} ${sample.label}`);
       button.addEventListener('click', () => run(handler)); buttons.append(button);
@@ -151,10 +171,12 @@ function renderData() {
   const chosenExpected = $('expected-motion').value;
   $('expected-motion').replaceChildren(new Option('Other movement · negative check', 'negative'));
   for (const label of model?.labels || []) $('expected-motion').append(new Option(label, `label:${encodeURIComponent(label)}`));
-  if ([...$('expected-motion').options].some(option => option.value === chosenExpected)) $('expected-motion').value = chosenExpected;
+  if (renderedModelId !== model?.model_id && model?.labels.length) $('expected-motion').value = `label:${encodeURIComponent(model.labels[0])}`;
+  else if ([...$('expected-motion').options].some(option => option.value === chosenExpected)) $('expected-motion').value = chosenExpected;
+  renderedModelId = model?.model_id || null;
   $('model-status').textContent = model
-    ? `${model.training.length} example${model.training.length === 1 ? '' : 's'} · ${model.labels.length} movement${model.labels.length === 1 ? '' : 's'} · frozen similarity threshold ${Math.round(model.threshold * 100)}/100. ${sourceName(model.source)} model.`
-    : 'No personal recognizer prepared. Save reviewed examples, then Prepare.';
+    ? `Ready to try · ${model.training.length} example${model.training.length === 1 ? '' : 's'} · ${model.labels.length} movement${model.labels.length === 1 ? '' : 's'} · ${sourceName(model.source)}.`
+    : 'Save a reviewed example in Teach. Learning updates automatically.';
   $('evaluation-list').replaceChildren(); $('evaluation-empty').hidden = evaluations.length > 0;
   $('evaluation-count').textContent = `${evaluations.length} attempt${evaluations.length === 1 ? '' : 's'}`;
   for (const result of evaluations.slice(0, 30)) {
@@ -176,19 +198,18 @@ function canUseCamera() {
 }
 function updateControls() {
   if (!$('record-example')) return;
-  const locked = busy || !!activity || !!review || !!editorMode, ready = storageReady && !!profileId;
-  const source = preferences.source, captureReady = source === 'simulated' || canUseCamera();
+  const locked = busy || !!activity || !!review || !!editorMode || !!recordingDelay?.timer.active, ready = storageReady && !!profileId;
+  const source = preferences.source, captureReady = source === 'simulated' || camera.running && camera.active && !document.hidden && document.hasFocus();
   for (const id of ['profile-select', 'new-profile', 'training-source', 'training-control', 'motion-name', 'training-hand', 'demo-kind', 'import-profile', 'try-demo']) $(id).disabled = locked || !storageReady;
   for (const id of ['manage-profile', 'export-profile']) $(id).disabled = locked || !ready;
   for (const id of ['save-profile', 'cancel-profile', 'delete-profile', 'profile-name']) $(id).disabled = busy || !!activity || !!review;
   for (const id of ['display-mirror', 'low-light-assist']) $(id).disabled = !!activity || !!review || busy;
   $('start-camera').disabled = source !== 'camera' || camera.running || !!camera.starting || busy || !!review;
   $('stop-camera').disabled = !camera.running && !camera.starting;
-  $('record-example').disabled = locked || !ready || !captureReady || !$('record-consent').checked || !$('motion-name').value.trim();
-  $('record-attempt').disabled = locked || !ready || !model || !captureReady || !$('test-consent').checked;
-  $('prepare-recognizer').disabled = locked || !ready || !samples.length;
-  $('stop-recording').disabled = activity?.kind !== 'example'; $('stop-attempt').disabled = activity?.kind !== 'attempt';
-  $('record-consent').disabled = locked; $('test-consent').disabled = locked; $('expected-motion').disabled = locked;
+  $('record-example').disabled = locked || !ready || !captureReady || !$('motion-name').value.trim();
+  $('record-attempt').disabled = locked || !ready || !model || !captureReady;
+  $('stop-recording').disabled = activity?.kind !== 'example' && !recordingDelay?.timer.active; $('stop-attempt').disabled = activity?.kind !== 'attempt' && !recordingDelay?.timer.active;
+  $('expected-motion').disabled = locked;
   $('save-sample').disabled = busy || !review || review.saved || !review.reviewed;
   $('discard-sample').disabled = busy; $('replay-sample').disabled = busy || !review; $('review-replay').disabled = busy || !review;
   for (const id of ['replay-toggle', 'replay-position', 'replay-speed']) $(id).disabled = busy || !review;
@@ -197,13 +218,13 @@ function updateControls() {
   $('replay-toggle').textContent = replay?.playing ? 'Pause' : 'Play';
   for (const button of document.querySelectorAll('[data-sample-action]')) button.disabled = locked;
   $('capture-dock').hidden = !activity;
-  $('record-example').textContent = source === 'simulated' ? 'Load simulated example' : 'Record example';
-  $('record-attempt').textContent = source === 'simulated' ? 'Test simulated attempt' : 'Record fresh attempt';
+  $('record-example').textContent = source === 'simulated' ? 'Load simulated example' : 'Start recording';
+  $('record-attempt').textContent = source === 'simulated' ? 'Test simulated attempt' : 'Start test recording';
   $('demo-options').hidden = source !== 'simulated';
   $('source-note').textContent = source === 'simulated'
     ? 'Simulated examples and results are kept separate from your camera training. They test software behavior only.'
     : 'Record your hands, review the skeleton, then choose Save. Keep one person in view.';
-  if (!activity && !review) $('record-status').textContent = !profileId ? 'Choose or create your profile to begin.' : source === 'camera' && !captureReady ? 'Start the camera and show the selected hand channel fully.' : 'Ready. Capture one clear movement, then Stop.';
+  if (!activity && !review && !recordingDelay?.timer.active) $('record-status').textContent = !profileId ? 'Choose or create your profile to begin.' : source === 'camera' && !captureReady ? 'Start the camera and show the selected hand channel fully.' : 'Ready. Press Start recording, wait for the countdown, then perform one movement.';
 }
 
 action('new-profile', () => { editorMode = 'new'; deleteArmed = false; $('profile-editor-title').textContent = 'New profile'; $('profile-name').value = ''; $('save-profile').textContent = 'Create profile'; $('delete-profile').hidden = true; $('delete-profile-note').hidden = true; $('profile-editor').hidden = false; labShell.select('settings'); $('profile-name').focus({ preventScroll: true }); });
@@ -227,20 +248,22 @@ action('delete-profile', async () => {
 });
 async function switchProfile(id) {
   if (activity || review) throw new Error('Finish or discard the current recording before switching profiles.');
+  recordingDelay?.timer.cancel('Profile changed. Nothing was recorded.');
   epoch += 1; camera.stop('profile-changed'); liveFrame = null; profileId = id; model = null; resetResult(); recorder.discard();
-  $('record-consent').checked = false; $('test-consent').checked = false;
+
   await refreshData(); savePreferences();
 }
 $('profile-select').addEventListener('change', () => run(async () => { await switchProfile($('profile-select').value); $('profile-editor').hidden = true; editorMode = null; announce('Profile selected. Start the camera when you are ready.'); }));
 $('training-source').addEventListener('change', () => run(async () => {
+  recordingDelay?.timer.cancel('Source changed. Nothing was recorded.');
   epoch += 1; camera.stop('source-changed'); liveFrame = null; preferences.source = $('training-source').value;
-  recorder.discard(); resetResult(); $('record-consent').checked = false; $('test-consent').checked = false; await refreshData(); savePreferences();
+  recorder.discard(); resetResult(); await refreshData(); savePreferences();
 }));
 action('try-demo', async () => {
   camera.stop('simulation'); liveFrame = null; epoch += 1; preferences.source = 'simulated'; $('training-source').value = 'simulated';
   if (!profileId) { const used = new Set(profiles.map(profile => profile.name)); let name = 'My practice'; let number = 2; while (used.has(name)) name = `My practice ${number++}`;
     const profile = await store.createProfile(name); profileId = profile.profile_id; profiles = await store.listProfiles(); renderProfiles(); }
-  resetResult(); await refreshData(); savePreferences(); announce('Simulation selected. Give consent, load an example, replay it fully, then Save. Camera stays off.');
+  resetResult(); await refreshData(); savePreferences(); announce('Simulation selected. Load an example, replay it fully, then Save. Camera stays off.');
 });
 action('start-camera', async () => { await camera.start(); showStage(); announce('Camera ready. Keep one person in view and show the selected hand channel fully.'); });
 $('stop-camera').addEventListener('click', () => { camera.stop(); liveFrame = null; updateControls(); });
@@ -259,18 +282,35 @@ function expectedMovement() {
   return value.startsWith('label:') ? { expectedLabel: decodeURIComponent(value.slice(6)), expectedKind: 'positive' }
     : { expectedLabel: '', expectedKind: 'negative' };
 }
+recordingDelay = mountRecordingCountdown({
+  isCurrent:context=>!appClosed&&context.epoch===epoch&&context.profileId===profileId&&context.source===preferences.source
+    &&(!context.modelId||context.modelId===model?.model_id)
+    &&(context.source==='simulated'||camera.running&&camera.active&&context.sessionId===camera.sessionId),
+  readiness:()=>({ready:preferences.source==='simulated'||canUseCamera(),message:'Show the selected hand fully. Recording starts when tracking is clear.'}),
+  onStart:request=>begin(request.kind),
+  onChange:state=>{if(state.phase!=='idle')$('record-status').textContent=state.phase==='waiting'?state.message:`Recording starts in ${state.remaining} seconds. Get into position.`;updateControls();},
+  onCancel:message=>{announce(message);$('record-status').textContent=message;updateControls();},
+  onError:error=>{announce(error.message,'error');updateControls();},
+});
+function requestCapture(kind) {
+  if(activity||review||editorMode||recordingDelay.timer.active)throw new Error('Finish or discard the current item first.');
+  if(!profileId)throw new Error('Choose a profile first.');
+  if(kind==='attempt'&&!model)throw new Error('Teach and save a movement before trying a fresh attempt.');
+  if(preferences.source==='camera'&&(!camera.running||!camera.active))throw new Error('Start the camera first.');
+  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind,context:{epoch,profileId,source:preferences.source,sessionId:camera.sessionId,modelId:kind==='attempt'?model.model_id:null}});
+  showStage();announce('Countdown started. Get into position; nothing is recording yet.');
+}
 async function begin(kind) {
   if (activity || review) throw new Error('Finish or discard the current recording first.');
   if (!profileId) throw new Error('Choose a profile first.');
-  const consent = $(kind === 'example' ? 'record-consent' : 'test-consent').checked;
-  if (!consent) throw new Error('Give consent before recording.');
+  const consent = true; // The user's Record click requested this capture.
   if (kind === 'attempt') resetResult();
   const label = $('motion-name').value.trim() || 'Fresh attempt';
   if (preferences.source === 'simulated') {
     const simulationLabel = $('demo-kind').options[$('demo-kind').selectedIndex].text;
     const packet = makeDemo($('demo-kind').value, `${simulationLabel} (simulated)`);
     if (kind === 'example') openReview(packet);
-    else { if (!model) throw new Error('Prepare your recognizer first.'); await evaluate(packet, { model, profileId, ...expectedMovement(), origin: 'simulated' }); }
+    else { if (!model) throw new Error('Teach and save a movement first.'); await evaluate(packet, { model, profileId, ...expectedMovement(), origin: 'simulated' }); }
     return;
   }
   if (!canUseCamera()) throw new Error('Show the required hand channel fully in a fresh camera frame first.');
@@ -285,10 +325,11 @@ async function begin(kind) {
   announce(kind === 'example' ? 'Recording your hand skeleton. Perform one movement, then Stop.' : 'Recording a separate fresh attempt. It will not become a training example.');
   updateControls();
 }
-action('record-example', () => begin('example')); action('record-attempt', () => begin('attempt'));
+action('record-example', () => requestCapture('example')); action('record-attempt', () => requestCapture('attempt'));
 for (const id of ['stop-recording', 'stop-attempt', 'dock-stop']) $(id).addEventListener('click', () => finishCapture());
 function finishCapture() {
-  if (!activity) return;
+  if (!activity) { recordingDelay.timer.cancel(); return; }
+  recordingDelay.timer.cancel('Recording stopped.');
   let packet;
   try { packet = recorder.finish(performance.now()); }
   catch (error) { invalidCapture(error.message); return; }
@@ -312,6 +353,7 @@ function invalidCapture(message) {
   announce(message, 'error'); $('record-status').textContent = message; updateReplayTime(); updateControls();
 }
 function interrupt(reason) {
+  if(!['stale-tracking','tracking-gap'].includes(reason))recordingDelay?.timer.cancel(`Recording canceled: ${String(reason).replaceAll('-', ' ')}. Nothing was recorded.`);
   if (!activity) return;
   recorder.interrupt(reason); invalidCapture(`Recording interrupted: ${String(reason).replaceAll('-', ' ')}. No example was saved. Begin again when ready.`);
 }
@@ -397,27 +439,22 @@ action('save-sample', async () => {
   const packet = review.sample, id = profileId, version = epoch;
   await store.saveSample(id, packet, { reviewed: true });
   if (version !== epoch || id !== profileId) return;
-  closeReview(); await refreshData(); resetResult(); announce('Reviewed example saved to this profile. Add more examples or prepare your recognizer.', 'success');
+  closeReview(); await refreshData(); resetResult();
+  if(model?.labels.includes(packet.label))$('expected-motion').value=`label:${encodeURIComponent(packet.label)}`;
+  labShell.select('recognizer'); announce('Example saved. Learning updated automatically. Try a fresh movement, or teach another example.', 'success');
 });
-action('prepare-recognizer', async () => {
-  const id = profileId, version = epoch, source = preferences.source;
-  const rows = await store.listSamples(id, { source });
-  const examples = await Promise.all(rows.map(row => store.getSample(id, row.sample_id)));
-  if (version !== epoch || id !== profileId) return;
-  const extractors = [...new Set(examples.map(sample => `${sample.extractor.name} ${sample.extractor.version} ${sample.extractor.model} ${sample.extractor.adapter}`))];
-  if (extractors.length > 1) throw new Error('These examples use different trackers. Create a new profile for the current tracker, or export this profile and keep one tracker’s examples together. No model was changed.');
-  const prepared = prepareHandRecognizer(examples, { profileId: id });
-  await store.saveModel(id, prepared); model = prepared; await refreshData(); resetResult();
-  $('recognition-detail').textContent = 'Ready for a fresh attempt. Choose the expected movement before recording.';
-  announce(`Personal recognizer prepared from ${examples.length} reviewed example${examples.length === 1 ? '' : 's'}. Test a new attempt.`, 'success');
-});
+
 async function evaluate(packet, context) {
   if (context.profileId !== profileId || (context.epoch !== undefined && context.epoch !== epoch)) return;
   const result = { ...classifyHandAttempt(context.model, packet), expectedLabel: context.expectedLabel, expectedKind: context.expectedKind, origin: context.origin };
   // Storage verifies that this frozen model is still current. Another tab may
   // have edited examples while the attempt was being captured.
   try { await store.saveEvaluation(context.profileId, result); }
-  catch (error) { resetResult(); await refreshData(); throw error; }
+  catch (error) {
+    resetResult(); await refreshData();
+    if(['model-changed','training-changed'].includes(error.code))throw new Error('Your examples changed while testing. Learning updated automatically; record a fresh test attempt.');
+    throw error;
+  }
   if (context.profileId !== profileId || (context.epoch !== undefined && context.epoch !== epoch)) return;
   $('predicted-motion').textContent = result.accepted ? result.label : 'Unknown / rejected';
   const explanation = result.reason === 'ambiguous' ? 'Two learned movements are too similar.' : result.reason === 'hand-not-trained' ? 'This hand channel has no trained examples.' : result.accepted ? 'Matched your reviewed examples.' : 'This attempt did not meet the frozen recognition threshold.';
@@ -430,7 +467,7 @@ async function evaluate(packet, context) {
 $('relabel-dialog').addEventListener('close', () => {
   const id = relabelSampleId; relabelSampleId = null;
   if ($('relabel-dialog').returnValue !== 'save' || !id) return;
-  run(async () => { await store.relabelSample(profileId, id, $('relabel-name').value.trim()); await refreshData(); resetResult(); announce('Movement renamed. Prepare again before a new evaluation.', 'success'); });
+  run(async () => { await store.relabelSample(profileId, id, $('relabel-name').value.trim()); await refreshData(); resetResult(); announce('Movement renamed. Learning updated automatically.', 'success'); });
 });
 function download(value, filename) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }));
@@ -450,7 +487,7 @@ $('profile-file').addEventListener('change', () => run(async () => {
   while (usedNames.has(name.toLocaleLowerCase())) name = `${baseName} (imported ${number++})`;
   const imported = await store.importProfile(backup, { name });
   profiles = await store.listProfiles(); await switchProfile(imported.profile_id); renderProfiles();
-  announce('Backup restored into a new profile. Prepare a recognizer again; imported examples are not fresh evaluations.', 'success');
+  announce('Backup restored into a new profile. Learning updated automatically; imported examples are not fresh test attempts.', 'success');
 }));
 
 function frameAt(sample, time) {
@@ -458,6 +495,7 @@ function frameAt(sample, time) {
 }
 function tick(now) {
   if (appClosed) return;
+  recordingDelay.timer.tick(now);
   if (activity) { recorder.tick(now); finishAutomatic(); }
   if (review && replay?.playing && !document.hidden) {
     const snapshot = replay.update(now);
@@ -500,7 +538,7 @@ function tick(now) {
   }
   requestAnimationFrame(tick);
 }
-window.addEventListener('pagehide', () => { appClosed = true; epoch += 1; labShell.dispose(); camera.dispose(); store.close(); });
+window.addEventListener('pagehide', () => { appClosed = true; epoch += 1; recordingDelay.dispose(); labShell.dispose(); camera.dispose(); store.close(); });
 // A cached document still owns the disposed session; rebuild with the camera off.
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
 function interruptReplay() {
@@ -527,5 +565,8 @@ run(async () => {
   profileId = profiles.some(profile => profile.profile_id === preferences.profileId) ? preferences.profileId : '';
   renderProfiles(); await refreshData();
   $('storage-note').textContent = 'Reviewed examples are saved in this browser. Export a profile before clearing site data or moving devices.';
-  announce('Choose a profile and source in Capture. Your hand preview and timeline stay visible while you use the tools.');
+  announce('Choose a profile and source in Teach. Your hand preview and timeline stay visible while you use the tools.');
 });
+
+// Diagnostics use the same adapter and durable store as the visible editor.
+export const handTrainingEditor = { camera, recorder, store, get state() { return { profileId, source:preferences.source, model, samples, evaluations, activity, review, countdown:recordingDelay.timer.snapshot() }; } };

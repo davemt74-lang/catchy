@@ -1,64 +1,40 @@
-# VP3 Vision Lab v1.19.0
+# VP3 Vision Lab
 
-VP3 Vision Lab is the user's motion capture and training workspace. Pinch Canvas is the frontside canvas feature. The three Vision Lab editors share one full-screen layout: Motion capture, Hand training and Compare movements.
+Motion capture, Hand training and Compare movements share a full-screen editor. Change workspaces from the header, and use the left tabs for tools. On phones, selecting Record or Play opens the preview; use a tool tab to reopen the sidebar.
 
-## Navigation
+## Recording countdown
 
-Open `vision-lab.html` or `motion-v1.19.0.html`. Hover over or click the logo for the shared workspace menu. Pinch Canvas is Home. Motion capture, Hand training, Compare movements and Catch Lab are available from every page; the header workspace selector also switches to `hand-training-v1.19.0.html` and `compare-v1.19.0.html`. Pinch Canvas opens the frontside canvas. Use the left tabs to change tools. Long tool sections scroll inside their panel; the document stays fixed. On narrow screens, use the panel toggle or a tool tab to open the drawer, and Escape or the panel toggle to return to the preview.
+Every Record and fresh test recording starts with a visible countdown. Set **Countdown (seconds)** beside the Record button to a whole number from 1 to 30; the default is 3. The setting is saved in this browser and shared by the editors. Cancel, Stop camera, switching away or leaving the page cancels a pending countdown. Nothing is recorded during the countdown.
+
+If tracking is incomplete at zero, the editor explains what to show and waits up to 15 seconds for a clear track. It then starts automatically or cancels with nothing recorded. There are no separate in-app recording approval checkboxes. Start camera still uses the browser's camera permission prompt.
 
 ## Motion capture
 
-In Capture, start the camera, enter a motion name, confirm recording consent and record 2–15 seconds. Optional video requires its own choice and is recorded without audio. After capture, review the original recording in the main stage. Use Play/Pause, Restart, speed, frame stepping and the timeline. Seeking or stepping does not complete the required full replay. Save or discard in Examples; retaining optional video is a separate checkbox.
+In Capture, start the camera, name the motion and choose **Start recording**. Stand far enough away to show one person's head, shoulders, hands, hips and feet. After the countdown, record a complete movement for 2–15 seconds. Jumping jacks are the first supported body movement: start closed, open fully, then return closed.
 
-The timeline derives skeletons, original timestamps and observed movement phases from the selected recording. Missing evidence stays visible. Processed video analysis uses its own media clock and never replaces original training observations.
+Optional camera video is an output choice and has no audio. Review the full skeleton or video playback in Examples, then Save or Discard. Video retention is a separate save choice. Scrubbing or stepping through frames does not complete a full replay.
 
-Prepare the saved examples in Train, then use Test for a fresh attempt. Evaluation stays separate from training. Settings includes camera/display controls, tracking diagnostics and explicitly labeled simulated practice.
+Prepare saved examples in Train, then record a fresh attempt in Test. Body recognition keeps its existing movement-specific preparation step. Evaluation attempts remain separate from teaching examples. Settings includes camera/display controls, diagnostics and labeled simulated practice.
 
-## Hand training
+## Hand training: Teach, then Try it
 
-Choose or create a local profile from Capture, choose camera or simulated input, and select a control/motion name. Capture an example, review its complete skeleton playback in Examples, then Save. In Train, prepare the recognizer and test a new attempt. Controls contains the existing catalog and Train this movement shortcuts. Settings contains profile management and display/camera preferences.
+1. In **Teach**, choose or create a profile, select camera or simulated practice, and name a control or movement.
+2. Start the camera, choose **Start recording**, wait for the countdown, perform one movement and Stop. A hand example lasts 1–8 seconds.
+3. In Examples, watch the complete replay and choose Save. Saving automatically updates learning for this profile and source. Add 3–5 varied examples for more dependable recognition.
+4. In **Try it**, select the expected movement and choose **Start test recording**. The countdown runs again before a separate fresh attempt. Only its result summary is saved; its skeleton does not become a teaching example.
 
-Pause/resume and speed changes preserve watched progress. Seeking, stepping, focus loss or a covered mobile preview interrupts an unfinished full review. Starting playback exposes the preview on mobile.
+Renaming, deleting or importing saved examples updates learning automatically. Saved learning is restored when you reopen the editor. Camera and simulated practice always use separate examples, models and results. Profiles organize local browser data; they do not identify a person automatically. Export a profile before clearing site data or changing devices.
 
 ## Compare movements
 
-Choose and review a reference, record or import a separate attempt, replay and accept it, then compare. Analysis contains cycles, alignment, observations and evidence gaps. Saved holds explicit save/export/import and saved comparisons. Settings contains camera, tracking and simulated practice. The central stage switches among the live camera, side-by-side skeletons and ghost overlay. Reference and attempt retain separate original clocks during phase alignment.
+Choose a previously reviewed reference, or import and replay a reference before accepting it. In Capture, start the camera and choose Start recording. After the countdown, record a separate attempt, replay and accept it, then Compare. Saving and exporting a comparison remain separate actions. Comparison never changes training examples or fires live canvas controls.
 
-## Data and integration
+## Catch Lab: assisted toss
 
-Existing examples, local profiles, storage keys and formats are preserved. Local profiles organize browser data; they are not account sign-in or verified identity. Export a backup before clearing browser storage. The interface name does not change the existing VP3 endpoint contracts or enable automatic training uploads. Replays and comparisons create no live actions.
+Keep the three-finger pickup: bring the thumb, index and middle finger together over the ball. Open the grip intentionally to toss. Even a stationary opening gets a gentle forward arc; comfortable hand movement adds power and limited steering toward Orbit. Tracking loss cannot release the ball. These are game mappings from observed movement, not measurements of physical depth or force.
 
-Physical camera accuracy and recognition acceptance still require testing on the intended device. Motion capture and hand training retain their recognition thresholds, raw data, model assets and reusable module versions.
+## Data and verification
 
-## Catch Lab: pinch, move, release
+Existing profiles, examples, data formats, local model assets and reusable module versions are preserved. Starting the camera, recording, saving and importing are explicit user actions. Nothing is automatically uploaded or shared with VP3.
 
-Open `catch-v1.19.0.html` and start the camera. The existing layout, shared hand pointer and hand/body overlay remain in use.
-
-1. Open your right thumb–index pinch and place its pointer over the ball.
-2. Pinch to pick up and hold the ball.
-3. Move your hand in the direction of the throw, then open that same pinch while moving. A comfortable upward or diagonal toss is a useful first trial.
-4. Open your hand for Orbit's return and pinch as the ball reaches your pointer to catch it.
-
-The current throw uses one thumb–index pinch. Middle finger position, a backswing stage, a palm-turn stage and the old load profile do not control it. A stationary release drops the ball. Recent coherent hand movement supplies relative throw strength; the last movement direction supplies heading and loft. Faster movement changes strength without changing the launch angle for the same heading. Downward movement produces a lower throw and may hit the floor sooner.
-
-The ball travels forward into the court as a game mapping from the observed two-dimensional movement. This does not measure absolute depth, physical velocity or force. Motion occurring entirely between camera captures cannot be reconstructed.
-
-### Release and grip
-
-The first qualified opening fixes the last closed hand position and motion. Continued opening confirms release. Finger spreading cannot add speed or move that launch point. A bounded, cadence-aware release window tolerates ordinary timing differences; observed rest and tracking uncertainty clear movement evidence. Missing or contradictory contact evidence cannot release the ball. The stable shared pointer and thumb–index contact-retention checks are retained.
-
-### Throw power and review
-
-The existing on-court meter shows current relative throw power. It is feedback about recent movement, not a charge that builds by waiting. Wrist/body noise does not add power. The old backpull/turn calibration profile is not applied to the new mechanism; saved profile data is preserved.
-
-Optional skeleton review remains in Settings → Motion. Enable it before throwing, close Settings to play, then reopen Motion to inspect the release. It records only a short in-memory skeleton buffer, without video/audio or uploads.
-
-Orbit still retrieves short, wide or dropped balls and returns them after a fresh open right hand. The left hand does not aim. Pickup, throw and catch use tracked hands; session buttons only manage the camera or game.
-
-### Install
-
-Use the complete Full Deployment ZIP and extract it into the existing `/pinch/` folder with overwrite enabled. Open `catch-v1.19.0.html`; Home is `launch-v1.19.0.html`. Confirm v1.19.0 in the header.
-
-### Physical test
-
-Begin with a stationary held pinch, then try a gentle, normal and faster upward toss, releasing the same pinch during movement. Check whether direction, strength and release timing feel predictable. Repeat with diagonal and downward movement, a stopped hand, brief fingertip occlusion and a returned catch. Record unsuccessful attempts too. Automated software checks do not establish physical camera usability.
+Automated browser checks use synthetic detector observations through the real editor adapters, recorders and browser storage. Physical camera recognition and comfort still need checking on the intended device.

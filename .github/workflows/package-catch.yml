@@ -1,7 +1,7 @@
-name: Verify and package Catch v1.20.0
+name: Verify and package Vision Lab v1.20.1
 on:
   push:
-    branches: [feature/catch-assisted-toss-v1.20.0]
+    branches: [feature/vision-editors-countdown-v1.20.1]
   pull_request:
     branches: [main]
 permissions:
@@ -27,41 +27,62 @@ jobs:
           node --experimental-default-type=module --test --test-reporter=tap tests/*.test.mjs | tee /tmp/catch-build-results/node-tests.tap
       - name: Check the committed deployment on the final PR revision
         if: github.event_name == 'pull_request'
-        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Catch-v1.20.0-Full-Deployment.zip --source .
+        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.20.1-Full-Deployment.zip --source .
       - name: Build complete reproducible ZIP and verify fresh extraction
         run: |
           python3 tools/build_catch_release.py
-          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Catch-v1.20.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.20.1-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
           python3 -m unittest discover -s tests -p 'test_catch_release.py'
       - name: Benchmark source processing independently of camera inference
         run: node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
       - name: Install browser test dependency
+        timeout-minutes: 5
         run: |
           npm install --prefix /tmp/catch-browser-env --no-save --package-lock=false playwright@1.62.1
-          /tmp/catch-browser-env/node_modules/.bin/playwright install --with-deps chromium webkit
+          docker pull mcr.microsoft.com/playwright:v1.62.1-noble
       - name: Test the fresh ZIP in desktop and mobile Chromium and WebKit
         env:
           CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
           CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
           CATCH_BROWSER_RESULTS: /tmp/catch-build-results/browser
-        run: node tests/catch-browser.mjs
+        run: |
+          docker run --rm --init --ipc=host \
+            -v "$PWD:$PWD:ro" -w "$PWD" \
+            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
+            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
+            -v /tmp/catch-build-results:/tmp/catch-build-results \
+            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e CATCH_BROWSER_RESULTS \
+            mcr.microsoft.com/playwright:v1.62.1-noble node tests/catch-browser.mjs
+      - name: Exercise motion and hand editors with countdowns and durable teaching
+        env:
+          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
+          CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
+          EDITOR_BROWSER_RESULTS: /tmp/catch-build-results/editors
+        run: |
+          docker run --rm --init --ipc=host \
+            -v "$PWD:$PWD:ro" -w "$PWD" \
+            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
+            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
+            -v /tmp/catch-build-results:/tmp/catch-build-results \
+            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e EDITOR_BROWSER_RESULTS \
+            mcr.microsoft.com/playwright:v1.62.1-noble node tests/editors-browser.mjs
       - name: Record software acceptance evidence and scorecard
         run: node tools/record_catch_acceptance.mjs /tmp/catch-build-results
       - name: Upload complete release and verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Catch-v1.20.0-full-deployment-and-verification
+          name: Vision-Lab-v1.20.1-full-deployment-and-verification
           path: |
-            releases/Pinch-Canvas-Catch-v1.20.0-Full-Deployment.zip
+            releases/Pinch-Canvas-Vision-Lab-v1.20.1-Full-Deployment.zip
             /tmp/catch-build-results
       - name: Save verified ZIP and evidence on the release branch
         if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/Pinch-Canvas-Catch-v1.20.0-Full-Deployment.zip docs/results/v1.20.0/archive.json docs/results/v1.20.0/browser.json docs/results/v1.20.0/performance.json docs/results/v1.20.0/scorecard.json
+          git add releases/Pinch-Canvas-Vision-Lab-v1.20.1-Full-Deployment.zip docs/results/v1.20.1/archive.json docs/results/v1.20.1/browser.json docs/results/v1.20.1/performance.json docs/results/v1.20.1/scorecard.json docs/results/v1.20.1/editors.json
           if ! git diff --cached --quiet; then
-            git commit -m "Package verified Catch v1.20.0 and software acceptance evidence"
+            git commit -m "Package verified Vision Lab v1.20.1 and software acceptance evidence"
             git push origin HEAD:${{ github.ref_name }}
           fi
