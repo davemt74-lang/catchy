@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a reproducible complete Catch v1.20.0 deployment from tracked source."""
+"""Build a reproducible complete Vision Lab v1.20.1 deployment from tracked source."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,8 +11,8 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.20.0"
-OUTPUT = ROOT / "releases" / f"Pinch-Canvas-Catch-v{VERSION}-Full-Deployment.zip"
+VERSION = "1.20.1"
+OUTPUT = ROOT / "releases" / f"Pinch-Canvas-Vision-Lab-v{VERSION}-Full-Deployment.zip"
 SKIP = {".github", "tools", "tests", "releases"}
 ORIGINAL_ZIP = "Pinch-Canvas-v1.19.0-Full-Deployment (1).zip"
 
@@ -51,44 +51,35 @@ def build() -> None:
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(origin, destination)
 
-        # Only Catch gets a new URL and module graph. The stable hand tracker,
-        # main Canvas, styling, AI gateway and other versioned workspaces remain
-        # unchanged. This is a Catch hotfix, not a new whole-suite version.
-        modules = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
-                   "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
-        for module in modules:
-            text = (stage / f"{module}-v1.19.0.js").read_text(encoding="utf-8")
-            for dependency in modules:
-                text = text.replace(f"'./{dependency}-v1.19.0.js'", f"'./{dependency}-v{VERSION}.js'")
-            (stage / f"{module}-v{VERSION}.js").write_text(text, encoding="utf-8")
-        write_alias(stage, "catch-v1.19.0.html", f"catch-v{VERSION}.html", [
-            ("Catch Lab <span>· v1.19.0</span>", f"Catch Lab <span>· v{VERSION}</span>"),
-            ('src="./catch-app-v1.19.0.js"', f'src="./catch-app-v{VERSION}.js"'),
-        ])
-        # Other workspaces keep their existing v1.19.0 navigation and assets.
+        # Publish fresh URLs for the complete suite so shared navigation and
+        # every changed editor dependency stay within the same release graph.
+        # Keep existing entry points too, for bookmarks and uploaded backups.
+        from verify_catch_release import release_aliases, alias_text
+        aliases = release_aliases(p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file())
+        for original, destination in aliases.items():
+            (stage / destination).write_text(alias_text(original, (stage / original).read_text(encoding="utf-8"), aliases), encoding="utf-8")
         notes = (
-            "CATCH LAB ASSISTED TOSS v1.20.0\n"
-            "Base full suite: Pinch Canvas / VP3 Vision Lab v1.19.0\n"
+            "VP3 VISION LAB EDITORS v1.20.1\n"
             "Extract this complete ZIP over your web-server /pinch/ directory.\n"
-            "Open /pinch/catch-v1.20.0.html. Other workspaces remain included.\n"
-            "Keep the three-finger grip. A confirmed opening always gets a gentle\n"
-            "25% forward toss, including a stationary release. Palm movement adds\n"
-            "a bounded boost and limited steering toward Orbit. No backpull needed.\n"
-            "Tracking loss freezes ownership; it cannot release a toss.\n"
-            "Diagnostics: Settings > Motion > Copy Diagnostic Report.\n"
+            "Motion capture: /pinch/motion-v1.20.1.html\n"
+            "Hand training: /pinch/hand-training-v1.20.1.html\n"
+            "Pinch Canvas: /pinch/launch-v1.20.1.html\n"
+            "Catch Lab: /pinch/catch-v1.20.1.html (assisted toss retained)\n"
+            "Record and test flows have a saved 1-30 second countdown, default 3.\n"
+            "Press Cancel to stop a countdown; no recording has started yet.\n"
+            "Hand training: Teach -> record -> review -> Save learns automatically.\n"
+            "Try it records a separate fresh test, never a teaching example.\n"
+            "The browser still requests camera access when Start camera is pressed.\n"
             "Software acceptance is separate from physical webcam acceptance.\n"
         )
-        (stage / "CATCH-PATCH-v1.20.0.txt").write_text(notes, encoding="utf-8")
+        (stage / "VISION-LAB-v1.20.1.txt").write_text(notes, encoding="utf-8")
         (stage / "BUILD-INFO.txt").write_text(
-            f"Pinch Canvas full installation; Catch Lab hotfix v{VERSION}\n"
-            f"Underlying suite: v1.19.0\nSource commit: {source_sha}\n"
+            f"Pinch Canvas / VP3 Vision Lab full installation v{VERSION}\n"
+            f"Source commit: {source_sha}\n"
             f"Source UTC: {datetime.fromtimestamp(source_time, timezone.utc).isoformat()}\n"
             "Regular files 0644, directories 0755.\n", encoding="utf-8")
         install = stage / "INSTALL.txt"
-        install.write_text(
-            f"CATCH LAB HOTFIX v{VERSION}: After extraction, open catch-v{VERSION}.html.\n"
-            "The main Pinch Canvas remains at v1.19.0.\n\n"
-            + install.read_text(encoding="utf-8"), encoding="utf-8")
+        install.write_text(notes + "\n" + install.read_text(encoding="utf-8"), encoding="utf-8")
         regular = sorted(p for p in stage.rglob("*") if p.is_file() and p.name != "FILES.sha256")
         manifest = "".join(
             hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(stage).as_posix() + "\n"

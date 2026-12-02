@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./compare-v1.19.0.css">
   <link rel="stylesheet" href="./vision-lab-v1.19.0.css">
   <link rel="stylesheet" href="./workspace-menu-v1.19.0.css">
+  <link rel="stylesheet" href="./recording-countdown-v1.19.0.css">
 </head>
 <body class="vision-lab" data-vision-workspace="compare">
   <a class="skip-link" href="#main">Skip to movement comparison</a>
@@ -44,10 +45,10 @@
         <div class="buttons"><button id="start-camera">Start camera</button><button id="stop-camera" disabled>Stop camera</button></div>
         <div class="pair"><h3>Capture the whole cycle</h3><span id="record-clock" class="capture-clock">0.0 / 15s</span></div>
         <p class="small-copy muted">Start closed, open fully, then return closed. Record 2–15 seconds with a clear view of your hands and feet.</p>
-        <label class="check consent"><input id="record-consent" type="checkbox"><span>I agree to record this skeleton attempt.<small>Review it before accepting. This attempt stays separate from your training examples. Camera video is not retained here.</small></span></label>
+        <label class="recording-delay">Countdown (seconds)<input data-recording-delay-input type="number" min="1" max="30" step="1" value="3" inputmode="numeric"><small>1–30 seconds to get into position. Your choice is saved.</small></label>
         <div class="capture-progress" aria-hidden="true"><span id="record-progress"></span></div>
-        <div class="buttons"><button id="record-attempt" class="primary" disabled>Record attempt</button><button id="stop-recording" disabled>Stop recording</button><button id="discard-attempt" class="danger" disabled>Discard attempt</button></div>
-        <p id="record-status" class="small-copy muted" role="status">Start the camera and confirm consent when you are ready.</p>
+        <div class="buttons"><button id="record-attempt" class="primary" disabled>Start recording</button><button id="stop-recording" disabled>Stop recording</button><button id="discard-attempt" class="danger" disabled>Discard attempt</button></div>
+        <p id="record-status" class="small-copy muted" role="status">Start the camera, then choose Start recording. The countdown gives you time to get into position.</p>
         <div class="attempt-summary"><h3 id="attempt-name">No attempt recorded</h3><p id="attempt-meta" class="small-copy muted">A fresh attempt stays separate from the reference and training set.</p></div>
         <div class="attempt-review"><div class="buttons"><button id="review-attempt" disabled>Replay full attempt</button><button id="pause-attempt" disabled>Stop review</button><button id="accept-attempt" class="attempt-button" disabled>Accept attempt</button><label class="file-button">Import attempt<input id="import-attempt" type="file" accept="application/json,.json"></label></div><p id="attempt-review-status" class="legal-note">Replay the complete attempt before accepting it for comparison. Imported recordings retain their original source; import does not prove they are unseen.</p></div>
       </section>
@@ -134,5 +135,6 @@
   </div>
   <script type="module" src="./compare-app-v1.19.0.js"></script>
   <noscript><p class="noscript">Enable JavaScript to record and compare movements locally.</p></noscript>
+<section id="recording-countdown" class="recording-countdown" aria-label="Recording countdown" hidden><div role="status" aria-live="polite" aria-atomic="true"><strong id="countdown-title">Recording starts in</strong><b id="countdown-value">3</b><p id="countdown-detail">Get into position. Nothing is recording yet.</p></div><button id="cancel-countdown" type="button">Cancel</button></section>
 </body>
 </html>

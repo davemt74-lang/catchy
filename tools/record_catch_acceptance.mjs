@@ -8,10 +8,12 @@ import assert from 'node:assert/strict';
 const directory = process.argv[2];
 const json = name => JSON.parse(readFileSync(join(directory,name),'utf8'));
 const browser = json('browser/browser.json'), archive = json('archive.json'), performance = json('performance.json');
+const editors = json('editors/editors.json');
+assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=15&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=129); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=153); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -19,6 +21,12 @@ const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
+  'Recording flow clarity':['separate in-app approval sections removed in all three editors','Motion Capture can request recording after camera start','missing tracking visibly waits, with a bounded timeout'],
+  'Configurable countdown':['saved whole seconds 1–30; default 3','shared settings across editors, reload and tabs','24 timing, cancellation, preference and race tests'],
+  'Countdown lifecycle':['all body, hand, fresh test and comparison start paths','Cancel, Stop camera, focus/page loss and context fences','no early recording or duplicate starts'],
+  'Hand teaching':['Teach -> record -> full review -> Save','learning updates automatically after saving and renaming','import automatically learns in a separate profile; delete clears learning'],
+  'Fresh test separation':['fresh attempts use countdown and frozen taught examples','only result summaries retained; sample count and model unchanged','camera and simulation have separate examples and models'],
+  'Editor persistence and layout':['profile, learning and countdown restore with camera off','header navigation stays within the new release','desktop/mobile Chromium and WebKit; no page overflow or errors'],
   'Gentle toss guarantee':['stationary opening always gets 25% power','immediate release after pickup needs no warmup','30-second hold cannot disarm a toss'],
   'Three-finger grip':['index-only opening retains thumb-middle ownership','pickup repeated at 10/15/20/30/60 FPS','image-space grip supports distance and world-model disagreement'],
   'Release lifecycle':['one launch per confirmed opening','frozen visible origin','canceled/unknown/lost inputs cannot launch'],
@@ -30,14 +38,14 @@ const evidence = {
   'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
   'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.20.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report = { version:'1.20.1', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   scope:'Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.',
-  tests, rally, archive, performance,
+  tests, rally, archive, performance, editors,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
   limitations:['No physical webcam/real-person gesture validation','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.20.0'; mkdirSync(out,{recursive:true});
-for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance}))
+const out='docs/results/v1.20.1'; mkdirSync(out,{recursive:true});
+for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));

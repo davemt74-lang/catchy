@@ -10,9 +10,21 @@ import subprocess
 import tempfile
 import zipfile
 
-VERSION = "1.20.0"
+VERSION = "1.20.1"
 MODULES = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
            "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
+def release_aliases(names):
+    return {name: name.replace("-v1.19.0", f"-v{VERSION}") for name in names
+            if ("/" not in name and "-v1.19.0" in name and Path(name).suffix in {".html", ".js", ".css"})
+            or name == "docs/motion-quickstart-v1.19.0.md"}
+
+def alias_text(name, text, aliases):
+    for old, new in aliases.items():
+        text = text.replace(old, new)
+    if name.endswith(".html"):
+        text = text.replace('="1.19.0"', f'="{VERSION}"').replace("v1.19.0</", f"v{VERSION}</")
+    return text
+
 SKIP = {".github", "tools", "tests", "releases"}
 
 def release_source(root):
@@ -38,6 +50,7 @@ def verify_release(archive, source=None, extract_to=None):
             raise ValueError("CRC verification failed")
         required = ["index.html", "launch-v1.19.0.html", "motion-v1.19.0.html",
                     "hand-training-v1.19.0.html", "compare-v1.19.0.html", f"catch-v{VERSION}.html",
+                    f"motion-v{VERSION}.html", f"hand-training-v{VERSION}.html", f"recording-countdown-v{VERSION}.js",
                     "vendor/hand_landmarker.task", "vendor/pose_landmarker_lite.task",
                     "vendor/vision_bundle.mjs", "FILES.sha256"]
         required += [f"{m}-v{VERSION}.js" for m in MODULES]
@@ -61,16 +74,14 @@ def verify_release(archive, source=None, extract_to=None):
                 if z.read(name) != (source / name).read_bytes():
                     raise ValueError(f"Archive differs from source: {name}")
                 source_count += 1
-        for m in MODULES:
-            expected = z.read(f"{m}-v1.19.0.js").decode()
-            for dep in MODULES:
-                expected = expected.replace(f"'./{dep}-v1.19.0.js'", f"'./{dep}-v{VERSION}.js'")
-            if z.read(f"{m}-v{VERSION}.js").decode() != expected:
-                raise ValueError(f"Versioned module mismatch: {m}")
+        aliases = release_aliases(names)
+        for old, new in aliases.items():
+            if new not in names or z.read(new).decode() != alias_text(old, z.read(old).decode(), aliases):
+                raise ValueError(f"Versioned asset mismatch: {new}")
         html = z.read(f"catch-v{VERSION}.html").decode()
         if f'src="./catch-app-v{VERSION}.js"' not in html or f"· v{VERSION}</span>" not in html:
             raise ValueError("Incorrect Catch entry page/version")
-        pending = [f"catch-app-v{VERSION}.js"]
+        pending = [f"catch-app-v{VERSION}.js", f"motion-app-v{VERSION}.js", f"hand-training-app-v{VERSION}.js", f"compare-app-v{VERSION}.js"]
         visited = set()
         reference = re.compile(r"(?:from\s*|import\s*\(|new URL\s*\()\s*['\"](\.[^'\"]+)['\"]")
         while pending:
@@ -88,9 +99,9 @@ def verify_release(archive, source=None, extract_to=None):
             z.extractall(destination)
             script = """import {pathToFileURL} from 'node:url';
 const root = process.argv[1];
-const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.20.0.js'));
-const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.20.0.js'));
-const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.20.0.js'));
+const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.20.1.js'));
+const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.20.1.js'));
+const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.20.1.js'));
 if(new CatchMotionTracker({naturalThrow:true}).getSnapshot().fresh !== false) throw Error('motion startup');
 if(new CatchGame().getSnapshot().phase !== 'ready') throw Error('game startup');
 if(new CatchDiagnostics().report().schema !== 'pinch.catch.diagnostics.v1') throw Error('diagnostics startup');
@@ -103,7 +114,7 @@ if(new CatchDiagnostics().report().schema !== 'pinch.catch.diagnostics.v1') thro
         result = {"version": VERSION, "archive": archive.name, "bytes": archive.stat().st_size,
                   "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
                   "manifestFiles": len(manifest), "sourceFilesMatched": source_count,
-                  "moduleGraphFiles": len(visited), "freshExtraction": "passed"}
+                  "moduleGraphFiles": len(visited), "versionedAliases": len(aliases), "freshExtraction": "passed"}
         print(json.dumps(result, sort_keys=True))
         return result
 

@@ -1,3 +1,4 @@
+import { mountRecordingCountdown } from './recording-countdown.js';
 import { initVisionLabShell } from './vision-lab-shell.js';
 import { VisionMotionTimeline, observedFrameIndex } from './vision-motion-timeline.js';
 import { MotionCamera, MotionPerformanceProbe } from './motion-camera.js';
@@ -42,6 +43,7 @@ const practiceStore = new MotionStore({allowSimulated:true});
 const videoStore = new MotionVideoStore();
 const practiceVideoStore = new MotionVideoStore({allowSimulated:true});
 let sourceMode=preferences.mode, rows=[], model=null, currentFrame=null, cameraStatus={state:'idle'}, pendingReview=null, reviewSaved=false, reviewComplete=false, importQueue=[];
+let recordingDelay;
 let playing=null, testRun=null, saving=false, preparing=false, switching=false, unknownAttempts=0, lastUI=0;
 let editorReviewFrame=null,editorReviewPosition=0,editorTimelineKey='';
 const editorTimeline=new VisionMotionTimeline({canvas:$('motion-timeline'),playhead:$('timeline-playhead'),onSeek:guard(target=>seekReview(target))});
@@ -64,7 +66,7 @@ const camera = new MotionCamera({video:$('motion-video'),onFrame:receiveCameraFr
   onStatus:state=>{const previousState=cameraStatus.state;cameraStatus=state; if(['error','loading','ready','paused','stopped'].includes(state.state)&&state.state!==previousState){
     if(state.state==='error')status(state.message,'error');
     else if(state.state==='loading')status(state.message);
-    else if(state.state==='ready'&&!testRun&&recorder.state!=='recording')status('Camera ready. Wait for one clear full-body track, then record when you are ready.');
+    else if(state.state==='ready'&&!testRun&&recorder.state!=='recording')status('Camera ready. Wait for one clear full-body track, then press Start recording. A countdown gives you time to get into position.');
   }refreshButtons();}});
 camera.configure({keepCameraOnBlur:preferences.keepCamera,displayMirrored:preferences.mirror});
 $('display-mirror').checked=preferences.mirror;$('show-video').checked=preferences.video;$('keep-camera').checked=preferences.keepCamera;$('test-device').value=preferences.device;
@@ -74,14 +76,31 @@ function liveReady() {
     && currentFrame.participant_count===1 && currentFrame.participant_ref && currentFrame.body
     && time()-currentFrame.body.timestamp_ms<=600 && bodyFeatures(currentFrame).valid && !document.hidden && document.hasFocus();
 }
+function cameraReady() {return sourceMode==='camera'&&camera.isRunning&&camera.active&&!document.hidden&&document.hasFocus();}
+recordingDelay=mountRecordingCountdown({
+  isCurrent:context=>cameraReady()&&camera.sessionId===context.sessionId&&(!context.modelId||model?.model_id===context.modelId),
+  readiness:()=>({ready:!!liveReady(),message:currentFrame?.participant_count>1?'Keep only one person in view. Nothing is recording yet.':'Show your full body, including hands and feet. Recording starts when tracking is clear.'}),
+  onStart:request=>request.kind==='example'?beginRecording():beginTest(),
+  onChange:()=>refreshButtons(),
+  onCancel:message=>{if(videoStarting||videoFinalizing){cancelVideoCapture('countdown-canceled');recorder.discard();}text('record-status',message);text('test-status',message);status(message);refreshButtons();},
+  onError:fail,
+});
+function requestRecording(kind) {
+  if(!cameraReady())throw new Error('Start the camera and keep this page active first.');
+  if(busy()||recordingDelay.timer.active||playing||pendingReview)throw new Error('Finish or discard the current item first.');
+  if(kind==='example'&&!$('motion-label').value.trim())throw new Error('Name your movement first.');
+  if(kind==='attempt'&&(!model||model.source!=='camera'))throw new Error('Prepare camera examples before a fresh test.');
+  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind,context:{sessionId:camera.sessionId,modelId:kind==='attempt'?model.model_id:null}});
+  showEditorStage();status('Countdown started. Get into position; nothing is recording yet.');refreshButtons();
+}
 function unsavedReview() {return !!pendingReview&&(!reviewSaved||!!media?.analysis&&!analysisSaved);}
-function busy() {return recorder.state==='recording'||!!testRun||saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing;}
+function busy() {return recorder.state==='recording'||!!testRun||saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing||!!recordingDelay?.timer.pending;}
 function refreshButtons() {
   const live=liveReady(), occupied=busy(), replaying=playing?.kind==='replay'&&!playing.scrubbed&&!playing.paused;
   $('start-camera').disabled=camera.isRunning||camera.isStarting||sourceMode==='simulated'||occupied;
   $('stop-camera').disabled=!camera.isRunning&&!camera.isStarting;
-  $('record-example').disabled=!live||occupied||!!playing||!!pendingReview||!$('record-consent').checked;
-  $('stop-recording').disabled=recorder.state!=='recording';
+  $('record-example').disabled=!cameraReady()||occupied||!!playing||!!pendingReview||!$('motion-label').value.trim();
+  $('stop-recording').disabled=recorder.state!=='recording'&&!recordingDelay?.timer.active;
   $('discard-recording').disabled=saving||preparing||switching||videoProcessing||!pendingReview&&!videoStarting&&!videoFinalizing&&recorder.state!=='recording'&&recorder.state!=='invalid';
   text('discard-recording',reviewSaved?'Close review':'Discard');
   $('replay-example').disabled=!pendingReview||occupied||replaying||!!media?.blob&&!mediaReady;
@@ -90,8 +109,8 @@ function refreshButtons() {
   $('save-example').disabled=!pendingReview||!reviewComplete||reviewSaved||saving||occupied||replaying||!!media?.analysis&&!analysisReviewed&&!analysisSaved;
   $('prepare-recognizer').disabled=!rows.length||occupied||!!playing||preparing;
   $('export-model').disabled=!model;
-  $('start-test').disabled=!live||!model||model.source!=='camera'||occupied||!!playing||!$('test-consent').checked;
-  $('stop-test').disabled=!testRun;
+  $('start-test').disabled=!cameraReady()||!model||model.source!=='camera'||occupied||!!playing||!!pendingReview;
+  $('stop-test').disabled=!testRun&&!recordingDelay?.timer.active;
   $('measure-performance').disabled=!live||probe.active||occupied||!!playing;
   $('export-performance').disabled=!probe.result;
   $('export-examples').disabled=!rows.length;
@@ -121,12 +140,16 @@ function refreshButtons() {
   $('previous-frame').disabled=$('next-frame').disabled=$('replay-position').disabled;
   for(const id of ['motion-label','expected-motion','expected-reps','test-duration'])$(id).disabled=occupied;
   $('accept-suggestion').disabled=occupied;
+  const countdown=recordingDelay?.timer.snapshot(),pending=recordingDelay?.timer.active;
+  if(countdown?.phase==='counting')text('record-status',`Recording starts in ${countdown.remaining} seconds. Get into position.`);
+  else if(countdown?.phase==='waiting')text('record-status',countdown.message);
   const recording=recorder.state==='recording';
   $('active-controls').hidden=!recording&&!testRun&&!playing&&!videoStarting&&!videoFinalizing&&!videoProcessing;
   text('active-title',videoStarting?'Starting optional video':videoFinalizing?'Finishing recorded clip':videoProcessing?'Processing recorded frames':recording?videoSession?'Recording video + skeleton':'Recording skeleton':testRun?`Fresh attempt · ${testRun.count} reps`:playing?.kind==='simulation'?`Simulation · ${playing.run.count} reps`:'Recorded review');
   text('active-detail',recording?`${(recorder.durationMs/1000).toFixed(1)} / 15 seconds · not saved`:testRun?'Evaluation only · separate from training':'Local review · no live actions');
   text('active-stop',videoStarting||videoFinalizing||videoProcessing?'Cancel':'Stop');
-  $('active-controls').hidden=!recording&&!testRun&&(!playing||playing.paused||playing.scrubbed)&&!videoStarting&&!videoFinalizing&&!videoProcessing;
+  $('active-controls').hidden=!pending&&!recording&&!testRun&&(!playing||playing.paused||playing.scrubbed)&&!videoStarting&&!videoFinalizing&&!videoProcessing;
+  if(pending){text('active-title',countdown.phase==='waiting'?'Waiting for tracking':`Recording in ${countdown.remaining}`);text('active-detail',countdown.message);text('active-stop','Cancel');}
   syncEditorState();
 }
 
@@ -167,6 +190,7 @@ function receiveCameraFrame(frame) {
 
 function interrupted(event) {
   const reason=event?.reason||'tracking-interrupted';
+  if(!['tracking-gap','ambiguous-participants','participant-discontinuity'].includes(reason))recordingDelay?.timer.cancel(`Recording canceled: ${humanReason(reason)}. Nothing was recorded.`);
   if(videoStarting||videoFinalizing){cancelVideoCapture(reason);recorder.discard();text('record-status',`Discarded: ${humanReason(reason)}. No recording was saved.`);}
   if(recorder.state==='recording'){recorder.interrupt(reason);syncRecording();}
   if(testRun?.source==='camera')finishTest(true,reason);
@@ -181,11 +205,11 @@ function syncRecording() {
     text('record-status',`Recording skeleton · ${snapshot.frameCount} frames · Stop after a complete movement.`);text('stage-phase','Recording example');
   } else if(snapshot.state==='review'&&!pendingReview&&!videoFinalizing) {
     if(videoSession){finalizeVideoRecording().catch(fail);}
-    else {showReview(recorder.packet(),false);$('record-consent').checked=false;
+    else {showReview(recorder.packet(),false);
       status('Recording stopped. Replay the skeleton, then choose Save or Discard.','success');}
   } else if(snapshot.state==='invalid') {
     cancelVideoCapture(snapshot.reason);
-    pendingReview=null;reviewComplete=false;$('review-box').hidden=true;$('record-consent').checked=false;
+    pendingReview=null;reviewComplete=false;$('review-box').hidden=true;
     text('record-status',`Discarded: ${humanReason(snapshot.reason)}. No example was saved.`);text('stage-phase','Recording interrupted');
     status(`Recording discarded: ${humanReason(snapshot.reason)}. Begin a fresh example when tracking is clear.`,'warning');
   }
@@ -193,7 +217,7 @@ function syncRecording() {
 }
 
 async function beginRecording() {
-  if(!liveReady()||!$('record-consent').checked)throw new Error('A clear live body track and recording consent are required.');
+  if(!liveReady())throw new Error('Show one clear full-body track before recording starts.');
   if(pendingReview||busy()||playing)throw new Error('Finish reviewing or discard the current item first.');
   if(recorder.state==='invalid')recorder.discard();
   const frame=currentFrame,sampleId=crypto.randomUUID(),generation=++videoGeneration;
@@ -202,10 +226,10 @@ async function beginRecording() {
     try{
       const stream=camera.handTracker?.stream||$('motion-video').srcObject;
       const result=await videoCapture.start({stream,consent:true,sampleId,source:'camera',width:$('motion-video').videoWidth,height:$('motion-video').videoHeight});
-      if(generation!==videoGeneration||!liveReady()||!$('record-consent').checked||!$('record-video').checked||currentFrame.session_id!==frame.session_id||currentFrame.participant_ref!==frame.participant_ref)throw new Error('Recording start was interrupted. Begin a fresh example.');
+      if(generation!==videoGeneration||!liveReady()||!$('record-video').checked||currentFrame.session_id!==frame.session_id||currentFrame.participant_ref!==frame.participant_ref)throw new Error('Recording start was interrupted. Begin a fresh example.');
       videoSession={generation,sampleId,captureStartMs:result.captureStartMs,capturedAt:new Date().toISOString()};
       videoCapture.completion.then(()=>{if(videoSession?.generation===generation&&recorder.state==='recording'){try{recorder.finish();}catch(error){fail(error);}syncRecording();}},error=>{if(videoSession?.generation===generation){recorder.interrupt('video-capture-failed');syncRecording();fail(error);}});
-    }catch(error){if(generation===videoGeneration){cancelVideoCapture('start-failed');$('record-consent').checked=false;}throw error;}
+    }catch(error){if(generation===videoGeneration){cancelVideoCapture('start-failed');}throw error;}
     finally{if(generation===videoGeneration)videoStarting=false;refreshButtons();}
   }
   try{
@@ -228,9 +252,9 @@ async function finalizeVideoRecording() {
     const clip=validateVideoAttachment({contract:'pinch.motion.video-attachment.v1',clip_id:crypto.randomUUID(),sample_id:sample.sample_id,
       source:sample.source,mime_type:result.mimeType,bytes:result.blob.size,sha256,duration_ms:result.durationMs,width:result.width,height:result.height,
       has_audio:false,consent:true,sample_offset_ms:firstCaptureAt-result.captureStartMs,sync_method:'recorder-start-clock',captured_at:session.capturedAt});
-    createVideoRecord({sample,clip});videoSession=null;videoFinalizing=false;$('record-consent').checked=false;$('record-video').checked=false;
+    createVideoRecord({sample,clip});videoSession=null;videoFinalizing=false;$('record-video').checked=false;
     showReview(sample,false,{clip,blob:result.blob,analysis:null});videoCapture.cancel('transferred-to-review');status('Clip ready for review. Choose separately whether to keep its video when you save.','success');
-  }catch(error){if(videoSession===session){cancelVideoCapture('clip-finalization-failed');recorder.discard();$('record-consent').checked=false;text('record-status','The clip could not finish. No example was saved.');}throw error;}
+  }catch(error){if(videoSession===session){cancelVideoCapture('clip-finalization-failed');recorder.discard();text('record-status','The clip could not finish. No example was saved.');}throw error;}
   finally{if(session.generation===videoGeneration)videoFinalizing=false;refreshButtons();}
 }
 function showReview(sample,saved,evidence=null) {
@@ -295,10 +319,11 @@ async function restartReview(){if(!pendingReview||busy())return;stopPlayback();r
 
 function stopPlayback() {mediaPlayer.stop();if(playing){if(playing.kind==='replay')currentFrame=sourceMode==='camera'?camera.frame:null;playing=null;text('stage-phase','No capture in progress');}refreshButtons();}
 function discardReview() {
+  recordingDelay?.timer.cancel();
   if(saving)return;
   cancelVideoCapture('discarded');cancelVideoProcessing('discarded');reviewGeneration++;stopPlayback();mediaPlayer.unload();mediaView.clear();media=null;mediaReady=false;analysisReviewed=analysisSaved=false;
   recorder.discard();pendingReview=null;reviewSaved=reviewComplete=false;$('review-box').hidden=true;editorReviewFrame=null;editorReviewPosition=0;editorTimeline.setSample(null);$('review-media').hidden=true;
-  $('record-consent').checked=false;$('record-video').checked=false;text('record-status','Discarded. No new example was saved.');text('record-clock','0.0 / 15s');$('record-progress').style.width='0';refreshButtons();
+  $('record-video').checked=false;text('record-status','Discarded. No new example was saved.');text('record-clock','0.0 / 15s');$('record-progress').style.width='0';refreshButtons();
   nextImportedReview();
 }
 function nextImportedReview() {if(!pendingReview&&importQueue.length){showReview(importQueue.shift(),false);text('review-status',`Imported example awaiting full replay and Save. ${importQueue.length} more in this restore queue.`);}}
@@ -362,7 +387,7 @@ async function prepareModel() {
 }
 
 function beginTest() {
-  if(!liveReady()||!model||model.source!=='camera'||!$('test-consent').checked)throw new Error('A live camera track, frozen camera model and evaluation consent are required.');
+  if(!liveReady()||!model||model.source!=='camera')throw new Error('A clear live body track and a prepared camera recognizer are required.');
   if(busy()||playing)throw new Error('Finish the current recording or replay first.');
   const expected=$('expected-motion').value, expectedReps=Number($('expected-reps').value);
   if(!Number.isInteger(expectedReps)||expectedReps<0||expectedReps>100)throw new Error('Expected repetitions must be a whole number from 0 to 100.');
@@ -397,7 +422,7 @@ function finishTest(wasInterrupted=false,reason='finished') {
   const run=testRun;if(!run)return;testRun=null;run.session.interrupt(reason);
   const durationMs=Math.min(120000,time()-run.startedAt),accepted=!wasInterrupted&&run.count>0;
   ledger.record({attemptId:run.id,expected:run.expected,expectedReps:run.expectedReps,count:run.count,accepted,score:run.score,state:wasInterrupted?'rejected':accepted?'recognized':'unknown',reason,durationMs,source:run.source,interrupted:wasInterrupted});
-  $('test-consent').checked=false;setRecognitionState(wasInterrupted?'rejected':accepted?'recognized':'unknown');
+  setRecognitionState(wasInterrupted?'rejected':accepted?'recognized':'unknown');
   text('test-status',wasInterrupted?`Attempt interrupted: ${humanReason(reason)}. Excluded from accuracy totals; start a fresh complete cycle.`:`Attempt finished: ${run.count} accepted full repetitions; expected ${run.expectedReps}. This result is separate from training.`);
   if(!accepted) {text('prediction',wasInterrupted?'Attempt rejected':'Unknown / no complete motion');text('recognition-reason',wasInterrupted?humanReason(reason):'No accepted complete cycle. Standing still, unrelated movement and partial repetitions should remain unknown.');}
   text('stage-phase','No capture in progress');updateLedger();refreshButtons();
@@ -521,15 +546,15 @@ window.addEventListener('pinchcanvas:suggest-recording',event=>offerRecordingSug
 
 $('start-camera').addEventListener('click',guard(async()=>{stopPlayback();currentFrame=null;await camera.start();refreshButtons();}));
 $('stop-camera').addEventListener('click',()=>camera.stop('camera-stop'));
-$('record-example').addEventListener('click',guard(beginRecording));
-$('stop-recording').addEventListener('click',guard(()=>{try{recorder.finish();}finally{syncRecording();}}));
+$('record-example').addEventListener('click',guard(()=>requestRecording('example')));
+$('stop-recording').addEventListener('click',guard(()=>{if(recordingDelay.timer.cancel())return;try{recorder.finish();}finally{syncRecording();}}));
 $('discard-recording').addEventListener('click',discardReview);
 $('replay-example').addEventListener('click',guard(startReplay));$('stop-replay').addEventListener('click',pauseReview);
 $('restart-review').addEventListener('click',guard(restartReview));
 $('save-example').addEventListener('click',guard(saveReviewedExample));
 $('prepare-recognizer').addEventListener('click',guard(prepareModel));
 $('export-model').addEventListener('click',()=>{if(model)download(`pinch-${model.model_id}.json`,exportRecognizer(model));});
-$('start-test').addEventListener('click',guard(beginTest));$('stop-test').addEventListener('click',guard(()=>finishTest()));
+$('start-test').addEventListener('click',guard(()=>requestRecording('attempt')));$('stop-test').addEventListener('click',guard(()=>{if(!recordingDelay.timer.cancel())finishTest();}));
 $('export-evaluation').addEventListener('click',()=>download('pinch-motion-evaluation-results.json',ledger.export()));
 $('load-practice').addEventListener('click',guard(loadPractice));
 $('practice-jacks').addEventListener('click',()=>startPractice('jumping-jacks'));
@@ -559,9 +584,7 @@ $('import-example').addEventListener('change',guard(async event=>{const file=eve
   if(sample.source!==sourceMode)throw new Error('Switch to the matching camera or simulated mode before importing this example.');
   if(busy()||unsavedReview())throw new Error('Save or discard the current recording first.');showReview(sample,false);status('Imported skeleton loaded for review. Replay it, then explicitly Save.');
 }));
-$('record-consent').addEventListener('change',()=>{if(!$('record-consent').checked){if(videoStarting||videoFinalizing)interrupted({reason:'consent-withdrawn'});if(recorder.state==='recording'){recorder.interrupt('consent-withdrawn');syncRecording();}}refreshButtons();});
 $('record-video').addEventListener('change',()=>{if(!$('record-video').checked&&(videoSession||videoStarting))interrupted({reason:'video-consent-withdrawn'});refreshButtons();});
-$('test-consent').addEventListener('change',()=>{if(!$('test-consent').checked&&testRun)finishTest(true,'consent-withdrawn');refreshButtons();});
 $('expected-motion').addEventListener('change',()=>{$('expected-reps').value=$('expected-motion').value==='positive'?'10':'0';});
 async function seekReview(target) {if(!pendingReview||busy()||media?.blob&&!mediaReady)return;
   const frames=reviewFrames();target=Math.max(0,Math.min(reviewDuration(),target));
@@ -596,9 +619,9 @@ for(const [id,key] of [['display-mirror','mirror'],['show-video','video'],['keep
 $('test-device').addEventListener('change',()=>{preferences.device=$('test-device').value.trim();savePreferences();});
 $('measure-performance').addEventListener('click',guard(()=>{if(!liveReady())return;preferences.device=$('test-device').value.trim();if(!preferences.device)throw new Error('Enter the test PC and camera before measuring performance.');savePreferences();probe.begin({device:preferences.device,browser:navigator.userAgent});status('Measuring 60 seconds of actual camera pose updates. Keep this page active and the full body visible.');refreshButtons();}));
 $('export-performance').addEventListener('click',()=>{if(probe.result)download('pinch-motion-performance.json',JSON.stringify(probe.result,null,2));});
-$('accept-suggestion').addEventListener('click',guard(()=>{if(!suggestion||busy())return;const accepted=suggestions.accept(suggestion.suggestion_id);$('motion-label').value=accepted.label;$('recording-suggestion').hidden=true;suggestion=null;labShell.select('capture');$('record-consent').focus({preventScroll:true});status('Suggested motion selected. Confirm recording consent, then press Record example when ready.');}));
+$('accept-suggestion').addEventListener('click',guard(()=>{if(!suggestion||busy())return;const accepted=suggestions.accept(suggestion.suggestion_id);$('motion-label').value=accepted.label;$('recording-suggestion').hidden=true;suggestion=null;labShell.select('capture');$('record-example').focus({preventScroll:true});status('Suggested motion selected. Press Start recording when ready.');}));
 $('dismiss-suggestion').addEventListener('click',()=>{if(suggestion)suggestions.dismiss(suggestion.suggestion_id);suggestion=null;$('recording-suggestion').hidden=true;});
-$('active-stop').addEventListener('click',guard(()=>{if(videoProcessing)cancelVideoProcessing();else if(videoStarting||videoFinalizing)discardReview();else if(recorder.state==='recording'){try{recorder.finish();}finally{syncRecording();}}else if(testRun)finishTest();else stopPlayback();}));
+$('active-stop').addEventListener('click',guard(()=>{if(recordingDelay.timer.cancel())return;if(videoProcessing)cancelVideoProcessing();else if(videoStarting||videoFinalizing)discardReview();else if(recorder.state==='recording'){try{recorder.finish();}finally{syncRecording();}}else if(testRun)finishTest();else stopPlayback();}));
 
 function interruptPlaybackReview() {
   if(videoStarting||videoFinalizing||recorder.state==='recording')interrupted({reason:document.hidden?'page-hidden':'focus-lost'});
@@ -608,7 +631,7 @@ function interruptPlaybackReview() {
 }
 window.addEventListener('blur',interruptPlaybackReview);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptPlaybackReview();});
-window.addEventListener('pagehide',()=>{cancelVideoCapture('page-leave');cancelVideoProcessing('page-leave');mediaPlayer.dispose();videoProcessor.dispose();recorder.interrupt('page-leave');if(testRun)finishTest(true,'page-leave');camera.stop('page-leave');cameraStore.close();practiceStore.close();videoStore.close();practiceVideoStore.close();editorTimeline.dispose();labShell.dispose();});
+window.addEventListener('pagehide',()=>{recordingDelay.dispose();cancelVideoCapture('page-leave');cancelVideoProcessing('page-leave');mediaPlayer.dispose();videoProcessor.dispose();recorder.interrupt('page-leave');if(testRun)finishTest(true,'page-leave');camera.stop('page-leave');cameraStore.close();practiceStore.close();videoStore.close();practiceVideoStore.close();editorTimeline.dispose();labShell.dispose();});
 // A cached document still owns the disposed session; rebuild with the camera off.
 window.addEventListener('pageshow',event=>{if(event.persisted)window.location.reload();});
 
@@ -655,7 +678,7 @@ document.addEventListener('workspacemenu:change',event=>{
 
 function animate(now) {
   try {
-    camera.tick(now);
+    camera.tick(now);recordingDelay.timer.tick(now);
     if(recorder.state==='recording'){recorder.tick(now);syncRecording();}
     if(testRun) {text('attempt-time',`${((now-testRun.startedAt)/1000).toFixed(1)}s`);if(now-testRun.startedAt>=testRun.limitMs)finishTest();}
     if(playing&&!playing.scrubbed&&!playing.paused)tickPlayback(now);
@@ -666,3 +689,6 @@ function animate(now) {
 }
 requestAnimationFrame(animate);
 refreshExamples().then(()=>{status(sourceMode==='simulated'?'Practice examples restored. Your camera is off. Review them or prepare a new practice recognizer.':'Ready. Your camera is off. Start tracking, or explore the separate simulated practice.');refreshButtons();}).catch(error=>{text('storage-status',error.message);fail(error);});
+
+// Read-only state and the real camera adapter support diagnostics and synthetic UI verification.
+export const motionEditor = { camera, recorder, get state() { return { sourceMode, model, pendingReview, reviewComplete, testRun, countdown:recordingDelay.timer.snapshot() }; } };
