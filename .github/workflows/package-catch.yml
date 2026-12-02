@@ -53,19 +53,6 @@ jobs:
             -v /tmp/catch-build-results:/tmp/catch-build-results \
             -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e CATCH_BROWSER_RESULTS \
             mcr.microsoft.com/playwright:v1.62.1-noble node tests/catch-browser.mjs
-      - name: Exercise motion and hand editors with countdowns and durable teaching
-        env:
-          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
-          CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
-          EDITOR_BROWSER_RESULTS: /tmp/catch-build-results/editors
-        run: |
-          docker run --rm --init --ipc=host \
-            -v "$PWD:$PWD:ro" -w "$PWD" \
-            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
-            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
-            -v /tmp/catch-build-results:/tmp/catch-build-results \
-            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e EDITOR_BROWSER_RESULTS \
-            mcr.microsoft.com/playwright:v1.62.1-noble node tests/editors-browser.mjs
       - name: Exercise guided sessions and custom body recognition
         env:
           CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
@@ -79,6 +66,19 @@ jobs:
             -v /tmp/catch-build-results:/tmp/catch-build-results \
             -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e TEACHING_BROWSER_RESULTS \
             mcr.microsoft.com/playwright:v1.62.1-noble node tests/teaching-browser.mjs
+      - name: Exercise motion and hand editors with countdowns and durable teaching
+        env:
+          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
+          CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
+          EDITOR_BROWSER_RESULTS: /tmp/catch-build-results/editors
+        run: |
+          docker run --rm --init --ipc=host \
+            -v "$PWD:$PWD:ro" -w "$PWD" \
+            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
+            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
+            -v /tmp/catch-build-results:/tmp/catch-build-results \
+            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e EDITOR_BROWSER_RESULTS \
+            mcr.microsoft.com/playwright:v1.62.1-noble node tests/editors-browser.mjs
       - name: Record software acceptance evidence and scorecard
         run: node tools/record_catch_acceptance.mjs /tmp/catch-build-results
       - name: Upload complete release and verification evidence
