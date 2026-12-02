@@ -127,7 +127,7 @@ try {
           await tab(page, 'examples'); await page.locator('#save-example').click();
           await page.waitForFunction(() => document.getElementById('app-status').textContent.includes('saved'));
           checks.push('motion missing-track wait -> actual capture -> full replay -> save');
-          await tab(page, 'train');
+          await tab(page, 'recognizer');
           await page.locator('#prepare-recognizer').click(); await page.waitForFunction(() => !!window.editor.state.model);
           await tab(page, 'test'); await recordStart(page, '#start-test');
           await wait(500); await page.locator('#active-stop').click(); checks.push('motion test has its own countdown');
