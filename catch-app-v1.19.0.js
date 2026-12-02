@@ -244,6 +244,9 @@ export class CatchLabApp {
       }
       return;
     }
+    // Body work borrows the camera asynchronously. A fresh hand after Reset
+    // must not display or analyze a body pose captured before that boundary.
+    if (pose && pose.timestamp <= (this.inputAfter ?? -Infinity)) pose = null;
     const result = this.motion.update(rawHands, pose, now, {
       aspect: meta.width > 0 && meta.height > 0 ? meta.width / meta.height : 4 / 3, sourceTimestamp,
       heldBy: current.heldBy, heldPhase: current.phase,

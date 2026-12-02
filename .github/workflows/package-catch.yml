@@ -48,6 +48,7 @@ jobs:
       - name: Record software acceptance evidence and scorecard
         run: node tools/record_catch_acceptance.mjs /tmp/catch-build-results
       - name: Upload complete release and verification evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Catch-v1.19.4-full-deployment-and-verification

@@ -31,8 +31,11 @@ try {
         await context.addInitScript(() => Object.defineProperty(navigator,'clipboard',
           { value: { writeText: async value => { window.copiedCatchReport = value; } } }));
         const page = await context.newPage(), errors = [], missing = [];
+        page.setDefaultTimeout(10000);
+        console.log(`Checking ${engine} ${viewport.width}x${viewport.height}`);
         page.on('pageerror',error => errors.push(error.message));
         page.on('response',response => { if(response.status()>=400) missing.push(response.url()); });
+        try {
         await page.goto(url);
         const center = await page.evaluate(async () => {
           const {catchLabApp:app} = await import('./catch-app-v1.19.4.js');
@@ -78,6 +81,7 @@ try {
         assert.ok(observed.viewport.scrollWidth<=viewport.width+1);
         assert.ok(observed.viewport.scrollHeight<=viewport.height+1);
         await page.getByRole('button',{name:'Catch Lab settings',exact:true}).click();
+        await page.getByRole('tab',{name:'Motion',exact:true}).click();
         await page.getByRole('button',{name:'Copy Diagnostic Report',exact:true}).click();
         const copied=await page.evaluate(()=>JSON.parse(window.copiedCatchReport));
         assert.equal(copied.schema,'pinch.catch.diagnostics.v1');
@@ -91,7 +95,11 @@ try {
         assert.deepEqual(errors,[]); assert.deepEqual(missing,[]);
         report.push({engine,viewport,checks:'passed',states:observed.states,errors,missing});
         await page.evaluate(()=>window.catchTestApp.dispose());
-        await context.close();
+        } catch(error) {
+          await page.screenshot({path:join(results,`failure-${engine}-${viewport.width}.png`)});
+          await writeFile(join(results,'failure.json'),JSON.stringify({engine,viewport,message:error.message,errors,missing},null,2));
+          throw error;
+        } finally { await context.close(); }
       }
     } finally { await browser.close(); }
   }
