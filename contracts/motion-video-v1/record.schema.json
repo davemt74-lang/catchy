@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pinch:motion:video-record:v1",
+  "title": "Pinch original skeleton with optional video and analysis v1",
+  "description": "Register the existing urn:vp3:motion:sample:v2 schema and the video schemas by ID. Cross-artifact IDs, time, geometry and source binding are additionally enforced in JavaScript.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "pinch.motion.video-record.v1"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "sample": {
+      "$ref": "urn:vp3:motion:sample:v2"
+    },
+    "clip": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:pinch:motion:video-attachment:v1"
+        }
+      ]
+    },
+    "analysis": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:pinch:motion:video-analysis:v1"
+        }
+      ]
+    }
+  },
+  "required": [
+    "contract",
+    "record_id",
+    "sample",
+    "clip",
+    "analysis"
+  ]
+}

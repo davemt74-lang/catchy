@@ -1,0 +1,10 @@
+{
+  "upstream_repository": "davemt74-lang/software",
+  "upstream_commit": "fb927b1102ad2e1c2d1934cf8eac3a74032d6144",
+  "upstream_pr": 1004,
+  "upstream_path": "contracts/motion-training-v1/README.md",
+  "upstream_contract_blob_sha": "8f57b91ec77eaecd68ea24c5e08c23ab3841de4c",
+  "reference_sha256": "c230eed2e623931d84a82a52cbae0923d47db7c94e967f506b40debc8a164c46",
+  "body_contract_status": "candidate-no-vp3-endpoint",
+  "legacy_modules": "unchanged; not copied or updated by this standalone release"
+}

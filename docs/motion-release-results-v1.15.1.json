@@ -1,0 +1,28 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.15.1",
+  "feature": "Shared logo workspace navigation on Pinch Canvas and all three VP3 Vision Lab editors",
+  "baseline_commit": "94ef10bb1e2f68ac0343c8b32b1ce4bb16fae15b",
+  "status": "software-and-navigation-verified",
+  "automated_tests": {
+    "passed": 1656,
+    "failed": 0,
+    "skipped": 0,
+    "concurrency": 4
+  },
+  "packaging_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "browser": {
+    "navigation_layout_cases": 12,
+    "all_passed": true,
+    "report": "results/v1.15.1/browser-navigation.json",
+    "physical_camera_used": false
+  },
+  "protected_files_unchanged": 161,
+  "existing_modules_unchanged": true,
+  "production_gesture_thresholds_changed": false,
+  "vp3_modified": false,
+  "vp3_navigation_integration": "Deferred to the user"
+}

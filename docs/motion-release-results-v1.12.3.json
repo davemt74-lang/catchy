@@ -1,0 +1,128 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.12.3",
+  "feature": "Body ownership recovery, swipe continuity and button navigation",
+  "baseline_commit": "84a8c4f6f66f88aa97001433eb077ba8546374e8",
+  "source_commit_reference": "BUILD-INFO.txt in the completed deployment archive",
+  "physical_camera_evidence": false,
+  "vp3_modified": false,
+  "module": "modules/pinch-motion/2.2.0/",
+  "module_unchanged": true,
+  "automated": {
+    "status": "Pass",
+    "node": {
+      "tests": 1320,
+      "pass": 1320,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "packaging": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0
+    },
+    "source_check": "Pass",
+    "evidence": [
+      "results/v1.12.3/node-tests.txt",
+      "results/v1.12.3/packaging-tests.txt",
+      "results/v1.12.3/source-checks.txt"
+    ]
+  },
+  "browser_evidence": "results/v1.12.3/browser-results.json",
+  "compatibility_evidence": "results/v1.12.3/compatibility-hashes.json",
+  "physical_camera_status": "Pending",
+  "prior_acceptance": {
+    "comparison": {
+      "pass": 9,
+      "fail": 0,
+      "pending": 1
+    },
+    "body_milestone": {
+      "pass": 5,
+      "fail": 0,
+      "pending": 5
+    },
+    "physical_results_not_upgraded": true
+  },
+  "archive_gate": "Pass",
+  "tracking_checks": [
+    {
+      "area": "Visible-body support and stable recovery",
+      "status": "Pass",
+      "evidence": [
+        "body-pose.test.mjs",
+        "body-session.test.mjs",
+        "body-view.test.mjs",
+        "canvas-body-recovery.test.mjs"
+      ],
+      "boundary": "Deterministic detector inputs; physical false-body accuracy Pending"
+    },
+    {
+      "area": "Swipe continuity, energy, interruption and one-shot routing",
+      "status": "Pass",
+      "evidence": [
+        "hand-swipes.test.mjs",
+        "swipe-integration.test.mjs",
+        "swipe-actions.test.mjs",
+        "canvas-swipe-window.test.mjs",
+        "demo-swipe-timing.test.mjs"
+      ],
+      "boundary": "Synthetic wrist/hand sequences; physical swipe accuracy Pending"
+    },
+    {
+      "area": "Direct and sticky button-origin priority",
+      "status": "Pass",
+      "evidence": [
+        "canvas-swipe-window.test.mjs",
+        "grab-routing.test.mjs",
+        "calibration-integration.test.mjs"
+      ],
+      "boundary": "Actual production routing with synthetic observations; low-light click accuracy Pending"
+    },
+    {
+      "area": "Gesture regression gates",
+      "status": "Pass",
+      "evidence": [
+        "gesture-engine.test.mjs",
+        "selection-gestures.test.mjs",
+        "grab-routing.test.mjs",
+        "swipe-integration.test.mjs",
+        "canvas-swipe-window.test.mjs"
+      ],
+      "operations": {
+        "grip_drag_drop": 20,
+        "below_threshold_swipes": 20,
+        "below_threshold_actions": 0,
+        "valid_swipes": 20,
+        "valid_actions": 20
+      }
+    },
+    {
+      "area": "Browser interface, units and responsive controls",
+      "status": "Pass",
+      "evidence": "results/v1.12.3/browser-results.json"
+    },
+    {
+      "area": "Compatibility",
+      "status": "Pass",
+      "evidence": "results/v1.12.3/compatibility-hashes.json"
+    },
+    {
+      "area": "Complete release integrity and extraction",
+      "status": "Pass",
+      "evidence": "results/v1.12.3/archive-candidate-verification.json"
+    },
+    {
+      "area": "Physical camera accuracy and designated-PC acceptance",
+      "status": "Pending",
+      "evidence": "motion-physical-test-template-v1.12.3.json",
+      "reason": "No physical webcam observations were collected in this build session."
+    }
+  ],
+  "motion_recognizer_changed": false,
+  "hand_swipe_recognizer_changed": true,
+  "archive_candidate_commit": "586e6d86efa2a41717ca64b4f950e57b712920b7",
+  "archive_evidence": "results/v1.12.3/archive-candidate-verification.json"
+}

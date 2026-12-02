@@ -1,0 +1,117 @@
+{
+  "schema": "pinch.browser.evidence.v1",
+  "release": "1.12.6",
+  "environment": "Managed Chrome cloud browser; local managed preview",
+  "physical_camera_evidence": false,
+  "checks": [
+    {
+      "area": "Initial startup",
+      "status": "Pass",
+      "evidence": "v1.12.6 displayed; Start camera remains available; no camera was requested or started."
+    },
+    {
+      "area": "Direct calibration default, bounds and steps",
+      "status": "Pass",
+      "evidence": {
+        "initial_value": 10,
+        "min": 1,
+        "max": 200,
+        "step": 1,
+        "plus_clicks": [
+          10,
+          11,
+          12
+        ],
+        "at_min_minus_disabled": true,
+        "at_max_plus_disabled": true,
+        "restored_value": 10
+      }
+    },
+    {
+      "area": "Version-2 100% preference migration",
+      "status": "Pass",
+      "evidence": "Internal QA button seeded swipeEnergyVersion2 /100% then reloaded the unmodified production application. The actual startup migration displayed Pinchv1.12.6 /10% and Saved onthisdevice. No production storage code was replaced."
+    },
+    {
+      "area": "Matching header, slider, marker and readouts",
+      "status": "Pass",
+      "evidence": "At12%, all three target labels and the slider show12%, and the marker is6% along the unchanged0–200bar."
+    },
+    {
+      "area": "Reload persistence",
+      "status": "Pass",
+      "evidence": "Changed10→11→12 through real buttons, reloaded the actual application, reopened Calibration and observed12%. Restored10%. Browser restart was not performed."
+    },
+    {
+      "area": "360×800 layout",
+      "status": "Pass",
+      "evidence": {
+        "document_client": [
+          360,
+          800
+        ],
+        "document_scroll": [
+          360,
+          800
+        ],
+        "settings_bounds": [
+          0,
+          0,
+          360,
+          800
+        ],
+        "close_button": [
+          304,
+          16,
+          44,
+          44
+        ],
+        "scroll_areas": [
+          "settings-scroll"
+        ]
+      }
+    },
+    {
+      "area": "1366×768 layout",
+      "status": "Pass",
+      "evidence": {
+        "document_client": [
+          1366,
+          768
+        ],
+        "document_scroll": [
+          1366,
+          768
+        ],
+        "settings_bounds": [
+          966,
+          0,
+          400,
+          768
+        ],
+        "close_button": [
+          1307,
+          16,
+          44,
+          44
+        ],
+        "scroll_areas": [
+          "settings-scroll"
+        ],
+        "note": "Bounds checked after slide-in animation settled."
+      }
+    },
+    {
+      "area": "Application browser logs",
+      "status": "Pass",
+      "evidence": "No application-origin errors/warnings observed. Chrome-extension metadata errors excluded. Two QA automation errors (unsupported cross-frame DOM access and exact label lookup) were resolved with documented frame locators; neither was an application exception."
+    }
+  ],
+  "not_tested": [
+    "Physical webcam accuracy and dim-light stability",
+    "Browser restart persistence",
+    "Live performance or end-to-end webcam latency",
+    "Animated swipe practice in this browser session"
+  ],
+  "fixture": "Temporary internal migration/responsive wrapper removed before packaging; production application unchanged by fixture."
+}

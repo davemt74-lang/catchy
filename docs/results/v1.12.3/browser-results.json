@@ -1,0 +1,184 @@
+{
+  "schema": "pinch.browser.evidence.v1",
+  "release": "1.12.3",
+  "status": "Pass",
+  "method": "Native cloud Chrome browser, managed local preview, actual release entry and explicit responsive iframe fixtures. UI interactions use public controls; no application state injection.",
+  "browser": "Chrome, cloud browser; not the designated physical-camera test PC",
+  "entry": "launch-v1.12.3.html",
+  "camera_started": false,
+  "physical_camera_evidence": false,
+  "startup": {
+    "status": "Pass",
+    "version": "1.12.3",
+    "camera_button": "Start camera",
+    "automatic_camera_prompt_observed": false
+  },
+  "calibration": {
+    "status": "Pass",
+    "swipe_grace_default_ms": 250,
+    "changed_ms": 275,
+    "value_after_page_reload_ms": 275,
+    "restored_ms": 250,
+    "visible_and_accessible_unit": "ms",
+    "existing_swipe_energy_preference_percent": 150,
+    "preference_preserved": true,
+    "full_browser_restart": "Pending"
+  },
+  "swipe_demo": {
+    "status": "Pass",
+    "source": "simulated",
+    "left_hand_left_swipe": {
+      "layers": "open",
+      "announcement": "Left hand \u00b7 Layers opened \u00b7 155% energy",
+      "recognition_count": 1
+    },
+    "right_hand_right_swipe": {
+      "layers": "closed",
+      "hand_chip": "Layers closed \u00b7 163%",
+      "announcement": "Right hand \u00b7 Layers closed \u00b7 163% energy",
+      "recognition_count": 1
+    },
+    "physical_accuracy": "Pending",
+    "development_findings": [
+      "Corrected new grace readout from percent to milliseconds and rechecked in browser.",
+      "A post-recognition animation gap could restart the same practice invocation; covered by the production-script timing regression."
+    ],
+    "final_build_rechecked": true
+  },
+  "responsive": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "document": [
+        360,
+        800
+      ],
+      "horizontal_overflow": false,
+      "vertical_page_overflow": false,
+      "toolbar_bounds": [
+        [
+          13.71875,
+          670,
+          346.28125,
+          724
+        ],
+        [
+          35,
+          730,
+          325,
+          784
+        ]
+      ],
+      "settings_bounds": [
+        0,
+        0,
+        360,
+        800
+      ],
+      "close_bounds": [
+        304,
+        16,
+        348,
+        60
+      ],
+      "grace_control_bounds": [
+        76,
+        405.359375,
+        274,
+        449.359375
+      ],
+      "visible_settings_scroll_areas": [
+        "settings-scroll"
+      ],
+      "new_nested_scroll_area": false,
+      "grace_increment_and_decrement_reachable": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "horizontal_overflow": false,
+      "vertical_page_overflow": false,
+      "toolbar_bounds": [
+        [
+          309.0078125,
+          685,
+          692.6640625,
+          743
+        ],
+        [
+          701.6640625,
+          685,
+          1056.9921875,
+          743
+        ]
+      ],
+      "settings_bounds": [
+        966,
+        0,
+        1366,
+        768
+      ],
+      "close_bounds": [
+        1307,
+        16,
+        1351,
+        60
+      ],
+      "grace_control_bounds": [
+        1046,
+        378.015625,
+        1277,
+        422.015625
+      ],
+      "visible_settings_scroll_areas": [
+        "settings-scroll"
+      ],
+      "new_nested_scroll_area": false,
+      "grace_increment_and_decrement_reachable": true
+    }
+  ],
+  "body_recovery_fixture": {
+    "status": "Pass",
+    "source": "SIMULATED",
+    "method": "Production markup, styles and status renderer with an explicit simulated blocked state. No physical camera inference.",
+    "phone_card_bounds": [
+      16,
+      150,
+      344,
+      376.86
+    ],
+    "desktop_card_bounds": [
+      1028,
+      92,
+      1338,
+      325.08
+    ],
+    "buttons_min_height_px": 44,
+    "mobile_secondary_meter_hidden": true,
+    "controls": [
+      "Use hands only",
+      "Retry body"
+    ],
+    "settings_remains_above_recovery_card": true
+  },
+  "console": {
+    "application_origin_errors_observed": 0,
+    "application_origin_warnings_observed": 0,
+    "inspected_entries_limit": 100,
+    "excluded": "Cloud browser extension metadata errors originating from chrome-extension://, not from Pinch."
+  },
+  "limitations": [
+    "No physical camera accuracy, low-light reliability, multi-person ownership accuracy, target-PC latency/cadence, or full browser-process restart was measured.",
+    "Responsive dimensions are real iframe viewports, not physical mobile devices.",
+    "Swipes and body recovery fixture are explicitly simulated; they do not substitute for unseen physical attempts.",
+    "A stale preview tab timed out; a fresh tab on the same browser completed the checks."
+  ]
+}

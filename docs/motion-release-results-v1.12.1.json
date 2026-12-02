@@ -1,0 +1,81 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.12.1",
+  "feature": "Select empty selection by hand or pointer hover",
+  "baseline_commit": "b2427ffd1e289ce7ad57069064998a55abe11bef",
+  "source_commit_reference": "BUILD-INFO.txt in the completed deployment archive",
+  "physical_camera_evidence": false,
+  "recognizer_changed": false,
+  "vp3_modified": false,
+  "module": "modules/pinch-motion/2.2.0/",
+  "module_unchanged": true,
+  "automated": {
+    "node_tests": 1168,
+    "node_passed": 1168,
+    "node_failed": 0,
+    "new_selection_tests": 29,
+    "packaging_tests": 14,
+    "packaging_failed": 0,
+    "source_checks": "Pass",
+    "logs": [
+      "results/v1.12.1/node-tests.txt",
+      "results/v1.12.1/packaging-tests.txt",
+      "results/v1.12.1/source-checks.txt"
+    ]
+  },
+  "selection_checks": [
+    {
+      "area": "Automatic selection and latch",
+      "status": "Pass",
+      "evidence": "Either hand and pointer hover select only in Select mode with an empty selection; topmost visible geometry and invalid coordinates covered. Hover changes neither geometry nor undo history."
+    },
+    {
+      "area": "Explicit pointer controls",
+      "status": "Pass",
+      "evidence": "Production pointer handler tests cover click switching, touch selection, one undoable drag and empty-click deselection followed by hover reselection."
+    },
+    {
+      "area": "Gesture ownership and regressions",
+      "status": "Pass",
+      "evidence": "Production processHands tests cover stale/missing input, UI occlusion, swipe/grip/fist/button/draw/transform owners, release frames, three-second hold and fresh two-hand resize. Existing 20 grip/drop and 20 low/20 valid swipe sequences pass."
+    },
+    {
+      "area": "Browser practice",
+      "status": "Pass",
+      "evidence": "Actual current versioned entry: right-hand square hover, left-hand circle hover, selection latch, correct help and no app-origin console errors."
+    },
+    {
+      "area": "Compatibility",
+      "status": "Pass",
+      "evidence": "Reusable motion modules, contracts and vendor assets are byte-identical to baseline; all unchanged canonical code is hashed in compatibility evidence."
+    },
+    {
+      "area": "Physical webcam selection",
+      "status": "Pending",
+      "evidence": "No physical webcam is available in this session; confirm both hands and real camera distances on the designated test PC."
+    }
+  ],
+  "browser_evidence": "results/v1.12.1/browser-results.json",
+  "compatibility_evidence": "results/v1.12.1/compatibility-hashes.json",
+  "prior_acceptance": {
+    "comparison": {
+      "pass": 9,
+      "fail": 0,
+      "pending": 1,
+      "source": "motion-release-results-v1.12.0.json"
+    },
+    "body_milestone": {
+      "pass": 5,
+      "fail": 0,
+      "pending": 5,
+      "source": "motion-release-results-v1.11.0.json"
+    },
+    "physical_results_not_upgraded": true
+  },
+  "archive_gate": "Pass",
+  "operating_instructions": "motion-quickstart-v1.12.1.md",
+  "physical_template": "motion-physical-test-template-v1.12.1.json",
+  "archive_candidate_commit": "538893c0258eeadcf4d127cbf84439cd155ac9d6",
+  "archive_candidate_evidence": "results/v1.12.1/archive-candidate-verification.json",
+  "final_archive_verification": "Published alongside the final ZIPs; the same complete gate runs before publication."
+}

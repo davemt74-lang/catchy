@@ -1,0 +1,52 @@
+{
+  "release": "1.16.0",
+  "source": "rendered-production-ui-and-read-only-layout-inspection",
+  "physical_camera_used": false,
+  "viewports": [
+    {
+      "width": 1363,
+      "height": 936
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 760,
+      "height": 480
+    }
+  ],
+  "cases": [
+    {
+      "case": "camera-only-production-controls",
+      "passed": true,
+      "details": "Rendered Catch Lab exposes camera, pause/reset and partner settings. No pickup, throw or catch buttons, pointer handlers or keyboard gameplay controls. Mouse click, drag, Space and ArrowUp left throws/catches/rally at0 and phase CAMERA OFF."
+    },
+    {
+      "case": "perspective-court",
+      "passed": true,
+      "details": "Shaded foreground sphere, separate distant Orbit robot, floor grid, shadows and perspective are visible. Raised camera separates the initial ball from Orbit; trajectory projection shares the real game launch function."
+    },
+    {
+      "case": "desktop-full-viewport",
+      "passed": true,
+      "details": "Document dimensions1363x936 match the viewport. Play/Motion/Guide use the left inspector and internal matching scrollbar."
+    },
+    {
+      "case": "phone-inspector",
+      "passed": true,
+      "details": "390x844 child viewport has document scroll dimensions390x844. Motion drawer opens/closes; inspector client height763 and content height891 demonstrate internal scrolling. No manual game buttons."
+    },
+    {
+      "case": "landscape-full-viewport",
+      "passed": true,
+      "details": "760x480 child viewport has matching document scroll dimensions760x480, visible court and session controls."
+    },
+    {
+      "case": "shared-navigation",
+      "passed": true,
+      "details": "Existing Motion capture initializes. Its logo menu lists Pinch Canvas Home, Motion capture, Hand training, Compare movements and Catch Lab with current1.16.0 filenames. Following Catch Lab opens the new game with camera off."
+    }
+  ],
+  "notes": "These checks validate the final camera-only interface. Synthetic landmark integration tests separately exercise the game. Physical webcam pickup/throw/catch remains pending."
+}

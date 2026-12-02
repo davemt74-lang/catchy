@@ -1,0 +1,126 @@
+[
+  {
+    "width": 360,
+    "height": 800,
+    "documentWidth": 360,
+    "documentHeight": 800,
+    "panel": {
+      "left": 0,
+      "right": 360,
+      "width": 360,
+      "height": 800
+    },
+    "scrollAreas": [
+      "settings-scroll"
+    ],
+    "health": "Tracking health\nCamera off\n\nSee where an interruption starts: the camera, a detector, or a gesture.\n\nCamera frames\n—\nHand updates\n—\nBody updates\nOff\nLeft hand\nCamera off\n\nCamera off\n\nRight hand\nCamera off\n\nCamera off\n\nCopy diagnostic report\nDownload report\n\nTiming and processing details",
+    "buttons": [
+      {
+        "label": "Copy diagnostic report",
+        "width": 181.84375,
+        "left": 19,
+        "right": 200.84375
+      },
+      {
+        "label": "Download report",
+        "width": 110.5,
+        "left": 210.84375,
+        "right": 321.34375
+      }
+    ],
+    "cameraOn": false
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "documentWidth": 320,
+    "documentHeight": 568,
+    "panel": {
+      "left": 0,
+      "right": 320,
+      "width": 320,
+      "height": 568
+    },
+    "scrollAreas": [
+      "settings-scroll"
+    ],
+    "health": "Tracking health\nCamera off\n\nSee where an interruption starts: the camera, a detector, or a gesture.\n\nCamera frames\n—\nHand updates\n—\nBody updates\nOff\nLeft hand\nCamera off\n\nCamera off\n\nRight hand\nCamera off\n\nCamera off\n\nCopy diagnostic report\nDownload report\n\nTiming and processing details",
+    "buttons": [
+      {
+        "label": "Copy diagnostic report",
+        "width": 181.84375,
+        "left": 19,
+        "right": 200.84375
+      },
+      {
+        "label": "Download report",
+        "width": 110.5,
+        "left": 19,
+        "right": 129.5
+      }
+    ],
+    "cameraOn": false
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "documentWidth": 568,
+    "documentHeight": 320,
+    "panel": {
+      "left": 168,
+      "right": 568,
+      "width": 400,
+      "height": 320
+    },
+    "scrollAreas": [
+      "settings-scroll"
+    ],
+    "health": "Tracking health\nCamera off\n\nSee where an interruption starts: the camera, a detector, or a gesture.\n\nCamera frames\n—\nHand updates\n—\nBody updates\nOff\nLeft hand\nCamera off\n\nCamera off\n\nRight hand\nCamera off\n\nCamera off\n\nCopy diagnostic report\nDownload report\n\nTiming and processing details",
+    "buttons": [
+      {
+        "label": "Copy diagnostic report",
+        "width": 181.84375,
+        "left": 191,
+        "right": 372.84375
+      },
+      {
+        "label": "Download report",
+        "width": 110.5,
+        "left": 382.84375,
+        "right": 493.34375
+      }
+    ],
+    "cameraOn": false
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "documentWidth": 1366,
+    "documentHeight": 768,
+    "panel": {
+      "left": 966,
+      "right": 1366,
+      "width": 400,
+      "height": 768
+    },
+    "scrollAreas": [
+      "settings-scroll"
+    ],
+    "health": "Tracking health\nCamera off\n\nSee where an interruption starts: the camera, a detector, or a gesture.\n\nCamera frames\n—\nHand updates\n—\nBody updates\nOff\nLeft hand\nCamera off\n\nCamera off\n\nRight hand\nCamera off\n\nCamera off\n\nCopy diagnostic report\nDownload report\n\nTiming and processing details",
+    "buttons": [
+      {
+        "label": "Copy diagnostic report",
+        "width": 181.84375,
+        "left": 989,
+        "right": 1170.84375
+      },
+      {
+        "label": "Download report",
+        "width": 110.5,
+        "left": 1180.84375,
+        "right": 1291.34375
+      }
+    ],
+    "cameraOn": false
+  }
+]

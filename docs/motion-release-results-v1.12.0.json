@@ -1,0 +1,116 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.12.0",
+  "baseline_commit": "736bb0b5a89777fd1923b302f92638196e0924c2",
+  "source_commit_reference": "BUILD-INFO.txt in the completed deployment archive",
+  "module": "modules/pinch-motion/2.2.0/",
+  "module_hashes": "modules/pinch-motion/2.2.0/SOURCE.json",
+  "vp3_reference_commit": "fb927b1102ad2e1c2d1934cf8eac3a74032d6144",
+  "physical_camera_evidence": false,
+  "recognizer_changed": false,
+  "vp3_modified": false,
+  "comparison_trains_recognizer": false,
+  "automated": {
+    "node_tests": 1139,
+    "node_passed": 1139,
+    "node_failed": 0,
+    "packaging_tests": 14,
+    "packaging_failed": 0,
+    "comparison_engine_tests": 48,
+    "comparison_session_tests": 25,
+    "comparison_contract_storage_tests": 37,
+    "comparison_renderer_tests": 13,
+    "comparison_controller_tests": 35,
+    "source_checks": "Pass",
+    "logs": [
+      "results/v1.12.0/node-tests.txt",
+      "results/v1.12.0/packaging-tests.txt",
+      "results/v1.12.0/source-checks.txt"
+    ]
+  },
+  "comparison_areas": [
+    {
+      "id": 1,
+      "area": "Reference integrity",
+      "status": "Pass",
+      "evidence": "Read-only store references, imported full replay/acceptance, same/copied evidence rejection and mixed-source rejection.35 controller and48 engine tests; original samples remain immutable."
+    },
+    {
+      "id": 2,
+      "area": "Fresh capture and review",
+      "status": "Pass",
+      "evidence": "Deterministic real-controller/recorder coverage: explicit start/consent,2\u201315s bounds, full replay+Accept, ownership/gap/focus/consent interruption with zero saves. Native review succeeds. Physical capture remains row10."
+    },
+    {
+      "id": 3,
+      "area": "Phase analysis",
+      "status": "Pass",
+      "evidence": "48 engine tests cover observed closed/open/closed cycles, repeated-cycle selection, partial/held/still rejection and interruptions. Native complete and missing-evidence cases agree."
+    },
+    {
+      "id": 4,
+      "area": "Comparison playback",
+      "status": "Pass",
+      "evidence": "13 renderer,25 session and35 controller tests cover original clocks, phase/elapsed views, four rates, observed frame step, mirror/ghost and gaps. Native end-of-recording clears shorter pane."
+    },
+    {
+      "id": 5,
+      "area": "Measured findings",
+      "status": "Pass",
+      "evidence": "Original timing and normalized2D feature differences checked deterministically. Native complete case showed1.35s vs1.20s and-0.15s. Score labeled uncalibrated similarity, not probability."
+    },
+    {
+      "id": 6,
+      "area": "Evidence quality",
+      "status": "Pass",
+      "evidence": "Exact missing-joint intervals, stale/sparse rejection, later-clean-cycle evidence retained. Native missing elbow/wrist case Not scored; interval inspection returns original0.65s time."
+    },
+    {
+      "id": 7,
+      "area": "Recording proposals",
+      "status": "Pass",
+      "evidence": "Focused suggestions name affected interval/joints. Acceptance preserves evidence, leaves consent unchecked and starts no camera/capture/save. Deterministic and native checks pass."
+    },
+    {
+      "id": 8,
+      "area": "Private persistence and compatibility",
+      "status": "Pass",
+      "evidence": "37 contract/storage tests cover atomic snapshots/summaries,20 concurrent same-ID saves, reconnect/delete, exact exports/imports, tamper rejection and source separation. Native save/reload/reopen pass. Immutable legacy module/contract hashes match."
+    },
+    {
+      "id": 9,
+      "area": "Usable regression-tested release",
+      "status": "Pass",
+      "evidence": "1139 Node tests and14 packaging tests pass; source checks pass. Native360x800/1366x768 fit with47 enabled controls reachable,0 nested scroll regions and0 app-origin errors. Full deployment/source candidate archives pass CRC, exact bytes, Unix modes, fresh extraction,0600 overwrite and restrictive umask. Final archives are verified again before publication."
+    },
+    {
+      "id": 10,
+      "area": "Physical comparison validation",
+      "status": "Pending",
+      "evidence": "No physical webcam evidence available. Designated-device performance/camera lifecycle, human-annotated reference/attempt phase timing, distance/mirror/occlusion/participant tests and full browser-process restart remain required."
+    }
+  ],
+  "comparison_score": {
+    "pass": 9,
+    "fail": 0,
+    "pending": 1,
+    "total": 10,
+    "complete_10_of_10": false
+  },
+  "original_body_milestone": {
+    "pass": 5,
+    "fail": 0,
+    "pending": 5,
+    "total": 10,
+    "source": "motion-release-results-v1.11.0.json",
+    "physical_results_not_upgraded_by_comparison": true
+  },
+  "browser_evidence": "results/v1.12.0/browser-results.json",
+  "compatibility_evidence": "results/v1.12.0/compatibility-hashes.json",
+  "archive_gate": "Pass",
+  "operating_instructions": "motion-quickstart-v1.12.0.md",
+  "physical_plan": "motion-acceptance-plan-v1.12.0.md",
+  "physical_template": "motion-physical-test-template-v1.12.0.json",
+  "archive_candidate_commit": "845206b879123fbbca51a67f314309dfd897e980",
+  "archive_candidate_evidence": "results/v1.12.0/archive-candidate-verification.json"
+}

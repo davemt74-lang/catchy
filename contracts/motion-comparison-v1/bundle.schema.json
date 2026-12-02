@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pinch:motion:comparison-bundle:v1",
+  "title": "Pinch original skeleton comparison backup v1",
+  "description": "No camera video is included. JavaScript validation binds IDs, sources, original samples and exact recomputed report. attempt_origin is descriptive host provenance, not verified freshness.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "pinch.motion.comparison-bundle.v1"
+    },
+    "comparison_id": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "attempt_origin": {
+      "enum": [
+        "live-capture",
+        "imported",
+        "simulated"
+      ]
+    },
+    "reference": {
+      "$ref": "urn:vp3:motion:sample:v2"
+    },
+    "attempt": {
+      "$ref": "urn:vp3:motion:sample:v2"
+    },
+    "report": {
+      "$ref": "urn:pinch:motion:comparison:v1"
+    }
+  },
+  "required": [
+    "contract",
+    "comparison_id",
+    "attempt_origin",
+    "reference",
+    "attempt",
+    "report"
+  ]
+}

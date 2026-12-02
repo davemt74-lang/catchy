@@ -1,0 +1,15 @@
+Command: node --test --test-concurrency=4 tests/*.test.mjs
+ℹ tests 1656
+ℹ suites 0
+ℹ pass 1656
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21266.224645
+
+JavaScript syntax and generated asset checks: passed.
+Packaging unit tests: 14 passed.
+Protected module/contract/vendor files: all 161 unchanged from 94ef10bb1e2f68ac0343c8b32b1ce4bb16fae15b.
+
+One earlier unconstrained full-suite run hit the unchanged video-processing test's 20 ms setup-timeout assumption under concurrent load. The unchanged focused suite passed 17/17, and the full suite passed with four test workers.

@@ -1,0 +1,95 @@
+{
+  "schema": "pinch.browser.import-followup.v1",
+  "release": "1.13.0",
+  "application_commit": "45e03c17650609bdc24e0cacc1b5385bb474a2dc",
+  "tested_on": "2026-11-30 America/Phoenix",
+  "observed_at_utc": "2026-12-01T05:04:26Z",
+  "status": "Pass",
+  "physical_camera_evidence": false,
+  "method": "Actual Import profile file chooser in Cloud Chrome, with explicit user approval; UI replay, source switch, reload, profile isolation and re-export; exact comparison of the two browser download files.",
+  "original_export_sha256": "6fd8852f5227586b42be0bc1a7821140f108310ed8139ef49e36bb8a92f40fcb",
+  "restored_export_sha256": "d4fbd101f44fafa7acb193c8d70a7eb8b985634862a159e99ed9f56e0cb6f668",
+  "checks": [
+    {
+      "area": "Import through file chooser",
+      "status": "Pass",
+      "evidence": "Backup restored into QA Hand Profile A (imported), with four reviewed examples marked Imported \u00b7 Simulated."
+    },
+    {
+      "area": "Re-export data preservation",
+      "status": "Pass",
+      "evidence": "Four sample IDs match. Every sample field remains exactly equal except the intended new profile_id, including all landmarks, timestamps and capture metadata."
+    },
+    {
+      "area": "Replay",
+      "status": "Pass",
+      "evidence": "Left sweep replay completed: right hand recorded21points, left Not recorded,41frames and1.6s; source Replay \u00b7 Simulated, zero evaluation attempts."
+    },
+    {
+      "area": "Reload persistence",
+      "status": "Pass",
+      "evidence": "Imported profile and all four examples remained after page reload; no prepared recognizer or evaluations, both consent checkboxes unchecked."
+    },
+    {
+      "area": "Source isolation",
+      "status": "Pass",
+      "evidence": "Camera source displayed zero examples; returning to simulation restored four imported examples. Camera stayed off."
+    },
+    {
+      "area": "Original profile unchanged",
+      "status": "Pass",
+      "evidence": "Original QA Hand Profile A retained four examples and two evaluation summaries."
+    },
+    {
+      "area": "Application console errors",
+      "status": "Pass",
+      "evidence": "No application-origin error logs during the exercised import flow."
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "demo-hand-855a9109-a988-48aa-bf83-0574e31eeb5b",
+      "label": "Left sweep",
+      "frames": 41,
+      "duration_ms": 1600,
+      "sample_content_sha256_excluding_profile_id": "e3bc5896f7f5f170f07d3cf484c3742107ac9e1079fbf4e481881ce65f3ee214",
+      "all_fields_except_profile_id_unchanged": true
+    },
+    {
+      "sample_id": "demo-hand-91915d2b-27ab-4887-b1d7-8e0d437c9411",
+      "label": "Swipe left",
+      "frames": 41,
+      "duration_ms": 1680,
+      "sample_content_sha256_excluding_profile_id": "0617528c1156a8e2b0d33b6e897d9cfa6ee8407752cf1a8465b915a06fda1ec4",
+      "all_fields_except_profile_id_unchanged": true
+    },
+    {
+      "sample_id": "demo-hand-9bcbc97c-d385-4f13-964c-0336c1912e24",
+      "label": "Swipe left",
+      "frames": 41,
+      "duration_ms": 1720,
+      "sample_content_sha256_excluding_profile_id": "3fb70f9f78f4c7069fb2e9876dd942986f217dcccbb82fb92512409cfb2277b9",
+      "all_fields_except_profile_id_unchanged": true
+    },
+    {
+      "sample_id": "demo-hand-c2cda9c7-02db-4c43-b197-bb841027f8f7",
+      "label": "Swipe left",
+      "frames": 41,
+      "duration_ms": 1640,
+      "sample_content_sha256_excluding_profile_id": "ab8c3827e5877cfe7aea55ab2ead914fb32ab2ceb171742cc98d8b71d5b1efac",
+      "all_fields_except_profile_id_unchanged": true
+    }
+  ],
+  "expected_metadata_changes": [
+    "New profile ID",
+    "Imported profile name suffix",
+    "Import-time profile creation/update metadata",
+    "New export timestamp"
+  ],
+  "remaining_pending": [
+    "Physical-camera recognition and low-light accuracy",
+    "Full browser process restart persistence"
+  ],
+  "supersedes": "The Browser import Pending entry in the original v1.13.0 browser-results and release verification. Earlier approval attempts were blocked; this explicitly approved attempt succeeded.",
+  "runtime_code_changed": false
+}

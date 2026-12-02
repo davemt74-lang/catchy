@@ -1,0 +1,61 @@
+{
+  "baseline_commit": "c2a6bec63c5c568d91d889be6205caa452fc38e2",
+  "release": "1.19.0",
+  "scope": "Stable UI layout and shared tracking retained; three files only update module URL release references.",
+  "files": [
+    {
+      "file": "dist/catch.css",
+      "status": "byte-identical",
+      "before_sha256": "e20181750fb9075a3efe32ab435f925cac6356bdf4b67a7fb6c2143a7c6f0349",
+      "after_sha256": "e20181750fb9075a3efe32ab435f925cac6356bdf4b67a7fb6c2143a7c6f0349"
+    },
+    {
+      "file": "dist/catch-view.js",
+      "status": "byte-identical",
+      "before_sha256": "c15d4dc4b07a89df1cc8db7c8823463e07b40ded82cc7e2a29c3a756aa6e45f0",
+      "after_sha256": "c15d4dc4b07a89df1cc8db7c8823463e07b40ded82cc7e2a29c3a756aa6e45f0"
+    },
+    {
+      "file": "dist/catch-camera.js",
+      "status": "byte-identical",
+      "before_sha256": "e26e8bb0c2dd9fc95deb605be0938b8c4883b4c8bc856c97c10b32aa9ccb8cc4",
+      "after_sha256": "e26e8bb0c2dd9fc95deb605be0938b8c4883b4c8bc856c97c10b32aa9ccb8cc4"
+    },
+    {
+      "file": "dist/catch-tracking-view.js",
+      "status": "byte-identical",
+      "before_sha256": "dc6c05f7c34e47fffbd957b0c9bbdf3242775e15bf9e96587d7789a7718ba6d3",
+      "after_sha256": "dc6c05f7c34e47fffbd957b0c9bbdf3242775e15bf9e96587d7789a7718ba6d3"
+    },
+    {
+      "file": "dist/hand-tracker.js",
+      "status": "release-reference-only",
+      "before_sha256": "34d8147cce83d11a655f40d1fcb5c9a80e24f73f16a6838e54e1a6045b9699ff",
+      "after_sha256": "f229997ba3160a2e0a135efd849dc66b6013c2f8b3c0e0a22758c1ac8036652f"
+    },
+    {
+      "file": "dist/tracking-worker.js",
+      "status": "release-reference-only",
+      "before_sha256": "fa36231f4fefc914adef352230e2c6d478f78d9d59739f2d160f86f941340e4c",
+      "after_sha256": "c18f15da84b5e287ef3531153b22baa3534d12db5edf218894760e863fcf781a"
+    },
+    {
+      "file": "dist/pointer-smoothing.js",
+      "status": "byte-identical",
+      "before_sha256": "87cee56775798e436cb416e0ffa3b4fdae90b1dd7cf2054f3743952533b8df1a",
+      "after_sha256": "87cee56775798e436cb416e0ffa3b4fdae90b1dd7cf2054f3743952533b8df1a"
+    },
+    {
+      "file": "dist/body-pose.js",
+      "status": "byte-identical",
+      "before_sha256": "712ccbb1d6209cff51d86787bc08417fa250a61712c322c50efd065e13622b7b",
+      "after_sha256": "712ccbb1d6209cff51d86787bc08417fa250a61712c322c50efd065e13622b7b"
+    },
+    {
+      "file": "dist/body-view.js",
+      "status": "release-reference-only",
+      "before_sha256": "805f03ca2c7c8f155366ff4682bfb67133e93e235edd7ce6548db2548b51273a",
+      "after_sha256": "f6d3bd7771d757bc6cd40a616f91fb7e45abc39bb1241c601f58715fb43e4566"
+    }
+  ]
+}

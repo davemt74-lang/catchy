@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "38cb145249b335ca84c43bcd906cecebe436df25",
+  "protected_roots": [
+    "dist/modules",
+    "dist/contracts",
+    "contracts",
+    "dist/vendor"
+  ],
+  "files_compared": 161,
+  "changed_files": [],
+  "all_bytes_match": true,
+  "baseline_manifest_sha256": "ee1357a419d45cbb5c6fb478ca8411c8d34305b15d9f15db4607de7dfec02208"
+}

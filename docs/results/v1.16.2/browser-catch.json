@@ -1,0 +1,79 @@
+{
+  "release": "1.16.2",
+  "status": "passed",
+  "source": "rendered-production-host-with-scripted-sensors-and-clock",
+  "fixture": "tests/browser/catch-recovery-fixture.html",
+  "simulated_observations": true,
+  "physical_camera_used": false,
+  "tracking_models_loaded": false,
+  "external_services_used": false,
+  "production_components": [
+    "CatchLabApp",
+    "CatchCameraSession",
+    "CatchGame",
+    "CatchMotionTracker",
+    "CatchScene",
+    "CatchTrackingView",
+    "shared workspace menu"
+  ],
+  "substitutions": [
+    "Scripted hand and body sensor classes supply synthetic camera-shaped observations.",
+    "A monotonic scripted clock drives the actual host render and input paths."
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "case": "single-missing-frame-recovery",
+      "passed": true,
+      "details": "The real host picks up the ball from an open-then-close sequence. One missing observation clears current hand evidence without a blocking pause. Two new nearby closed observations confirm recovered ownership. No throw or miss is invented."
+    },
+    {
+      "case": "120ms-cadence-180ms-delivery-delay",
+      "passed": true,
+      "details": "Scripted captures arrive every 120 ms with 180 ms delivery delay. Pickup and subsequent held-hand recovery remain usable; checkpoints between deliveries and repeated delayed-frame gaps show no blocking Rally paused overlay and no invented throw or miss."
+    },
+    {
+      "case": "intentional-pause-resume",
+      "passed": true,
+      "details": "The genuine Pause button stops processing and exposes Resume. The scripted sensor suppresses a frame while paused. The genuine Resume button starts a fresh exchange, and a fresh open-then-close sequence can pick up again."
+    },
+    {
+      "case": "passive-workspace-menu-hover",
+      "passed": true,
+      "details": "A non-touch pointerenter event opens the real workspace menu, and an outside pointer event dismisses it. Neither action pauses the camera or rally; the next camera-shaped observation still reaches the host."
+    },
+    {
+      "case": "visible-window-blur-focus",
+      "passed": true,
+      "details": "Synthetic window blur and focus events while the document remains visible do not pause the session or block the next hand observation. This does not simulate an operating-system permission prompt or a genuinely hidden tab."
+    },
+    {
+      "case": "settings-pause-and-fresh-pickup",
+      "passed": true,
+      "details": "Opening the genuine Settings panel intentionally pauses processing and retains the Resume treatment. Closing Settings and resuming starts a fresh exchange; newly observed open and closed hand frames can pick up the ball again."
+    },
+    {
+      "case": "unchanged-resize-continuity",
+      "passed": true,
+      "details": "Three resize events with identical geometry preserve the current hands and source timestamp. A subsequent still-closed observation retains ball ownership. This case does not claim acceptance of a physical orientation or viewport-size change."
+    }
+  ],
+  "visual_observations": [
+    "The missing-hand recovery screenshot shows FINDING YOUR HAND as an inline status.",
+    "The court and body overlay remain visible during recovery without a blocking or dimming overlay.",
+    "Intentional Pause and Settings continue to expose their explicit Resume UI."
+  ],
+  "console": {
+    "application_errors_observed": false,
+    "unrelated_browser_extension_metadata_error_observed": true
+  },
+  "scope_limits": [
+    "The seven scenarios verify implementation behavior with synthetic observations, not physical webcam pickup, throwing, catching, latency, or tracking accuracy.",
+    "Timing-stall auto-recovery is covered separately by host automated regressions and source review; it is not an eighth browser scenario in this report.",
+    "The temporary dist QA fixture was removed before release packaging; the source fixture remains under tests/browser."
+  ],
+  "physical_camera_acceptance": "pending"
+}

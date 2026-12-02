@@ -1,0 +1,21 @@
+{
+  "module": "pinch-hand-training",
+  "version": "1.0.0",
+  "pinch_release": "1.13.0",
+  "pinch_baseline_commit": "77825e5cb8dc8258951594410013c6464727bfe8",
+  "sample_contract": "pinch.hand-training.sample.v1",
+  "recognizer_contract": "pinch.hand-training.recognizer.v1",
+  "profile_backup_contract": "pinch.hand-training.profile.v1",
+  "integration_status": "standalone-only-no-vp3-endpoint",
+  "canonical_sha256": {
+    "dist/personal-hand-training.js": "de4a210981be074f3cebedaba6cdca5179618ade64baf64ddbd31291a0f6ca5a",
+    "dist/personal-hand-storage.js": "3a822d1ca6b273526d6d4dd9b1d55deaf68e1fbf98cfa47d1af8fb13018aba09"
+  },
+  "sha256": {
+    "personal-hand-training.js": "de4a210981be074f3cebedaba6cdca5179618ade64baf64ddbd31291a0f6ca5a",
+    "personal-hand-storage.js": "3a822d1ca6b273526d6d4dd9b1d55deaf68e1fbf98cfa47d1af8fb13018aba09",
+    "index.js": "3f6a2573311eae4696ebd6ca59d35a1749a3ee2fa97a883b6eaaabc2f6130a3d",
+    "package.json": "d7d6ab72ce026cadc5ee51111a8ae53fb8f51e738d8bba99a857eec7a7e54329",
+    "README.md": "9d84239b4957787d249b4f9a476cbb361137d6cff015feb86c0465a414f37353"
+  }
+}

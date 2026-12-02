@@ -1,0 +1,137 @@
+✖ left transient grip cannot consume a fresh swipe before any action owns the hand (32.181098ms)
+✖ left transient grip with ambiguous extended-middle contact cannot consume a fresh swipe before any action owns the hand (12.941293ms)
+✖ left transient contact fist cannot consume a fresh swipe before any action owns the hand (12.646359ms)
+✖ right transient grip cannot consume a fresh swipe before any action owns the hand (8.173466ms)
+✖ right transient grip with ambiguous extended-middle contact cannot consume a fresh swipe before any action owns the hand (6.910714ms)
+✖ right transient contact fist cannot consume a fresh swipe before any action owns the hand (7.183535ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.889659
+
+✖ failing tests:
+
+test at tests/.pinch-v1124-before.test.mjs:270:5
+✖ left transient grip cannot consume a fresh swipe before any action owns the hand (32.181098ms)
+  AssertionError [ERR_ASSERTION]: A prior uncommitted candidate must not consume the observed-open arm
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/sites/pinch-canvas-delivery/.sites-checkout/tests/.pinch-v1124-before.test.mjs:284:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/.pinch-v1124-before.test.mjs:270:5
+✖ left transient grip with ambiguous extended-middle contact cannot consume a fresh swipe before any action owns the hand (12.941293ms)
+  AssertionError [ERR_ASSERTION]: Current extended fingers contradict a provisional grip
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/sites/pinch-canvas-delivery/.sites-checkout/tests/.pinch-v1124-before.test.mjs:282:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/.pinch-v1124-before.test.mjs:270:5
+✖ left transient contact fist cannot consume a fresh swipe before any action owns the hand (12.646359ms)
+  AssertionError [ERR_ASSERTION]: A prior uncommitted candidate must not consume the observed-open arm
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/sites/pinch-canvas-delivery/.sites-checkout/tests/.pinch-v1124-before.test.mjs:284:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/.pinch-v1124-before.test.mjs:270:5
+✖ right transient grip cannot consume a fresh swipe before any action owns the hand (8.173466ms)
+  AssertionError [ERR_ASSERTION]: A prior uncommitted candidate must not consume the observed-open arm
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/sites/pinch-canvas-delivery/.sites-checkout/tests/.pinch-v1124-before.test.mjs:284:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/.pinch-v1124-before.test.mjs:270:5
+✖ right transient grip with ambiguous extended-middle contact cannot consume a fresh swipe before any action owns the hand (6.910714ms)
+  AssertionError [ERR_ASSERTION]: Current extended fingers contradict a provisional grip
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/sites/pinch-canvas-delivery/.sites-checkout/tests/.pinch-v1124-before.test.mjs:282:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/.pinch-v1124-before.test.mjs:270:5
+✖ right transient contact fist cannot consume a fresh swipe before any action owns the hand (7.183535ms)
+  AssertionError [ERR_ASSERTION]: A prior uncommitted candidate must not consume the observed-open arm
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/sites/pinch-canvas-delivery/.sites-checkout/tests/.pinch-v1124-before.test.mjs:284:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

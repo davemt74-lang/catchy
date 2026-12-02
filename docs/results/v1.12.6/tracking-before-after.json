@@ -1,0 +1,103 @@
+{
+  "release": "1.12.6",
+  "kind": "deterministic synthetic landmarks; not physical camera evidence",
+  "baseline": {
+    "release": "1.12.5",
+    "sourceCommit": "09bd6e16fc3912799ce3554ff5061b851cdb0af2",
+    "changedFile": "dist/hand-tracker.js"
+  },
+  "method": "Run the same eleven tests with only HandTracker swapped between baseline and corrected implementation; all other production pipeline modules are identical. The final two cases run assignment -> pinch debounce -> three-finger pose -> wrist swipe -> sidebar action.",
+  "fix": "Apply existing single-channel continuity rules to the uniquely most recently observed channel, retaining older histories only for paired reacquisition. No detector thresholds, smoothing values or identity grace durations changed.",
+  "isolatedAssignment": {
+    "tests": 9,
+    "before": {
+      "pass": 2,
+      "fail": 7
+    },
+    "after": {
+      "pass": 9,
+      "fail": 0
+    }
+  },
+  "integratedSwipe": {
+    "tests": 2,
+    "before": {
+      "pass": 0,
+      "fail": 2
+    },
+    "after": {
+      "pass": 2,
+      "fail": 0
+    },
+    "actions": "One open-layers leftward action and one close-layers rightward action, each at10% measured energy, with no extra action on a held pose."
+  },
+  "cases": [
+    {
+      "name": "left: a missing opposite hand's history cannot steal a continuing hand during one label wobble",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "left: moving toward a missing hand's old position keeps the correctly labeled channel",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "left: a sustained opposite identity still requires confirmation after the other hand disappears",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "right: a missing opposite hand's history cannot steal a continuing hand during one label wobble",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "right: moving toward a missing hand's old position keeps the correctly labeled channel",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "right: a sustained opposite identity still requires confirmation after the other hand disappears",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "a distant contradictory candidate cannot impersonate the only freshly observed channel",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "two hands returning together still use independent matching and preserve both channels",
+      "before": "Pass",
+      "after": "Pass"
+    },
+    {
+      "name": "missing evidence never fabricates a hand and sufficiently old continuity cannot hold a new identity",
+      "before": "Pass",
+      "after": "Pass"
+    },
+    {
+      "name": "left: real assignment, pinch, pose, swipe and sidebar action stay continuous through a label wobble",
+      "before": "Fail",
+      "after": "Pass"
+    },
+    {
+      "name": "right: real assignment, pinch, pose, swipe and sidebar action stay continuous through a label wobble",
+      "before": "Fail",
+      "after": "Pass"
+    }
+  ],
+  "regression": {
+    "command": "node --test tests/hand-tracker-continuity.test.mjs tests/hand-tracker.test.mjs tests/hand-tracking-worker.test.mjs",
+    "tests": 44,
+    "pass": 44,
+    "fail": 0,
+    "exitCode": 0
+  },
+  "pending": [
+    "Physical webcam accuracy in dim light",
+    "Representative camera distances and screen-edge movements",
+    "Performance on the designated test PC"
+  ]
+}

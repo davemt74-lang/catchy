@@ -1,0 +1,52 @@
+{
+  "release": "1.16.1",
+  "source": "rendered-production-ui-and-read-only-layout-inspection",
+  "physical_camera_used": false,
+  "viewports": [
+    {
+      "width": 1363,
+      "height": 936
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "cases": [
+    {
+      "case": "pinch-canvas-layout",
+      "passed": true,
+      "details": "Light full-page canvas, shared logo menu, floating camera/mirror controls, hand/energy/body cards and bottom session toolbar. Settings closed by default."
+    },
+    {
+      "case": "full-canvas-overlay",
+      "passed": true,
+      "details": "Production overlay rectangle matches all three viewport sizes. Clearly labeled synthetic QA fixture renders body joints, both detailed hands and fingertip connectors using production CatchTrackingView and the shared BodyMirrorView. No real camera was used."
+    },
+    {
+      "case": "desktop-settings",
+      "passed": true,
+      "details": "Play/Motion/Guide tabs open in an optional settings drawer. Camera thumbnail defaults off. Motion explains image-based relative energy and exposes last-throw results."
+    },
+    {
+      "case": "phone-layout",
+      "passed": true,
+      "details": "390x844 document and overlay match the child viewport. Live metrics relocate into Motion. Settings content scrollHeight876 exceeds clientHeight641, with matching internal scrollbar; page remains fixed."
+    },
+    {
+      "case": "short-landscape-layout",
+      "passed": true,
+      "details": "844x390 document and overlay match the child viewport. Detailed metrics remain accessible in Motion; settings content scrollHeight891 exceeds clientHeight220."
+    },
+    {
+      "case": "shared-navigation",
+      "passed": true,
+      "details": "Logo menu lists Pinch Canvas Home, Motion capture, Hand training, Compare movements and Catch Lab with current1.16.1 entry filenames."
+    }
+  ],
+  "notes": "Browser visuals and synthetic landmark tests validate implementation only. Actual webcam pickup, throw and catch acceptance remains pending. Temporary QA fixtures were removed before packaging."
+}

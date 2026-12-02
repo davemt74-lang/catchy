@@ -1,0 +1,349 @@
+{
+  "version": "1.19.0",
+  "status": "pass",
+  "pass": true,
+  "simulated": true,
+  "scope": "Focused natural single-pinch throwing through generated production host, motion, game, scene, feedback and tracking overlay; sensor delivery and time are synthetic.",
+  "physicalCamera": {
+    "status": "Pending",
+    "tested": false,
+    "note": "No physical camera, model, worker or external service was used. This verifies interpreted control and rendering, not real-world hand-tracking accuracy or throwing feel."
+  },
+  "previewUrl": "http://127.0.0.1:4173/",
+  "fixture": "tests/browser/catch-natural-throw-fixture.html",
+  "sharedRawFixture": "tests/catch-natural-fixtures.mjs",
+  "loadedAssets": "versioned-production-assets-v1.19.0",
+  "totals": {
+    "scenarios": 9,
+    "scenariosPassed": 9,
+    "scenariosFailed": 0,
+    "checkpoints": 31,
+    "checkpointsPassed": 31,
+    "assertions": 205,
+    "assertionsPassed": 205,
+    "assertionsFailed": 0
+  },
+  "scenarios": [
+    {
+      "id": "gentle",
+      "pass": true,
+      "checkpoints": 4,
+      "assertions": 29
+    },
+    {
+      "id": "normal",
+      "pass": true,
+      "checkpoints": 4,
+      "assertions": 30
+    },
+    {
+      "id": "fast",
+      "pass": true,
+      "checkpoints": 4,
+      "assertions": 29
+    },
+    {
+      "id": "weak",
+      "pass": true,
+      "checkpoints": 3,
+      "assertions": 19
+    },
+    {
+      "id": "freeze",
+      "pass": true,
+      "checkpoints": 3,
+      "assertions": 20
+    },
+    {
+      "id": "unknown",
+      "pass": true,
+      "checkpoints": 4,
+      "assertions": 19
+    },
+    {
+      "id": "rest",
+      "pass": true,
+      "checkpoints": 3,
+      "assertions": 12
+    },
+    {
+      "id": "serial",
+      "pass": true,
+      "checkpoints": 3,
+      "assertions": 19
+    },
+    {
+      "id": "controls",
+      "pass": true,
+      "checkpoints": 3,
+      "assertions": 28
+    }
+  ],
+  "strengthComparison": {
+    "timing": "Open captures 0/80 ms, index-close 110/190 ms, six movement captures 220\u2013370 ms, first opening 410 ms, confirmation 490 ms; each delivery follows capture by 20 ms.",
+    "sharedPointerSmoothingMs": 38,
+    "samples": [
+      {
+        "scenario": "gentle",
+        "rawContactSpeedCameraHeightsPerSecond": 0.4,
+        "observedPower": 0.29276261094697764,
+        "observedEnergyPercent": 29,
+        "observedReleaseAngleDegrees": 29.993192894429097,
+        "source": "camera",
+        "throwMode": "natural"
+      },
+      {
+        "scenario": "normal",
+        "rawContactSpeedCameraHeightsPerSecond": 0.6,
+        "observedPower": 0.5177057558668652,
+        "observedEnergyPercent": 52,
+        "observedReleaseAngleDegrees": 29.997134476425067,
+        "source": "camera",
+        "throwMode": "natural"
+      },
+      {
+        "scenario": "fast",
+        "rawContactSpeedCameraHeightsPerSecond": 0.9,
+        "observedPower": 0.8572246686045305,
+        "observedEnergyPercent": 86,
+        "observedReleaseAngleDegrees": 29.998803478506677,
+        "source": "camera",
+        "throwMode": "natural"
+      },
+      {
+        "scenario": "weak",
+        "rawContactSpeedCameraHeightsPerSecond": 0.2,
+        "observedPower": 0.07099954860302635,
+        "observedEnergyPercent": 7,
+        "observedReleaseAngleDegrees": 29.970628779102494,
+        "source": "camera",
+        "throwMode": "natural"
+      }
+    ],
+    "note": "Values are measured from the real host in this browser viewport. The fixture does not inject power, release reports or physics results."
+  },
+  "verified": [
+    "One right thumb-index pinch picks up and holds using the existing shared filtered contact.",
+    "Gentle, normal and fast use the same raw trace timing and produce increasing measured power.",
+    "The normal natural throw completes Orbit catch and a confirmed right-hand return catch.",
+    "The weak natural throw lands short and passes through approaching, picking-up, carrying and return.",
+    "First opening freezes the last closed origin, power and signed movement despite later finger spread.",
+    "Missing required index contact cannot release, retains the ball only, clears power and recovers with fresh closure.",
+    "Actual still captures clear power; a later ordinary opening is an intentional zero-power drop.",
+    "470 ms inference with 483 ms serial capture spacing supports pickup, motion and opening without render renewal.",
+    "Old staged calibration is hidden, disabled and disconnected; its isolated stored bytes stay unchanged.",
+    "Skeleton review, scrub, Settings pause and Reset preserve their existing control isolation.",
+    "Main hand/body overlay remains visible; no left aim, trajectory or manual throw path is used."
+  ],
+  "responsive": {
+    "method": "Desktop browser plus fixed child viewports for phone and short landscape; no CSS modifications.",
+    "desktop": {
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "document": {
+        "width": 1363,
+        "height": 936
+      },
+      "handCard": {
+        "x": 28,
+        "y": 102,
+        "width": 284,
+        "height": 69.19
+      },
+      "bodyCard": {
+        "x": 1075,
+        "y": 102,
+        "width": 260,
+        "height": 149.97
+      },
+      "hud": {
+        "x": 452.77,
+        "y": 710,
+        "width": 457.47,
+        "height": 130
+      },
+      "meter": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overlayVisible": true,
+      "trackingCanvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1363,
+        "height": 936
+      },
+      "powerInMotion": true,
+      "calibrationHidden": true,
+      "turnHidden": true
+    },
+    "phone": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "handCard": {
+        "x": 12,
+        "y": 74,
+        "width": 177,
+        "height": 69.59
+      },
+      "bodyCard": {
+        "x": 201,
+        "y": 74,
+        "width": 177,
+        "height": 138.58
+      },
+      "hud": {
+        "x": 12,
+        "y": 654,
+        "width": 366,
+        "height": 113
+      },
+      "meter": {
+        "x": 43,
+        "y": 715,
+        "width": 304,
+        "height": 52
+      },
+      "overlayVisible": true,
+      "trackingCanvas": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "powerInMotion": true,
+      "calibrationHidden": true,
+      "turnHidden": true
+    },
+    "shortLandscape": {
+      "viewport": {
+        "width": 760,
+        "height": 480
+      },
+      "document": {
+        "width": 760,
+        "height": 480
+      },
+      "handCard": {
+        "x": 16,
+        "y": 78,
+        "width": 218,
+        "height": 62.89
+      },
+      "bodyCard": {
+        "x": 539,
+        "y": 78,
+        "width": 205,
+        "height": 125.19
+      },
+      "hud": {
+        "x": 212,
+        "y": 366,
+        "width": 336,
+        "height": 44
+      },
+      "meter": {
+        "x": 212,
+        "y": 366,
+        "width": 336,
+        "height": 44
+      },
+      "overlayVisible": true,
+      "trackingCanvas": {
+        "x": 0,
+        "y": 0,
+        "width": 760,
+        "height": 480
+      },
+      "powerInMotion": true,
+      "calibrationHidden": true,
+      "turnHidden": true
+    },
+    "documentOverflow": false,
+    "note": "Synthetic QA banner and collapsed QA control are test-only overlays."
+  },
+  "recoveryAssertionRevision": {
+    "reason": "The initial fixture incorrectly required byte-identical coordinates after fresh closed observations. The shared pointer legitimately continues settling after real input resumes. The corrected assertion separately checks exact ball retention during unknown input and alignment with the accepted shared pointer on recovery.",
+    "productionChanged": false,
+    "rerun": "Only the focused unknown/recovery scenario was rerun; the other eight passed scenarios remain the original observations.",
+    "measurements": {
+      "ballDeltaCssPx": 6.0476237006611555,
+      "controlErrorCssPx": 0,
+      "before": {
+        "x": 1.4125382140092601e-05,
+        "y": 1.5735412858791693,
+        "z": 0,
+        "radius": 0.18,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "after": {
+        "x": 1.4225562723106352e-07,
+        "y": 1.6036932526543382,
+        "z": 0,
+        "radius": 0.18,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "filtered": {
+        "x": 0.5000000209335396,
+        "y": 0.5692085887169275
+      }
+    }
+  },
+  "requests": {
+    "realCamera": 0,
+    "workerOrModel": 0,
+    "external": 0,
+    "cspViolations": 0
+  },
+  "console": {
+    "applicationErrors": 0,
+    "applicationWarnings": 0,
+    "extensionMetadataErrorsExcluded": 20
+  },
+  "evidence": {
+    "checkpoints": "browser-checkpoints.json",
+    "screenshots": [
+      "desktop-natural-power.jpg",
+      "phone-pickup.jpg",
+      "short-natural-power.jpg"
+    ]
+  },
+  "handoff": {
+    "url": "http://127.0.0.1:4173/catch-v1.19.0.html",
+    "camera": "off",
+    "markedForReview": true
+  },
+  "sourceSha256": {
+    "dist/catch-app.js": "4991d9900e8e2db28d389829013e0034755845e442b21c0be3b8b172a6498837",
+    "dist/catch-feedback.js": "f997d30bc7be558bd571907180d9633df96284b0cfa18face14de0e30f24903b",
+    "dist/catch.html": "b448f0dd81cda8714186470d294b0a2ef4ede90048dffee32eda9561727b277e",
+    "dist/catch.css": "e20181750fb9075a3efe32ab435f925cac6356bdf4b67a7fb6c2143a7c6f0349",
+    "dist/catch-natural-throw.js": "4ba59230f4e07ea032916481bd14c60d60a7067752aaeec1f1bc1cc5a1b24a6e",
+    "dist/catch-motion.js": "c56fb7fcb771028508a19d4945aa3c23c478f176d8f2caf68075ba9b5a804952",
+    "dist/catch-game.js": "c1dc94f6e7c5b9db9c6cd76b385619da1ce4d55a19302d78b8d4a04c2fba3f22",
+    "dist/catch-view.js": "c15d4dc4b07a89df1cc8db7c8823463e07b40ded82cc7e2a29c3a756aa6e45f0",
+    "dist/catch-tracking-view.js": "dc6c05f7c34e47fffbd957b0c9bbdf3242775e15bf9e96587d7789a7718ba6d3",
+    "dist/pointer-smoothing.js": "87cee56775798e436cb416e0ffa3b4fdae90b1dd7cf2054f3743952533b8df1a",
+    "tests/catch-natural-fixtures.mjs": "b8de04d17e85e38be646cf78932c371bf7b7ff6a63b2ee0643d735711bac3040",
+    "tests/catch-throw-fixtures.mjs": "400e68f309524d44d4172c9ee79e012ac3dbce9f596c1fd1652432a69b2e55f7",
+    "tests/browser/catch-natural-throw-fixture.html": "e53b3cd280b1c9f54a6e0415314400764f66019db7004b5b6a22274fe2f0acc7"
+  }
+}

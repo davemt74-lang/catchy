@@ -1,0 +1,504 @@
+{
+  "release": "1.12.5",
+  "baseline_commit": "40868a3987bf8646c4b74c21e3e3ebc5a824a513",
+  "physical_camera_evidence": false,
+  "method": "Identical bounded trajectories through real HandSwipeRecognizer and SwipeSidebarActions; separate production-routing tests cover classified camera-landmark input.",
+  "runs": [
+    {
+      "revision": "v1.12.4",
+      "tests": 24,
+      "pass": 12,
+      "fail": 12,
+      "cases": [
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 4.96,
+          "measured_percent": 4.96000000000002,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 4.96,
+          "measured_percent": 4.959999999999964,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 4.96,
+          "measured_percent": 4.96000000000002,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 4.96,
+          "measured_percent": 4.959999999999964,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 1,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "revision": "v1.12.5",
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "cases": [
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 4.96,
+          "measured_percent": 4.96000000000002,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "left",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 4.96,
+          "measured_percent": 4.959999999999964,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "left",
+          "direction": "right",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 4.96,
+          "measured_percent": 4.96000000000002,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "left",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 1,
+          "measured_percent": 1.0000000000000009,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 2,
+          "measured_percent": 2.0000000000000018,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 4.96,
+          "measured_percent": 4.959999999999964,
+          "events": 0,
+          "actions": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 5,
+          "measured_percent": 5.000000000000004,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 15,
+          "measured_percent": 15.000000000000014,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "hand": "right",
+          "direction": "right",
+          "input_percent": 19,
+          "measured_percent": 19.000000000000018,
+          "events": 1,
+          "actions": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

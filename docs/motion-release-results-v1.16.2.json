@@ -1,0 +1,48 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.16.2",
+  "feature": "Catch Lab tracking recovery, delayed-frame continuity, and pause lifecycle corrections",
+  "baseline_commit": "bd72fbc808db10d107798f90ab88f90ae1c80117",
+  "status": "software-and-simulated-browser-verified",
+  "source_checks": {
+    "command": "npm run check",
+    "passed": true
+  },
+  "automated_tests": {
+    "passed": 1843,
+    "failed": 0,
+    "skipped": 0
+  },
+  "packaging_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "browser": {
+    "cases": 7,
+    "all_passed": true,
+    "report": "results/v1.16.2/browser-catch.json",
+    "simulated_observations": true,
+    "physical_camera_used": false,
+    "application_console_errors_observed": false,
+    "timing_stall_scenario_included": false
+  },
+  "timing_recovery": {
+    "coverage": "automated host regressions and source review",
+    "requires_fresh_post_stall_capture": true,
+    "recovery_frame_used_for_gameplay": false,
+    "preserves_session_statistics": true,
+    "manual_pause_and_hidden_page_take_precedence": true
+  },
+  "physical_camera_acceptance": "pending",
+  "gameplay_input": "tracked-hands-only",
+  "manual_gameplay_controls": false,
+  "protected_files_unchanged": 122,
+  "protected_paths": [
+    "dist/vendor",
+    "dist/modules",
+    "dist/contracts"
+  ],
+  "existing_modules_unchanged": true,
+  "vp3_modified": false,
+  "temporary_qa_dist_files_present": false
+}

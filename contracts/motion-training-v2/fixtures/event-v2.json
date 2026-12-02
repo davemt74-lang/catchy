@@ -1,0 +1,18 @@
+{
+  "contract": "vp3.motion.observation.v2",
+  "event_id": "33333333-3333-4333-8333-333333333333",
+  "observed_at": "2026-11-30T12:00:03.000Z",
+  "motion": {
+    "label": "Jumping jacks"
+  },
+  "score": {
+    "kind": "similarity",
+    "value": 0.91,
+    "calibrated": false
+  },
+  "source": "simulated",
+  "participant_ref": "track-synthetic-fixture",
+  "identity_verified": false,
+  "observation_only": true,
+  "model_id": "model-synthetic-fixture"
+}

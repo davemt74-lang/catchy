@@ -1,0 +1,117 @@
+{
+  "schema": "pinch.browser.evidence.v1",
+  "release": "1.12.0",
+  "environment": "Managed Chrome desktop browser using the Sites local preview",
+  "physical_camera_evidence": false,
+  "preview": "http://127.0.0.1:4173/",
+  "production_entry": "compare-v1.12.0.html",
+  "native_checks": [
+    {
+      "area": "initial load",
+      "status": "Pass",
+      "evidence": "Compare ready with camera off. No explicit camera start or recording was performed in this browser check."
+    },
+    {
+      "area": "full review",
+      "status": "Pass",
+      "evidence": "Distinct synthetic complete reference/attempt, full 2x replay, separate Accept, then Compare. Similarity 0.980; selected durations 1.35s reference and 1.20s attempt; delta -0.15s."
+    },
+    {
+      "area": "playback",
+      "status": "Pass",
+      "evidence": "Observed-frame Next, mirror toggle, ghost overlay and original elapsed playback. At 4.59s reference end, shorter 4.24s attempt showed No fresh frame at this time."
+    },
+    {
+      "area": "native IndexedDB",
+      "status": "Pass",
+      "evidence": "Explicit Save created one practice comparison (ID suffix38a21b5c). Page reload began in camera mode with zero camera comparisons. Practice mode restored the one saved comparison and Open restored original report/evidence. Separate tab also restored it."
+    },
+    {
+      "area": "visibility interruption",
+      "status": "Pass",
+      "evidence": "An interrupted iframe review stopped at0.30s and left acceptance disabled. A new full standalone replay completed normally. This is software review interruption, not a physical capture test."
+    },
+    {
+      "area": "missing evidence",
+      "status": "Pass",
+      "evidence": "Missing-joint demo full replay/Accept/Compare reported insufficient evidence, Not scored,54/85 clear attempt frames, left elbow/wrist intervals0.65\u20131.40s and2.40\u20133.20s. Inspect interval positioned original clocks at0.65s."
+    },
+    {
+      "area": "recording proposal",
+      "status": "Pass",
+      "evidence": "Prepare fresh attempt focused unchecked consent and instructed Save/discard before recapture. Existing attempt remained; camera off; no record or save initiated."
+    },
+    {
+      "area": "keyboard navigation",
+      "status": "Pass",
+      "evidence": "Shift+Tab from first brand link focused the skip link; Enter navigated to#main. Hidden-until-focus skip link is separately reported by layout fixture."
+    },
+    {
+      "area": "canvas startup",
+      "status": "Pass",
+      "evidence": "launch-v1.12.0.html reached appState ready, version1.12.0, restored9 existing layers and body mirror preference. Camera remained Start camera."
+    },
+    {
+      "area": "Motion Lab startup",
+      "status": "Pass",
+      "evidence": "motion-v1.12.0.html restored6 practice examples with camera off and live/replay/simulated event counts all0."
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "measured_at": "2026-11-30T23:25:57.373Z",
+      "document": {
+        "width": 345,
+        "clientWidth": 345,
+        "height": 8157
+      },
+      "horizontal_overflow": false,
+      "overflow_elements": [],
+      "nested_scroll_regions": [],
+      "enabled_controls_checked": 47,
+      "unreachable_controls": [],
+      "ghost_visible": true,
+      "timeline_enabled": true,
+      "active_video_tracks": 0,
+      "app_errors": []
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "measured_at": "2026-11-30T23:26:13.599Z",
+      "document": {
+        "width": 1351,
+        "clientWidth": 1351,
+        "height": 5019
+      },
+      "horizontal_overflow": false,
+      "overflow_elements": [],
+      "nested_scroll_regions": [],
+      "enabled_controls_checked": 47,
+      "unreachable_controls": [],
+      "ghost_visible": true,
+      "timeline_enabled": true,
+      "active_video_tracks": 0,
+      "app_errors": []
+    }
+  ],
+  "measurement_method": "Native browser interactions with the production page. Responsive fixture resizes a same-origin iframe, reads DOM geometry/computed overflow and reports visible controls. The only excluded offscreen control is the explicit keyboard skip link. Vertical document scroll is allowed. Fixture source is tests/browser/motion-comparison-layout-fixture.html; temporary deployment copy removed.",
+  "browser_errors": "Zero app-origin errors observed. Browser-extension metadata logging errors were present and excluded; they are not application errors.",
+  "fixed_findings": [
+    "Queued rAF timestamp predating review click interrupted playback: use same monotonic delivery clock as beginReview, with regression tests.",
+    "Source-changing reference import left old-source rows visible: immediate row invalidation plus fresh reads and delayed-read tests.",
+    "360px camera-stage aspect/min-height caused8px overflow: constrain stage width.",
+    "Phase spans concatenated and tracking summary was oversized: structured timing grid and readable summary.",
+    "Camera source badge could remain CAMERA OFF after starting: derive it from actual camera state."
+  ],
+  "pending": [
+    "Physical reference and fresh attempt capture, tracking accuracy, phase annotation and distance/mirror checks.",
+    "Actual full browser-process restart (reload and reopened-tab evidence only)."
+  ]
+}

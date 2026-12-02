@@ -1,0 +1,290 @@
+{
+  "release": "1.17.0",
+  "status": "passed",
+  "source": "rendered-production-host-with-scripted-sensors-and-clock",
+  "fixture": "tests/browser/catch-stability-fixture.html",
+  "recorded_at_utc": "2026-12-01T23:44:26.075327+00:00",
+  "checkout_baseline": "dc7f5dc7c7f2be408b66e465e5174d0e2c2048be",
+  "simulated_observations": true,
+  "physical_camera_used": false,
+  "tracking_models_loaded": false,
+  "external_services_used": false,
+  "production_components": [
+    "CatchLabApp",
+    "CatchCameraSession",
+    "CatchGame",
+    "CatchMotionTracker",
+    "CatchScene",
+    "CatchTrackingView",
+    "CatchFeedback",
+    "CatchAim",
+    "shared smoothPointer",
+    "shared workspace menu"
+  ],
+  "substitutions": [
+    "Scripted hand/body sensor classes replace camera acquisition and model inference; all gameplay is driven by camera-shaped observations through the real host.",
+    "A deterministic monotonic clock drives real host input, game and render paths; simulation time freezes between manual checkpoints."
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "browser_checkpoints_passed": 53,
+    "checkpoint_assertions_passed": 267,
+    "final_visible_status": "PASS · 12 / 12 scenarios",
+    "final_stop_fix_included": true
+  },
+  "cases": [
+    {
+      "case": "noise",
+      "passed": true,
+      "checkpoints": 5,
+      "details": "Twenty-four closed right-hand observations with 8–15 source-pixel wrist jitter, 2–4 pixel contact wobble, alternating body visibility, 120 ms capture cadence and 180 ms delivery delay preserve ownership without a fabricated release. Hand/body card dimensions stay fixed; no trajectory or energy grid appears in play. Prolonged loss clears held presentation."
+    },
+    {
+      "case": "aim",
+      "passed": true,
+      "checkpoints": 6,
+      "details": "A left pinch alone cannot own or throw the ball. The right hand picks up while the left supplies a marker. Small left noise keeps the marker visible and stable despite right-hand noise and delayed results. Deliberate left movement updates direction; explicit missing left evidence cannot authorize release aim and expired presentation disappears."
+    },
+    {
+      "case": "rally",
+      "passed": true,
+      "checkpoints": 7,
+      "details": "The real host interprets right open/closed raw landmarks, backswing/forward movement, first opening at capture +380 ms and confirmation at +460 ms. The throw keeps its observed contact origin and left target at opening onset despite later movement. Actual physics completes one partner catch, return and timed right-hand pinch catch: one throw, one partner catch, one player catch, zero misses."
+    },
+    {
+      "case": "fallback",
+      "passed": true,
+      "checkpoints": 3,
+      "details": "With no left observations or invented target marker, a measured positive right-wrist flick launches one throw using wrist-motion heading with positive horizontal and forward velocity. Its origin remains the observed first-opening contact."
+    },
+    {
+      "case": "stop",
+      "passed": true,
+      "checkpoints": 4,
+      "details": "The genuine Stop camera button is clicked while the actual partner is less than 100 ms from a prepared return. The host clears target, ownership, cached readiness and velocity while retaining statistics. A queued stopped-sensor observation is suppressed; advancing 1200 ms produces no return or score change."
+    },
+    {
+      "case": "recovery",
+      "passed": true,
+      "checkpoints": 4,
+      "details": "One missing hand frame clears current evidence without a blocking pause. Two fresh nearby closed observations confirm restored right-hand ownership; no throw or miss is invented."
+    },
+    {
+      "case": "delayed",
+      "passed": true,
+      "checkpoints": 5,
+      "details": "Repeated delayed open/closed observations permit pickup and continued holding. Checkpoints between deliveries and repeated source gaps show no blocking Rally paused overlay."
+    },
+    {
+      "case": "manual",
+      "passed": true,
+      "checkpoints": 5,
+      "details": "The genuine Pause control stops processing and shows Resume; a paused sensor suppresses a late observation. Resume begins a fresh exchange that requires a fresh open/closed pickup sequence."
+    },
+    {
+      "case": "menu",
+      "passed": true,
+      "checkpoints": 4,
+      "details": "A scripted non-touch pointerenter opens the genuine workspace menu; an outside pointer event dismisses it. Camera/game continuity and the next hand observation are preserved."
+    },
+    {
+      "case": "blur",
+      "passed": true,
+      "checkpoints": 3,
+      "details": "Scripted window blur/focus events while the document remains visible do not pause the rally or block the next camera-shaped observation."
+    },
+    {
+      "case": "settings",
+      "passed": true,
+      "checkpoints": 4,
+      "details": "Opening Settings intentionally pauses tracking and exposes Resume. Motion readings retain the last observed right-hand snapshot with an explicit paused label. Closing and resuming require a fresh exchange and pickup."
+    },
+    {
+      "case": "resize",
+      "passed": true,
+      "checkpoints": 3,
+      "details": "Three same-size resize events preserve current hand references and source timestamp. The next still-closed observation retains ownership."
+    }
+  ],
+  "presentation": {
+    "measurement_note": "Counts are deduplicated deterministic presentation samples, not detector FPS, rendering throughput or wall-clock latency measurements. Raw joint landmarks stay noisy; the shared pointer filter is active at 38 ms.",
+    "noise_input": {
+      "source_dimensions": [
+        640,
+        480
+      ],
+      "right_wrist_jitter_px": [
+        8,
+        15
+      ],
+      "right_contact_wobble_px": [
+        2,
+        4
+      ],
+      "capture_interval_ms": 120,
+      "delivery_delay_ms": 180,
+      "body_visibility": "alternates every three observations"
+    },
+    "desktop": {
+      "document": {
+        "width": 1363,
+        "height": 936,
+        "scrollWidth": 1363,
+        "scrollHeight": 936
+      },
+      "overflow": false,
+      "hand_card": {
+        "height": 69.19,
+        "width": 284,
+        "x": 28,
+        "y": 102
+      },
+      "hand_card_height_range_css_px": [
+        69.19,
+        69.19
+      ],
+      "body_card_height_range_css_px": [
+        149.97,
+        149.97
+      ],
+      "left_marker_samples_visible": 112,
+      "left_marker_samples_total": 112,
+      "left_marker_excursion_css_px": {
+        "x": 0.49,
+        "y": 0.38
+      },
+      "no_trajectory": true,
+      "energy_card_visible_in_play": false
+    },
+    "phone": {
+      "viewport": "390 × 844 CSS px iframe",
+      "document": {
+        "height": 844,
+        "scrollHeight": 844,
+        "scrollWidth": 390,
+        "width": 390
+      },
+      "overflow": false,
+      "noise_checkpoints_passed": 5,
+      "unique_sampled_frames": 224,
+      "hand_card": {
+        "height": 69.59,
+        "width": 177,
+        "x": 12,
+        "y": 74
+      },
+      "hand_card_height_range_css_px": [
+        69.59,
+        69.59
+      ],
+      "body_card_height_range_css_px": [
+        138.58,
+        138.58
+      ],
+      "ball_excursion_css_px": {
+        "x": 3.68,
+        "y": 7.91
+      },
+      "trajectory_frames": 0,
+      "energy_card_visible_in_play": false
+    },
+    "short_landscape": {
+      "viewport": "760 × 480 CSS px iframe",
+      "document": {
+        "height": 480,
+        "scrollHeight": 480,
+        "scrollWidth": 760,
+        "width": 760
+      },
+      "overflow": false,
+      "noise_checkpoints_passed": 5,
+      "unique_sampled_frames": 224,
+      "hand_card": {
+        "height": 62.89,
+        "width": 218,
+        "x": 16,
+        "y": 78
+      },
+      "hand_card_height_range_css_px": [
+        62.89,
+        62.89
+      ],
+      "body_card_height_range_css_px": [
+        125.19,
+        125.19
+      ],
+      "ball_excursion_css_px": {
+        "x": 7.16,
+        "y": 4.5
+      },
+      "trajectory_frames": 0,
+      "energy_card_visible_in_play": false
+    },
+    "phone_left_marker_checkpoint": {
+      "passed": true,
+      "visible_samples": 112,
+      "total_samples": 112,
+      "excursion_css_px": {
+        "x": 0.18,
+        "y": 0.14
+      },
+      "scope": "First three left-aim checkpoints were inspected; the complete six-step aim scenario passed in the desktop suite."
+    },
+    "paused_motion": {
+      "energy": "21%",
+      "energyParent": "motion-live-metrics",
+      "hint": "Last observed before pausing.",
+      "label": "Last observed · paused",
+      "page": {
+        "height": 936,
+        "scrollHeight": 936,
+        "scrollWidth": 1363,
+        "width": 1363
+      },
+      "quality": "hand only",
+      "throwingHand": "Right"
+    },
+    "historical_baseline": "tests/browser/catch-stability-baseline.json"
+  },
+  "screenshots": [
+    {
+      "file": "desktop-left-aim.jpg",
+      "description": "Desktop held right hand with independent left aim marker; simple court and no playing-area energy grid."
+    },
+    {
+      "file": "phone-simple-play.jpg",
+      "description": "390 × 844 iframe viewport with both hand roles and left marker. The amber banner and Expand QA control are fixture chrome, not production controls."
+    },
+    {
+      "file": "paused-motion.jpg",
+      "description": "Intentional Settings pause with Motion drawer showing 21% last-observed hand-only evidence, right throwing hand, and explicit paused labels."
+    }
+  ],
+  "console": {
+    "application_errors_observed": false,
+    "unrelated_browser_extension_metadata_error_observed": true
+  },
+  "scope_limits": [
+    "This verifies implementation behavior with synthetic observations; physical webcam accuracy, lighting, occlusion, device capture timing and user comfort remain untested.",
+    "Raw wrist noise is adversarial and nonstationary, but scripted traces are not recordings from a person. The return catch is a real engine outcome driven by a deliberately timed scripted pinch.",
+    "Blur/focus and same-size resize events are scripted DOM events. This report does not claim native permission-prompt, actual tab-backgrounding or physical orientation-change acceptance.",
+    "Responsive checks use real iframe CSS viewports in desktop Chromium, not mobile hardware or mobile browser chrome.",
+    "Frozen last-observed Motion readings are diagnostics only. Their visible retention is not fresh tracking or authority for a release.",
+    "The temporary dist fixture is excluded from packaging. The historical v1.16.2 baseline fixture is archival and requires its matching release checkout."
+  ],
+  "physical_camera_acceptance": "pending",
+  "source_sha256": {
+    "dist/catch-app.js": "9807d5a0634e69212a31a2962854b86cd37656783e85a56bcc537cf20a864596",
+    "dist/catch-camera.js": "e26e8bb0c2dd9fc95deb605be0938b8c4883b4c8bc856c97c10b32aa9ccb8cc4",
+    "dist/catch-game.js": "2b316941cfefb3c675b3a738ff72841182a65d26720ce4c95c67af2c0d74c770",
+    "dist/catch-motion.js": "ea75dfb3f5c7b6c0ed474fa944561aefe8e144fcac8f8e8ff58d595ea885a404",
+    "dist/catch-view.js": "3af52508c4fe9685a3ddf1bd58354cd62328088922ab988a573b46fb7cd97ef9",
+    "dist/catch-tracking-view.js": "4b52d6030e54d9f4ac089c2f003f83699fb8f5e9ec63e37ea790dce5bf2d9083",
+    "dist/catch-feedback.js": "7ff40c639179f106aaa010d65b9126d4099dc0bce93d35c8c28ece17a6edd3df",
+    "dist/catch-aim.js": "9d3ae40f9b3609e26e6972c9ddd65bef64c9b146717110d5528f425782d8f4b0",
+    "dist/catch.css": "31ed6638829aae7cc94c84a47974b017c9154e245f291773ff9100155e588a95",
+    "dist/catch.html": "0a23adac83d0546a4758c0fe9c0328483998edbda53d4d4370d4aad4cce7cffa",
+    "tests/browser/catch-stability-fixture.html": "a30f3b48bdc918807dc6a0d430dc90d28c98f16ee449523a639d1705e39144ec"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "pinch.browser.evidence.v1",
+  "release": "1.12.5",
+  "environment": "Managed Chrome cloud browser; local managed preview",
+  "physical_camera_evidence": false,
+  "checks": [
+    {
+      "area": "Initial startup",
+      "status": "Pass",
+      "evidence": "v1.12.5 displayed; Start camera available; camera was not requested or started."
+    },
+    {
+      "area": "Direct default and calibration bounds",
+      "status": "Pass",
+      "evidence": {
+        "initial_value": 5,
+        "min": 1,
+        "max": 200,
+        "step": 1,
+        "initial_marker_percent_of_200_bar": 2.5
+      }
+    },
+    {
+      "area": "Plus/minus controls",
+      "status": "Pass",
+      "evidence": "Browser exposed legacy five-point increments on the first candidate. Corrected the handler; verified 5\u21926\u21927 using separate plus clicks. At1 the minus button is disabled; at200 the plus button is disabled."
+    },
+    {
+      "area": "Consistent readouts and marker",
+      "status": "Pass",
+      "evidence": "At7 the output and both summary labels show7%; marker is3.5% along the unchanged0\u2013200 bar."
+    },
+    {
+      "area": "Reload persistence",
+      "status": "Pass",
+      "evidence": "Changed5\u21927, reloaded the actual page and reopened Calibration: value remained7. Restored5 afterwards. Browser restart was not performed."
+    },
+    {
+      "area": "360x800 layout",
+      "status": "Pass",
+      "evidence": {
+        "document_client": [
+          360,
+          800
+        ],
+        "document_scroll": [
+          360,
+          800
+        ],
+        "settings_bounds": [
+          0,
+          0,
+          360,
+          800
+        ],
+        "close_button": [
+          304,
+          16,
+          44,
+          44
+        ],
+        "scroll_areas": [
+          "settings-scroll"
+        ]
+      }
+    },
+    {
+      "area": "1366x768 layout",
+      "status": "Pass",
+      "evidence": {
+        "document_client": [
+          1366,
+          768
+        ],
+        "document_scroll": [
+          1366,
+          768
+        ],
+        "settings_bounds": [
+          966,
+          0,
+          1366,
+          768
+        ],
+        "close_button": [
+          1307,
+          16,
+          44,
+          44
+        ],
+        "scroll_areas": [
+          "settings-scroll"
+        ]
+      }
+    },
+    {
+      "area": "Application browser logs",
+      "status": "Pass",
+      "evidence": "No application-origin errors or warnings. Browser-extension metadata errors are excluded."
+    },
+    {
+      "area": "Physical camera and live movement accuracy",
+      "status": "Pending",
+      "evidence": "No physical camera evidence. Recognition/action traces and practice runner tests are simulated. The prior remote-browser animated-swipe timing limitation is not claimed resolved by these calibration UI checks."
+    }
+  ]
+}

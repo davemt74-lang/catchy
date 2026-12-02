@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" data-pinch-version="1.19.0" data-app-state="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Draw lines, circles, and squares with your hands. Every item has its own layer and a conversation through voice or text. Camera tracking stays on your device.">
+  <title>Pinch Canvas — draw in the air</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231e2533'/%3E%3Cpath d='M10 28 30 12' stroke='%23c3f5db' stroke-width='3'/%3E%3Ccircle cx='10' cy='28' r='4' fill='%23c3f5db'/%3E%3Ccircle cx='30' cy='12' r='4' fill='%23c3f5db'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style-v1.19.0.css">
+  <link rel="stylesheet" href="./workspace-menu-v1.19.0.css">
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><path d="m16 9 5-3v12l-5-3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="m9.4 3-.6 2.1-1.5.9-2.2-.5-2.3 4 1.6 1.6v1.8l-1.6 1.6 2.3 4 2.2-.5 1.5.9.6 2.1H14l.6-2.1 1.5-.9 2.2.5 2.3-4-1.6-1.6v-1.8l1.6-1.6-2.3-4-2.2.5-1.5-.9L14 3Z"/><circle cx="11.7" cy="12" r="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6a2 2 0 0 1 4 0v4-6a2 2 0 0 1 4 0v6-4a2 2 0 0 1 4 0v8c0 5-3 8-7 8-3 0-5-2-7-5l-3-5a2 2 0 0 1 3-2l3 3"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="m6 18 12-12"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1-3 7Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H4l1-5a8 8 0 1 1 15-3Z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5.5A12 12 0 0 1 12 5c6 0 10 7 10 7a18 18 0 0 1-3 4M6 6.5A20 20 0 0 0 2 12s4 7 10 7a14 14 0 0 0 5-1M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="i-resize" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 9h14M12 7v7m0 0-4 7m4-7 4 7M4 3H2v5m18-5h2v5M2 16v5h2m18-5v5h-2"/></symbol>
+  </defs></svg>
+
+  <main id="workspace" aria-label="Full-page drawing canvas">
+    <canvas id="body-mirror-canvas" aria-hidden="true" hidden></canvas>
+    <canvas id="drawing-canvas" aria-label="Drawing canvas. Choose Line, Circle, or Square and use two hands or drag with a mouse or finger. Select an item to edit its layer."></canvas>
+  </main>
+    <div id="cursor-left" class="hand-cursor left" hidden><svg class="hold-progress" viewBox="0 0 52 52" aria-hidden="true"><circle class="hold-track" cx="26" cy="26" r="23"/><circle class="hold-fill" cx="26" cy="26" r="23" pathLength="100"/></svg><span class="cursor-ring"></span><span class="cursor-letter">L</span><span class="cursor-label">LEFT</span></div>
+    <div id="cursor-right" class="hand-cursor right" hidden><svg class="hold-progress" viewBox="0 0 52 52" aria-hidden="true"><circle class="hold-track" cx="26" cy="26" r="23"/><circle class="hold-fill" cx="26" cy="26" r="23" pathLength="100"/></svg><span class="cursor-ring"></span><span class="cursor-letter">R</span><span class="cursor-label">RIGHT</span></div>
+
+  <header class="topbar">
+    <div data-canvas-navigation><div class="brand"><span class="brand-mark"><svg><use href="#i-line"/></svg></span><div><h1>pinch<span class="brand-light">canvas</span></h1><p>The whole page is yours. · v1.19.0</p></div></div></div>
+    <div class="top-actions">
+      <button id="body-mirror-button" type="button" class="button secondary body-mirror-button" data-hand-target aria-label="Toggle body mirror view" title="Body mirror view" aria-pressed="false"><svg aria-hidden="true"><use href="#i-body"/></svg><span>Mirror view</span></button>
+      <button id="layers-button" data-workspace class="icon-button quiet" data-hand-target aria-label="Open layers" title="Layers" aria-expanded="false" aria-controls="layers-panel"><svg aria-hidden="true"><use href="#i-layers"/></svg></button>
+      <button id="calibration-button" class="icon-button quiet" aria-label="Calibration settings" title="Calibration settings" aria-expanded="false" aria-controls="settings-panel"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      <button id="help-button" class="icon-button quiet" aria-label="Hand controls and help" title="Hand controls and help" aria-expanded="false" aria-controls="help-panel"><svg><use href="#i-info"/></svg></button>
+      <button id="camera-button" class="button primary"><svg><use href="#i-camera"/></svg><span>Start camera</span></button>
+    </div>
+  </header>
+
+  <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-art" aria-hidden="true"><span class="example-end left-end">L</span><span class="example-line"></span><span class="example-end right-end">R</span></div>
+    <p class="eyebrow">MAKE SOMETHING OUT OF THIN AIR</p>
+    <h2 id="welcome-title">Pinch. Pull. Let go.</h2>
+    <p class="welcome-copy">Bring two pinches together. Pull your hands apart.<br>Choose a shape. Open both pinches to place it.</p>
+    <div class="welcome-actions"><button id="welcome-start" class="button primary large"><svg><use href="#i-camera"/></svg>Start drawing</button><button id="demo-start" class="button secondary large">Try demo canvas</button></div>
+    <p class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Camera processing stays on your device.</p>
+    <a class="text-button" href="./hand-training-v1.19.0.html" style="display:inline-block;margin:0 0 8px">VP3 Vision Lab · hand training &amp; controls</a><br>
+    <a class="text-button" href="./compare-v1.19.0.html" style="display:inline-block;margin:0 0 8px">Compare movements · reference and fresh attempt</a><br>
+    <a class="text-button" href="./motion-v1.19.0.html" style="display:inline-block;margin:0 0 8px">VP3 Vision Lab · motion capture &amp; training</a><br>
+    <button id="mouse-start" class="text-button">Or draw with your mouse or finger</button>
+  </section>
+
+  <section id="hand-status" class="hand-status glass" aria-label="Hand tracking" hidden>
+    <span class="hand-chip" id="left-status"><span class="hand-dot left-dot"></span><span>Left hand</span><b>Waiting</b></span>
+    <span class="status-divider"></span>
+    <span class="hand-chip" id="right-status"><span class="hand-dot right-dot"></span><span>Right hand</span><b>Waiting</b></span>
+  </section>
+
+  <section id="swipe-monitor" class="swipe-monitor glass" aria-labelledby="swipe-monitor-title" hidden>
+    <div class="swipe-monitor-heading"><h2 id="swipe-monitor-title">Swipe energy</h2><span>Left opens · right closes</span></div>
+    <p class="swipe-meter-help"><span id="swipe-action-energy-hint" data-swipe-action-energy>10%</span> to act · one action per swipe</p>
+    <div class="swipe-hands">
+      <div class="swipe-hand left"><span class="swipe-hand-mark" aria-hidden="true">L</span><div><span class="sr-only">Left hand: </span><strong data-swipe-state="left">Not armed</strong>
+        <div id="swipe-energy-left" class="swipe-energy" data-swipe-energy="left" role="meter" aria-label="Left hand swipe energy" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0% swipe energy. 10% to activate."><span class="swipe-energy-fill" data-swipe-energy-fill="left" aria-hidden="true"></span><span class="swipe-energy-target" aria-hidden="true"></span></div>
+        <div class="swipe-energy-caption"><b data-swipe-energy-value="left">0%</b><span class="swipe-energy-peak" data-swipe-energy-peak="left">Peak 0%</span></div>
+        <span class="swipe-reason" data-swipe-reason="left">Pinch + 3 up, then move your hand.</span><span data-swipe-last="left">No swipe yet</span></div><span class="swipe-total" title="Left hand total"><span data-swipe-total="left">0</span><span class="sr-only"> left hand swipes</span></span></div>
+      <div class="swipe-hand right"><span class="swipe-hand-mark" aria-hidden="true">R</span><div><span class="sr-only">Right hand: </span><strong data-swipe-state="right">Not armed</strong>
+        <div id="swipe-energy-right" class="swipe-energy" data-swipe-energy="right" role="meter" aria-label="Right hand swipe energy" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0% swipe energy. 10% to activate."><span class="swipe-energy-fill" data-swipe-energy-fill="right" aria-hidden="true"></span><span class="swipe-energy-target" aria-hidden="true"></span></div>
+        <div class="swipe-energy-caption"><b data-swipe-energy-value="right">0%</b><span class="swipe-energy-peak" data-swipe-energy-peak="right">Peak 0%</span></div>
+        <span class="swipe-reason" data-swipe-reason="right">Pinch + 3 up, then move your hand.</span><span data-swipe-last="right">No swipe yet</span></div><span class="swipe-total" title="Right hand total"><span data-swipe-total="right">0</span><span class="sr-only"> right hand swipes</span></span></div>
+    </div>
+    <p id="tracking-quality-hint" class="tracking-quality-hint" hidden></p>
+  </section>
+  <div id="swipe-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="signal-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <section id="body-monitor" class="body-monitor glass" aria-label="Body tracking status" hidden>
+    <div class="body-monitor-heading"><span>Body mirror</span><span class="body-source" data-body-source>ON DEVICE</span></div>
+    <strong data-body-state>Camera off</strong>
+    <p class="body-monitor-detail" data-body-detail>Start the camera or use practice mode.</p>
+    <div id="body-recovery-actions" class="body-recovery-actions" hidden>
+      <button id="body-hands-only" type="button" class="button primary">Use hands only</button>
+      <button id="body-recovery-retry" type="button" class="button secondary">Retry body</button>
+      <small>Click or tap. Open your hands before retrying a gesture.</small>
+    </div>
+  </section>
+  <div id="body-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <section id="camera-preview" class="camera-preview" aria-label="Live camera preview" hidden>
+    <video id="webcam" muted playsinline autoplay></video><canvas id="preview-overlay"></canvas>
+    <div class="preview-caption"><span>On-device camera</span><button id="hide-preview" class="mini-button" aria-label="Hide camera preview" title="Hide camera preview"><svg><use href="#i-close"/></svg></button></div>
+  </section>
+
+  <section id="help-panel" class="popover help-panel" hidden aria-label="How to draw">
+    <div class="panel-heading"><h2>A shape between your hands</h2><button class="icon-button" data-close="help-panel" aria-label="Close instructions"><svg><use href="#i-close"/></svg></button></div>
+    <ol class="steps"><li><strong>Show both open pinches.</strong><span>Keep your thumbs and index fingers visible.</span></li><li><strong>Pinch together, then pull apart.</strong><span>Choose Line, Circle, or Square. Your hands set its size.</span></li><li><strong>Open both pinches to finish.</strong><span>Opening just one holds that end in place.</span></li></ol>
+    <p class="panel-note">If a hand disappears, drawing pauses. A longer interruption cancels the unfinished shape.</p>
+    <div class="gesture-help"><strong>Select by hovering.</strong><p>Choose Select. When nothing is selected, move either hand pointer or the mouse over an item to select it. The selection stays in place as you move away. A mouse click or touch can still select another item; click empty canvas to clear it.</p><strong>Move a layer with one hand.</strong><p>Touch thumb, index, and middle together over an item to select and grab it. Keep them touching as you move that hand. Open the finger cluster to drop. Adding the ring finger is an experimental detected pose with no separate action.</p><strong>See each fingertip.</strong><p>Thumb, index, and middle each have a tracking ring in Mirror view and the camera preview. The middle-finger connection becomes solid when the two-finger grip is recognized. A second ring around the hand cursor confirms the grip.</p><strong>Resize and rotate a selected layer.</strong><p>Pinch thumb and index on both hands inside its blue border. Spread the pinches to enlarge; bring them closer to shrink. Open the left pinch and move your right hand around the center to rotate. Pinch the left again to resize. Open the right to drop.</p><p>On buttons, pinch and release to click. Pull away or spread your fingers to free the pointer. Hold an ordinary index-and-thumb pinch still for 3s: left Workspace, right Draw. Finish your grab first. Bringing both ordinary pinches together reserves drawing and stops the menu countdown.</p><p><strong>Try a swipe.</strong> Start over the canvas: pinch thumb and index with the other three fingers up, then move the wrist. The hand status shows swipe energy. With either hand, swipe left to open Layers and right to close Layers; reach the configured energy target. Brief pinch changes use the tracking grace in Calibration. A lost wrist pauses energy; unseen travel never counts. Open fully before the next swipe. A pinch begun over a button clicks that button, including when the other three fingers are up. Up and down show feedback only.</p><p><strong>More finger poses.</strong> Close four fingers to show a fist. Turn that fist in the camera view to see clockwise or counterclockwise rotation and its angle. For a finger wave, keep the thumb free and wrist still, then open, curl, and reopen the fingers twice. These report feedback only.</p></div>
+    <p class="panel-note"><a href="./hand-training-v1.19.0.html"><strong>All hand controls &amp; personal training</strong></a> · Browse 24 controls, choose a profile, and record reviewed hand examples.</p>
+    <p class="panel-note"><a href="./compare-v1.19.0.html">Compare movements</a> using reviewed references and fresh attempts, or <a href="./motion-v1.19.0.html">open VP3 Vision Lab</a> to record reviewed skeleton examples and test personal jumping-jack recognition.</p>
+    <div class="help-footer"><button id="help-demo" class="button secondary">Practice without camera</button><button id="help-add-demo" type="button" class="button secondary" data-add-demo data-hand-target title="Add four sample layers while keeping your existing canvas">Add demo layers</button></div>
+  </section>
+
+  <div id="demo-tray" class="demo-tray glass" role="region" aria-label="Practice controls for simulated hands" hidden>
+    <div class="demo-heading"><span>Practice mode <small>Simulated hands</small></span><div class="demo-utilities"><button id="demo-together" class="text-button" data-demo-control>Bring together</button><button id="demo-add-layers" type="button" class="button secondary" data-add-demo data-hand-target title="Add four sample layers while keeping your existing canvas">Add demo layers</button></div><button id="demo-exit" class="mini-button" aria-label="Exit practice mode" title="Exit practice mode"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="demo-controls" role="group" aria-label="Simulated hand poses">
+      <button id="pinch-left" class="pinch-toggle left-toggle" aria-pressed="false" data-demo-control>Pinch left <kbd>L</kbd></button>
+      <button id="pinch-right" class="pinch-toggle right-toggle" aria-pressed="false" data-demo-control>Pinch right <kbd>R</kbd></button>
+      <button id="demo-three-left" type="button" class="pinch-toggle pose-toggle left-toggle" aria-pressed="false" aria-label="Left hand: simulate middle, ring, and pinky fingers up" data-demo-control>3 up left</button>
+      <button id="demo-three-right" type="button" class="pinch-toggle pose-toggle right-toggle" aria-pressed="false" aria-label="Right hand: simulate middle, ring, and pinky fingers up" data-demo-control>3 up right</button>
+    </div>
+    <p class="demo-instructions">Drag L / R to aim. Pinch and release to click. Hold an ordinary pinch still 3s for a menu.<span>Use L / R keys to pinch. Hold Space to spread your fingers.</span></p>
+    <details id="demo-body-controls" class="demo-body-controls">
+      <summary>Body mirror <span>Simulated body</span></summary>
+      <div class="demo-body-inputs"><button id="demo-body-toggle" type="button" class="pinch-toggle" aria-pressed="false" data-demo-control>Enable mirror</button><label for="demo-body-upper"><input id="demo-body-upper" type="checkbox" data-demo-control>Upper body only</label></div>
+      <div class="demo-body-feedback"><strong id="demo-body-status" data-body-state>Mirror off</strong><span data-body-detail>Enable Mirror view to see body tracking.</span></div>
+      <p class="demo-body-note">Move the L / R handles to move the simulated arms. Pinch controls still work.</p>
+    </details>
+    <details id="demo-grip-controls" class="demo-grip-controls">
+      <summary>Finger poses <span>Grabs · fist · wave</span></summary>
+      <div class="demo-grip-inputs">
+        <label for="demo-grip-left">Left hand<select id="demo-grip-left" data-demo-control aria-describedby="demo-grip-instructions"><option value="0">Index + thumb</option><option value="2">2 + thumb · grab</option><option value="3">3 + thumb · test</option></select></label>
+        <label for="demo-grip-right">Right hand<select id="demo-grip-right" data-demo-control aria-describedby="demo-grip-instructions"><option value="0">Index + thumb</option><option value="2">2 + thumb · grab</option><option value="3">3 + thumb · test</option></select></label>
+      </div>
+      <p id="demo-grip-instructions" class="demo-grip-instructions">Choose <strong>2 + thumb</strong>, aim that hand over an item, pinch, move its L/R handle, then release to drop.</p>
+      <p class="demo-grip-note">2 uses index + middle + thumb. 3 adds the ring finger: experimental detection only, no action.</p>
+      <div class="demo-signal-inputs">
+        <label for="demo-signal-hand">Pose hand<select id="demo-signal-hand" data-demo-control><option value="left">Left</option><option value="right">Right</option></select></label>
+        <button id="demo-fist" type="button" class="pinch-toggle" aria-pressed="false" data-demo-control>Make fist</button>
+        <button id="demo-finger-wave" type="button" class="pinch-toggle" data-demo-control>Finger wave</button>
+      </div>
+      <div class="demo-signal-turns" role="group" aria-label="Simulate fist rotation">
+        <button id="demo-fist-ccw" type="button" class="pinch-toggle" data-demo-control disabled aria-label="Turn fist counterclockwise 20 degrees">↶ Turn left</button>
+        <button id="demo-fist-cw" type="button" class="pinch-toggle" data-demo-control disabled aria-label="Turn fist clockwise 20 degrees">↷ Turn right</button>
+      </div>
+      <p id="demo-signal-result" class="demo-grip-note">Fist and rotation report feedback only. A finger wave opens, curls, and reopens the fingers twice, with the thumb free and wrist still.</p>
+      <p class="demo-grip-note">Finger waves: Left <b data-wave-total="left">0</b> · Right <b data-wave-total="right">0</b></p>
+    </details>
+    <details id="demo-swipe-controls" class="demo-swipe-controls" open>
+      <summary>Swipe test <span>Simulated · Layers controls</span></summary>
+      <div class="demo-swipe-inputs">
+        <label for="demo-swipe-hand">Hand<select id="demo-swipe-hand" data-demo-control><option value="left">Left</option><option value="right">Right</option></select></label>
+        <div class="demo-swipe-directions" role="group" aria-label="Simulate a swipe direction">
+          <button type="button" data-demo-swipe="left" data-demo-control aria-label="Simulate a left swipe to open Layers"><span aria-hidden="true">←</span><span>Left</span></button>
+          <button type="button" data-demo-swipe="right" data-demo-control aria-label="Simulate a right swipe to close Layers"><span aria-hidden="true">→</span><span>Right</span></button>
+          <button type="button" data-demo-swipe="up" data-demo-control aria-label="Simulate an upward swipe"><span aria-hidden="true">↑</span><span>Up</span></button>
+          <button type="button" data-demo-swipe="down" data-demo-control aria-label="Simulate a downward swipe"><span aria-hidden="true">↓</span><span>Down</span></button>
+        </div>
+      </div>
+      <p id="demo-swipe-result" class="demo-swipe-result">Either hand: left opens Layers, right closes Layers. Up and down show feedback.</p>
+      <p class="demo-energy-key">Swipe energy · <span data-swipe-action-energy>10%</span> to act</p>
+      <div class="demo-swipe-feedback" role="group" aria-label="Simulated swipe energy and results for each hand">
+      <div class="left"><div class="demo-swipe-hand-heading"><span class="demo-last-label">Left</span><span data-swipe-last="left">No swipe yet</span><b data-swipe-total="left">0</b></div><strong class="demo-swipe-state" data-swipe-state="left">Open to begin</strong>
+        <div class="swipe-energy" data-swipe-energy="left" role="meter" aria-label="Left practice hand swipe energy" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0% swipe energy. 10% to activate."><span class="swipe-energy-fill" data-swipe-energy-fill="left" aria-hidden="true"></span><span class="swipe-energy-target" aria-hidden="true"></span></div>
+        <div class="swipe-energy-caption"><b data-swipe-energy-value="left">0%</b><span class="swipe-energy-peak" data-swipe-energy-peak="left">Peak 0%</span></div><span class="swipe-reason" data-swipe-reason="left">Pinch + 3 up to begin.</span>
+      </div>
+      <div class="right"><div class="demo-swipe-hand-heading"><span class="demo-last-label">Right</span><span data-swipe-last="right">No swipe yet</span><b data-swipe-total="right">0</b></div><strong class="demo-swipe-state" data-swipe-state="right">Open to begin</strong>
+        <div class="swipe-energy" data-swipe-energy="right" role="meter" aria-label="Right practice hand swipe energy" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0% swipe energy. 10% to activate."><span class="swipe-energy-fill" data-swipe-energy-fill="right" aria-hidden="true"></span><span class="swipe-energy-target" aria-hidden="true"></span></div>
+        <div class="swipe-energy-caption"><b data-swipe-energy-value="right">0%</b><span class="swipe-energy-peak" data-swipe-energy-peak="right">Peak 0%</span></div><span class="swipe-reason" data-swipe-reason="right">Pinch + 3 up to begin.</span>
+      </div>
+      </div>
+    </details>
+  </div>
+  <button id="demo-left" class="demo-handle left-handle" aria-label="Move left hand. Arrow keys move; L pinches; Space spreads fingers." hidden><span>L</span></button>
+  <button id="demo-right" class="demo-handle right-handle" aria-label="Move right hand. Arrow keys move; R pinches; Space spreads fingers." hidden><span>R</span></button>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <div id="error-banner" class="error-banner glass" role="alert" hidden><div><strong id="error-title">Camera unavailable</strong><p id="error-message"></p><button id="error-demo" class="text-button">Try practice mode</button></div><button id="dismiss-error" class="icon-button" aria-label="Dismiss camera message"><svg><use href="#i-close"/></svg></button></div>
+
+  <footer class="bottom-area">
+    <p id="gesture-instruction" class="gesture-instruction" aria-live="polite" hidden>Show both hands with your pinches open.</p>
+    <div class="shape-tool-strip glass" data-workspace role="toolbar" aria-label="Choose a shape or select an item">
+      <button id="tool-line" aria-label="Line" class="shape-tool" data-hand-target data-shape-tool="line" aria-pressed="true"><svg aria-hidden="true"><use href="#i-line"/></svg><span>Line</span></button>
+      <button id="tool-circle" aria-label="Circle" class="shape-tool" data-hand-target data-shape-tool="circle" aria-pressed="false"><svg aria-hidden="true"><use href="#i-circle"/></svg><span>Circle</span></button>
+      <button id="tool-square" aria-label="Square" class="shape-tool" data-hand-target data-shape-tool="square" aria-pressed="false"><svg aria-hidden="true"><use href="#i-square"/></svg><span>Square</span></button>
+      <button id="tool-select" aria-label="Select" class="shape-tool" data-hand-target data-shape-tool="select" aria-pressed="false"><svg aria-hidden="true"><use href="#i-select"/></svg><span>Select</span></button>
+    </div>
+    <div class="toolbar glass" role="toolbar" aria-label="Drawing tools">
+      <button id="color-button" class="tool-button" aria-label="Line color" aria-expanded="false" aria-controls="color-panel" title="Line color"><span id="color-dot"></span></button>
+      <button id="width-button" class="tool-button" aria-label="Line width: 3 pixels. Click to change." title="Line width"><span id="width-symbol"></span></button>
+      <span class="toolbar-divider"></span>
+      <button id="undo-button" class="tool-button" aria-label="Undo" title="Undo (Ctrl or Command Z)" disabled><svg><use href="#i-undo"/></svg><span class="tool-label">Undo</span></button>
+      <button id="clear-button" class="tool-button" aria-label="Clear canvas" title="Clear canvas" disabled><svg><use href="#i-trash"/></svg></button>
+      <button id="export-button" class="tool-button" aria-label="Download drawing as PNG" title="Download PNG" disabled><svg><use href="#i-download"/></svg></button>
+      <span class="toolbar-divider"></span>
+      <button id="actions-button" class="tool-button" aria-label="Open right hand Draw menu" aria-expanded="false" aria-controls="actions-panel" title="Right hand Draw · hold a pinch 3s for left Workspace or right Draw"><svg><use href="#i-settings"/></svg></button>
+    </div>
+  </footer>
+
+  <section id="actions-panel" class="popover actions-panel" role="dialog" aria-modal="false" aria-labelledby="actions-title" hidden>
+    <div class="panel-heading"><div><p id="actions-origin" class="menu-eyebrow">RIGHT HAND</p><h2 id="actions-title">Right hand · Draw</h2></div><button id="actions-close" class="icon-button" data-close="actions-panel" aria-label="Close hand menu"><svg><use href="#i-close"/></svg></button></div>
+    <div class="menu-tabs" role="group" aria-label="Choose a hand menu">
+      <button id="menu-left-tab" type="button" class="left-menu-tab" aria-label="Left hand Workspace menu" aria-pressed="false" aria-controls="left-menu-content"><span class="menu-hand-mark" aria-hidden="true">L</span><span>Workspace</span></button>
+      <button id="menu-right-tab" type="button" class="right-menu-tab" aria-label="Right hand Draw menu" aria-pressed="true" aria-controls="right-menu-content"><span class="menu-hand-mark" aria-hidden="true">R</span><span>Draw</span></button>
+    </div>
+    <p class="menu-instruction">Point. Pinch and release once to click.</p>
+    <div id="left-menu-content" class="quick-actions hand-menu-content" role="group" aria-labelledby="menu-left-tab" hidden>
+      <button id="menu-undo" class="quick-action"><svg><use href="#i-undo"/></svg><span>Undo<small>Last change</small></span></button>
+      <button id="menu-redo" class="quick-action"><svg class="redo-icon"><use href="#i-undo"/></svg><span>Redo<small>Last undo</small></span></button>
+      <button id="menu-grid" class="quick-action" aria-pressed="true"><span class="menu-grid-mark" aria-hidden="true"></span><span>Dot grid<small id="menu-grid-label">On</small></span></button>
+      <button id="menu-help" class="quick-action"><svg><use href="#i-info"/></svg><span>Help<small>Hand controls</small></span></button>
+    </div>
+    <div id="right-menu-content" class="quick-actions hand-menu-content" role="group" aria-labelledby="menu-right-tab">
+      <button id="menu-color" class="quick-action"><span class="menu-color-dot"></span><span>Line color<small id="menu-color-label">Graphite</small></span></button>
+      <button id="menu-width" class="quick-action"><span class="menu-width-mark"></span><span>Line width<small id="menu-width-label">3 px</small></span></button>
+    </div>
+    <button id="gesture-test" class="gesture-test"><span><strong>Test a click</strong><small>Each hand works independently</small></span><span class="click-totals"><span id="left-click-count">L 0</span><span id="right-click-count">R 0</span></span></button>
+    <div class="menu-footer"><span id="gesture-result" role="status" aria-live="polite">Ready for either hand</span><button id="settings-button" class="text-button" aria-label="Calibration settings" aria-expanded="false" aria-controls="settings-panel">Settings</button></div>
+  </section>
+
+  <section id="color-panel" class="popover color-panel" aria-label="Line color" hidden><div class="color-options"><button class="color-choice" data-color="#253143" style="--swatch:#253143" aria-label="Graphite" aria-pressed="true"></button><button class="color-choice" data-color="#695cf5" style="--swatch:#695cf5" aria-label="Iris" aria-pressed="false"></button><button class="color-choice" data-color="#079b8c" style="--swatch:#079b8c" aria-label="Jade" aria-pressed="false"></button><button class="color-choice" data-color="#e76951" style="--swatch:#e76951" aria-label="Coral" aria-pressed="false"></button><button class="color-choice" data-color="#c7458a" style="--swatch:#c7458a" aria-label="Rose" aria-pressed="false"></button></div></section>
+
+  <div id="settings-backdrop" class="settings-backdrop" aria-hidden="true" hidden></div>
+  <section id="settings-panel" class="popover settings-panel calibration-sidebar" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-describedby="settings-description" tabindex="-1" hidden>
+    <header class="calibration-header">
+      <div><h2 id="settings-title">Calibration</h2><p id="settings-description">Pinch v1.19.0 · Swipe activation <span data-swipe-action-energy>10%</span></p></div>
+      <button id="settings-close" class="icon-button" data-close="settings-panel" aria-label="Close settings"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+        <div id="calibration-practice" class="calibration-practice" hidden>
+          <div class="calibration-practice-heading"><strong>Practice controls</strong><span>Simulated hands</span></div>
+          <div class="calibration-practice-buttons">
+            <button id="calibration-pinch-left" type="button" class="calibration-practice-left" aria-pressed="false" data-demo-control>Pinch left</button>
+            <button id="calibration-pinch-right" type="button" class="calibration-practice-right" aria-pressed="false" data-demo-control>Pinch right</button>
+            <button id="calibration-three-left" type="button" class="calibration-practice-left" aria-pressed="false" aria-label="Left hand: simulate middle, ring, and pinky fingers up" data-demo-control>3 up left</button>
+            <button id="calibration-three-right" type="button" class="calibration-practice-right" aria-pressed="false" aria-label="Right hand: simulate middle, ring, and pinky fingers up" data-demo-control>3 up right</button>
+            <button id="calibration-demo-aim" type="button" data-demo-control>Aim at test</button>
+            <button id="calibration-demo-spread" type="button" aria-pressed="false" data-demo-control>Spread fingers</button>
+          </div>
+        </div>
+    <div id="settings-scroll" class="calibration-scroll" tabindex="0" aria-label="Calibration controls">
+      <section id="tracking-health" class="tracking-health" data-tracking-health aria-labelledby="tracking-health-title">
+        <div class="calibration-section-heading"><h3 id="tracking-health-title">Tracking health</h3><span class="health-state" data-health="state">Camera off</span></div>
+        <p class="calibration-help">See where an interruption starts: the camera, a detector, or a gesture.</p>
+        <div class="health-rates">
+          <div><span>Camera frames</span><strong data-health="camera-rate">—</strong></div>
+          <div><span>Hand updates</span><strong data-health="hand-rate">—</strong></div>
+          <div><span>Body updates</span><strong data-health="body-rate">Off</strong></div>
+        </div>
+        <div class="health-hands">
+          <div class="health-hand left"><div class="health-hand-heading"><strong>Left hand</strong><span data-health="left-condition">Camera off</span></div><p data-health="left-gesture">Camera off</p><p class="health-energy" data-health="left-energy"></p><p class="health-reason" data-health="left-reason"></p></div>
+          <div class="health-hand right"><div class="health-hand-heading"><strong>Right hand</strong><span data-health="right-condition">Camera off</span></div><p data-health="right-gesture">Camera off</p><p class="health-energy" data-health="right-energy"></p><p class="health-reason" data-health="right-reason"></p></div>
+        </div>
+        <div class="health-actions"><button id="tracking-health-copy" type="button" class="button secondary" data-health-copy>Copy diagnostic report</button><button id="tracking-health-download" type="button" class="text-button" data-health-download>Download report</button></div>
+        <p class="health-copy-status" data-health="copy-status" role="status" aria-live="polite"></p>
+        <details class="health-details"><summary>Timing and processing details</summary>
+        <dl class="health-timing">
+          <div><dt>Camera update age</dt><dd data-health="camera-age">—</dd></div>
+          <div><dt>Hand observation age</dt><dd data-health="hand-age">—</dd></div>
+          <div><dt>Hand processing</dt><dd data-health="hand-processing">—</dd></div>
+          <div><dt>Body observation age</dt><dd data-health="body-age">—</dd></div>
+        </dl>
+        <p class="health-processing" data-health="mode">Inactive · Adaptive (One Euro)</p>
+        <p class="health-ui-work" data-health="ui-work">— artwork draws · — target refreshes</p>
+        <p class="calibration-help health-note">Rates count new observations. Camera rate is estimated from video updates seen by this page. Timing starts at software submission; full camera-to-screen delay is not measured.</p>
+        </details>
+      </section>
+      <section class="calibration-tracking" aria-labelledby="calibration-tracking-title">
+        <div class="calibration-section-heading"><h3 id="calibration-tracking-title">Reach &amp; lighting</h3><span class="calibration-live-tag">CAMERA CONTROLS</span></div>
+        <div class="calibration-control">
+          <div class="calibration-label"><label for="calibration-reachMargin">Comfortable reach</label><output id="calibration-reachMargin-value" for="calibration-reachMargin">12%</output></div>
+          <p id="calibration-reachMargin-hint" class="calibration-help">Reach the Layers panel and bottom buttons while keeping your whole hand inside the camera view. Higher values need less hand travel.</p>
+          <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="reachMargin" data-step-direction="-1" aria-label="Decrease comfortable reach">−</button><input id="calibration-reachMargin" type="range" min="0" max="25" step="1" value="12" aria-describedby="calibration-reachMargin-hint"><button type="button" class="calibration-step" data-calibration-step="reachMargin" data-step-direction="1" aria-label="Increase comfortable reach">+</button></div>
+          <div class="calibration-scale" aria-hidden="true"><span>Full camera</span><span>Less hand travel</span></div>
+        </div>
+        <label class="setting-row"><span><strong>Low-light brightness assist</strong><small>Experimental · brighten the hand detector’s input. Off by default.</small></span><input id="low-light-assist-setting" type="checkbox" role="switch" aria-describedby="tracking-quality-status tracking-assist-help"></label>
+        <p id="tracking-quality-status" class="tracking-quality-status" role="status" aria-live="polite">Start the camera to check lighting.</p>
+        <p id="tracking-assist-help" class="calibration-help">For night use, try a light facing your hands. Brightness assist helps the hand tracker only; it cannot recover missing detail or motion blur. The body tracker, camera preview and saved skeleton coordinates stay unchanged.</p>
+      </section>
+      <section class="calibration-body" aria-labelledby="calibration-body-title">
+        <div class="calibration-section-heading"><h3 id="calibration-body-title">Body mirror</h3><span class="calibration-live-tag" data-body-source>ON DEVICE</span></div>
+        <label class="setting-row"><span><strong>Body tracking &amp; mirror</strong><small>Follow the visible body and both hands.</small></span><input id="body-enabled-setting" type="checkbox" role="switch"></label>
+        <label class="setting-row"><span><strong>Show camera image</strong><small>Turn off for a clean skeleton view.</small></span><input id="body-video-setting" type="checkbox" checked role="switch"></label>
+        <label class="body-fit-row" for="body-fit-setting"><span>Camera fit</span><select id="body-fit-setting"><option value="cover">Fill screen</option><option value="contain">Fit entire camera</option></select></label>
+        <p class="calibration-help">Fill screen crops the camera image; Fit entire camera shows the full frame with space around it. Both keep hand controls reachable across the whole page.</p>
+        <p class="calibration-help">Unclear ownership pauses hand controls until one body is steadily visible. Turn off Body tracking &amp; mirror to test hands independently. Training capture still rejects ambiguous participants.</p>
+        <div class="calibration-control body-calibration-control">
+          <div class="calibration-label"><label for="body-opacity-setting">Camera visibility</label><output id="body-opacity-value" for="body-opacity-setting">35%</output></div>
+          <input id="body-opacity-setting" type="range" min="20" max="100" step="5" value="35" aria-describedby="body-opacity-help">
+          <p id="body-opacity-help" class="calibration-help">Keep the camera faint while drawing, or make it clearer.</p>
+        </div>
+        <div class="calibration-control body-calibration-control">
+          <div class="calibration-label"><label for="body-visibility-setting">Landmark visibility threshold</label><output id="body-visibility-value" for="body-visibility-setting">55%</output></div>
+          <input id="body-visibility-setting" type="range" min="35" max="90" step="5" value="55" aria-describedby="body-visibility-help">
+          <p id="body-visibility-help" class="calibration-help">Higher hides uncertain body points sooner. Offscreen points stay hidden.</p>
+        </div>
+        <div class="body-calibration-status"><strong id="body-calibration-state" data-body-state>Camera off</strong><p data-body-detail>Start the camera or use practice mode.</p><button id="body-retry" type="button" class="button secondary" hidden>Retry body tracking</button></div>
+      </section>
+      <section class="calibration-live" aria-labelledby="calibration-live-title">
+        <div class="calibration-section-heading"><h3 id="calibration-live-title">Try it as you tune</h3><span class="calibration-live-tag">LIVE FEEDBACK</span></div>
+        <div class="calibration-hands">
+          <div class="calibration-hand left"><span class="calibration-hand-mark" aria-hidden="true">L</span><div><span class="calibration-hand-name">Left hand</span><strong id="calibration-left-state">Not in view</strong><span id="calibration-left-gap" class="calibration-gap">Gap —</span><span id="calibration-left-pose" class="calibration-pose">3-finger pose · camera only</span><span id="calibration-left-grip" class="calibration-grip">Finger grab · not in view</span><span id="calibration-left-signal" class="calibration-grip">Fist / wave · not in view</span><span class="calibration-grip">Finger waves <b data-wave-total="left">0</b></span></div></div>
+          <div class="calibration-hand right"><span class="calibration-hand-mark" aria-hidden="true">R</span><div><span class="calibration-hand-name">Right hand</span><strong id="calibration-right-state">Not in view</strong><span id="calibration-right-gap" class="calibration-gap">Gap —</span><span id="calibration-right-pose" class="calibration-pose">3-finger pose · camera only</span><span id="calibration-right-grip" class="calibration-grip">Finger grab · not in view</span><span id="calibration-right-signal" class="calibration-grip">Fist / wave · not in view</span><span class="calibration-grip">Finger waves <b data-wave-total="right">0</b></span></div></div>
+        </div>
+        <p id="calibration-live-note" class="calibration-help">Start the camera to see live hand feedback.</p>
+        <p class="calibration-help">Pose check: touch thumb and index finger while extending the other three. “Pinch + 3 up” appears when recognized. Practice uses the clearly labeled simulated finger controls.</p>
+        <p class="calibration-help">Finger grab: touch thumb, index, and middle together over an item, move, then open to drop. Adding the ring finger is experimental detection only. Use Finger grabs in practice to test either hand.</p>
+        <button id="calibration-test" class="gesture-test calibration-test"><span><strong>Test a click</strong><small>Pinch, then open normally.</small></span><span class="click-totals"><span id="calibration-left-count">L 0</span><span id="calibration-right-count">R 0</span></span></button>
+        <p id="calibration-test-result" class="calibration-test-result" role="status" aria-live="polite">Ready for either hand.</p>
+      </section>
+      <section class="calibration-swipes" aria-labelledby="calibration-swipes-title">
+        <div class="calibration-section-heading"><h3 id="calibration-swipes-title">Swipe energy</h3><button id="reset-swipe-counts" type="button" class="text-button">Reset counts</button></div>
+        <p class="calibration-help">Start pinch + 3 up over the canvas, then move the wrist in one direction. The bar and hand status show the same energy used to activate the swipe; the marker shows your chosen minimum. Brief pinch changes keep the swipe active. If the wrist disappears, energy pauses. Left opens Layers; right closes. Below your chosen minimum, open and try again. A pinch over a button still clicks it.</p>
+        <div class="calibration-control">
+          <div class="calibration-label"><label for="calibration-swipeActionEnergy">Minimum swipe energy</label><output id="calibration-swipeActionEnergy-value" for="calibration-swipeActionEnergy">10%</output></div>
+          <p id="calibration-swipeActionEnergy-hint" class="calibration-help">Minimum energy on the live meter. Default 10%. A clear directional movement opens Layers to the left or closes it to the right. Each swipe acts once.</p>
+          <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="swipeActionEnergy" data-step-direction="-1" aria-label="Decrease minimum swipe energy">−</button><input id="calibration-swipeActionEnergy" type="range" min="1" max="200" step="1" value="10" aria-describedby="calibration-swipeActionEnergy-hint"><button type="button" class="calibration-step" data-calibration-step="swipeActionEnergy" data-step-direction="1" aria-label="Increase minimum swipe energy">+</button></div>
+          <div class="calibration-scale" aria-hidden="true"><span>Smaller swipe</span><span>Larger swipe</span></div>
+        </div>
+        <div class="calibration-control swipe-grace-control">
+            <div class="calibration-label"><label for="calibration-swipeGraceMs">Swipe tracking grace</label><output id="calibration-swipeGraceMs-value" for="calibration-swipeGraceMs">250 ms</output></div>
+            <p id="calibration-swipeGraceMs-hint" class="calibration-help">Keep a confirmed swipe active briefly when the pinch turns away. If the wrist disappears, energy pauses; unseen movement never counts.</p>
+            <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="swipeGraceMs" data-step-direction="-1" aria-label="Decrease swipe tracking grace">−</button><input id="calibration-swipeGraceMs" type="range" min="100" max="400" step="25" value="250" aria-describedby="calibration-swipeGraceMs-hint"><button type="button" class="calibration-step" data-calibration-step="swipeGraceMs" data-step-direction="1" aria-label="Increase swipe tracking grace">+</button></div>
+            <div class="calibration-scale" aria-hidden="true"><span>Shorter pause</span><span>More recovery time</span></div>
+          </div>
+        <div class="calibration-swipe-states">
+          <div class="left"><span class="calibration-swipe-hand">Left hand</span><strong id="calibration-swipe-left-state" data-swipe-state="left">Not armed</strong>
+            <div class="swipe-energy" data-swipe-energy="left" role="meter" aria-label="Left hand calibration swipe energy" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0% swipe energy. 10% to activate."><span class="swipe-energy-fill" data-swipe-energy-fill="left" aria-hidden="true"></span><span class="swipe-energy-target" aria-hidden="true"></span></div>
+            <div class="swipe-energy-caption"><b data-swipe-energy-value="left">0%</b><span class="swipe-energy-peak" data-swipe-energy-peak="left">Peak 0%</span></div><span class="swipe-reason" data-swipe-reason="left">Pinch + 3 up, then move your hand.</span><span id="calibration-swipe-left-last" data-swipe-last="left">No swipe yet</span>
+          </div>
+          <div class="right"><span class="calibration-swipe-hand">Right hand</span><strong id="calibration-swipe-right-state" data-swipe-state="right">Not armed</strong>
+            <div class="swipe-energy" data-swipe-energy="right" role="meter" aria-label="Right hand calibration swipe energy" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0% swipe energy. 10% to activate."><span class="swipe-energy-fill" data-swipe-energy-fill="right" aria-hidden="true"></span><span class="swipe-energy-target" aria-hidden="true"></span></div>
+            <div class="swipe-energy-caption"><b data-swipe-energy-value="right">0%</b><span class="swipe-energy-peak" data-swipe-energy-peak="right">Peak 0%</span></div><span class="swipe-reason" data-swipe-reason="right">Pinch + 3 up, then move your hand.</span><span id="calibration-swipe-right-last" data-swipe-last="right">No swipe yet</span>
+          </div>
+        </div>
+        <table class="swipe-counts"><caption>Detected swipes this session</caption><thead><tr><th scope="col">Hand</th><th scope="col">Left</th><th scope="col">Right</th><th scope="col">Up</th><th scope="col">Down</th></tr></thead><tbody>
+          <tr><th scope="row">Left</th><td><span id="swipe-count-left-left">0</span></td><td><span id="swipe-count-left-right">0</span></td><td><span id="swipe-count-left-up">0</span></td><td><span id="swipe-count-left-down">0</span></td></tr>
+          <tr><th scope="row">Right</th><td><span id="swipe-count-right-left">0</span></td><td><span id="swipe-count-right-right">0</span></td><td><span id="swipe-count-right-up">0</span></td><td><span id="swipe-count-right-down">0</span></td></tr>
+        </tbody></table>
+      </section>
+      <section class="calibration-controls" aria-label="Hand calibration">
+        <div class="calibration-control">
+          <div class="calibration-label"><label for="calibration-pinchSensitivity">Pinch sensitivity</label><output id="calibration-pinchSensitivity-value" for="calibration-pinchSensitivity">50%</output></div>
+          <p id="calibration-pinchSensitivity-hint" class="calibration-help">Higher needs less finger contact to register a pinch.</p>
+          <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="pinchSensitivity" data-step-direction="-1" aria-label="Decrease pinch sensitivity">−</button><input id="calibration-pinchSensitivity" type="range" min="0" max="100" step="1" value="50" aria-describedby="calibration-pinchSensitivity-hint"><button type="button" class="calibration-step" data-calibration-step="pinchSensitivity" data-step-direction="1" aria-label="Increase pinch sensitivity">+</button></div>
+          <div class="calibration-scale" aria-hidden="true"><span>Precise</span><span>Relaxed</span></div>
+        </div>
+        <div class="calibration-control">
+          <div class="calibration-label"><label for="calibration-stickiness">Button stickiness</label><output id="calibration-stickiness-value" for="calibration-stickiness">84%</output></div>
+          <p id="calibration-stickiness-hint" class="calibration-help">Higher steadies the pointer more while it is on a button.</p>
+          <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="stickiness" data-step-direction="-1" aria-label="Decrease button stickiness">−</button><input id="calibration-stickiness" type="range" min="0" max="100" step="1" value="84" aria-describedby="calibration-stickiness-hint"><button type="button" class="calibration-step" data-calibration-step="stickiness" data-step-direction="1" aria-label="Increase button stickiness">+</button></div>
+          <div class="calibration-scale" aria-hidden="true"><span>Off</span><span>Firm</span></div>
+        </div>
+        <div class="calibration-control">
+          <div class="calibration-label"><label for="calibration-breakawayPx">Breakaway distance</label><output id="calibration-breakawayPx-value" for="calibration-breakawayPx">24 px</output></div>
+          <p id="calibration-breakawayPx-hint" class="calibration-help">How far beyond a button you move to free the pointer.</p>
+          <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="breakawayPx" data-step-direction="-1" aria-label="Decrease breakaway distance">−</button><input id="calibration-breakawayPx" type="range" min="0" max="80" step="2" value="24" aria-describedby="calibration-breakawayPx-hint"><button type="button" class="calibration-step" data-calibration-step="breakawayPx" data-step-direction="1" aria-label="Increase breakaway distance">+</button></div>
+          <div class="calibration-scale" aria-hidden="true"><span>Near</span><span>Far</span></div>
+        </div>
+        <div class="calibration-control">
+          <div class="calibration-label"><label for="calibration-spreadRatio">Spread to release</label><output id="calibration-spreadRatio-value" for="calibration-spreadRatio">1.05×</output></div>
+          <p id="calibration-spreadRatio-hint" class="calibration-help">Widen your thumb and index finger to cancel a press. The gap is measured relative to your hand.</p>
+          <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="spreadRatio" data-step-direction="-1" aria-label="Decrease spread to release">−</button><input id="calibration-spreadRatio" type="range" min="0.9" max="1.5" step="0.05" value="1.05" aria-describedby="calibration-spreadRatio-hint"><button type="button" class="calibration-step" data-calibration-step="spreadRatio" data-step-direction="1" aria-label="Increase spread to release">+</button></div>
+          <div class="calibration-scale" aria-hidden="true"><span>Smaller spread</span><span>Wider spread</span></div>
+        </div>
+        <div class="calibration-control">
+          <div class="calibration-label"><label for="calibration-smoothingMs">Pointer smoothing</label><output id="calibration-smoothingMs-value" for="calibration-smoothingMs">38 ms</output></div>
+          <p id="calibration-smoothingMs-hint" class="calibration-help">Steady small movements, then respond faster as your hand speeds up. This sets the smoothing strength at rest; zero turns it off.</p>
+          <div class="calibration-range"><button type="button" class="calibration-step" data-calibration-step="smoothingMs" data-step-direction="-1" aria-label="Decrease pointer smoothing">−</button><input id="calibration-smoothingMs" type="range" min="0" max="120" step="2" value="38" aria-describedby="calibration-smoothingMs-hint"><button type="button" class="calibration-step" data-calibration-step="smoothingMs" data-step-direction="1" aria-label="Increase pointer smoothing">+</button></div>
+          <div class="calibration-scale" aria-hidden="true"><span>Immediate</span><span>Steady</span></div>
+        </div>
+      </section>
+      <section class="calibration-canvas" aria-labelledby="calibration-canvas-title">
+        <h3 id="calibration-canvas-title">Canvas &amp; camera</h3>
+        <label class="setting-row"><span><strong>Start drawings with hands together</strong><small>Bring both pinches close to begin a new shape.</small></span><input id="together-setting" type="checkbox" checked role="switch"></label>
+        <label class="setting-row"><span><strong>Show the dot grid</strong></span><input id="grid-setting" type="checkbox" checked role="switch"></label>
+        <label class="setting-row"><span><strong>Camera preview</strong></span><input id="preview-setting" type="checkbox" checked role="switch"></label>
+        <label class="camera-select-row" for="camera-select"><span>Camera</span><select id="camera-select"><option value="">Default camera</option></select></label>
+        <p class="panel-note">The camera stays connected between tabs; gestures resume when you return. Video is never uploaded or recorded.</p>
+        <p class="calibration-help"><a href="./hand-training-v1.19.0.html">All hand controls &amp; personal training</a> · Record, review and test your own hand movements.</p>
+        <div class="calibration-demo-actions"><button id="settings-demo" class="button secondary">Open practice mode</button><button id="settings-add-demo" type="button" class="button secondary" data-add-demo data-hand-target title="Add four sample layers while keeping your existing canvas">Add demo layers</button></div>
+      </section>
+    </div>
+    <footer class="calibration-footer"><button id="calibration-reset" class="text-button" type="button" title="Restore the original hand control values">Reset calibration</button><span id="calibration-save-status" role="status" aria-live="polite">Saved on this device</span></footer>
+  </section>
+
+  <section id="selected-item-toolbar" data-workspace class="selected-item-toolbar glass" aria-label="Selected item controls" hidden>
+    <span id="selected-item-name" class="selected-item-name">Selected item</span>
+    <button id="item-edit" class="item-edit-button" data-hand-target aria-label="Resize selected item" title="Resize selected item" aria-pressed="false"><svg aria-hidden="true"><use href="#i-resize"/></svg><span>Resize</span></button>
+    <button id="item-mic" class="item-mic-button" data-hand-target aria-label="Speak to selected item" title="Speak to selected item" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+    <button id="item-chat" class="item-chat-button" data-hand-target aria-label="Chat with selected item" title="Chat with selected item" aria-controls="item-chat-panel"><span class="small-chat-face"><svg aria-hidden="true"><use href="#i-chat"/></svg></span></button>
+  </section>
+
+  <section id="layers-panel" data-workspace class="popover workspace-panel layers-panel" role="dialog" aria-modal="false" aria-labelledby="layers-title" tabindex="-1" hidden>
+    <header class="workspace-panel-header"><div><p class="workspace-eyebrow">YOUR CANVAS</p><h2 id="layers-title">Layers <span id="layers-count">0</span></h2></div><button id="layers-close" class="icon-button" data-hand-target aria-label="Close layers"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div id="layers-scroll" class="workspace-panel-scroll" tabindex="0" aria-label="Canvas layers"><p id="layers-empty" class="workspace-empty">Draw your first shape. Each line, circle, and square gets its own layer.</p><div id="layers-list" class="layers-list"></div><button id="layers-more" class="button secondary" data-hand-target hidden>Show more layers</button></div>
+    <footer class="workspace-panel-footer"><p>Top layers sit in front. Every item has its own voice and chat.</p><button id="layers-ai-settings" class="text-button" data-hand-target aria-controls="ai-connection-panel">AI connection</button></footer>
+  </section>
+
+  <section id="item-chat-panel" data-workspace class="popover workspace-panel item-chat-panel" role="dialog" aria-modal="false" aria-labelledby="item-chat-title" tabindex="-1" hidden>
+    <header class="workspace-panel-header"><div><p class="workspace-eyebrow">ITEM CONVERSATION</p><h2 id="item-chat-title">Your item</h2></div><button id="item-chat-close" class="icon-button" data-hand-target aria-label="Close item chat"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="item-chat-context"><span id="item-chat-kind">Shape layer</span><button id="item-chat-ai-settings" class="text-button" data-hand-target aria-controls="ai-connection-panel">AI connection</button></div>
+    <div id="item-chat-scroll" class="workspace-panel-scroll item-chat-scroll" tabindex="0" aria-label="Item conversation">
+      <p id="item-chat-empty" class="workspace-empty">What should this become?<br>Describe an idea by voice or text. Follow up here to refine this item.</p>
+      <div id="item-messages" class="item-messages" aria-live="polite" aria-relevant="additions text"></div>
+      <p id="item-chat-status" class="item-chat-status" role="status" aria-live="polite" hidden></p>
+    </div>
+    <form id="item-chat-form" class="item-chat-composer">
+      <label for="item-prompt">Describe or refine this item</label>
+      <textarea id="item-prompt" aria-label="Describe or refine this item" name="prompt" rows="3" maxlength="4000" placeholder="Turn this into…" autocomplete="off" data-hand-target></textarea>
+      <div id="item-voice-status" class="item-voice-status" role="status" aria-live="polite" hidden></div>
+      <div class="item-composer-actions"><button id="item-chat-mic" type="button" class="item-mic-button" data-hand-target aria-label="Start voice instruction" title="Start voice instruction" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mic"/></svg></button><button id="item-chat-send" type="submit" class="button secondary" data-hand-target>Send</button><button id="item-generate" type="button" class="button primary" data-hand-target><svg aria-hidden="true"><use href="#i-spark"/></svg><span>Generate image</span></button></div>
+      <div class="item-composer-footer"><button id="item-undo-image" type="button" class="text-button" data-hand-target disabled>Previous image</button><button id="item-cancel-request" type="button" class="text-button cancel-request" data-hand-target hidden>Cancel request</button><span id="item-conversation-note">Voice and text share this conversation.</span></div>
+    </form>
+  </section>
+
+  <section id="ai-connection-panel" data-workspace class="popover workspace-panel ai-connection-panel" role="dialog" aria-modal="false" aria-labelledby="ai-connection-title" tabindex="-1" hidden>
+    <header class="workspace-panel-header"><div><p class="workspace-eyebrow">VOICE, CHAT &amp; IMAGES</p><h2 id="ai-connection-title">AI connection</h2></div><button id="ai-connection-close" class="icon-button" data-hand-target aria-label="Close AI connection"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <form id="ai-connection-form" class="workspace-panel-scroll ai-connection-form">
+      <p class="workspace-copy">Connect this canvas to your installed AI service. Your server keeps the provider API key.</p>
+      <label for="ai-endpoint">Connector address</label><input id="ai-endpoint" type="text" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="2048" value="./api/assistant.php" data-hand-target>
+      <label for="ai-access-token">Access code</label><input id="ai-access-token" type="password" autocomplete="off" maxlength="512" placeholder="From your server setup" data-hand-target>
+      <p class="workspace-field-note">The access code stays in this browser session. Enter the connector’s code, not your provider API key.</p>
+      <button id="ai-test-connection" type="submit" class="button primary" data-hand-target>Save &amp; check connection</button>
+      <p id="ai-connection-status" class="connection-status" role="status" aria-live="polite">Connect AI to enable replies and image generation.</p>
+      <p class="workspace-copy">Drawing, layers, and saved drafts work without an AI connection. Camera tracking stays on your device. Submitted instructions, reference artwork, and recorded voice are sent to your configured service.</p>
+    </form>
+    <footer class="workspace-panel-footer"><button id="ai-connection-back" class="button secondary" data-hand-target>Back to canvas</button></footer>
+  </section>
+
+  <div class="corner-note" id="corner-note"><span id="line-count">0 items</span><span class="tiny-separator">/</span><span>Saved on this device</span></div>
+  <div id="startup-status" class="startup-status" role="status" aria-live="polite">Loading canvas…</div>
+  <noscript><div class="startup-status">Enable JavaScript to use Pinch Canvas.</div></noscript>
+  <script defer src="./app-v1.19.0.js" onerror="document.getElementById('startup-status').textContent='The startup file app-v1.19.0.js did not load. Extract the latest Full Deployment ZIP into this application folder, then reload.';document.documentElement.dataset.appState='error';"></script>
+</body>
+</html>

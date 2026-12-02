@@ -1,0 +1,75 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.17.0",
+  "feature": "Right-hand pickup, motion-driven throw and catch; optional left-hand directional aiming; stable Catch feedback",
+  "baseline_commit": "dc7f5dc7c7f2be408b66e465e5174d0e2c2048be",
+  "status": "software-and-simulated-browser-verified",
+  "source_checks": {
+    "command": "npm run check",
+    "passed": true
+  },
+  "automated_tests": {
+    "passed": 1897,
+    "failed": 0,
+    "skipped": 0
+  },
+  "packaging_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "browser": {
+    "report": "results/v1.17.0/browser-catch.json",
+    "simulated_observations": true,
+    "physical_camera_used": false,
+    "viewports": [
+      [
+        1363,
+        936
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        760,
+        480
+      ]
+    ],
+    "cases": 12,
+    "all_passed": true,
+    "application_console_errors_observed": false,
+    "stop_during_return_preparation_checked": true
+  },
+  "gameplay": {
+    "active_hand": "right",
+    "left_hand": "optional-direction-only",
+    "energy_source": "coherent-measured-right-wrist-motion-with-observed-body-metrics",
+    "release": "opening-onset-origin-energy-heading-with-80ms-confirmation",
+    "fallback_direction": "latest-signed-right-wrist-stroke",
+    "stationary_release": "gravity-only-drop-no-throw-or-miss-award",
+    "manual_gameplay_controls": false
+  },
+  "shared_canvas_preferences": [
+    "cameraId",
+    "smoothingMs",
+    "lowLightAssist",
+    "pinchSensitivity"
+  ],
+  "camera_stop": {
+    "ends_current_exchange": true,
+    "invalidates_cached_source_and_return_evidence": true,
+    "preserves_statistics_and_last_throw": true,
+    "real_engine_host_regressions": 3
+  },
+  "physical_camera_acceptance": "pending",
+  "gameplay_input": "tracked-hands-only",
+  "protected_files_unchanged": 122,
+  "protected_paths": [
+    "dist/vendor",
+    "dist/modules",
+    "dist/contracts"
+  ],
+  "existing_modules_unchanged": true,
+  "vp3_modified": false,
+  "temporary_qa_dist_files_present": false
+}

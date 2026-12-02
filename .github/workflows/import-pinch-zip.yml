@@ -1,0 +1,33 @@
+name: Import Pinch Canvas v1.19.0 source
+on:
+  push:
+    branches:
+      - import/pinch-canvas-v1.19.0
+    paths:
+      - '.github/workflows/import-pinch-zip.yml'
+      - 'tools/import_pinch_zip.py'
+      - 'Pinch-Canvas-v1.19.0-Full-Deployment (1).zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Inspect and safely extract package
+        run: python3 tools/import_pinch_zip.py
+      - name: Commit unpacked project files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Import unpacked Pinch Canvas v1.19.0 source"
+            git push
+          fi

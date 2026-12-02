@@ -1,0 +1,27 @@
+{
+  "contract": "pinch.motion.comparison.v1",
+  "bundle": "pinch.motion.comparison-bundle.v1",
+  "algorithm": "pose33-jumping-jack-phase-compare-v1",
+  "pinch_release": "1.12.0",
+  "module_version": "2.2.0",
+  "source_baseline_commit": "736bb0b5a89777fd1923b302f92638196e0924c2",
+  "origin": "simulated-fixtures-only",
+  "runtime": {
+    "path": "dist/motion-comparison.js",
+    "sha256": "fb543bc86f4708455cf138de4945d0e889d0fe36adf380f005395dedda7d45bc"
+  },
+  "sha256": {
+    "README.md": "aaea7164726d33ad08c034672ca6d25c218e4416f854988a9aaba4bd98511851",
+    "VERIFICATION.md": "6a26d73e979c6d7f9ffba48069dc73da40cd97e9628d438966de1d0b532c401c",
+    "bundle.schema.json": "5c7123bc24abaf95adcc2a4eda5e9400b3b34a6b3544d71bc49349497a924e5b",
+    "comparison.schema.json": "005b903a2403f1c8bac5f1a08c62d3924dbcdd12062df2f63dda2e3b0a934a88",
+    "fixtures/attempt-body-v2.json": "0802fcff6c9ec3f5e66c37701723a8ccd539427b22af5670a1af9c23d1528711",
+    "fixtures/comparison-bundle.json": "2262161f145c81e4fc3a218e21ceada05389bafd5acf567fec130b3851bf9ec9",
+    "fixtures/comparison.json": "843adcded964aa79e5990ae16111191b453b9a2739ace362e1e2e6ce65e17ff3",
+    "fixtures/incomplete-attempt-body-v2.json": "24b229afba79796071189af8b2cac65be44b71bcc25dd02bbc63643e4ac20f92",
+    "fixtures/incomplete-comparison.json": "c4ca93c16b284194ab73c74c838fff0bf8e74772df38abad59283aedc5010962",
+    "fixtures/quality-attempt-body-v2.json": "ca79c30b127c36d677787aba456e510ab3a49dcfd05512b2fc795b20fc6cd627",
+    "fixtures/quality-comparison.json": "a4abe6d0d27f0ed13a62ca983a58e4f04b934559f89047034286b6164bb45bc9",
+    "fixtures/reference-body-v2.json": "7d3f1557b7a415b6fda9419f5fa4396e34133af9ffb7d8698cb06b9095252c9f"
+  }
+}

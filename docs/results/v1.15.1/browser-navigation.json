@@ -1,0 +1,448 @@
+{
+  "release": "1.15.1",
+  "measuredAt": "2026-12-01T18:34:42.573Z",
+  "cases": [
+    {
+      "current": "motion",
+      "links": [
+        "./launch-v1.15.1.html",
+        "./motion-v1.15.1.html",
+        "./hand-training-v1.15.1.html",
+        "./compare-v1.15.1.html"
+      ],
+      "menu": {
+        "bottom": 305.890625,
+        "right": 304,
+        "x": 20,
+        "y": 63.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        1363,
+        936
+      ],
+      "workspace": "motion"
+    },
+    {
+      "current": "hands",
+      "links": [
+        "./launch-v1.15.1.html",
+        "./motion-v1.15.1.html",
+        "./hand-training-v1.15.1.html",
+        "./compare-v1.15.1.html"
+      ],
+      "menu": {
+        "bottom": 305.890625,
+        "right": 304,
+        "x": 20,
+        "y": 63.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        1363,
+        936
+      ],
+      "workspace": "hands"
+    },
+    {
+      "current": "compare",
+      "links": [
+        "./launch-v1.15.1.html",
+        "./motion-v1.15.1.html",
+        "./hand-training-v1.15.1.html",
+        "./compare-v1.15.1.html"
+      ],
+      "menu": {
+        "bottom": 305.890625,
+        "right": 304,
+        "x": 20,
+        "y": 63.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        1363,
+        936
+      ],
+      "workspace": "compare"
+    },
+    {
+      "current": "canvas",
+      "links": [
+        "./launch-v1.15.1.html",
+        "./motion-v1.15.1.html",
+        "./hand-training-v1.15.1.html",
+        "./compare-v1.15.1.html"
+      ],
+      "menu": {
+        "bottom": 327.28125,
+        "right": 312,
+        "x": 28,
+        "y": 84.890625
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        1363,
+        936
+      ],
+      "workspace": "canvas"
+    },
+    {
+      "current": "motion",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 298.890625,
+        "right": 305,
+        "x": 49,
+        "y": 56.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "workspace": "motion"
+    },
+    {
+      "current": "hands",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 298.890625,
+        "right": 305,
+        "x": 49,
+        "y": 56.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "workspace": "hands"
+    },
+    {
+      "current": "compare",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 298.890625,
+        "right": 305,
+        "x": 49,
+        "y": 56.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "workspace": "compare"
+    },
+    {
+      "current": "canvas",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 309.390625,
+        "right": 296,
+        "x": 12,
+        "y": 67
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "workspace": "canvas"
+    },
+    {
+      "current": "canvas",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 309.390625,
+        "right": 300,
+        "x": 16,
+        "y": 67
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "workspace": "canvas"
+    },
+    {
+      "current": "motion",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 298.890625,
+        "right": 333,
+        "x": 49,
+        "y": 56.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "workspace": "motion"
+    },
+    {
+      "current": "hands",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 298.890625,
+        "right": 333,
+        "x": 49,
+        "y": 56.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "workspace": "hands"
+    },
+    {
+      "current": "compare",
+      "links": [
+        {
+          "height": 46,
+          "href": "./launch-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./motion-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./hand-training-v1.15.1.html"
+        },
+        {
+          "height": 46,
+          "href": "./compare-v1.15.1.html"
+        }
+      ],
+      "menu": {
+        "bottom": 298.890625,
+        "right": 333,
+        "x": 49,
+        "y": 56.5
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "workspace": "compare"
+    }
+  ],
+  "checks": {
+    "desktopHover": true,
+    "pointerTravelIntoPanel": true,
+    "hoverLeaveCloses": true,
+    "clickAfterHoverKeepsOpen": true,
+    "keyboardArrowNavigation": true,
+    "keyboardEnterNavigates": true,
+    "escapeClosesAndRestoresFocus": true,
+    "outsideCanvasDismissPreservesItemCount": 9,
+    "currentPageDoesNotReload": true,
+    "allFourDestinationsNavigated": true,
+    "phoneMenuReview": {
+      "menuOpen": "true",
+      "note": "Replay paused while the menu covers the preview. Restart for a complete review.",
+      "playback": "Play",
+      "saveDisabled": true
+    },
+    "temporaryReviewDiscarded": true,
+    "history": [
+      {
+        "direction": "back",
+        "cameraButton": "Start camera",
+        "menuOpen": "true",
+        "workspace": "hands"
+      },
+      {
+        "direction": "back",
+        "cameraButton": "Start camera",
+        "menuOpen": "true",
+        "workspace": "motion"
+      },
+      {
+        "direction": "back",
+        "cameraButton": "Start camera",
+        "menuOpen": "true",
+        "workspace": "canvas"
+      },
+      {
+        "direction": "forward",
+        "cameraButton": "Start camera",
+        "menuOpen": "true",
+        "workspace": "motion"
+      },
+      {
+        "direction": "forward",
+        "cameraButton": "Start camera",
+        "menuOpen": "true",
+        "workspace": "hands"
+      },
+      {
+        "direction": "forward",
+        "cameraButton": "Start camera",
+        "menuOpen": "true",
+        "workspace": "compare"
+      }
+    ]
+  },
+  "physicalCameraUsed": false
+}

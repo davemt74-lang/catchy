@@ -1,0 +1,17 @@
+{
+  "schema": "pinch.archive-gate.v1",
+  "release": "1.11.0",
+  "application_candidate_commit": "707773faf3ef62e54f0d86cd08e96fe26ead530d",
+  "status": "Pass",
+  "method": "scripts/package-release.py against a clean committed checkout",
+  "verification": {
+    "crc": true,
+    "exact_committed_contents": true,
+    "unix_modes": true,
+    "fresh_unzip": true,
+    "overwrite_0600_unzip": true,
+    "unzip_umask_0077": true,
+    "filename_versioned_assets": true
+  },
+  "final_delivery_provenance": "The final archive BUILD-INFO.txt and FILES.sha256 identify its source and exact included bytes. The same mandatory gate is rerun for final packaging."
+}

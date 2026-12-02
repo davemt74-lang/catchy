@@ -1,0 +1,111 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.12.4",
+  "feature": "Remove uncommitted gesture conflicts and unify hand status rendering",
+  "baseline_commit": "9d8668a82403f6beafd0ded3a9567f947e5eef46",
+  "source_commit_reference": "BUILD-INFO.txt in the completed deployment archive",
+  "physical_camera_evidence": false,
+  "physical_camera_status": "Pending",
+  "vp3_modified": false,
+  "module": "modules/pinch-motion/2.2.0/",
+  "module_unchanged": true,
+  "motion_recognizer_changed": false,
+  "hand_swipe_recognizer_changed": false,
+  "finger_classifier_changed": false,
+  "gesture_routing_changed": true,
+  "status_presentation_changed": true,
+  "new_detectors": 0,
+  "new_gesture_timers": 0,
+  "automated": {
+    "status": "Pass",
+    "node": {
+      "tests": 1336,
+      "pass": 1336,
+      "fail": 0,
+      "log": "results/v1.12.4/node-tests.txt"
+    },
+    "packaging_unit": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "log": "results/v1.12.4/packaging-tests.txt"
+    },
+    "source_checks": {
+      "status": "Pass",
+      "command": "npm run check",
+      "log": "results/v1.12.4/source-checks.txt"
+    }
+  },
+  "browser_evidence": "results/v1.12.4/browser-results.json",
+  "compatibility_evidence": "results/v1.12.4/compatibility-hashes.json",
+  "regression": {
+    "before": {
+      "tests": 6,
+      "pass": 0,
+      "fail": 6,
+      "source_commit": "9d8668a82403f6beafd0ded3a9567f947e5eef46",
+      "log": "results/v1.12.4/regression-before.txt"
+    },
+    "after": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "log": "results/v1.12.4/regression-after.txt"
+    },
+    "method": "Identical production routing regression cases using synthetic camera landmarks. The baseline swaps only the captured canvas source; shared geometry/recognizers are unchanged."
+  },
+  "archive_gate": {
+    "status": "Pass",
+    "evidence": "results/v1.12.4/archive-candidate-verification.json",
+    "scope": "Committed candidate; final archive receipt delivered alongside final ZIPs."
+  },
+  "checks": [
+    {
+      "area": "Transient grip/fist and extended-middle ambiguity recover to supported swipe",
+      "status": "Pass",
+      "evidence": "tests/canvas-swipe-window.test.mjs"
+    },
+    {
+      "area": "Actual captured button, committed grab and initial-open requirements remain strict",
+      "status": "Pass",
+      "evidence": "tests/canvas-swipe-window.test.mjs"
+    },
+    {
+      "area": "One shared hand-chip result; pose remains visible when action waits",
+      "status": "Pass",
+      "evidence": "tests/swipe-feedback.test.mjs"
+    },
+    {
+      "area": "Existing gesture and body regressions",
+      "status": "Pass",
+      "evidence": "1,336 deterministic tests; results/v1.12.4/node-tests.txt"
+    },
+    {
+      "area": "Browser startup, practice and responsive layout",
+      "status": "Pending",
+      "evidence": "Startup, feedback, responsive layouts and no application errors pass. Animated swipe in the remote browser remains Pending because the environment paused its animation; results/v1.12.4/browser-results.json"
+    },
+    {
+      "area": "Complete archive and extraction",
+      "status": "Pass",
+      "evidence": "Candidate Full Deployment and Source archives each passed all seven integrity, permission, extraction and asset-graph gates; final receipt accompanies final release."
+    },
+    {
+      "area": "Physical camera reliability in David\u2019s environment",
+      "status": "Pending"
+    }
+  ],
+  "prior_acceptance": {
+    "comparison": {
+      "pass": 9,
+      "fail": 0,
+      "pending": 1
+    },
+    "body_milestone": {
+      "pass": 5,
+      "fail": 0,
+      "pending": 5
+    },
+    "physical_results_not_upgraded": true
+  }
+}

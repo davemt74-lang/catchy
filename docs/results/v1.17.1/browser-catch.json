@@ -1,0 +1,1111 @@
+{
+  "schemaVersion": 1,
+  "release": "1.17.1",
+  "status": "pass",
+  "recordedAt": "2026-12-02T00:24:15.268483+00:00",
+  "validationType": "synthetic sensor browser regression",
+  "environment": {
+    "browser": "Cloud Chrome / Chromium (CDP)",
+    "url": "http://127.0.0.1:4173/_qa-catch-stability.html",
+    "productionPageVerified": "http://127.0.0.1:4173/catch.html",
+    "fixture": "tests/browser/catch-stability-fixture.html",
+    "temporaryDistFixtureRemoved": true,
+    "visibleVersion": "1.17.1",
+    "desktopViewport": {
+      "height": 936,
+      "width": 1363
+    },
+    "phoneViewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "scope": {
+    "realModules": [
+      "CatchLabApp",
+      "CatchGame",
+      "CatchMotionTracker",
+      "CatchScene",
+      "CatchTrackingView",
+      "CatchFeedback",
+      "smoothPointer"
+    ],
+    "simulated": [
+      "Camera-shaped hand and body observations",
+      "Capture and delivery times",
+      "Animation clock"
+    ],
+    "cameraRequests": 0,
+    "workerRequests": 0,
+    "externalRequests": 0,
+    "cspViolations": 0,
+    "realCameraOrModelValidated": false,
+    "physicalDeviceAcceptance": "Not performed. These adversarial scripted observations validate the actual application pipeline and UI, not webcam accuracy, hardware performance, lighting, or an individual user’s gestures."
+  },
+  "totals": {
+    "scenarios": 7,
+    "scenariosPassed": 7,
+    "checkpoints": 31,
+    "assertions": 142,
+    "failures": 0
+  },
+  "scenarios": [
+    {
+      "name": "Raw wrist drift with stable contact",
+      "status": "pass",
+      "checkpointCount": 5,
+      "assertionCount": 30,
+      "observed": "A stationary shared contact remains at zero energy and zero ball movement through coherent raw wrist drift, cropped noncontact joints, a small palm, alternating body visibility, and serial variable inference. Extended real loss clears ownership and retained presentation.",
+      "checkpoints": [
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Raw wrist drift with stable contact · Normal open → close pickup",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ All fourteen serial observations reach the real interpreter",
+            "✓ Raw wrist drift cannot charge a stationary contact control",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Raw wrist drift with stable contact · Coherent wrist drift and cropped palm joints",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ Repeated raw landmark motion still produces zero game energy",
+            "✓ Shared control point remains stationary",
+            "✓ Held ball agrees with the shared control within half a CSS pixel",
+            "✓ No left-hand aiming path remains",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Raw wrist drift with stable contact · Repeat the drift through body appearance and loss",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Hand/body cards keep fixed geometry",
+            "✓ Play has no energy grid or aiming trajectory",
+            "✓ Every new capture starts after the prior inference completed",
+            "✓ Valid serial delivery creates no tracking-recovery flashes",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Raw wrist drift with stable contact · Verify stable presentation and serial timing",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Expired observation cannot retain ownership",
+            "✓ Expired presentation clears energy",
+            "✓ Loss does not fabricate a throw or miss",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Raw wrist drift with stable contact · A real extended loss clears retained presentation",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Serial irregular delivery and contact tremor",
+      "status": "pass",
+      "checkpointCount": 3,
+      "assertionCount": 20,
+      "observed": "An open hand remains visible between 470 ms inference results, slow pinch picks up, and varied 90–290 ms inference with small contact tremor retains the held ball without recovery flashes. Each new capture begins 17 ms after the previous result arrives.",
+      "checkpoints": [
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ No synthetic throw or miss is created",
+            "✓ Actual open control remains armed before pickup",
+            "✓ Open status never disappears when capture age crosses 500 ms",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Serial irregular delivery and contact tremor · Open hand survives 470 ms inference between captures",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Serial irregular delivery and contact tremor · A serial slow pinch picks up with normal gesture dwell",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ Irregular valid delivery does not interrupt holding",
+            "✓ Ball follows the same shared filtered contact despite landmark noise",
+            "✓ Diagnostics stay outside the playing area",
+            "✓ No overlapping inference is hidden in the trace",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Serial irregular delivery and contact tremor · Variable delay plus small contact tremor remains playable",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Finger opening is not throw motion",
+      "status": "pass",
+      "checkpointCount": 3,
+      "assertionCount": 11,
+      "observed": "Contact movement caused only after opening onset produces a zero-energy drop, not a powered throw.",
+      "checkpoints": [
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Finger opening is not throw motion · Normal open → close pickup",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ First opening waits for real confirmation",
+            "✓ Opening onset is observed explicitly",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Finger opening is not throw motion · Opening shifts contact after a stationary hold",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Opening contact movement alone creates zero throw energy",
+            "✓ A stationary release is a drop, not a powered flight",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Finger opening is not throw motion · Confirmed finger spread drops without charging",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Complete right-hand rally",
+      "status": "pass",
+      "checkpointCount": 7,
+      "assertionCount": 28,
+      "observed": "The real host and game complete one right-hand pickup, signed shared-contact stroke, opening confirmation, partner catch, return, and timed player catch: one throw, one partner catch, one player catch, zero misses. No left target participates.",
+      "checkpoints": [
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Complete right-hand rally · Pick up with the right hand alone",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ Movement comes from the Canvas control position",
+            "✓ Deliberate control movement produces measured power",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Complete right-hand rally · Move the shared control upward through actual samples",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Opening onset is captured before confirmation",
+            "✓ Debounce does not invent an early throw",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Complete right-hand rally · First opening freezes the observed stroke",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ One observed right-hand stroke launches one throw",
+            "✓ Capture onset and confirmation timestamps are preserved",
+            "✓ Release starts at the observed opening contact",
+            "✓ Power and signed direction come from the shared contact control",
+            "✓ No left target participates in the throw",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Complete right-hand rally · Confirmed opening launches one direct throw",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Partner physically catches the observed one-hand throw",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Complete right-hand rally · Partner catches the actual arc",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Return is generated by the actual game",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Complete right-hand rally · Real return approaches the open right hand",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ The classified right pinch catches the returning ball",
+            "✓ One complete exchange has no duplicate events",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Complete right-hand rally · Timed right pinch catches and retains the return",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Paused Motion and Reset control",
+      "status": "pass",
+      "checkpointCount": 5,
+      "assertionCount": 20,
+      "observed": "Motion pauses sensor processing and freezes the labeled last observed reading. Reset closes the drawer before resuming and requires fresh pickup input.",
+      "checkpoints": [
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Paused Motion and Reset control · Observe a deliberate held-hand movement",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Motion drawer intentionally pauses sensor processing",
+            "✓ Readings are explicitly labeled as paused observations",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Paused Motion and Reset control · Open Settings and the real Motion tab",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Paused sensor rejects a late observation",
+            "✓ Paused energy reading does not move",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Paused Motion and Reset control · Elapsed time and suppressed frames keep the diagnostic frozen",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Reset closes the settings drawer before resuming",
+            "✓ Live energy cannot remain visible after Reset",
+            "✓ Reset requires a fresh exchange",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Paused Motion and Reset control · Reset closes Motion before it resumes tracking",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Paused Motion and Reset control · New camera observations pick up again",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Stop ends a pending return",
+      "status": "pass",
+      "checkpointCount": 4,
+      "assertionCount": 15,
+      "observed": "Stopping less than 100 ms before a real pending return clears exchange authority; elapsed time and a late stopped-sensor packet cannot revive it or change the retained score.",
+      "checkpoints": [
+        {
+          "checks": [
+            "✓ One observed right-hand stroke launches one throw",
+            "✓ Capture onset and confirmation timestamps are preserved",
+            "✓ Release starts at the observed opening contact",
+            "✓ Power and signed direction come from the shared contact control",
+            "✓ No left target participates in the throw",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Stop ends a pending return · Observe one real right-hand throw",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ The actual return is less than 100 ms away",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Stop ends a pending return · Wait until the partner is about to return",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera stop clears prepared return authority",
+            "✓ Session results remain available",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Stop ends a pending return · Stop clears the pending exchange",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Stopped sensor suppresses the queued observation",
+            "✓ No prepared return runs after Stop",
+            "✓ No extra score event occurs while stopped",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Stop ends a pending return · Late delivery and elapsed time cannot revive it",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Explicit loss and fresh close recovery",
+      "status": "pass",
+      "checkpointCount": 4,
+      "assertionCount": 18,
+      "observed": "An explicit missing observation is not a fresh hand; new closed observations recover. A result with 520 ms capture age cannot advance either capture or delivery authority or fabricate a throw/miss.",
+      "checkpoints": [
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Explicit loss and fresh close recovery · Normal open → close pickup",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ No synthetic throw or miss is created",
+            "✓ Missing input is not represented as a fresh hand",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Explicit loss and fresh close recovery · One camera observation is missing",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Camera processing stays ready",
+            "✓ Blocking Rally paused overlay stays hidden",
+            "✓ Right hand retains the held ball",
+            "✓ No synthetic throw or miss is created",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Explicit loss and fresh close recovery · New closed observations confirm recovery",
+          "pass": true
+        },
+        {
+          "checks": [
+            "✓ Rejected stale result advances neither capture nor delivery authority",
+            "✓ Stale data creates no throw or miss",
+            "✓ No real camera, worker, external request, or CSP violation"
+          ],
+          "name": "PASS · Explicit loss and fresh close recovery · A result older than 500 ms cannot renew accepted input",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "measuredStability": {
+    "stationarySharedContact": {
+      "ballExcursionCssPx": {
+        "x": 0,
+        "y": 0
+      },
+      "bodyCardHeightRange": [
+        149.97,
+        149.97
+      ],
+      "bodyStates": [
+        "Body partly visible",
+        "Body out of view"
+      ],
+      "drawerEnergyRange": [
+        0,
+        0
+      ],
+      "energyCardVisibleInPlay": false,
+      "energyTextChanges": 0,
+      "energyZeroDips": 0,
+      "gameStates": [
+        "held:none"
+      ],
+      "handCardFirst": {
+        "height": 69.19,
+        "width": 284,
+        "x": 28,
+        "y": 102
+      },
+      "handCardHeightRange": [
+        69.19,
+        69.19
+      ],
+      "handCardLast": {
+        "height": 69.19,
+        "width": 284,
+        "x": 28,
+        "y": 102
+      },
+      "handCardWidthRange": [
+        284,
+        284
+      ],
+      "handStates": [
+        "pinched"
+      ],
+      "maxBallControlErrorCssPx": 0,
+      "metricLocation": "energy-card-metrics",
+      "observedEnergyRange": [
+        0,
+        0
+      ],
+      "pointerSmoothingMs": 38,
+      "rawWristExcursionSourcePx": {
+        "x": 40,
+        "y": 26
+      },
+      "sampledFrames": 482,
+      "serialInput": [
+        {
+          "afterPreviousReceipt": null,
+          "capture": 37160,
+          "delay": 270,
+          "receivedAt": 37430
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 37447,
+          "delay": 245,
+          "receivedAt": 37692
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 37709,
+          "delay": 285,
+          "receivedAt": 37994
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 38011,
+          "delay": 180,
+          "receivedAt": 38191
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 38208,
+          "delay": 265,
+          "receivedAt": 38473
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 38490,
+          "delay": 280,
+          "receivedAt": 38770
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 38787,
+          "delay": 130,
+          "receivedAt": 38917
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 38934,
+          "delay": 290,
+          "receivedAt": 39224
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 39241,
+          "delay": 90,
+          "receivedAt": 39331
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 39348,
+          "delay": 275,
+          "receivedAt": 39623
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 39640,
+          "delay": 215,
+          "receivedAt": 39855
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 39872,
+          "delay": 260,
+          "receivedAt": 40132
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 40149,
+          "delay": 270,
+          "receivedAt": 40419
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 40436,
+          "delay": 245,
+          "receivedAt": 40681
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 40698,
+          "delay": 285,
+          "receivedAt": 40983
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 41000,
+          "delay": 180,
+          "receivedAt": 41180
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 41197,
+          "delay": 265,
+          "receivedAt": 41462
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 41479,
+          "delay": 280,
+          "receivedAt": 41759
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 41776,
+          "delay": 130,
+          "receivedAt": 41906
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 41923,
+          "delay": 290,
+          "receivedAt": 42213
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 42230,
+          "delay": 90,
+          "receivedAt": 42320
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 42337,
+          "delay": 275,
+          "receivedAt": 42612
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 42629,
+          "delay": 215,
+          "receivedAt": 42844
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 42861,
+          "delay": 260,
+          "receivedAt": 43121
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 43138,
+          "delay": 270,
+          "receivedAt": 43408
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 43425,
+          "delay": 245,
+          "receivedAt": 43670
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 43687,
+          "delay": 285,
+          "receivedAt": 43972
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 43989,
+          "delay": 180,
+          "receivedAt": 44169
+        }
+      ],
+      "sharedContactExcursionCssPx": {
+        "x": 0,
+        "y": 0
+      },
+      "sourceTextChanges": 0,
+      "targetMarkerExcursionCssPx": {
+        "x": 0,
+        "y": 0
+      },
+      "targetMarkerFrames": "0 / 482 owner frames",
+      "targetMarkerVisibilityPercent": 0,
+      "trajectoryFrames": 0,
+      "viewport": "1363 × 936"
+    },
+    "irregularSerialContactTremor": {
+      "ballExcursionCssPx": {
+        "x": 9.27,
+        "y": 10.9
+      },
+      "bodyCardHeightRange": [
+        149.97,
+        149.97
+      ],
+      "bodyStates": [
+        "Body partly visible",
+        "Body out of view"
+      ],
+      "drawerEnergyRange": [
+        0,
+        0
+      ],
+      "energyCardVisibleInPlay": false,
+      "energyTextChanges": 0,
+      "energyZeroDips": 0,
+      "gameStates": [
+        "held:none"
+      ],
+      "handCardFirst": {
+        "height": 69.19,
+        "width": 284,
+        "x": 28,
+        "y": 102
+      },
+      "handCardHeightRange": [
+        69.19,
+        69.19
+      ],
+      "handCardLast": {
+        "height": 69.19,
+        "width": 284,
+        "x": 28,
+        "y": 102
+      },
+      "handCardWidthRange": [
+        284,
+        284
+      ],
+      "handStates": [
+        "pinched"
+      ],
+      "maxBallControlErrorCssPx": 0,
+      "metricLocation": "energy-card-metrics",
+      "observedEnergyRange": [
+        0,
+        0
+      ],
+      "pointerSmoothingMs": 38,
+      "rawWristExcursionSourcePx": {
+        "x": 40.21,
+        "y": 30.7
+      },
+      "sampledFrames": 411,
+      "serialInput": [
+        {
+          "afterPreviousReceipt": null,
+          "capture": 11553,
+          "delay": 470,
+          "receivedAt": 12023
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 12040,
+          "delay": 470,
+          "receivedAt": 12510
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 12527,
+          "delay": 470,
+          "receivedAt": 12997
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 13014,
+          "delay": 470,
+          "receivedAt": 13484
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 13501,
+          "delay": 270,
+          "receivedAt": 13771
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 13788,
+          "delay": 270,
+          "receivedAt": 14058
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 14075,
+          "delay": 270,
+          "receivedAt": 14345
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 14362,
+          "delay": 245,
+          "receivedAt": 14607
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 14624,
+          "delay": 285,
+          "receivedAt": 14909
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 14926,
+          "delay": 180,
+          "receivedAt": 15106
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 15123,
+          "delay": 265,
+          "receivedAt": 15388
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 15405,
+          "delay": 280,
+          "receivedAt": 15685
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 15702,
+          "delay": 130,
+          "receivedAt": 15832
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 15849,
+          "delay": 290,
+          "receivedAt": 16139
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 16156,
+          "delay": 90,
+          "receivedAt": 16246
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 16263,
+          "delay": 275,
+          "receivedAt": 16538
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 16555,
+          "delay": 215,
+          "receivedAt": 16770
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 16787,
+          "delay": 260,
+          "receivedAt": 17047
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 17064,
+          "delay": 270,
+          "receivedAt": 17334
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 17351,
+          "delay": 245,
+          "receivedAt": 17596
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 17613,
+          "delay": 285,
+          "receivedAt": 17898
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 17915,
+          "delay": 180,
+          "receivedAt": 18095
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 18112,
+          "delay": 265,
+          "receivedAt": 18377
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 18394,
+          "delay": 280,
+          "receivedAt": 18674
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 18691,
+          "delay": 130,
+          "receivedAt": 18821
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 18838,
+          "delay": 290,
+          "receivedAt": 19128
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 19145,
+          "delay": 90,
+          "receivedAt": 19235
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 19252,
+          "delay": 275,
+          "receivedAt": 19527
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 19544,
+          "delay": 215,
+          "receivedAt": 19759
+        },
+        {
+          "afterPreviousReceipt": 17,
+          "capture": 19776,
+          "delay": 260,
+          "receivedAt": 20036
+        }
+      ],
+      "sharedContactExcursionCssPx": {
+        "x": 9.27,
+        "y": 10.9
+      },
+      "sourceTextChanges": 0,
+      "targetMarkerExcursionCssPx": {
+        "x": 0,
+        "y": 0
+      },
+      "targetMarkerFrames": "0 / 411 owner frames",
+      "targetMarkerVisibilityPercent": 0,
+      "trajectoryFrames": 0,
+      "viewport": "1363 × 936"
+    },
+    "interpretation": {
+      "rawWristPattern": "Up to ±20 source pixels horizontally (40 px peak-to-peak); 26 px peak-to-peak vertically in the stable-contact trace. Noncontact landmarks 17 or 20 periodically leave the image; palm scale is 0.35.",
+      "bodyVisibility": "Alternates in and out; raw skeleton geometry remains visible when observed.",
+      "stableContactResult": "Observed energy 0–0, ball excursion 0×0 CSS pixels, ball/control error 0 CSS pixels, no trajectory, no target marker, no recovery phase, no energy grid in play.",
+      "smallContactTremorResult": "At 1363×936, the shared filtered contact and ball both move 9.27×10.9 CSS pixels peak-to-peak, observed energy remains 0–0, and ball/control error is 0. This records actual trace output, not a general jitter threshold.",
+      "timing": "Physical serial scheduling: next capture occurs 17 ms after prior delivery. Open-hand test uses 470 ms inference (487 ms capture spacing); noisy holds use 90–290 ms variable inference. Duplicate render calls do not renew receipt or capture authority.",
+      "performanceCaveat": "DOM bounds are sampled for layout stability; this fixture is instrumented and is not a browser rendering benchmark."
+    }
+  },
+  "layout": {
+    "desktop": {
+      "app": {
+        "height": 936,
+        "width": 1363,
+        "x": 0,
+        "y": 0
+      },
+      "court": {
+        "height": 936,
+        "width": 1363,
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "height": 936,
+        "width": 1363
+      },
+      "energyCardRectHeight": 0,
+      "pauseOverlayHidden": true,
+      "viewport": {
+        "height": 936,
+        "width": 1363
+      }
+    },
+    "phone": {
+      "document": {
+        "height": 844,
+        "width": 390
+      },
+      "energyCardHeight": 0,
+      "pauseOverlayHidden": true,
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    "phonePausedMotion": {
+      "document": {
+        "height": 844,
+        "width": 390
+      },
+      "energy": "0%",
+      "panelOpen": "true",
+      "sidebar": {
+        "height": 844,
+        "width": 390,
+        "x": 0,
+        "y": 0
+      },
+      "sourceLabel": "Last observed · paused",
+      "tabSelected": "true",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    "phoneReadoutMeasurements": {
+      "sampledFrames": 482,
+      "handCardHeightRange": [
+        69.59,
+        69.59
+      ],
+      "handCardWidthRange": [
+        177,
+        177
+      ],
+      "bodyCardHeightRange": [
+        138.58,
+        138.58
+      ],
+      "observedEnergyRange": [
+        0,
+        0
+      ],
+      "ballExcursionCssPx": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "documentOverflow": false,
+    "phoneMethod": "Fixed 390×844 same-origin iframe; not a physical phone or mobile camera. The test-only simulated-camera banner overlaps the compact header; Settings was opened with its accessible Enter action to inspect the Motion drawer."
+  },
+  "console": {
+    "applicationErrors": 0,
+    "scope": "Recorded desktop suite console; no application warnings/errors returned.",
+    "excludedExtensionMetadataErrors": 8,
+    "entries": [
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:20:12.365Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:20:16.274Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:20:16.467Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:20:16.468Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:20:44.941Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:21:08.835Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:21:09.012Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T00:21:09.013Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "desktop-stable-held.jpg",
+      "description": "Desktop held ball and raw body/hand overlay after noisy input; no aiming marker, trajectory, grid, or blocking pause overlay."
+    },
+    {
+      "file": "phone-stable-held.jpg",
+      "description": "Fixed 390×844 phone held-ball layout after the same noisy input; document remains contained."
+    }
+  ],
+  "sourceSha256": {
+    "dist/catch-app.js": "2c9790f3bc7fb60cdd3aea9be3fb836a105622ba450e46e54cc518b1f984b290",
+    "dist/catch-game.js": "35d752ca076e08732aed9c28cb08829ccf21fef388169569c2f29f8118411be4",
+    "dist/catch-motion.js": "7351ea6f6d7d118709d8b1c7be3ae260ba57b0b89c264b3e67dd669eff12b045",
+    "dist/catch-feedback.js": "b44c34166e3fd4d4a9cefcdc787366f52ab416644b45fd0868eb24574fe7709d",
+    "dist/catch-tracking-view.js": "dc6c05f7c34e47fffbd957b0c9bbdf3242775e15bf9e96587d7789a7718ba6d3",
+    "dist/catch-view.js": "f7b4ac1f9ed877391da55f4b17262d93b0454937069a912b9ce298e902d7ee1e",
+    "dist/pointer-smoothing.js": "87cee56775798e436cb416e0ffa3b4fdae90b1dd7cf2054f3743952533b8df1a",
+    "dist/catch.html": "cdb80e3a3d781270b5af1473d7b60ca99d13ecfa0b1e6142d6115bafd43ca3a9",
+    "dist/catch.css": "31ed6638829aae7cc94c84a47974b017c9154e245f291773ff9100155e588a95",
+    "tests/browser/catch-stability-fixture.html": "29b84a1c70205b8a30ae96017b186df0d497529f6e642c378af5c129c96581ac"
+  }
+}

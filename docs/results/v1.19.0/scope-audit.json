@@ -1,0 +1,35 @@
+{
+  "baseline_commit": "c2a6bec63c5c568d91d889be6205caa452fc38e2",
+  "release": "1.19.0",
+  "functional_existing_runtime_changes": [
+    "dist/catch-app.js",
+    "dist/catch-feedback.js",
+    "dist/catch-game.js",
+    "dist/catch-motion.js",
+    "dist/catch.html"
+  ],
+  "new_runtime_files": [
+    "dist/catch-natural-throw.js"
+  ],
+  "canonical_files_identical": 74,
+  "version_reference_only_changes": [
+    "dist/app.js",
+    "dist/body-session.js",
+    "dist/body-tracker.js",
+    "dist/body-view.js",
+    "dist/canvas-app.js",
+    "dist/compare.html",
+    "dist/grab-gestures.js",
+    "dist/hand-tracker.js",
+    "dist/hand-training.html",
+    "dist/index.html",
+    "dist/motion.html",
+    "dist/scene-storage.js",
+    "dist/selection-gestures.js",
+    "dist/tracking-worker.js",
+    "dist/vision-lab.html",
+    "dist/workspace-controller.js"
+  ],
+  "protected_vendor_modules_contracts": 122,
+  "scope": "Throw logic and necessary throw instructions/feedback only. UI styles and shared tracking logic retained."
+}

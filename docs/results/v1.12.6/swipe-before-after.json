@@ -1,0 +1,3226 @@
+{
+  "release": "1.12.6",
+  "evidenceKind": "deterministic observed-landmark sequences; no physical-camera accuracy claim",
+  "baseline": {
+    "commit": "09bd6e16fc3912799ce3554ff5061b851cdb0af2",
+    "swipeSourceSha256": "2e5aa20e9d90d671de965d8ab17251d173d2066e1f57cf102c9d5a967b7c293d"
+  },
+  "candidate": {
+    "swipeSourceSha256": "9ae67d6d4c62ccaf6e7b5986bc9b37c0c1c189b0c4de1f6102959a405e443061"
+  },
+  "thresholdPercent": 10,
+  "fixes": [
+    "Below 100%: proof samples = max(3, ceil(configured samples \u00d7 sensitivity)); proof duration = min(configured duration, max(60 ms, configured duration \u00d7 sensitivity)). Existing speed and step scaling, freshness, pose, ownership and coherence checks remain.",
+    "Only before claim, discard a bounded waiting-noise prefix through its last observed reverse turn. The entire prefix\u2019s 2D extent must be \u2264 min(4% of reference travel, half the selected target). Original observed timestamps and remaining samples are retained. Once claimed, no trimming occurs."
+  ],
+  "result": {
+    "positiveCases": 36,
+    "positiveCasesPassed": 36,
+    "baselineFirstActivationWithoutNoisePercent": 15,
+    "candidateFirstActivationWithoutNoisePercent": 10,
+    "baselineJitterCasesRejected": 8,
+    "candidateJitterActivationRangePercent": [
+      11,
+      12
+    ],
+    "belowThresholdAttempts": 240,
+    "belowThresholdEvents": 0
+  },
+  "positiveCases": [
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 15,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 200.00000000000003
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 133.33333333333334
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 15,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 4.0000000000000036,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 11.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 15,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 3.0000000000000027,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 12.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 20,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 20,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 20,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 30,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "tracking",
+            "reason": "insufficient-time",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 100.00000000000001
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 66.66666666666667
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 30,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "fps": 30,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 15,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 200.00000000000003
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 133.33333333333334
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 15,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 4.0000000000000036,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 11.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 15,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 3.0000000000000027,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 12.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 20,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 20,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 20,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 30,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "tracking",
+            "reason": "insufficient-time",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 100.00000000000001
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 66.66666666666667
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 30,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "fps": 30,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 15,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 200.00000000000003
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 133.33333333333334
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 15,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 4.0000000000000036,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 11.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 15,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 3.0000000000000027,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 12.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 20,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 20,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 20,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 30,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "tracking",
+            "reason": "insufficient-time",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 100.00000000000001
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 66.66666666666667
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 30,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "fps": 30,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 15,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 200.00000000000003
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 200,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 266.6666666666667,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 333.33333333333337,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 400.00000000000006,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 133.33333333333334
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 15,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 4.0000000000000036,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 11.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 15,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 3.0000000000000027,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 12.00000000000001,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 199.9999999999999
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 600,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 666.6666666666666,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 733.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 799.9999999999999,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 133.33333333333326
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 20,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "tracking",
+            "reason": "insufficient-samples",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 150,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 200,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 250,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 300,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 20,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 16.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 20,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 17.000000000000014,
+        "activationDurationMs": 150
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 450,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 500,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 550,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 600,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 100
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 30,
+      "amplitude": 0,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "tracking",
+            "reason": "insufficient-time",
+            "energyPercent": 10.000000000000009,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 15.000000000000014,
+        "activationDurationMs": 100.00000000000001
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 100,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 5.000000000000004,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 133.33333333333334,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 10.000000000000009,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 166.66666666666669,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 15.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 200.00000000000003,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 20.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 10.000000000000009,
+        "activationDurationMs": 66.66666666666667
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 30,
+      "amplitude": 1,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 9.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 6.000000000000005,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 11.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 16.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 21.000000000000018,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 11.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "fps": 30,
+      "amplitude": 2,
+      "before": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 8.000000000000007,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "cancelled",
+            "reason": "incoherent-motion",
+            "energyPercent": 0,
+            "eventCount": 0
+          }
+        ],
+        "eventCount": 0,
+        "activationPercent": null,
+        "activationDurationMs": null
+      },
+      "after": {
+        "frames": [
+          {
+            "inputPercent": 5,
+            "timeMs": 300,
+            "state": "ready",
+            "reason": "not-enough-travel",
+            "energyPercent": 7.000000000000006,
+            "eventCount": 0
+          },
+          {
+            "inputPercent": 10,
+            "timeMs": 333.3333333333333,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 12.00000000000001,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 15,
+            "timeMs": 366.66666666666663,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 17.000000000000014,
+            "eventCount": 1
+          },
+          {
+            "inputPercent": 20,
+            "timeMs": 399.99999999999994,
+            "state": "detected",
+            "reason": null,
+            "energyPercent": 22.00000000000002,
+            "eventCount": 1
+          }
+        ],
+        "eventCount": 1,
+        "activationPercent": 12.00000000000001,
+        "activationDurationMs": 66.66666666666663
+      },
+      "passed": true
+    }
+  ],
+  "negativeCases": [
+    {
+      "side": "left",
+      "direction": "left",
+      "percent": 1,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "percent": 2,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "left",
+      "percent": 9.9,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "percent": 1,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "percent": 2,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "left",
+      "direction": "right",
+      "percent": 9.9,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "percent": 1,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "percent": 2,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "left",
+      "percent": 9.9,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "percent": 1,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "percent": 2,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    },
+    {
+      "side": "right",
+      "direction": "right",
+      "percent": 9.9,
+      "attempts": 20,
+      "beforeEvents": 0,
+      "afterEvents": 0,
+      "passed": true
+    }
+  ],
+  "additionalRegressionEvidence": {
+    "file": "tests/swipe-threshold-stability.test.mjs",
+    "testCases": 13,
+    "checks": [
+      "Single jump then hold rejected",
+      "Sub-60 ms burst cannot mature while held",
+      "Original 100% proof remains",
+      "30 seconds of \u00b11\u20132% jitter creates no actions",
+      "Larger 1D and 2D zigzags rejected",
+      "Diagonal and discontinuous motion rejected",
+      "Claimed reversal never trimmed",
+      "Tracking loss rebases actual travel and needs fresh proof",
+      "One action per held stroke"
+    ]
+  },
+  "ruledOutHypothesis": {
+    "claim": "Camera-height wrist x was mistakenly limited to 1.",
+    "result": "Ruled out before editing: validSample already accepted finite x \u2265 0; only normalized hand-pointer observations are limited to 1. No coordinate bounds change was made.",
+    "regression": "Wide-camera wrist samples at x > 1 remain supported in tests/swipe-threshold-stability.test.mjs."
+  },
+  "limitations": [
+    "Physical dim-light camera reliability remains pending David\u2019s testing.",
+    "Discrete frame intervals may overshoot the 10% minimum; no interpolated or invented activation was used.",
+    "The 60 ms / three-observation minimum permits faster valid gestures than the former 80 ms / four-observation proof. The changed proof is covered by deterministic negatives but still needs physical false-positive checks."
+  ]
+}

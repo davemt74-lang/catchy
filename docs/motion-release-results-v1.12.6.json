@@ -1,0 +1,118 @@
+{
+  "schema": "pinch.release.evidence.v1",
+  "release": "1.12.6",
+  "feature": "Direct10% calibration,low-energy timing and hand-channel continuity",
+  "baseline_commit": "09bd6e16fc3912799ce3554ff5061b851cdb0af2",
+  "source_commit_reference": "BUILD-INFO.txt in the complete deployment archive",
+  "physical_camera_evidence": false,
+  "physical_camera_status": "Pending",
+  "vp3_modified": false,
+  "module": "modules/pinch-motion/2.2.0/",
+  "module_unchanged": true,
+  "motion_recognizer_changed": false,
+  "hand_swipe_recognizer_changed": true,
+  "hand_association_changed": true,
+  "finger_classifier_changed": false,
+  "new_detectors": 0,
+  "default_activation_percent": 10,
+  "calibration_range": [
+    1,
+    200
+  ],
+  "calibration_step": 1,
+  "meter_scale_changed": false,
+  "settings_migration": {
+    "marker": "swipeEnergyVersion",
+    "version": 3,
+    "older_threshold_resets_to": 10,
+    "other_preferences_preserved": true,
+    "subsequent_choices_persist": true
+  },
+  "automated": {
+    "status": "Pass",
+    "node": {
+      "tests": 1396,
+      "pass": 1396,
+      "fail": 0,
+      "log": "results/v1.12.6/node-tests.txt"
+    },
+    "packaging_unit": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "log": "results/v1.12.6/packaging-tests.txt"
+    },
+    "source_checks": {
+      "status": "Pass",
+      "command": "npm run check",
+      "log": "results/v1.12.6/source-checks.txt"
+    }
+  },
+  "browser_evidence": "results/v1.12.6/browser-results.json",
+  "compatibility_evidence": "results/v1.12.6/compatibility-hashes.json",
+  "regression_evidence": [
+    "results/v1.12.6/swipe-before-after.json",
+    "results/v1.12.6/tracking-before-after.json",
+    "results/v1.12.6/calibration-audit.json"
+  ],
+  "archive_gate": {
+    "status": "Pass",
+    "evidence": "results/v1.12.6/archive-candidate-verification.json",
+    "scope": "Committed candidate; final archive receipt accompanies release."
+  },
+  "checks": [
+    {
+      "area": "Direct10% default, migration and binding",
+      "status": "Pass",
+      "evidence": "16 production calibration tests; browser v2/100% to10%,10→11→12 buttons and12% reload persistence."
+    },
+    {
+      "area": "Activation timing and bounded ready jitter",
+      "status": "Pass",
+      "evidence": "36 deterministic positives; clean10% activation; jitter-prefixed11–12%;240 below-threshold attempts withzeroevents. See swipe-before-after.json."
+    },
+    {
+      "area": "Hand-channel continuity",
+      "status": "Pass",
+      "evidence": "9 assignment and2 actualpipeline cases;44 tracker/worker tests pass. See tracking-before-after.json."
+    },
+    {
+      "area": "Existing software regressions",
+      "status": "Pass",
+      "evidence": "Full Node suite1396/1396; packaging units14/14; syntax and generated-asset checks pass."
+    },
+    {
+      "area": "Browser calibration and layout",
+      "status": "Pass",
+      "evidence": "Actual migration,controls,reload;360×800 and1366×768;one drawer scroll area;no application errors."
+    },
+    {
+      "area": "Compatibility",
+      "status": "Pass",
+      "evidence": "174 protected files unchanged, including immutable motion2.2.0, contracts,vendors,fingerclassifiers."
+    },
+    {
+      "area": "Archive integrity/extraction",
+      "status": "Pass",
+      "evidence": "Both committed candidate archives pass all seven CRC, exact-content, permission, extraction and filename-versioned-asset gates."
+    },
+    {
+      "area": "Physical camera and dim-light stability",
+      "status": "Pending",
+      "evidence": "Requires David’s camera; no physical accuracy claimed."
+    }
+  ],
+  "prior_acceptance": {
+    "comparison": {
+      "pass": 9,
+      "fail": 0,
+      "pending": 1
+    },
+    "body_milestone": {
+      "pass": 5,
+      "fail": 0,
+      "pending": 5
+    },
+    "physical_results_not_upgraded": true
+  }
+}

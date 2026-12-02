@@ -1,0 +1,113 @@
+{
+  "versions": {
+    "tfjs": "4.22.0",
+    "hand-pose-detection": "2.0.1"
+  },
+  "assets": [
+    {
+      "file": "tf.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+      "bytes": 1469843,
+      "sha256": "300dfae273d20b4046f46a06d735688f03675a807561e9bcb5f664eb2f3d2831"
+    },
+    {
+      "file": "tf-backend-wasm.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js",
+      "bytes": 149861,
+      "sha256": "691bbec0ef8b5a7f17f212e9c5d85832030f90d030b46e99acb4dea1fb16f009"
+    },
+    {
+      "file": "tfjs-backend-wasm.wasm",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm.wasm",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm.wasm",
+      "bytes": 311123,
+      "sha256": "70a5d516060464e5269f01c74bac1772d6b8ab6cb612acf16b5cdaf61f78d892"
+    },
+    {
+      "file": "tfjs-backend-wasm-simd.wasm",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm-simd.wasm",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm-simd.wasm",
+      "bytes": 424594,
+      "sha256": "77ebb28a6d34f371dbbf2086b7f2de8994acd8ea5a3cf1fa24d2c26c840cac7b"
+    },
+    {
+      "file": "tfjs-backend-wasm-threaded-simd.wasm",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm-threaded-simd.wasm",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm-threaded-simd.wasm",
+      "bytes": 435643,
+      "sha256": "c052228d4bef185c27bbe59a9e029570c78bbb9f08b3cb46b597851650373de2"
+    },
+    {
+      "file": "hand-pose-detection.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/dist/hand-pose-detection.min.js",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/dist/hand-pose-detection.min.js",
+      "bytes": 24759,
+      "sha256": "f17c3b67bfe4e958e5d5b34c7076015b07c53706a4609acc51dba4b050d7fe59"
+    },
+    {
+      "file": "LICENSE-tfjs",
+      "source": "https://raw.githubusercontent.com/tensorflow/tfjs/master/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/tensorflow/tfjs/master/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "LICENSE-models",
+      "source": "https://raw.githubusercontent.com/tensorflow/tfjs-models/master/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/tensorflow/tfjs-models/master/LICENSE",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "file": "hand-pose-package.json",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/package.json",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/package.json",
+      "bytes": 2320,
+      "sha256": "aef39c3502417dc63ff75e53de3137231b13b868a9a5a137e5ef09bb970fa262"
+    },
+    {
+      "file": "hand-pose-constants.js",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/dist/tfjs/constants.js",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/dist/tfjs/constants.js",
+      "bytes": 4766,
+      "sha256": "d4328e19d1f91cdec05eeaf4bf74c74739a92a5be332abcfaeb41aa2201d8d50"
+    },
+    {
+      "file": "hand-pose-types.d.ts",
+      "source": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/dist/tfjs/types.d.ts",
+      "resolved_url": "https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/dist/tfjs/types.d.ts",
+      "bytes": 1834,
+      "sha256": "c02657280592c1155ac98c26f80da6622c3c63972c8a91271ca804f118cd5785"
+    },
+    {
+      "file": "detector/model.json",
+      "source": "https://tfhub.dev/mediapipe/tfjs-model/handpose_3d/detector/lite/1/model.json?tfjs-format=file",
+      "resolved_url": "https://storage.googleapis.com/kagglesdsdata/models/698/833/model.json",
+      "bytes": 108902,
+      "sha256": "2de2e139e240169c9794c21676b8ca94da2bbc0146a3e0664133ce66e021b1a5"
+    },
+    {
+      "file": "landmark/model.json",
+      "source": "https://tfhub.dev/mediapipe/tfjs-model/handpose_3d/landmark/lite/1/model.json?tfjs-format=file",
+      "resolved_url": "https://storage.googleapis.com/kagglesdsdata/models/700/835/model.json",
+      "bytes": 81452,
+      "sha256": "2d6bd4d3b34a684e96293ff71e31f9fbc1b4922e0a88d82184cb584055ff3783"
+    },
+    {
+      "file": "detector/group1-shard1of1.bin",
+      "source": "https://tfhub.dev/mediapipe/tfjs-model/handpose_3d/detector/lite/1/group1-shard1of1.bin?tfjs-format=file",
+      "resolved_url": "https://storage.googleapis.com/kagglesdsdata/models/698/833/group1-shard1of1.bin",
+      "bytes": 1919420,
+      "sha256": "8ba46d2152f48320cdb8835854f53d469dc6a33933099ff89929755ca1a88d51"
+    },
+    {
+      "file": "landmark/group1-shard1of1.bin",
+      "source": "https://tfhub.dev/mediapipe/tfjs-model/handpose_3d/landmark/lite/1/group1-shard1of1.bin?tfjs-format=file",
+      "resolved_url": "https://storage.googleapis.com/kagglesdsdata/models/700/835/group1-shard1of1.bin",
+      "bytes": 2023432,
+      "sha256": "444bee1c7d6d330991bd3ce840a95d0c0afcc3a3fcec47c0c3b7f66a3f3533b0"
+    }
+  ]
+}

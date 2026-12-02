@@ -1,0 +1,82 @@
+{
+  "release": "1.18.0",
+  "status": "software-verified-physical-pending",
+  "baseline_commit": "3a56bb141068d4dcae494ed4234cd08c38864ec4",
+  "physical_camera_acceptance": "pending",
+  "automated": {
+    "syntax_and_release_graph": "passed",
+    "node": {
+      "passed": 1995,
+      "failed": 0,
+      "skipped": 0
+    },
+    "packaging_unit": {
+      "passed": 14
+    },
+    "focused_motion_geometry_and_pipeline": {
+      "passed": 83
+    },
+    "host_lifecycle": {
+      "passed": 38
+    },
+    "protected_files": {
+      "checked": 122,
+      "changed": 0
+    }
+  },
+  "browser_acceptance": {
+    "status": "passed",
+    "scenarios": 13,
+    "checkpoints": 55,
+    "assertions": 272,
+    "failures": 0,
+    "application_errors": 0,
+    "scope": "scripted sensor input through actual application modules; no physical camera",
+    "document_overflow": false,
+    "desktop": [
+      1363,
+      936
+    ],
+    "phone_iframe": [
+      390,
+      844
+    ],
+    "short_iframe": [
+      760,
+      480
+    ],
+    "short_height_layout_followup": {
+      "status": "passed",
+      "affected_checkpoints": 3,
+      "ui_tests": 5,
+      "hud_intrusion_removed_css_px": 46.5
+    }
+  },
+  "behavior": {
+    "active_hand": "right",
+    "left_hand_aiming": false,
+    "manual_throw_catch_controls": false,
+    "source_capture_limit_ms": 500,
+    "distinct_delivery_presence_limit_ms": 500,
+    "world_rotation_source": "MediaPipe Tasks world landmarks; mirrored-camera; hand-centered meters",
+    "staged_throw": "middle-add arms; horizontal ball lane lock; coherent backpull; forward stroke; bounded palm-turn boost; explicit unpinch",
+    "retrieval": "visible approach, lift, carry, fresh-open return"
+  },
+  "reports": {
+    "acceptance": "motion-acceptance-plan-v1.18.0.md",
+    "verification": "motion-verification-v1.18.0.md",
+    "node_log": "results/v1.18.0/node-tests.txt",
+    "check_log": "results/v1.18.0/check.txt",
+    "packaging_log": "results/v1.18.0/packaging-tests.txt",
+    "browser": "results/v1.18.0/browser-catch.json",
+    "staged_motion": "results/v1.18.0/staged-motion.json",
+    "protected_files": "results/v1.18.0/protected-files.json",
+    "section_scores": "results/v1.18.0/section-scorecard.json"
+  },
+  "workflow": {
+    "source_repository": "existing private Sites repository",
+    "github_pull_request": "blocked: standalone GitHub repository URL not identified",
+    "github_merge": "not performed",
+    "vp3_main_repository_modified": false
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "pinch.browser.evidence.v1",
+  "release": "1.12.4",
+  "environment": "Managed Chrome cloud browser, local managed preview",
+  "method": "Native browser/DOM controls; camera was never started. Temporary fixed-size iframe wrapper used actual generated application entry.",
+  "physical_camera_evidence": false,
+  "checks": [
+    {
+      "area": "Startup",
+      "status": "Pass",
+      "evidence": "v1.12.4 visible; Start camera available; no camera request on initial page load; existing demo layers retained."
+    },
+    {
+      "area": "Recognized pose distinct from action readiness",
+      "status": "Pass",
+      "evidence": "Practice mode displayed Left hand Pinch + 3 up while the separate swipe readout displayed Open hand to reset. An observed open displayed Left hand Open."
+    },
+    {
+      "area": "360x800 layout",
+      "status": "Pass",
+      "evidence": {
+        "document_client": [
+          360,
+          800
+        ],
+        "document_scroll": [
+          360,
+          800
+        ],
+        "settings_bounds": [
+          0,
+          0,
+          360,
+          800
+        ],
+        "close_settings": [
+          304,
+          16,
+          44,
+          44
+        ],
+        "settings_scroll_areas": [
+          "settings-scroll"
+        ]
+      }
+    },
+    {
+      "area": "1366x768 layout",
+      "status": "Pass",
+      "evidence": {
+        "document_client": [
+          1366,
+          768
+        ],
+        "document_scroll": [
+          1366,
+          768
+        ],
+        "settings_bounds": [
+          966,
+          0,
+          1366,
+          768
+        ],
+        "close_settings": [
+          1307,
+          16,
+          44,
+          44
+        ],
+        "settings_scroll_areas": [
+          "settings-scroll"
+        ]
+      }
+    },
+    {
+      "area": "App browser errors",
+      "status": "Pass",
+      "evidence": "No application-origin errors or warnings in inspected logs. Browser extension metadata errors were excluded and not attributed to the app."
+    },
+    {
+      "area": "Animated swipe opens/closes Layers in remote browser",
+      "status": "Pending",
+      "evidence": "The practice script stopped after its bounded frame-gap retries with: The browser is pausing practice animation. Try the manual hand controls or keep this tab active. Observed zero swipe actions and Layers remained closed. Neither pass nor physical accuracy is claimed. No frame-gap threshold was loosened to force a pass."
+    },
+    {
+      "area": "Practice interruption behavior",
+      "status": "Pass",
+      "evidence": "The paused animated demo reported its interruption and produced zero actions; it did not fabricate a completed swipe."
+    },
+    {
+      "area": "Physical gestures, lighting, camera performance",
+      "status": "Pending",
+      "evidence": "No physical webcam was available for this verification."
+    }
+  ]
+}

@@ -1,0 +1,2668 @@
+{
+  "schema": "pinch.motion.physical-test-plan.v1",
+  "release_version": "1.11.0",
+  "purpose": "Blank physical-camera acceptance template. No measured results are supplied.",
+  "evidence_class": "physical-camera-pending",
+  "overall_status": "Pending",
+  "points_earned": null,
+  "points_possible": 10,
+  "tester": {
+    "name": null,
+    "test_date": null,
+    "started_at": null,
+    "finished_at": null,
+    "timezone": "America/Phoenix"
+  },
+  "release": {
+    "version": "1.11.0",
+    "source_commit": null,
+    "release_sha256": null,
+    "reusable_module_version": null,
+    "reusable_module_sha256": null,
+    "site_origin": null
+  },
+  "device": {
+    "pc_make_model": null,
+    "cpu": null,
+    "gpu": null,
+    "ram_gb": null,
+    "operating_system": null,
+    "browser_name": null,
+    "browser_full_version": null,
+    "graphics_acceleration": null,
+    "camera_make_model": null,
+    "camera_connection": null,
+    "camera_width_px": null,
+    "camera_height_px": null,
+    "camera_fps_setting": null,
+    "lighting": null,
+    "camera_height": null,
+    "camera_angle": null,
+    "distance_unit": null,
+    "near_distance": null,
+    "mid_distance": null,
+    "far_distance": null
+  },
+  "extractor": {
+    "name": null,
+    "version": null,
+    "model": null,
+    "adapter": null
+  },
+  "acceptance_areas": [
+    {
+      "number": 1,
+      "area": "Tracking and performance",
+      "requirements": [
+        "Body and anatomical hand overlays are correct with mirroring on and off.",
+        "Sustain at least 15 unique pose updates/s for 60 seconds on the designated PC.",
+        "95th-percentile frame-to-overlay latency is at most 200 ms.",
+        "Record device, browser, tracker version and measurement method."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 2,
+      "area": "Camera and interruption handling",
+      "requirements": [
+        "Initial page load requests no camera.",
+        "Across 10 start/stop cycles, at most one stream is active and all owned tracks end within 1,000 ms of Stop.",
+        "A gap over 600 ms, focus loss, hidden page or ambiguous participant invalidates unfinished capture and resets the pending repetition.",
+        "Preserve the existing camera background preference."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 3,
+      "area": "Recording and review",
+      "requirements": [
+        "Accept recordings of 2\u201315 seconds.",
+        "Reject shorter recordings and stop automatically at the upper limit.",
+        "Require explicit consent and a separate Save after review.",
+        "Record, Stop, Replay and Discard work.",
+        "Discarded and interrupted recordings save zero examples."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 4,
+      "area": "Persistent examples",
+      "requirements": [
+        "Five distinct examples for one motion survive reload and browser restart.",
+        "Relabel one and delete one; both changes survive another browser restart.",
+        "Repeated Save clicks or retries with the same sample ID create one record."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 5,
+      "area": "Recognition quality",
+      "requirements": [
+        "Freeze examples and thresholds before evaluation.",
+        "Correctly recognize at least 18 of 20 unseen positive attempts.",
+        "Produce no more than one false positive across 20 unseen negatives.",
+        "Negatives cover standing still, walking, waving, squats and incomplete jumping jacks.",
+        "Report actual counts and errors separately from simulated checks."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 6,
+      "area": "Repetition counting",
+      "requirements": [
+        "Three fresh sets of ten complete jumping jacks finish at exactly 10, 10 and 10.",
+        "No extra counts during 30 seconds standing still.",
+        "Zero counts for ten partial repetitions.",
+        "Zero counts from a ten-second held-open pose, including return to closed.",
+        "Tracking interruption cancels unfinished motion; recovery requires a fresh complete cycle."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 7,
+      "area": "Existing gesture regressions",
+      "requirements": [
+        "Deterministic drawing and selection sequences pass.",
+        "Twenty grip \u2192 drag \u2192 drop operations succeed.",
+        "Twenty below-threshold swipes trigger zero actions.",
+        "Twenty valid above-threshold swipes each trigger exactly one action.",
+        "Left opens the demonstration and right closes it.",
+        "Swipe ownership survives the three-second hold boundary.",
+        "Calibration values survive reload."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 8,
+      "area": "Contract and compatibility",
+      "requirements": [
+        "Body export/import retains every landmark, timestamp and metadata field.",
+        "Existing v1 hand fixtures load unchanged.",
+        "Malformed topology, finite coordinates, timing, visibility, source and unsupported versions are rejected explicitly.",
+        "The VP3 v1 endpoint and immutable vendored recognizers remain unchanged."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 9,
+      "area": "Event preview and source separation",
+      "requirements": [
+        "Every accepted live recognition has the documented fields and a unique event reference.",
+        "Twenty replays produce zero live-source events and zero external actions.",
+        "Simulated inputs remain separate from live camera observations.",
+        "Participant changes cannot carry unfinished motion into the next track.",
+        "Temporary tracking references do not imply verified identity; labels are observations."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    },
+    {
+      "number": 10,
+      "area": "Usable release",
+      "requirements": [
+        "Controls are reachable at 360\u00d7800 and 1366\u00d7768.",
+        "No horizontal overflow, new nested scrolling or uncaught browser errors.",
+        "Required project checks pass.",
+        "Deliver the full runnable build, reusable module, source hash, fixtures, results and operating instructions."
+      ],
+      "status": "Pending",
+      "automated_browser_evidence": [],
+      "physical_evidence": [],
+      "notes": null
+    }
+  ],
+  "overlay_checks": [
+    {
+      "distance": "near",
+      "mirror_display": true,
+      "body_limbs_correct": null,
+      "anatomical_left_correct": null,
+      "anatomical_right_correct": null,
+      "missing_visibility_explicit": null,
+      "tracking_loss_explicit": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "distance": "near",
+      "mirror_display": false,
+      "body_limbs_correct": null,
+      "anatomical_left_correct": null,
+      "anatomical_right_correct": null,
+      "missing_visibility_explicit": null,
+      "tracking_loss_explicit": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "distance": "mid",
+      "mirror_display": true,
+      "body_limbs_correct": null,
+      "anatomical_left_correct": null,
+      "anatomical_right_correct": null,
+      "missing_visibility_explicit": null,
+      "tracking_loss_explicit": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "distance": "mid",
+      "mirror_display": false,
+      "body_limbs_correct": null,
+      "anatomical_left_correct": null,
+      "anatomical_right_correct": null,
+      "missing_visibility_explicit": null,
+      "tracking_loss_explicit": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "distance": "far",
+      "mirror_display": true,
+      "body_limbs_correct": null,
+      "anatomical_left_correct": null,
+      "anatomical_right_correct": null,
+      "missing_visibility_explicit": null,
+      "tracking_loss_explicit": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "distance": "far",
+      "mirror_display": false,
+      "body_limbs_correct": null,
+      "anatomical_left_correct": null,
+      "anatomical_right_correct": null,
+      "missing_visibility_explicit": null,
+      "tracking_loss_explicit": null,
+      "status": "Pending",
+      "evidence": []
+    }
+  ],
+  "performance": {
+    "expected_duration_ms": 60000,
+    "expected_minimum_pose_hz": 15,
+    "expected_maximum_p95_frame_to_overlay_ms": 200,
+    "actual_started_at": null,
+    "actual_duration_ms": null,
+    "measurement_method": null,
+    "measurement_export_file": null,
+    "unique_pose_updates": null,
+    "average_pose_hz": null,
+    "one_second_pose_updates": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "minimum_one_second_pose_updates": null,
+    "p95_frame_to_overlay_ms": null,
+    "interruptions": null,
+    "status": "Pending",
+    "limitation": "Measure capture-submission to canvas-paint completion; not sensor exposure-to-photon latency or verified limb accuracy."
+  },
+  "camera_initial_load": {
+    "case_id": "CAMERA-INITIAL",
+    "expected": {
+      "camera_requests": 0,
+      "active_owned_streams": 0
+    },
+    "observed": null,
+    "status": "Pending",
+    "evidence": [],
+    "notes": null
+  },
+  "camera_start_stop_cycles": [
+    {
+      "cycle": 1,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 2,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 3,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 4,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 5,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 6,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 7,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 8,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 9,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "cycle": 10,
+      "started_at": null,
+      "stopped_at": null,
+      "max_active_owned_streams": null,
+      "all_owned_tracks_ended_after_ms": null,
+      "errors": null,
+      "status": "Pending",
+      "evidence": []
+    }
+  ],
+  "camera_background_preference": {
+    "original_value": null,
+    "enabled_hidden_stream_behavior": null,
+    "enabled_capture_interrupted": null,
+    "disabled_hidden_stream_behavior": null,
+    "disabled_capture_interrupted": null,
+    "restored_original_value": null,
+    "survives_reload": null,
+    "status": "Pending",
+    "evidence": []
+  },
+  "interruption_checks": [
+    {
+      "case_id": "GAP-OVER-600MS",
+      "recording_sample_id": null,
+      "before_saved_count": null,
+      "after_saved_count": null,
+      "interrupted_capture_invalid": null,
+      "pending_repetition_cancelled": null,
+      "old_participant_ref": null,
+      "new_participant_ref": null,
+      "count_on_recovery_before_fresh_cycle": null,
+      "count_after_one_fresh_complete_cycle": null,
+      "reason": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "case_id": "FOCUS-LOSS",
+      "recording_sample_id": null,
+      "before_saved_count": null,
+      "after_saved_count": null,
+      "interrupted_capture_invalid": null,
+      "pending_repetition_cancelled": null,
+      "old_participant_ref": null,
+      "new_participant_ref": null,
+      "count_on_recovery_before_fresh_cycle": null,
+      "count_after_one_fresh_complete_cycle": null,
+      "reason": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "case_id": "HIDDEN-TAB",
+      "recording_sample_id": null,
+      "before_saved_count": null,
+      "after_saved_count": null,
+      "interrupted_capture_invalid": null,
+      "pending_repetition_cancelled": null,
+      "old_participant_ref": null,
+      "new_participant_ref": null,
+      "count_on_recovery_before_fresh_cycle": null,
+      "count_after_one_fresh_complete_cycle": null,
+      "reason": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "case_id": "CAMERA-RESTART",
+      "recording_sample_id": null,
+      "before_saved_count": null,
+      "after_saved_count": null,
+      "interrupted_capture_invalid": null,
+      "pending_repetition_cancelled": null,
+      "old_participant_ref": null,
+      "new_participant_ref": null,
+      "count_on_recovery_before_fresh_cycle": null,
+      "count_after_one_fresh_complete_cycle": null,
+      "reason": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "case_id": "MULTIPLE-PARTICIPANTS",
+      "recording_sample_id": null,
+      "before_saved_count": null,
+      "after_saved_count": null,
+      "interrupted_capture_invalid": null,
+      "pending_repetition_cancelled": null,
+      "old_participant_ref": null,
+      "new_participant_ref": null,
+      "count_on_recovery_before_fresh_cycle": null,
+      "count_after_one_fresh_complete_cycle": null,
+      "reason": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "case_id": "ABRUPT-PARTICIPANT-CHANGE",
+      "recording_sample_id": null,
+      "before_saved_count": null,
+      "after_saved_count": null,
+      "interrupted_capture_invalid": null,
+      "pending_repetition_cancelled": null,
+      "old_participant_ref": null,
+      "new_participant_ref": null,
+      "count_on_recovery_before_fresh_cycle": null,
+      "count_after_one_fresh_complete_cycle": null,
+      "reason": null,
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "case_id": "CONSENT-WITHDRAWN",
+      "recording_sample_id": null,
+      "before_saved_count": null,
+      "after_saved_count": null,
+      "interrupted_capture_invalid": null,
+      "pending_repetition_cancelled": null,
+      "old_participant_ref": null,
+      "new_participant_ref": null,
+      "count_on_recovery_before_fresh_cycle": null,
+      "count_after_one_fresh_complete_cycle": null,
+      "reason": null,
+      "status": "Pending",
+      "evidence": []
+    }
+  ],
+  "record_review_checks": [
+    {
+      "case_id": "SHORT-1.5S",
+      "expected": {
+        "reviewable": false,
+        "saved_count_delta": 0
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "case_id": "VALID-2S",
+      "expected": {
+        "reviewable": true,
+        "save_requires_review": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "case_id": "UPPER-15S",
+      "expected": {
+        "automatic_stop": true,
+        "maximum_sample_duration_ms": 15000
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "case_id": "DISCARD",
+      "expected": {
+        "saved_count_delta": 0
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "case_id": "REPLAY",
+      "expected": {
+        "stored_sample_unchanged": true,
+        "live_event_delta": 0
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "case_id": "REPLAY-SLOW-FRAMES",
+      "expected": {
+        "speeds": [
+          0.25,
+          0.5,
+          1,
+          2
+        ],
+        "scrub_works": true,
+        "previous_next_frame_work": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "case_id": "CONSENT-SEPARATE-SAVE",
+      "expected": {
+        "consent_required": true,
+        "save_separate_from_recording": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    }
+  ],
+  "persistence": {
+    "motion_label": null,
+    "five_samples": [
+      {
+        "number": 1,
+        "sample_id": null,
+        "saved_at": null,
+        "present_after_reload": null,
+        "present_after_browser_restart": null
+      },
+      {
+        "number": 2,
+        "sample_id": null,
+        "saved_at": null,
+        "present_after_reload": null,
+        "present_after_browser_restart": null
+      },
+      {
+        "number": 3,
+        "sample_id": null,
+        "saved_at": null,
+        "present_after_reload": null,
+        "present_after_browser_restart": null
+      },
+      {
+        "number": 4,
+        "sample_id": null,
+        "saved_at": null,
+        "present_after_reload": null,
+        "present_after_browser_restart": null
+      },
+      {
+        "number": 5,
+        "sample_id": null,
+        "saved_at": null,
+        "present_after_reload": null,
+        "present_after_browser_restart": null
+      }
+    ],
+    "first_browser_restart_at": null,
+    "relabeled_sample_id": null,
+    "old_label": null,
+    "new_label": null,
+    "deleted_sample_id": null,
+    "second_browser_restart_at": null,
+    "relabel_survived_restart": null,
+    "deleted_id_absent_after_restart": null,
+    "remaining_original_ids_count": null,
+    "duplicate_retry_sample_id": null,
+    "duplicate_retry_count_before": null,
+    "duplicate_retry_count_after": null,
+    "status": "Pending",
+    "evidence": []
+  },
+  "frozen_evaluation": {
+    "evaluation_run_id": null,
+    "frozen_at": null,
+    "model_id": null,
+    "model_export_file": null,
+    "motion_label": null,
+    "algorithm": null,
+    "thresholds": null,
+    "training_manifest": [],
+    "examples_or_thresholds_changed_during_run": null,
+    "evaluation_attempts_used_for_training": null,
+    "supersedes_run_id": null,
+    "superseded_by_run_id": null,
+    "retuning_reason": null,
+    "new_fresh_evaluation_required_if_tuned": true
+  },
+  "positive_attempts": [
+    {
+      "case_id": "P01",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "expected_repetitions": 10,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P02",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "expected_repetitions": 10,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P03",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "expected_repetitions": 10,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P04",
+      "planned_expected": "positive",
+      "planned_distance": "near",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P05",
+      "planned_expected": "positive",
+      "planned_distance": "near",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P06",
+      "planned_expected": "positive",
+      "planned_distance": "far",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P07",
+      "planned_expected": "positive",
+      "planned_distance": "far",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P08",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P09",
+      "planned_expected": "positive",
+      "planned_distance": "near",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P10",
+      "planned_expected": "positive",
+      "planned_distance": "near",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P11",
+      "planned_expected": "positive",
+      "planned_distance": "far",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P12",
+      "planned_expected": "positive",
+      "planned_distance": "far",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P13",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P14",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P15",
+      "planned_expected": "positive",
+      "planned_distance": "near",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P16",
+      "planned_expected": "positive",
+      "planned_distance": "near",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P17",
+      "planned_expected": "positive",
+      "planned_distance": "far",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P18",
+      "planned_expected": "positive",
+      "planned_distance": "far",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P19",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "P20",
+      "planned_expected": "positive",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "expected_repetitions": 1,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "predicted_motion": null,
+      "recognized_correctly": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    }
+  ],
+  "negative_attempts": [
+    {
+      "case_id": "N01",
+      "planned_expected": "standing",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N02",
+      "planned_expected": "walking",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N03",
+      "planned_expected": "waving",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N04",
+      "planned_expected": "squats",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N05",
+      "planned_expected": "partial",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": 10,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N06",
+      "planned_expected": "standing",
+      "planned_distance": "near",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N07",
+      "planned_expected": "walking",
+      "planned_distance": "near",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N08",
+      "planned_expected": "waving",
+      "planned_distance": "near",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N09",
+      "planned_expected": "squats",
+      "planned_distance": "near",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N10",
+      "planned_expected": "partial",
+      "planned_distance": "near",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": 10,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N11",
+      "planned_expected": "standing",
+      "planned_distance": "far",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N12",
+      "planned_expected": "walking",
+      "planned_distance": "far",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N13",
+      "planned_expected": "waving",
+      "planned_distance": "far",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N14",
+      "planned_expected": "squats",
+      "planned_distance": "far",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N15",
+      "planned_expected": "partial",
+      "planned_distance": "far",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": 10,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N16",
+      "planned_expected": "standing",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N17",
+      "planned_expected": "walking",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N18",
+      "planned_expected": "waving",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N19",
+      "planned_expected": "squats",
+      "planned_distance": "mid",
+      "planned_mirror_display": true,
+      "planned_duration_seconds": 15,
+      "planned_partial_repetitions": null,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    },
+    {
+      "case_id": "N20",
+      "planned_expected": "partial",
+      "planned_distance": "mid",
+      "planned_mirror_display": false,
+      "planned_duration_seconds": 30,
+      "planned_partial_repetitions": 10,
+      "expected_repetitions": 0,
+      "actual_attempt_id": null,
+      "started_at": null,
+      "finished_at": null,
+      "temporary_participant_ref": null,
+      "false_positive": null,
+      "accepted_repetitions": null,
+      "similarity": null,
+      "interrupted": null,
+      "reason": null,
+      "evidence": [],
+      "status": "Pending"
+    }
+  ],
+  "recognition_summary": {
+    "positive_total": null,
+    "positive_correct": null,
+    "positive_error_case_ids": null,
+    "negative_total": null,
+    "false_positive_total": null,
+    "false_positive_case_ids": null,
+    "interrupted_attempt_ids": null,
+    "replacement_attempt_ids": null,
+    "evaluation_export_file": null,
+    "status": "Pending"
+  },
+  "repetition_checks": {
+    "ten_rep_sets": [
+      {
+        "planned_positive_case_id": "P01",
+        "actual_attempt_id": null,
+        "expected_count": 10,
+        "actual_count": null,
+        "status": "Pending",
+        "evidence": []
+      },
+      {
+        "planned_positive_case_id": "P02",
+        "actual_attempt_id": null,
+        "expected_count": 10,
+        "actual_count": null,
+        "status": "Pending",
+        "evidence": []
+      },
+      {
+        "planned_positive_case_id": "P03",
+        "actual_attempt_id": null,
+        "expected_count": 10,
+        "actual_count": null,
+        "status": "Pending",
+        "evidence": []
+      }
+    ],
+    "standing_30_seconds": {
+      "case_id": "COUNT-STILL",
+      "expected": {
+        "duration_seconds": 30,
+        "extra_counts": 0
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "ten_partials": {
+      "case_id": "COUNT-PARTIAL",
+      "expected": {
+        "partial_repetitions": 10,
+        "counts": 0
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "held_open_10_seconds_and_return": {
+      "case_id": "COUNT-HOLD",
+      "expected": {
+        "hold_seconds": 10,
+        "counts_including_return": 0,
+        "count_after_subsequent_fresh_complete_cycle": 1
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "tracking_interruption": {
+      "case_id": "COUNT-INTERRUPT",
+      "expected": {
+        "gap_ms_greater_than": 600,
+        "counts_on_recovery": 0,
+        "count_after_subsequent_fresh_complete_cycle": 1
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    }
+  },
+  "gesture_regressions": {
+    "test_log": null,
+    "drawing_selection": {
+      "case_id": "GESTURE-DRAW-SELECT",
+      "expected": {
+        "pass": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "grip_drag_drop": [
+      {
+        "case_id": "GRIP-01",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-02",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-03",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-04",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-05",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-06",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-07",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-08",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-09",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-10",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-11",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-12",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-13",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-14",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-15",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-16",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-17",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-18",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-19",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "GRIP-20",
+        "expected": {
+          "successful_operations": 1
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      }
+    ],
+    "below_energy_swipes": [
+      {
+        "case_id": "LOW-SWIPE-01",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-02",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-03",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-04",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-05",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-06",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-07",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-08",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-09",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-10",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-11",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-12",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-13",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-14",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-15",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-16",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-17",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-18",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-19",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "LOW-SWIPE-20",
+        "expected": {
+          "actions": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      }
+    ],
+    "above_energy_swipes": [
+      {
+        "case_id": "HIGH-SWIPE-01",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-02",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-03",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-04",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-05",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-06",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-07",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-08",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-09",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-10",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-11",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-12",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-13",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-14",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-15",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-16",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-17",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-18",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-19",
+        "expected": {
+          "actions": 1,
+          "direction": "left",
+          "sidebar": "open"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "HIGH-SWIPE-20",
+        "expected": {
+          "actions": 1,
+          "direction": "right",
+          "sidebar": "closed"
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      }
+    ],
+    "hold_boundary": {
+      "case_id": "SWIPE-HOLD",
+      "expected": {
+        "swipe_ownership_after_ms": 3000,
+        "hold_menu_opened": false
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "calibration_reload": {
+      "case_id": "CALIBRATION",
+      "expected": {
+        "same_values_after_reload": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    }
+  },
+  "compatibility": {
+    "body_roundtrip": {
+      "case_id": "BODY-ROUNDTRIP",
+      "expected": {
+        "landmarks_identical": true,
+        "timestamps_identical": true,
+        "metadata_identical": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "legacy_hand_v1": {
+      "case_id": "HAND-V1",
+      "expected": {
+        "loaded_unchanged": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "malformed_rejections": {
+      "topology": null,
+      "nonfinite_coordinates": null,
+      "backwards_time": null,
+      "stale_time": null,
+      "visibility": null,
+      "source": null,
+      "unsupported_version": null
+    },
+    "vp3_endpoint_unchanged": null,
+    "vendored_v1_modules_unchanged": null,
+    "unsupported_body_requests_sent": null,
+    "status": "Pending",
+    "evidence": []
+  },
+  "event_preview": {
+    "live_event_example_file": null,
+    "required_fields_valid": null,
+    "unique_event_ids": null,
+    "source_camera": null,
+    "temporary_reference_not_identity": null,
+    "motion_label_observation_only": null,
+    "replay_cycles": [
+      {
+        "case_id": "REPLAY-01",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-02",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-03",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-04",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-05",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-06",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-07",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-08",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-09",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-10",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-11",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-12",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-13",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-14",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-15",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-16",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-17",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-18",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-19",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      },
+      {
+        "case_id": "REPLAY-20",
+        "expected": {
+          "live_event_delta": 0,
+          "external_action_delta": 0
+        },
+        "observed": null,
+        "status": "Pending",
+        "evidence": [],
+        "notes": null
+      }
+    ],
+    "simulated_source_isolated": null,
+    "participant_change_pending_motion_cancelled": null,
+    "status": "Pending",
+    "evidence": []
+  },
+  "suggestion_manual_boundary": {
+    "agent_proposal": {
+      "case_id": "AGENT-SUGGESTION",
+      "expected": {
+        "kind": "skeleton",
+        "accept_starts_camera": false,
+        "accept_checks_consent": false,
+        "accept_records": false,
+        "accept_saves": false
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "local_diagnostic_proposal": {
+      "case_id": "LOCAL-SUGGESTION",
+      "expected": {
+        "source": "local-diagnostics",
+        "manual_record_still_required": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "dismiss": {
+      "case_id": "DISMISS-SUGGESTION",
+      "expected": {
+        "capture_actions": 0
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "manual_button": {
+      "case_id": "MANUAL-RECORD",
+      "expected": {
+        "works_without_suggestion": true,
+        "explicit_consent_required": true
+      },
+      "observed": null,
+      "status": "Pending",
+      "evidence": [],
+      "notes": null
+    },
+    "video_capture_scope": "Not implemented in this skeleton milestone; future separate capture/review flow."
+  },
+  "browser_release_checks": {
+    "viewports": [
+      {
+        "width": 360,
+        "height": 800,
+        "controls_reachable": null,
+        "horizontal_overflow": null,
+        "new_nested_scrolling": null,
+        "uncaught_errors": null,
+        "status": "Pending",
+        "evidence": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "controls_reachable": null,
+        "horizontal_overflow": null,
+        "new_nested_scrolling": null,
+        "uncaught_errors": null,
+        "status": "Pending",
+        "evidence": []
+      }
+    ],
+    "required_project_checks_log": null,
+    "full_build_file": null,
+    "reusable_module_file": null,
+    "source_hash_manifest": null,
+    "contract_fixture_files": [],
+    "test_result_files": [],
+    "operating_instructions_file": "docs/motion-quickstart-v1.11.0.md",
+    "status": "Pending"
+  },
+  "scoring_rules": [
+    "One point only when every requirement in the area is demonstrated.",
+    "Use Pass, Fail or Pending; no simulated evidence may substitute for physical-camera criteria.",
+    "Report all errors and interrupted/superseded runs.",
+    "Tuning requires a new frozen model and entirely new evaluation attempt IDs.",
+    "Never copy evaluation attempts into training while retaining the same reported result."
+  ],
+  "notes": [],
+  "optional_video_checks": {
+    "status": "Pending",
+    "record_with_existing_camera": null,
+    "one_stream_no_audio": null,
+    "camera_restart_cycles": 10,
+    "raw_video_saved_only_with_separate_choice": null,
+    "review_speeds": [
+      0.25,
+      0.5,
+      1,
+      2
+    ],
+    "observed_video_skeleton_skew_ms": {
+      "beginning": null,
+      "middle": null,
+      "end": null
+    },
+    "graphics_capability": null,
+    "actual_recorded_media_detector_mode": null,
+    "near_mid_far_tracking": null,
+    "occlusion_and_participant_change_diagnostics": null,
+    "slow_review_creates_no_live_events": null,
+    "five_examples_after_full_browser_process_restart": null,
+    "relabel_delete_after_second_restart": null,
+    "physical_accuracy_claim": false
+  }
+}

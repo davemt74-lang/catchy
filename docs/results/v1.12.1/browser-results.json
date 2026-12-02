@@ -1,0 +1,40 @@
+{
+  "release": "1.12.1",
+  "entry": "launch-v1.12.1.html",
+  "method": "Native Chrome UI through the supported browser controls; actual production simulated-hand practice mode. No injected application state.",
+  "physical_camera_evidence": false,
+  "checks": [
+    {
+      "name": "Current release starts",
+      "status": "Pass",
+      "observed": "Version 1.12.1 visible; existing scene restored; camera remained off."
+    },
+    {
+      "name": "Empty selection instruction",
+      "status": "Pass",
+      "observed": "Select with both simulated pointers away from items showed: Move either hand pointer over an item to select it. No pinch needed."
+    },
+    {
+      "name": "Right hand hover",
+      "status": "Pass",
+      "observed": "Moving the open right-hand practice pointer onto Demo square selected it and displayed the blue selection border and item toolbar, without pinch or click."
+    },
+    {
+      "name": "Selection latch",
+      "status": "Pass",
+      "observed": "Moving the right-hand pointer over the separate Demo image layer retained Demo square as the selected item."
+    },
+    {
+      "name": "Left hand hover",
+      "status": "Pass",
+      "observed": "After clearing selection and moving the right hand away, moving the open left-hand pointer onto Demo circle selected it without pinching."
+    },
+    {
+      "name": "Application console errors",
+      "status": "Pass",
+      "observed": "29 recorded error entries were browser-extension metadata messages. Zero application-origin errors in the returned error log."
+    }
+  ],
+  "mouse_and_touch_evidence": "Automated dispatch of the actual production pointer handlers with real WorkspaceController/SceneStore; see tests/pointer-selection.test.mjs. Native mouse hover and physical touch were not claimed.",
+  "layout": "No CSS or layout changes; the 1.12.0 layout acceptance remains prior-release evidence, not a new physical/device claim."
+}

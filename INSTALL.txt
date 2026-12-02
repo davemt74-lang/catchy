@@ -1,0 +1,365 @@
+PINCH CANVAS + VP3 VISION LAB 1.19.0
+
+INSTALL OR REPAIR
+This is the Full Deployment ZIP. index.html is directly at the archive root.
+Upload this ZIP to your HTTPS application folder and extract its complete contents there.
+The latest Full Deployment ZIP is complete. It includes the application,
+filename-versioned scripts/styles/workers, the versioned launch page, and vendor/
+with all hand and pose models and browser runtimes, plus the optional AI gateway.
+No earlier release is needed; do not install v1.5 first.
+Extract this full release into the SAME existing application folder and overwrite
+the matching application files, including vendor/. index.html belongs at that
+folder's root, not inside an additional nested deployment folder.
+Keep the folder structure. Do not install this over an unrelated website's files.
+Application files must be 0644 and folders 0755. This ZIP sets those permissions
+explicitly. If your hosting extractor preserves old permissions, correct them
+in your file manager: files 644, folders 755.
+
+AFTER UPGRADING, OPEN launch-v1.19.0.html in that same HTTPS application folder.
+For example, if the app is at https://your-host.example/canvas/, open
+https://your-host.example/canvas/launch-v1.19.0.html . This page is an exact copy
+of the current index.html under a new path, bypassing a cached older index page.
+It loads the filename-versioned application files supplied in this ZIP. Confirm
+that the page shows v1.19.0. A stale page asking for v1.5 does not mean that
+v1.5 must be installed. Keep the existing app folder and browser data; this upgrade
+does not require deleting drawings, settings, or saved images.
+
+Drawing, tracking, layers, and saved drafts need no provider API key,
+server database, npm install, or application build. Live AI is optional and
+needs the included PHP gateway plus private server configuration (see below).
+Do not double-click index.html as a local file. For local use, run
+python3 -m http.server 8000 from the application folder, then open
+http://localhost:8000/ . Ordinary insecure remote HTTP cannot access the camera.
+This static preview command does not execute PHP.
+
+CATCH LAB — LOCAL 3D CATCH GAME
+- Open catch-v1.19.0.html, or choose Catch Lab from any workspace logo menu.
+- Catch Lab shares the main Pinch Canvas layout: full-page light canvas, floating
+  controls and a visible hand/body skeleton. Detailed energy readings are in
+  Settings > Motion. Mirror view is
+  on by default; the optional camera thumbnail does not control the main overlay.
+- The full-screen court has its own gestures and does not run Canvas drawing,
+  swipe, hold-menu or object-transform recognition.
+- Start camera explicitly. The RIGHT thumb/index pinch picks up and holds.
+  Move your hand, then open that same pinch to release. Faster coherent movement
+  adds strength; signed movement sets heading and loft. A stopped hand drops.
+- The new throw needs no middle-finger handoff, stored backpull or palm-turn
+  charge. The last closed pointer fixes the origin at first qualified opening;
+  later finger spreading cannot add power or move the launch point.
+- A bounded cadence-aware release window expires old movement. Missing or
+  contradictory contact cannot release the ball. Palm foreshortening alone is
+  not an unpinch. Raw wrist/body fluctuations do not supply throw power.
+- Relative power and forward depth are game mappings from camera movement,
+  not physical force or absolute 3D motion measurements. The existing power
+  meter reports recent movement; waiting does not charge it.
+- Orbit receives reachable throws. Short or wide throws land, then Orbit
+  travels to the ball, picks it up, carries it back and prepares a return.
+  A fresh open RIGHT hand prepares return; a new timed pinch catches it.
+- The old backpull/turn calibration is inactive for this throw mechanism.
+  Stored profiles are preserved. Optional skeleton-only last-throw review
+  remains in Settings > Motion. No video/audio is retained or uploaded.
+- The camera starts off. All pickup, throw and catch actions require tracked
+  hands. There are no mouse, touch, keyboard or button gameplay substitutes.
+  Camera, pause/reset and partner settings only manage the session.
+- Brief tracking loss recovers inline, without a blocking Resume popup. Recovery
+  needs new nearby closed-pinch observations and cannot invent a throw or energy.
+- Raw wrist shake with a stationary shared pointer generates no power. The
+  power curve is continuous, with no small-palm or shoulder-size amplification.
+  Actual delivery time maintains bounded hand presence while original capture
+  timestamps remain authoritative for motion, release and catch evidence.
+- Open, close and release use the original Canvas's 80 ms confirmation. A
+  finite edge hand accepted by the tracker is not rejected by extra palm checks.
+- Reset closes an open Settings drawer before starting a fresh exchange.
+- A render stall resets only the interrupted exchange after a fresh camera
+  capture arrives. The recovery frame cannot pick up, throw or catch the ball.
+- Visible focus changes and logo-menu hover do not pause. Hidden pages and an
+  intentional Pause still stop interaction. Stop/cancel and page exit retire
+  late camera/model startup. A fresh opening is needed after a session pause.
+- No external AI service, API key, recording, upload or training-data storage is
+  required for Catch Lab. Camera accuracy remains pending physical device tests.
+
+VP3 VISION LAB — STANDALONE EDITOR
+- Open vision-lab.html or motion-v1.19.0.html in the same application folder.
+- Hover over or click the logo on any page for the workspace menu. Pinch Canvas
+  is Home; Motion capture, Hand training, Compare movements and Catch Lab follow.
+  The menu also supports keyboard and touch.
+- The editor fills the viewport without document scrolling. Use the left tabs;
+  long sections scroll inside the tools panel with matching scrollbars.
+- The main preview, playback transport and real recording timeline remain in
+  place. On phones, tool tabs open a drawer; close it to inspect the preview.
+- Motion: Capture, Examples, Train, Test, Compare and Settings.
+- Hand training: Capture, Examples, Train, Controls and Settings.
+- Comparison: Reference, Capture, Analysis, Saved and Settings.
+- Play/Pause, Restart, original-frame stepping, speed and seeking inspect actual
+  recorded observations. Seeking is not a substitute for the required full review.
+- VP3 navigation/menu integration is deferred. This package stays standalone.
+- Current guide: docs/motion-quickstart-v1.19.0.md.
+
+HAND CONTROLS & PERSONAL TRAINING
+- Open hand-training-v1.19.0.html or choose Hand controls & training in the app.
+- All 24 controls are listed with their gesture, action and Active, Feedback only,
+  or Planned status. Search/filter the guide and open individual practice setups.
+- Create/select a local profile manually. Record 1-8 seconds with explicit consent,
+  replay fully, then separately Save or Discard. No video is saved in this studio.
+- Prepare your personal recognizer from reviewed examples, then record a fresh
+  test. Scores are similarities, not probabilities. Tests never become training.
+- Camera examples and simulated examples stay separate. Export backs up examples;
+  Import restores into a new profile. Browser-local profiles are not sign-ins.
+- Training provides practice feedback; existing canvas gestures/calibration stay
+  unchanged. Pinch-plus-three-extended-fingers rotation activation is Planned.
+- Module: modules/pinch-hand-training/1.0.0/. Contract: contracts/hand-training-v1/.
+- Guide and evidence: docs/hand-training-v1.md and docs/motion-verification-v1.19.0.md.
+
+HOVER SELECTION
+- Choose Select. With no current selection, move either hand pointer or the
+  mouse over a visible item to select it immediately, without a pinch or click.
+- The selection stays in place as you move away or over other items. A click,
+  touch, layer selection or existing grip can still explicitly change it.
+- Click empty canvas to clear selection. Existing drag, resize, rotate, drawing,
+  button and swipe gestures keep their normal behavior and ownership.
+
+COMPARE MOVEMENTS
+- Open compare-v1.19.0.html or choose Compare movements from the canvas/VP3 Vision Lab.
+- Select a reviewed reference; explicitly record a separate 2-15 second attempt,
+  replay it fully, Accept, then Compare. Save comparison is a separate action.
+- Phase/elapsed timelines, four speeds, frame steps and a normalized ghost overlay
+  inspect original skeletons. Missing evidence stays visible; similarity is not
+  calibrated probability. Optional video review stays in VP3 Vision Lab.
+- Attempts/reports are stored separately from training and evaluation. Export/import
+  one JSON backup. No comparison replay produces live VP3 actions.
+- Try five simulated demos without camera access; they are not accuracy evidence.
+- Contracts/fixtures: contracts/motion-comparison-v1/. Physical checks and scores:
+  docs/motion-acceptance-plan-v1.19.0.md and motion-verification-v1.19.0.md.
+
+MOTION CAPTURE
+- Open motion-v1.19.0.html or use VP3 Vision Lab from the canvas welcome/Help. Tools live in the left tabs.
+- Start camera explicitly. Record skeleton examples for 2-15 seconds, replay,
+  then choose Save or Discard. Consent and Save are separate. No camera video,
+  photos or audio are automatically stored by VP3 Vision Lab.
+- Save five distinct examples with the same Motion name, then Prepare recognizer.
+  This freezes examples and thresholds. Test fresh attempts separately; never add
+  evaluation attempts to training while retaining the same reported results.
+- First supported movement: complete jumping-jack cycles. Scores are similarity,
+  not calibrated probability. Physical accuracy and target-PC performance need
+  the tests in docs/motion-acceptance-plan-v1.11.0.md.
+- Replay offers 0.25x/0.5x/1x/2x, scrubbing and individual frame steps. Backgrounding
+  interrupts unfinished recording and review. Stop releases the owned camera.
+- Private examples use browser IndexedDB. Export backups before clearing site
+  data. Import restores each sample through its own replay and explicit Save.
+- Agent suggestions only select a proposed motion name; the user still confirms
+  consent and presses Record. Optional video requires a separate checkbox.
+- Video is local and audio-free. Keep video is off by default at Save. Replay
+  follows original media time; process frames locally with progress and Cancel.
+  Reprocessed analysis is separate evidence, never a silent training replacement.
+- Video contracts and fixtures: contracts/motion-video-v1/. Export each video
+  recording for a portable backup including any retained clip.
+- Reusable module: modules/pinch-motion/2.2.0/ with SOURCE.json hashes.
+  Contract/fixtures: contracts/motion-training-v2/. Regression results: docs/.
+- The candidate body contract is vp3.motion.sample.v2. VP3's existing hand21 v1
+  endpoint is unchanged and must not receive these body samples. This build
+  performs no VP3 calls, identity verification, shared contributions or rewards.
+- Complete operating instructions: docs/motion-quickstart-v1.19.0.md.
+
+CANVAS BODY MIRROR
+- This remains a standalone Pinch Canvas build. VP3 integration, face enrollment,
+  and account identification are not included.
+- Body tracking is off by default. Choose Mirror view in the header, or start the
+  camera and enable Settings > Body mirror > Body tracking & mirror. Mirror view
+  starts the normal camera flow if it is not already running.
+- The optional body tracker borrows the same camera stream as the hand tracker.
+  It does not request a second camera or stop the camera when the mirror is disabled.
+- Background body processing runs at up to 8 frames/second. If background graphics
+  cannot initialize, a page fallback runs at up to 5 frames/second with a cooldown.
+  No frames are queued. Device performance can lower these rates.
+- Live body tracking requires WebGL2 in the worker or page. If neither is available,
+  the app reports body tracking unavailable; hand controls and body practice remain usable.
+- The mirrored video, visible body skeleton, detailed hands, and pinch points use
+  one display mapping behind the drawing layers. Existing hand controls stay available.
+- Show camera image is on by default; turn it off for a skeleton-only background.
+- Camera fit defaults to Fill screen, which crops the camera edges to fill the canvas.
+  Fit entire camera keeps the whole frame with space around it. Both fits use the
+  separate comfortable-reach navigation map so hands can reach all canvas controls.
+- Camera visibility defaults to 35% and ranges from 20-100%.
+- Landmark visibility threshold defaults to 55% and ranges from 35-90%. Higher values
+  hide uncertain body points sooner. This is a filter, not an accuracy percentage.
+- Status reports loading, body visibility, unclear candidates, paused/recovering
+  hand controls, or error. Offscreen or missing limbs remain hidden. A candidate
+  without a visible skeleton connection no longer newly blocks canvas navigation.
+  Two supported bodies pause controls immediately. Recovery requires3 fresh single-
+  body observations over300ms. Missing or stale evidence cannot release that block.
+  Raw candidate counts and capture ambiguity remain strict. Tracks identify no one.
+- The persistent recovery card offers Use hands only and Retry body. Hands-only
+  disables the body mirror without stopping the hand camera. Open your hands before
+  retrying a gesture. An interrupted held swipe says OPEN TO RESET SWIPE; uncertain
+  finger extension says Steady three fingers until fresh evidence returns.
+- Changing fit, disabling the mirror, or resizing cancels incomplete held gestures.
+  Body failure cannot clear an existing ownership block. Retry body tracking or
+  explicitly choose hands-only mode. Brightness assist affects the hand tracker only.
+- Practice > Body mirror supplies a clearly simulated body. Move the L/R handles to
+  move its arms, and enable Upper body only to preview missing lower-body landmarks.
+- Camera frames and body observations stay on the device. The local motionframe event
+  is a future integration hook, not a VP3 connection or automatic training recording.
+- Physical-webcam hand/body accuracy and performance have not been verified in this
+  release. Synthetic landmarks, practice, and model warmup do not establish accuracy.
+
+SHAPES AND LAYERS
+- Choose Line, Circle, or Square before drawing. Each finished item gets its own layer.
+- A line uses two endpoints; a circle uses them as a diameter; a square keeps equal sides.
+- Open Layers to select, hide/show, reorder, or delete individual items.
+- Select mode lets a mouse/touch user move an item; its Resize control lets you drag
+  new bounds. In camera/practice mode Resize enters the selected-layer hand controls.
+- To resize a selected layer with hands, show both open hands, then pinch each hand
+  anywhere inside its dashed selection frame. The hands may begin apart. Increase
+  the gap to enlarge or decrease it to shrink. Center, angle, and aspect ratio stay fixed.
+- Open the left pinch while keeping the right pinched to rotate with the right hand
+  around the layer's center. Pinch the left again to return to resizing. Open the
+  right pinch to drop. Mode changes re-anchor without a size or angle jump.
+- Near-touching or crossing pinches freeze/rebase the resize. Missing tracking freezes
+  the preview; recovery re-anchors it, and a longer interruption cancels the transform.
+- A resize/rotate/drop sequence is one Undo step. Open both hands before grabbing again.
+- Each item has a microphone and smaller Chat button. Both feed its own conversation.
+- Earlier saved line drawings migrate automatically; calibration defaults are preserved.
+
+ONE-HAND FINGER GRABS
+- Open a hand, aim over a visible item, and touch thumb, index, and middle together.
+  Stable contact selects and holds it after 120 ms. Move that hand to drag; open the
+  cluster to drop. Opening the middle finger alone can release after 70 ms of evidence.
+- A visible gradual closing motion preserves that hand's prior open arming while
+  contact settles. The fingertips do not need to meet on the same camera frame.
+  This bounded transition cannot turn missing or uncertain tracking into a grab.
+  Ordinary pinch clicks/menus stay suppressed while the finger cluster is closing.
+- Either hand works. Size, angle, artwork, and pickup offset stay intact. One move is
+  one Undo step. Brief uncertainty freezes the preview; longer loss cancels the move.
+- Index + middle + ring + thumb is experimental feedback only for a new contact.
+  Adding ring during an existing grab keeps holding the same item.
+- Open before retrying. A closed grip cannot enter a control or empty area and then
+  acquire an item later. The other hand remains available for ordinary controls.
+
+FIST, FINGER WAVE, AND FIST ROTATION
+- Four visibly curled non-thumb fingers form a fist. Each hand has independent status.
+- Keep the thumb free and wrist still; open, curl, and reopen twice within 2.2 seconds
+  for one finger-wave detection. Continuous flutter needs a quiet open reset to repeat.
+- Hold a stable fist, then turn it in the camera view. The net angle from the starting
+  fist reports clockwise or counterclockwise after a 12-degree movement threshold.
+- This is visible image-plane roll, not an accurate 3D forearm-twist estimate. Unclear
+  or hidden knuckles pause feedback; larger interruptions require opening to reset.
+- Fists, finger waves, and fist rotations report feedback only. Horizontal swipes
+  have the Layers actions described below; up/down swipes remain feedback only.
+
+PINCH + 3 UP AND DIRECTIONAL SWIPES
+- Pinch thumb and index while extending the middle, ring, and pinky fingers. Each hand
+  independently shows Pinch + 3 up in its status and calibration readouts after an
+  established pinch plus 120 ms of stable camera-landmark evidence.
+- A supported pose starts a swipe window. Wrist motion then uses the initial palm
+  scale, so a brief apparent opening or finger turn does not immediately kill it.
+  Swipe tracking grace defaults to250ms; Calibration offers100-400ms in25ms steps.
+- Missing wrist evidence pauses the attempt and adds no energy. Reacquisition starts
+  a fresh contiguous path, discarding incomplete travel across the gap. A previously
+  detected stroke cannot complete a pending higher action threshold after wrist loss.
+  Longer interruptions require opening before another attempt. Practice is simulated.
+- Show an open hand, form Pinch + 3 up, then translate the hand briskly left, right, up,
+  or down. Direction follows the mirrored on-screen wrist motion. Rotating around a
+  stationary wrist does not create a swipe. Each hand has independent feedback/counts.
+- Swipe LEFT to open the existing Layers sidebar; swipe RIGHT to close it. Either
+  hand can perform either direction. Up/down provide direction and energy feedback only.
+- One swipe and at most one Layers action can occur per pinch cycle, including the
+  return movement. Open the pinch before the next swipe.
+- Pinch + 3 up reserves that hand for swiping until a definite open, even when held
+  still or after cancellation or tracking loss. It cannot open a three-second menu.
+  Use an ordinary index + thumb pinch for the hold menu. The other hand can still use
+  ordinary controls. A pinch begun on a button, including a sticky pointer just beyond
+  its edge, clicks that button even with the other three fingers raised. Start swipes
+  on the canvas; an established swipe keeps ownership when crossing controls. Active
+  drawing and selected-layer resize/rotate gestures take priority.
+- Starting thresholds use projected palm units: claim after 0.28, recognize after 1,
+  minimum average speed 2.6 units/second, duration 80-750 ms, and a 2:1 dominant axis.
+  Swipe and pose recognition both accept camera frame gaps up to 250 ms.
+- Each hand has a 0-200% energy bar, with a 100% travel target, live status, and peak.
+  The hand status shows Swiping with energy, Swipe paused, Layers opened/closed with
+  energy, or Try again when the completed attempt misses the configured action target.
+  Energy measures hand travel, not force. Speed, pose, direction, and sample evidence
+  still matter. Coherent follow-through can grow the peak without another event.
+- Minimum swipe energy defaults to 100%; Settings allows 100-200% in 10-point steps.
+  At a higher threshold, a recognized swipe waits for the same pinch's follow-through
+  to reach that energy before it opens/closes Layers. Recognition at 100% alone does
+  not trigger a 150% action. The meter alone cannot create an action without recognition.
+  Release, cancellation, settings changes, or conflicting menus clear a pending action.
+- Several coherent observations are required. Jitter, slow drift, diagonals, reversals,
+  abrupt jumps, invalid timing, and tracking gaps cannot complete the gesture.
+- These thresholds preserve existing calibration defaults. Automated geometry,
+  timing, and routing tests do not replace real-camera pose/swipe acceptance testing.
+
+DEMO LAYERS AND PRACTICE
+- Try demo or Add demo layers opts into four local samples: line, circle, square,
+  and an image layer selected for resize/rotate practice. Existing work stays intact.
+- The four layers form one Undo step; Redo restores them. Repeating the request reuses
+  a complete visible set with an available image and keeps edits to those samples.
+- The artwork is drawn locally in code and labeled DEMO IMAGE / LOCAL SAMPLE.
+  Adding it requires no AI request, provider key, or camera permission. The image
+  behaves like other artwork for transforms, storage, and flattened PNG export.
+- If persistence is unavailable, a session-only message explains the storage limit.
+- Practice has independent pinch and 3 up controls for each simulated hand. Swipe test
+  lets you choose a hand/direction and feeds an animated open-pinch-swipe-open sequence
+  through the same motion recognizer. Counts change only on recognition. Manual input
+  or a mode change cancels the animation. Camera classification needs real landmarks
+  and must still be checked with an actual camera.
+- Left/right practice swipes also exercise the Layers actions at the saved minimum
+  swipe energy. The Body mirror controls enable a simulated full or upper-body view.
+- Open Finger poses for independent 2 + thumb / 3 + thumb simulated grips. Make fist,
+  Finger wave, and turn controls feed simulated landmarks through the real recognizers.
+  Collapse the controls when they cover a target. Real-camera accuracy still needs
+  checking on the user's device; automated tests do not establish an accuracy percentage.
+
+ITEM VOICE, CHAT, AND IMAGE GENERATION
+- Chat opens a typed instruction. The microphone fills an editable voice draft.
+- Send discusses the item. Generate image creates artwork; Update image uses its prior image.
+- Previous image/Original shape restores an earlier result or the editable outline.
+- Camera frames stay on this device and are never sent to the AI service.
+- Microphone input starts only from an item microphone button. Browser speech recognition
+  may use its speech service; otherwise a recorded clip goes to your configured gateway.
+- Close the item panel, stop input, or leave/background the page to stop voice capture.
+
+CONNECT LIVE AI
+Read AI_SETUP.md (dist/AI_SETUP.md in the Source ZIP) for complete setup.
+Install api/assistant.php on a PHP 8.1+ host with cURL. Keep the provider API key
+in a private configuration file outside every public website folder.
+Open Layers > AI connection. Use ./api/assistant.php for the connector address
+and enter the separate gateway access code. The browser keeps that access code
+only in session storage; it never receives the provider API key.
+Save & check connection verifies the gateway, not live provider access or credits.
+The static hosted preview needs a configured external PHP gateway and its exact
+origin allowed by that gateway. Without AI configuration, drawing/layers/drafts
+still work and AI actions show a clear setup message. No fake results are generated.
+
+CALIBRATION
+- Open the top-right settings gear for the calibration sidebar.
+- Original defaults: sensitivity 50%, stickiness 84%, breakaway 24px, spread 1.05x, smoothing 38ms.
+- Minimum swipe energy is a separate new setting: default 100%, range 100-200%, step 10%.
+  Older saved calibrations gain this default while retaining their existing values.
+- Adjust sliders or pinch the plus/minus buttons. Changes save in this browser.
+- Reset calibration restores the original hand controls and minimum swipe energy 100%
+  without clearing drawings or changing the separate body mirror options.
+- Use the left/right click test or the anchored practice controls to try button presses.
+- Pose/swipe readouts and independent practice 3 up toggles show each hand's state.
+
+GESTURES
+- Choose Start camera and allow video access, or use practice mode without a camera.
+- Show open thumb/index pinches to arm.
+- Bring both pinches together to start the selected shape; pull apart and open both to place it.
+- Point either hand at a button, pinch once, then release to click once.
+- Buttons steady the hand pointer. Pull away or spread thumb/index fingers wide to release.
+- Hold an ordinary left index + thumb pinch for 3 seconds for Workspace; hold the right
+  for Draw. Pinch + 3 up stays in swipe mode and never turns into that hold menu.
+- Finish a held shape before using click/menu gestures.
+- Workspace includes Undo, Redo, grid, and help. Draw includes color and width.
+- Both menus include a click test and Settings. Practice: L/R to pinch; hold Space to spread fingers.
+- Switching browser tabs keeps the camera connected while gestures pause.
+  Open your pinches after returning. Stop camera or leave the page to release it.
+  Browser/OS suspension can still interrupt capture, particularly on mobile.
+
+All hand and pose models and tracking runtimes are included in vendor/.
+Shape/layer metadata, conversations, and preferences use this browser's local storage.
+Generated image bytes use IndexedDB. Storage is local and is not synchronized.
+Download exports visible shapes and artwork as a flattened PNG with a white background.
+It does not export an editable project or the item conversations.
+BUILD-INFO.txt identifies the source commit. FILES.sha256 checks included file bytes.

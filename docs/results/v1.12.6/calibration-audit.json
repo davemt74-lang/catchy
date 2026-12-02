@@ -1,0 +1,57 @@
+{
+  "audit": "Swipe calibration consistency",
+  "baselineRelease": "1.12.5",
+  "baselineCommit": "09bd6e16fc3912799ce3554ff5061b851cdb0af2",
+  "candidateRelease": "1.12.6",
+  "sourceFindings": [
+    {
+      "status": "Confirmed",
+      "finding": "The complete v1.12.5 canonical and generated release graph defaults to 5%, not 100%.",
+      "evidence": ["dist/hand-swipes.js:SWIPE_ENERGY_RANGE", "dist/calibration.js:CALIBRATION_DEFAULTS", "dist/index.html", "dist/launch-v1.12.5.html", "dist/calibration-v1.12.5.js"]
+    },
+    {
+      "status": "Confirmed",
+      "finding": "v1.12.5 preserves any saved threshold already marked swipeEnergyVersion 2, including 100%. Its migration only changes unmarked or differently versioned settings.",
+      "evidence": ["dist/canvas-app.js:settings loading", "tests/canvas-swipe-calibration.test.mjs at baselineCommit"]
+    },
+    {
+      "status": "Confirmed",
+      "finding": "Calibration rendering, the live threshold labels, recognizer options and sidebar action gate read the same settings.calibration.swipeActionEnergy value. The generated module graph uses versioned filenames.",
+      "evidence": ["dist/canvas-app.js:applySettings", "dist/canvas-app.js:processHands", "scripts/prepare-release-assets.mjs", "tests/release-assets.test.mjs"]
+    },
+    {
+      "status": "Pending",
+      "finding": "The exact release and stored preferences on David's device were not available. The reported 100% label and action around 15–20% cannot be attributed to cache, deployment, or stored settings from this source audit alone.",
+      "evidence": []
+    }
+  ],
+  "repair": {
+    "requestedDefaultPercent": 10,
+    "settingsVersion": 3,
+    "migration": "On first load of version 3 settings, replace the earlier swipe threshold with 10% and save once. Preserve all unrelated preferences. Later version 3 custom thresholds persist unchanged.",
+    "units": "Direct live swipe energy percentage; no extra 100% offset.",
+    "stepPercent": 1
+  },
+  "baselineFocusedVerification": {
+    "command": "node --test tests/canvas-swipe-calibration.test.mjs tests/startup.test.mjs tests/release-assets.test.mjs tests/swipe-actions.test.mjs",
+    "passed": 55,
+    "failed": 0,
+    "scope": "Deterministic source, settings migration, startup and asset graph checks. Not a physical-camera evaluation."
+  },
+  "candidateVerification": {
+    "status": "Pass",
+    "command": "node --test tests/canvas-swipe-calibration.test.mjs",
+    "passed": 16,
+    "failed": 0,
+    "checks": [
+      "Ten unmarked/version-2 preference cases migrate to 10%, save once, preserve unrelated preferences and remain stable on reload.",
+      "Version-3 custom thresholds survive reload, including a deliberate 100%.",
+      "Missing, malformed or blocked storage retains a safe 10% default; save failures are reported.",
+      "Production plus/minus handlers step 10% to 11% to 12% and preserve other controls' increments and bounds.",
+      "Production settings and render functions bind slider value, accessible value text, displayed output, meter labels, threshold marker and the real recognizer to the same percentage."
+    ],
+    "staticMarkupCheck": "All canonical index threshold labels, the range value and the calibration heading show 10%; the heading identifies v1.12.6.",
+    "scope": "Deterministic execution of production settings paths with browser storage and DOM stand-ins. Browser and physical-camera checks are reported separately."
+  },
+  "physicalCameraVerification": "Pending; no physical-camera accuracy conclusion is made."
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.15.2",
+  "feature": "Drawing priority, stable two-finger grip and fingertip contact feedback",
+  "baseline_commit": "aec7175ac2fe69bd2cd9813097d8cdb2bd325c18",
+  "status": "software-and-browser-verified",
+  "automated_tests": {
+    "passed": 1689,
+    "failed": 0,
+    "skipped": 0,
+    "concurrency": 4
+  },
+  "final_ui_routing_tests": {
+    "passed": 98,
+    "failed": 0
+  },
+  "packaging_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "browser": {
+    "cases": 6,
+    "all_passed": true,
+    "report": "results/v1.15.2/browser-gestures.json",
+    "physical_camera_used": false
+  },
+  "protected_files_unchanged": 161,
+  "existing_modules_unchanged": true,
+  "contact_geometry_thresholds_changed": false,
+  "gesture_arbitration_changed": true,
+  "grip_timing_changed": true,
+  "grip_anchor_smoothing": "Existing adaptive pointer filter with current user calibration; raw contact evidence unchanged",
+  "vp3_modified": false
+}

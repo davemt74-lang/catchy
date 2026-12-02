@@ -1,0 +1,49 @@
+{
+  "schema": "pinch.release.verification.v1",
+  "release": "1.16.0",
+  "feature": "Camera-only Catch Lab with 3D ball, motion feedback and adaptive local partner",
+  "baseline_commit": "c6bed592b28de230b784ad4ce70c1bf7fc0b1c11",
+  "status": "software-and-browser-verified",
+  "automated_tests": {
+    "passed": 1801,
+    "failed": 0,
+    "skipped": 0,
+    "concurrency": 4
+  },
+  "catch_tests": {
+    "passed": 112,
+    "failed": 0,
+    "camera_pipeline_integration": 6
+  },
+  "packaging_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "browser": {
+    "cases": 6,
+    "all_passed": true,
+    "report": "results/v1.16.0/browser-catch.json",
+    "physical_camera_used": false
+  },
+  "physical_camera_acceptance": "pending",
+  "gameplay_input": "tracked-hands-only",
+  "manual_gameplay_controls": false,
+  "camera_latency_tests": {
+    "accepted_delivery_ms": [
+      0,
+      60,
+      120,
+      180,
+      260
+    ],
+    "rejected_delivery_ms": [
+      261,
+      360
+    ],
+    "capture_time_collision": true,
+    "bounded_deferred_miss_ms": 260
+  },
+  "protected_files_unchanged": 122,
+  "existing_modules_unchanged": true,
+  "vp3_modified": false
+}

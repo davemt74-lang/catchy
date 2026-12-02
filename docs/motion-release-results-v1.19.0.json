@@ -1,0 +1,37 @@
+{
+  "release": "1.19.0",
+  "status": "software-verification-passed",
+  "baseline_commit": "c2a6bec63c5c568d91d889be6205caa452fc38e2",
+  "scope": "throwing only; stable UI layout and shared tracking logic retained",
+  "physical_camera_acceptance": "Pending",
+  "automated": {
+    "node": {
+      "passed": 2028,
+      "failed": 0,
+      "skipped": 0
+    },
+    "packaging_unit_tests": {
+      "passed": 14
+    },
+    "syntax_and_generated_graph": "passed"
+  },
+  "browser_acceptance": {
+    "scenarios": 9,
+    "checkpoints": 31,
+    "assertions": 205,
+    "failed": 0,
+    "input": "scripted detector observations through actual generated production host",
+    "physical_camera_used": false,
+    "report": "results/v1.19.0/browser-catch.json"
+  },
+  "reports": [
+    "results/v1.19.0/natural-trajectory.json",
+    "results/v1.19.0/scope-audit.json",
+    "results/v1.19.0/protected-files.json"
+  ],
+  "workflow": {
+    "github_pr": "not created; standalone GitHub destination missing",
+    "github_merge": "not performed",
+    "application_source_commit": "See BUILD-INFO.txt in the packaged ZIP"
+  }
+}
