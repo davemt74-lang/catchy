@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a reproducible complete Catch v1.19.1 deployment from tracked source."""
+"""Build a reproducible complete Catch v1.19.2 deployment from tracked source."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.19.1"
+VERSION = "1.19.2"
 OUTPUT = ROOT / "releases" / f"Pinch-Canvas-Catch-v{VERSION}-Full-Deployment.zip"
 SKIP = {".github", "tools", "tests", "releases"}
 ORIGINAL_ZIP = "Pinch-Canvas-v1.19.0-Full-Deployment (1).zip"
@@ -52,33 +52,35 @@ def build() -> None:
         # Only Catch gets a new URL and module graph. The stable hand tracker,
         # main Canvas, styling, AI gateway and other versioned workspaces remain
         # unchanged. This is a Catch hotfix, not a new whole-suite version.
-        write_alias(stage, "catch-game-v1.19.0.js", "catch-game-v1.19.1.js")
-        write_alias(stage, "catch-natural-throw-v1.19.0.js", "catch-natural-throw-v1.19.1.js")
-        write_alias(stage, "catch-motion-v1.19.0.js", "catch-motion-v1.19.1.js", [
+        write_alias(stage, "catch-game-v1.19.0.js", "catch-game-v1.19.2.js")
+        write_alias(stage, "catch-natural-throw-v1.19.0.js", "catch-natural-throw-v1.19.2.js")
+        write_alias(stage, "catch-feedback-v1.19.0.js", "catch-feedback-v1.19.2.js")
+        write_alias(stage, "catch-motion-v1.19.0.js", "catch-motion-v1.19.2.js", [
             ("from './catch-natural-throw-v1.19.0.js'",
-             "from './catch-natural-throw-v1.19.1.js'"),
+             "from './catch-natural-throw-v1.19.2.js'"),
         ])
-        write_alias(stage, "catch-app-v1.19.0.js", "catch-app-v1.19.1.js", [
-            ("from './catch-game-v1.19.0.js'", "from './catch-game-v1.19.1.js'"),
-            ("from './catch-motion-v1.19.0.js'", "from './catch-motion-v1.19.1.js'"),
+        write_alias(stage, "catch-app-v1.19.0.js", "catch-app-v1.19.2.js", [
+            ("from './catch-game-v1.19.0.js'", "from './catch-game-v1.19.2.js'"),
+            ("from './catch-motion-v1.19.0.js'", "from './catch-motion-v1.19.2.js'"),
+            ("from './catch-feedback-v1.19.0.js'", "from './catch-feedback-v1.19.2.js'"),
         ])
-        write_alias(stage, "catch-v1.19.0.html", "catch-v1.19.1.html", [
-            ("Catch Lab <span>· v1.19.0</span>", "Catch Lab <span>· v1.19.1</span>"),
-            ('src="./catch-app-v1.19.0.js"', 'src="./catch-app-v1.19.1.js"'),
+        write_alias(stage, "catch-v1.19.0.html", "catch-v1.19.2.html", [
+            ("Catch Lab <span>· v1.19.0</span>", "Catch Lab <span>· v1.19.2</span>"),
+            ('src="./catch-app-v1.19.0.js"', 'src="./catch-app-v1.19.2.js"'),
         ])
         # Keep the DOM's versioned navigation on 1.19.0: other workspaces do
-        # not have 1.19.1 aliases. The new Catch file is directly installable.
+        # not have 1.19.2 aliases. The new Catch file is directly installable.
         notes = (
-            "CATCH LAB THROW RELIABILITY PATCH v1.19.1\n"
+            "CATCH LAB THROW RELIABILITY PATCH v1.19.2\n"
             "Base full suite: Pinch Canvas / VP3 Vision Lab v1.19.0\n"
             "Extract this ZIP over the existing Pinch application directory.\n"
-            "Then open catch-v1.19.1.html (not catch-v1.19.0.html).\n"
+            "Then open catch-v1.19.2.html (not catch-v1.19.0.html).\n"
             "All regular source modules and camera settings remain compatible.\n"
-            "Fast-grip recovery and three-observation release confirmation are\n"
-            "software-tested. Physical webcam acceptance is still required.\n"
+            "Three-finger pickup retained, thumb-middle hold and bounded release\n"
+            "power feedback are software-tested. Physical camera validation required.\n"
             "No unverified promise of 10/10 physical tracking is made.\n"
         )
-        (stage / "CATCH-PATCH-v1.19.1.txt").write_text(notes, encoding="utf-8")
+        (stage / "CATCH-PATCH-v1.19.2.txt").write_text(notes, encoding="utf-8")
         (stage / "BUILD-INFO.txt").write_text(
             f"Pinch Canvas full installation; Catch Lab hotfix v{VERSION}\n"
             f"Underlying suite: v1.19.0\nSource commit: {source_sha}\n"
@@ -114,9 +116,9 @@ def build() -> None:
         with zipfile.ZipFile(OUTPUT) as z:
             if z.testzip() is not None:
                 raise ValueError("CRC verification failed")
-            for required in ["index.html", "catch-v1.19.1.html", "catch-app-v1.19.1.js",
-                             "catch-motion-v1.19.1.js", "catch-natural-throw-v1.19.1.js",
-                             "catch-game-v1.19.1.js", "FILES.sha256"]:
+            for required in ["index.html", "catch-v1.19.2.html", "catch-app-v1.19.2.js",
+                             "catch-motion-v1.19.2.js", "catch-natural-throw-v1.19.2.js",
+                             "catch-game-v1.19.2.js", "catch-feedback-v1.19.2.js", "FILES.sha256"]:
                 if required not in z.namelist():
                     raise ValueError(f"Missing required release path {required}")
             for line in z.read("FILES.sha256").decode().splitlines():
