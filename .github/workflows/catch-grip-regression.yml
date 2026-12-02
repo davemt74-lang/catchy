@@ -1,7 +1,7 @@
 name: Catch grip and throwing regression checks
 on:
   push:
-    branches: [fix/catch-throw-meter-release-v1.19.2]
+    branches: [fix/catch-depth-throw-stages-v1.19.3]
   pull_request:
     branches: [main]
 permissions:
@@ -25,4 +25,4 @@ jobs:
           node --check catch-feedback.js
           node --check catch-feedback-v1.19.0.js
       - name: Exercise the actual Catch motion/game modules
-        run: node --experimental-default-type=module --test tests/catch-grip-reliability.test.mjs
+        run: node --experimental-default-type=module --test tests/catch-grip-reliability.test.mjs tests/catch-depth-stages.test.mjs
