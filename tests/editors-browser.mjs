@@ -73,6 +73,8 @@ async function setting(page, panel, seconds) {
   await input.fill(String(seconds)); await input.dispatchEvent('change');
 }
 async function recordStart(page, button, { waiting = false } = {}) {
+  const panel = await page.locator(button).evaluate(node => node.closest('[data-vision-panel]')?.dataset.visionPanel);
+  if (panel) await tab(page, panel);
   await page.locator(button).click();
   await page.locator('#recording-countdown').waitFor({ state: 'visible' });
   assert.equal(await page.evaluate(() => window.editor.recorder.state === 'recording' || !!window.editor.state.testRun), false);
@@ -174,6 +176,7 @@ try {
           await page.locator('#save-profile').click(); await page.waitForFunction(() => !!window.editor.state.profileId);
           await page.locator('#motion-name').fill('My pinch'); await page.locator('#start-camera').click();
           await page.waitForFunction(() => window.editor.camera.running);
+          await tab(page, 'capture');
           await page.locator('#record-example').click(); await page.locator('#recording-countdown').waitFor({ state: 'visible' });
           await tab(page, 'capture'); await page.locator('#stop-camera').focus(); await page.locator('#stop-camera').press('Enter'); await wait(1100);
           assert.equal((await snapshot(page)).recorder, 'idle'); assert.equal((await snapshot(page)).countdown.phase, 'idle');
