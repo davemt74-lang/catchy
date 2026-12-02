@@ -1,23 +1,23 @@
 {
   "environment": "v22.23.5",
   "framesPerRun": 20000,
-  "medianMs": 260.58420199999995,
-  "microsecondsPerObservation": 13.029210099999998,
+  "medianMs": 278.606774,
+  "microsecondsPerObservation": 13.930338699999998,
   "runs": [
     {
-      "milliseconds": 351.712846,
+      "milliseconds": 373.0818929999999,
       "diagnosticFrames": 240,
       "historySamples": 16,
       "throws": 0
     },
     {
-      "milliseconds": 260.58420199999995,
+      "milliseconds": 278.606774,
       "diagnosticFrames": 240,
       "historySamples": 16,
       "throws": 0
     },
     {
-      "milliseconds": 257.404503,
+      "milliseconds": 268.595147,
       "diagnosticFrames": 240,
       "historySamples": 16,
       "throws": 0

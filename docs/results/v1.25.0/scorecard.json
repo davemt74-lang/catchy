@@ -1,10 +1,10 @@
 {
   "version": "1.25.0",
-  "sourceCommit": "36b5c152e63c61ba28f4bfb29a3dfe61a4162969",
+  "sourceCommit": "5f3552802f990df09687de26a5007d24db9aee6c",
   "scope": "Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.",
   "tests": {
-    "tests": 370,
-    "passed": 370,
+    "tests": 372,
+    "passed": 372,
     "failed": 0
   },
   "rally": {
@@ -26,11 +26,11 @@
   },
   "archive": {
     "archive": "Pinch-Canvas-Vision-Lab-v1.25.0-Full-Deployment.zip",
-    "bytes": 23770623,
+    "bytes": 23771030,
     "freshExtraction": "passed",
     "manifestFiles": 573,
     "moduleGraphFiles": 68,
-    "sha256": "695885758a63c5ce5493c2e5398e5c688e8ad821cc95f89cde4b86d62b36170d",
+    "sha256": "a8de89e87b28f14aca211e55e6031a3bd060a8e3ed3b385e6d10806be5a6a11a",
     "sourceFilesMatched": 462,
     "version": "1.25.0",
     "versionedAliases": 108
@@ -38,23 +38,23 @@
   "performance": {
     "environment": "v22.23.5",
     "framesPerRun": 20000,
-    "medianMs": 260.58420199999995,
-    "microsecondsPerObservation": 13.029210099999998,
+    "medianMs": 278.606774,
+    "microsecondsPerObservation": 13.930338699999998,
     "runs": [
       {
-        "milliseconds": 351.712846,
+        "milliseconds": 373.0818929999999,
         "diagnosticFrames": 240,
         "historySamples": 16,
         "throws": 0
       },
       {
-        "milliseconds": 260.58420199999995,
+        "milliseconds": 278.606774,
         "diagnosticFrames": 240,
         "historySamples": 16,
         "throws": 0
       },
       {
-        "milliseconds": 257.404503,
+        "milliseconds": 268.595147,
         "diagnosticFrames": 240,
         "historySamples": 16,
         "throws": 0
@@ -95,6 +95,7 @@
         "practice moment replay never saves or trains",
         "explicit replay and Save can teach a practice take",
         "learning changes reset scoped practice progress",
+        "Start recording labels remain stable across held clicks and UI refreshes",
         "comparison review uses observed capture quality without requiring a teaching cycle",
         "comparison attempt uses saved timer, Cancel and valid-track wait",
         "recording Stop label stays stable between user taps",
@@ -144,6 +145,7 @@
         "practice moment replay never saves or trains",
         "explicit replay and Save can teach a practice take",
         "learning changes reset scoped practice progress",
+        "Start recording labels remain stable across held clicks and UI refreshes",
         "comparison review uses observed capture quality without requiring a teaching cycle",
         "comparison attempt uses saved timer, Cancel and valid-track wait",
         "recording Stop label stays stable between user taps",
@@ -193,6 +195,7 @@
         "practice moment replay never saves or trains",
         "explicit replay and Save can teach a practice take",
         "learning changes reset scoped practice progress",
+        "Start recording labels remain stable across held clicks and UI refreshes",
         "comparison review uses observed capture quality without requiring a teaching cycle",
         "comparison attempt uses saved timer, Cancel and valid-track wait",
         "recording Stop label stays stable between user taps",
@@ -242,6 +245,7 @@
         "practice moment replay never saves or trains",
         "explicit replay and Save can teach a practice take",
         "learning changes reset scoped practice progress",
+        "Start recording labels remain stable across held clicks and UI refreshes",
         "comparison review uses observed capture quality without requiring a teaching cycle",
         "comparison attempt uses saved timer, Cancel and valid-track wait",
         "recording Stop label stays stable between user taps",
@@ -676,7 +680,7 @@
         "recording time and captured-frame count",
         "weak tracking and interrupted capture recovery",
         "delayed animation callbacks cannot regress the hand capture clock",
-        "Stop controls retain stable text nodes between user taps",
+        "Start, Stop and replay controls retain stable text nodes between user taps",
         "compact preview cue; original editor layout retained"
       ]
     },
