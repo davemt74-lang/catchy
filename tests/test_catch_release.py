@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from verify_catch_release import verify_release
 
-ARCHIVE = ROOT / "releases/Pinch-Canvas-Catch-v1.19.4-Full-Deployment.zip"
+ARCHIVE = ROOT / "releases/Pinch-Canvas-Catch-v1.20.0-Full-Deployment.zip"
 
 class ReleaseChecks(unittest.TestCase):
     def test_complete_source_and_fresh_extraction(self):
@@ -25,7 +25,7 @@ class ReleaseChecks(unittest.TestCase):
             target = Path(temp) / "duplicate.zip"
             shutil.copyfile(ARCHIVE, target)
             with zipfile.ZipFile(target, "a") as z:
-                z.writestr("catch-app-v1.19.4.js", b"modified")
+                z.writestr("catch-app-v1.20.0.js", b"modified")
             with self.assertRaisesRegex(ValueError, "Duplicate archive"):
                 verify_release(target)
 

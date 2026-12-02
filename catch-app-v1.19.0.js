@@ -20,6 +20,10 @@ const boundCatchPoint = point => point && finite(point.x) && finite(point.y)
 const cleanLabel = value => String(value || '').replaceAll('-', ' ');
 const isRecovering = snapshot => snapshot.phase === 'paused' && ['tracking', 'timing'].includes(snapshot.pauseKind);
 
+export const createCatchMotionTracker = (preferences = {}) => new CatchMotionTracker({
+  ...preferences.motion, smoothingMs:preferences.tracker?.smoothingMs, assistedToss:true,
+});
+
 /** Browser host only. The game, input interpretation and perspective renderer are independent modules. */
 export class CatchLabApp {
   constructor({ document: doc = globalThis.document, window: win = globalThis.window } = {}) {
@@ -36,7 +40,7 @@ export class CatchLabApp {
     this.reviewPlaying = false; this.reviewOffset = 0;
     this.game = new CatchGame({ activeHand: 'right', onEvent: event => this.onGameEvent(event) });
     this.preferences = loadCatchPreferences(win);
-    this.motion = new CatchMotionTracker({ ...this.preferences.motion, smoothingMs: this.preferences.tracker?.smoothingMs, naturalThrow: true });
+    this.motion = createCatchMotionTracker(this.preferences);
     this.feedback = new CatchFeedback();
     this.scene = new CatchScene(this.$('catch-canvas'));
     this.camera = new CatchCameraSession({ video: this.$('catch-video'), now: this.now, trackerOptions: this.preferences.tracker,
@@ -391,6 +395,11 @@ export class CatchLabApp {
       if (feedback.metrics?.trackingInterrupted) return 'Tracking interrupted. Keep your grip in view while fresh results arrive.';
       if (snapshot.phase === 'paused' && snapshot.pauseKind === 'tracking') return 'Keep your grip in view while tracking recovers.';
       const stage = feedback.metrics?.throwStage;
+      if (feedback.metrics?.throwMode === 'assisted') {
+        if (stage === 'release') return 'Open grip detected. Releasing your toss.';
+        if (stage === 'swinging') return 'Movement adds strength. Open your grip to toss.';
+        return 'Ready for a gentle toss. Open your grip whenever you like.';
+      }
       if (stage === 'pulling-back') return 'Pull your hand back: it should look smaller in the camera.';
       if (stage === 'throwing') return 'Move your hand toward the camera, then open the grip to release.';
       if (stage === 'release') return 'Release detected. Confirming the open grip.';
@@ -410,6 +419,7 @@ export class CatchLabApp {
     this.$('pause-button').querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
     const motionStage = feedback.metrics?.throwStage;
     const stageText = motionStage === 'pulling-back' ? 'PULLING BACK'
+      : motionStage === 'swinging' ? 'SWINGING'
       : motionStage === 'throwing' ? 'THROWING'
       : motionStage === 'release' ? 'RELEASE' : 'HOLDING';
     this.text('phase-badge', !this.camera.running && !paused ? this.cameraStarting ? 'CONNECTING' : 'CAMERA OFF'
@@ -429,7 +439,8 @@ export class CatchLabApp {
     const diagnostic = this.manualPause ? this.diagnosticSnapshot : null;
     const metrics = diagnostic?.metrics || feedback.metrics;
     const energy = diagnostic ? Math.round(diagnostic.energy) : feedback.held ? Math.round(feedback.energy) : 0;
-    this.text('energy-title', metrics?.throwStage === 'pulling-back' ? 'Preparation' : 'Throw power');
+    this.text('energy-title', metrics?.throwMode === 'assisted' ? 'Next toss'
+      : metrics?.throwStage === 'pulling-back' ? 'Preparation' : 'Throw power');
     this.$('throw-meter').hidden = !feedback.held;
     this.text('throw-stage', feedback.held ? stageText : 'HOLDING');
     this.$('load-meter').value = energy; this.text('load-value', `${energy}%`);
@@ -439,10 +450,12 @@ export class CatchLabApp {
       : feedback.held ? this.instruction(snapshot, feedback) : 'Pinch the ball with your right hand.');
     const breakdown = metrics?.energyBreakdown;
     this.text('energy-source-label', diagnostic ? 'Last observed · paused'
-      : metrics ? 'Stabilized hand movement' : 'Waiting for your right hand');
+      : metrics?.throwMode === 'assisted' ? 'Gentle toss + movement boost'
+        : metrics ? 'Stabilized hand movement' : 'Waiting for your right hand');
     const points = value => finite(value) ? `${value.toFixed(1)}` : '—';
     this.text('energy-breakdown', (feedback.held || diagnostic?.held) && breakdown
-      ? `Hand movement ${points(breakdown.hand ?? breakdown.total)}` : 'Hand movement —');
+      ? metrics?.throwMode === 'assisted' ? `Gentle ${points(breakdown.base)} + movement ${points(breakdown.hand)}`
+        : `Hand movement ${points(breakdown.hand ?? breakdown.total)}` : 'Hand movement —');
     this.text('metric-hand', diagnostic || feedback.held || fresh && this.hands.right ? 'Right' : '—');
     this.text('metric-extension', finite(metrics?.armExtension) ? `${Math.round(metrics.armExtension * 100)}%` : '—');
     this.text('metric-shoulder', finite(metrics?.shoulderTurn) ? `${Math.round(metrics.shoulderTurn)}°` : '—');
@@ -459,7 +472,8 @@ export class CatchLabApp {
     }
     for (const [id, key] of [['stat-throws','throws'],['stat-partner','partnerCatches'],['stat-catches','catches'],['stat-misses','misses'],['stat-best','bestStreak'],['stat-retrievals','retrievals']]) this.text(id, snapshot.stats[key]);
     const last = snapshot.lastThrow;
-    this.text('last-throw-title', last ? last.outcome === 'dropped' ? 'Ball dropped · no throw motion' : `Camera throw · ${Math.round(last.energy)}% power` : 'Your first throw is waiting.');
+    this.text('last-throw-title', last ? last.throwMode === 'assisted' ? `Assisted toss · ${Math.round(last.energy)}% strength`
+      : last.outcome === 'dropped' ? 'Ball dropped · no throw motion' : `Camera throw · ${Math.round(last.energy)}% power` : 'Your first throw is waiting.');
     this.text('last-energy', last ? `${Math.round(last.energy)}%` : '—');
     this.text('last-alignment', finite(last?.alignment) ? `${Math.round(last.alignment)}%` : '—');
     this.text('last-outcome', last ? `${cleanLabel(last.outcome || 'In flight')}${last.returnOutcome ? ` · return ${cleanLabel(last.returnOutcome)}` : ''}` : '—');

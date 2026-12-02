@@ -1,3 +1,5 @@
+import { ASSISTED_TOSS_RULES } from './catch-assisted-toss-v1.19.0.js';
+
 // Catch Lab's deterministic game model. Coordinates are world units, y is up,
 // the player's hand plane is z = 0, and the partner's plane is z = 6.
 // Camera confidence and gesture classification belong to the caller. Only
@@ -87,10 +89,12 @@ function throwReport(report) {
   const aim = finite(report.aim?.x) && finite(report.aim?.y);
   if (!contact && !wrist && !aim) return null;
   if (report.releasePoint !== undefined && !frontPoint(report.releasePoint)) return null;
-  const power = clamp(report.power, 0, 1);
+  const power = report.throwMode === 'assisted'
+    ? clamp(report.power, ASSISTED_TOSS_RULES.basePower, 1) : clamp(report.power, 0, 1);
   const motion = contact ? report.handVelocity : report.wristVelocity;
   const normalized = { ...copy(report), power,
-    energy: finite(report.energy) ? clamp(report.energy, 0, 100) : power * 100,
+    energy: report.throwMode === 'assisted' ? power * 100
+      : finite(report.energy) ? clamp(report.energy, 0, 100) : power * 100,
     aim: { x: clamp(aim ? report.aim.x : motion.x / 6, -1, 1),
       y: clamp(aim ? report.aim.y : motion.y / 7, -1, 1) } };
   delete normalized.aimTarget;
@@ -100,7 +104,8 @@ function throwReport(report) {
 // Projected hand movement supplies an angle; forward depth is a game mapping,
 // not a camera measurement. Natural throws use the direction of the movement
 // independently of its strength, so repeating a heading faster does not also
-// increase loft. Nothing solves for the partner's center or a guaranteed arrival.
+// increase loft. Assisted toss explicitly maps strength to a gentle Orbit-bound
+// arc with bounded palm steering. A partner catch still uses actual collisions.
 // Prediction ends at the first court boundary, without promising a catch.
 export function estimateCatchThrow(point, report) {
   const normalized = throwReport(report);
@@ -109,7 +114,16 @@ export function estimateCatchThrow(point, report) {
   const power = normalized.power;
   const motion = normalized.handVelocity ?? normalized.wristVelocity;
   let speed, velocity;
-  if (normalized.throwMode === 'natural') {
+  if (normalized.throwMode === 'assisted') {
+    const rules = ASSISTED_TOSS_RULES;
+    const strength = (power-rules.basePower)/(1-rules.basePower);
+    const duration = rules.slowFlightSeconds+(rules.fastFlightSeconds-rules.slowFlightSeconds)*strength;
+    const target = { x:normalized.aim.x*rules.steeringX,
+      y:PARTNER_HOME.y+normalized.aim.y*rules.steeringY,z:CATCH_GAME_RULES.partnerZ };
+    velocity = {x:(target.x-start.x)/duration,
+      y:(target.y-start.y+3*duration*duration)/duration,z:target.z/duration};
+    speed = Math.hypot(velocity.x,velocity.y,velocity.z);
+  } else if (normalized.throwMode === 'natural') {
     const measured = motion ?? normalized.aim;
     // Scale before normalizing to keep any finite report numerically bounded.
     const maximum = Math.max(Math.abs(measured.x), Math.abs(measured.y));
@@ -150,7 +164,7 @@ export function estimateCatchThrow(point, report) {
   const at = time => ({ x: start.x + velocity.x * time,
     y: start.y + velocity.y * time - 3 * time * time, z: velocity.z * time });
   return { velocity, target: at(timeToTarget), timeToTarget, speed,
-    headingSource: 'hand-motion',
+    headingSource: normalized.throwMode === 'assisted' ? 'assisted-orbit-with-palm-steering' : 'hand-motion',
     reachesPartner: timeToTarget >= travelTime - 1e-9,
     samples: Array.from({ length: 25 }, (_, index) => at((index / 24) * timeToTarget)) };
 }

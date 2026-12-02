@@ -10,9 +10,9 @@ import subprocess
 import tempfile
 import zipfile
 
-VERSION = "1.19.4"
+VERSION = "1.20.0"
 MODULES = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
-           "catch-app", "catch-camera", "catch-diagnostics"]
+           "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
 SKIP = {".github", "tools", "tests", "releases"}
 
 def release_source(root):
@@ -88,9 +88,9 @@ def verify_release(archive, source=None, extract_to=None):
             z.extractall(destination)
             script = """import {pathToFileURL} from 'node:url';
 const root = process.argv[1];
-const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.19.4.js'));
-const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.19.4.js'));
-const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.19.4.js'));
+const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.20.0.js'));
+const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.20.0.js'));
+const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.20.0.js'));
 if(new CatchMotionTracker({naturalThrow:true}).getSnapshot().fresh !== false) throw Error('motion startup');
 if(new CatchGame().getSnapshot().phase !== 'ready') throw Error('game startup');
 if(new CatchDiagnostics().report().schema !== 'pinch.catch.diagnostics.v1') throw Error('diagnostics startup');
