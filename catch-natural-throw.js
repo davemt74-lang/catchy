@@ -96,8 +96,9 @@ export class CatchNaturalThrow {
     // never to a hand trying to pick one up or catch an incoming ball.
     const recovering = this.owned && this.verifiedClosedAt !== null
       && at >= this.verifiedClosedAt && at - this.verifiedClosedAt <= 450;
-    const holdOnly = reason => {
-      frame.right = { ...hand, known: true, closed: true, release: null, pendingRelease: null,
+    const holdOnly = (reason, frozenPoint = null) => {
+      frame.right = { ...hand, ...(frozenPoint ? { point: { ...frozenPoint } } : {}),
+        known: true, closed: true, release: null, pendingRelease: null,
         metrics: this.metrics(hand.metrics, 0), reason };
       return frame;
     };
@@ -140,7 +141,7 @@ export class CatchNaturalThrow {
           metrics: this.metrics(hand.metrics, 0), reason: 'confirmed-unpinch' };
         return frame;
       }
-      return holdOnly('confirming-unpinch');
+      return holdOnly('confirming-unpinch', pending.point);
     }
 
     // If the first reliable observation after a dropout is already open, it
