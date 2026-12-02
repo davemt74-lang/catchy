@@ -194,8 +194,13 @@ export class CatchNaturalThrow {
       // The index has lifted, but thumb-middle still owns the three-finger
       // grip. Keep the held ball and real hand stroke active.
       const motion = this.recentStroke(hand.metrics, at);
+      this.closedTimes.push(at);
+      this.closedTimes = this.closedTimes.slice(-4);
+      const timing = this.timing(at);
+      const heldMetrics = this.metrics(motion, motion.power, timing);
+      this.lastClosed = { at, point: { ...hand.point }, timing, metrics: heldMetrics };
       frame.right = { ...hand, known: true, closed: true, release: null, pendingRelease: null,
-        metrics: motion, reason: 'three-finger-grip-held' };
+        metrics: heldMetrics, reason: 'three-finger-grip-held' };
       return frame;
     }
     if (this.owned && eligibleOpen) {
