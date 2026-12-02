@@ -4,6 +4,7 @@ import { CatchScene } from './catch-view.js';
 import { CatchCameraSession, loadCatchPreferences } from './catch-camera.js';
 import { CatchTrackingView } from './catch-tracking-view.js';
 import { CatchFeedback } from './catch-feedback.js';
+import { CatchDiagnostics } from './catch-diagnostics.js';
 import { CatchSkeletonReview, drawCatchSkeletonReview } from './catch-skeleton-review.js';
 import { BODY_CONNECTIONS, isBodyPoseFresh } from './body-pose.js';
 import { drawHandContactFeedback } from './hand-contact-view.js';
@@ -31,6 +32,7 @@ export class CatchLabApp {
     this.trackingVisible = true; this.bodyState = 'idle'; this.bodyMessage = '';
     this.now = () => win.performance.now();
     this.review = new CatchSkeletonReview();
+    this.diagnostics = new CatchDiagnostics();
     this.reviewPlaying = false; this.reviewOffset = 0;
     this.game = new CatchGame({ activeHand: 'right', onEvent: event => this.onGameEvent(event) });
     this.preferences = loadCatchPreferences(win);
@@ -67,6 +69,7 @@ export class CatchLabApp {
     });
     this.listen(this.$('resume-button'), 'click', () => this.resume());
     this.listen(this.$('reset-button'), 'click', () => this.reset());
+    this.listen(this.$('copy-diagnostic-report'), 'click', () => this.copyDiagnosticReport());
     this.listen(this.$('difficulty'), 'change', event => {
       this.game.configure({ difficulty: event.target.value }); this.reset();
       this.status(`${event.target.selectedOptions[0].textContent}. A new rally is ready.`);
@@ -156,6 +159,8 @@ export class CatchLabApp {
     if (changed) this.resetInputs();
   }
   resetInputs() {
+    this.inputAfter = this.now();
+    this.diagnostics?.event('input-reset', this.inputAfter);
     this.motion.reset(); this.hands = { left: null, right: null };
     this.rawHands = null; this.pose = null; this.latestMetrics = null; this.lastInputAt = -Infinity;
     this.lastInputReceivedAt = -Infinity;
@@ -213,8 +218,18 @@ export class CatchLabApp {
     const now = this.now();
     const sourceTimestamp = meta.timestamp;
     if (!finite(sourceTimestamp)) {
-      // Empty/lost observations clear authority; no artificial timestamp grants a throw.
-      this.resetInputs(); this.game.observe(this.hands, now); return;
+      // Watchdog/error notifications contain no new camera observation. Keep
+      // bounded closed motion; never renew delivery age or confirm a release.
+      this.motion.interrupt();
+      this.diagnostics?.interruption(meta.interruptionReason || 'untimestamped-interruption', now);
+      this.diagnostics?.observe(meta, now, null, rawHands, this.game.getSnapshot(), this.motion);
+      return;
+    }
+    if (sourceTimestamp <= (this.inputAfter ?? -Infinity)
+      || meta.sessionId !== undefined && this.camera.generation !== undefined
+        && meta.sessionId !== this.camera.generation || meta.stale) {
+      this.diagnostics?.event('rejected-frame', now, { reason: meta.stale ? 'stale-result' : 'session-boundary' });
+      return;
     }
     const current = this.game.getSnapshot();
     if (current.phase === 'paused' && current.pauseKind === 'timing') {
@@ -231,7 +246,10 @@ export class CatchLabApp {
       aspect: meta.width > 0 && meta.height > 0 ? meta.width / meta.height : 4 / 3, sourceTimestamp,
       heldBy: current.heldBy, heldPhase: current.phase,
     });
-    if (!result.fresh) return;
+    if (!result.fresh) {
+      this.diagnostics?.observe(meta, now, result, rawHands, current, this.motion);
+      return;
+    }
     this.review?.observe({ hands: rawHands, pose, capturedAt: result.timestamp, receivedAt: now, source: 'camera',
       aspect: meta.width > 0 && meta.height > 0 ? meta.width / meta.height : 4 / 3 });
     this.rawHands = rawHands; this.pose = pose; this.lastInputAt = result.timestamp; this.lastInputReceivedAt = now;
@@ -255,6 +273,7 @@ export class CatchLabApp {
         observedAt: result.timestamp, receivedAt: now } : null;
     }
     this.hands = hands; this.game.observe(hands, now);
+    this.diagnostics?.observe(meta, now, result, rawHands, this.game.getSnapshot(), this.motion);
     const held = this.game.getSnapshot().heldBy;
     const side = held || SIDES.find(key => hands[key]?.closed) || (hands[this.lastSide] ? this.lastSide : SIDES.find(key => hands[key]));
     if (side) { this.lastSide = side; this.latestMetrics = hands[side]?.metrics ?? null; } else this.latestMetrics = null;
@@ -286,6 +305,7 @@ export class CatchLabApp {
     this.court.focus({ preventScroll: true }); this.uiAt = -Infinity;
   }
   onGameEvent(event) {
+    this.diagnostics?.event(event.type, event.at, event);
     if (!this.root) return;
     if (event.type === 'pause') this.timingRecoveryAfter = event.outcome === 'timing' ? event.at : null;
     else if (event.type === 'resume' || event.type === 'reset') this.timingRecoveryAfter = null;
@@ -338,6 +358,22 @@ export class CatchLabApp {
     this.feedback ??= new CatchFeedback();
     return this.feedback.update(snapshot, { hands: this.hands, side: 'right', now,
       active: this.camera.running && !this.manualPause && !this.doc.hidden });
+  }
+  diagnosticReport() {
+    return JSON.stringify(this.diagnostics.report({ now: this.now(),
+      camera: this.camera.diagnostics?.(), game: this.game.getSnapshot() }), null, 2);
+  }
+  async copyDiagnosticReport() {
+    const report = this.diagnosticReport();
+    const fallback = this.$('diagnostic-report');
+    try {
+      await this.win.navigator.clipboard.writeText(report);
+      fallback.hidden = true;
+      this.text('diagnostic-status', 'Diagnostic report copied. No video or skeleton data included.');
+    } catch {
+      fallback.value = report; fallback.hidden = false; fallback.focus(); fallback.select();
+      this.text('diagnostic-status', 'Report ready below. Copy the selected text.');
+    }
   }
   instruction(snapshot, feedback) {
     if (this.cameraStarting) return 'Starting your camera. Keep your hands and shoulders in view.';

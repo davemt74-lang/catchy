@@ -135,6 +135,12 @@ export class CatchNaturalThrow {
     this.index.unknown(); this.middle.unknown(); this.current = null; this.clearMotion(); this.depth.lose();
   }
 
+  interrupt() {
+    // No observation occurred. Break consecutive opening evidence but retain
+    // the last real closed stroke under its existing source deadlines.
+    this.pending = null; this.index.candidate = null; this.middle.candidate = null;
+  }
+
   prepare(rawHands, at, aspect, context) {
     const raw = rawHands?.right;
     if (!raw) { this.lose(); return { hands: rawHands }; }
