@@ -29,6 +29,15 @@ export function reliabilityEvidence(kind, model, packet) {
   return { version: 1, evidenceKey: kind === 'hand' ? handTeachingEvidence(packet) : customBodyEvidence(packet, { timing: false }),
     revisionKey: c.revisionKey, extractorKey: c.extractorKey, labels: c.labels, teachingKeys: c.teachingKeys };
 }
+const scopeCache = new WeakMap();
+/** Stable summary context for guided tests; never includes template coordinates. */
+export function validationScope(kind, model, hand='right') {
+  if(!model)return null;
+  let cache=scopeCache.get(model);if(cache?.has(hand))return structuredClone(cache.get(hand));
+  const c=context(kind,model,hand),scope={kind,modelId:model.model_id,source:model.source,profileId:model.profile_id||null,
+    hand:kind==='hand'?hand:null,revisionKey:c.revisionKey,extractorKey:c.extractorKey,labels:c.labels,teachingKeys:c.teachingKeys};
+  if(!cache){cache=new Map();scopeCache.set(model,cache);}cache.set(hand,scope);return structuredClone(scope);
+}
 function normalize(kind, row, c, hand) {
   if (!row || row.source !== c.model.source || kind === 'hand' && (row.profileId !== c.model.profile_id || row.hand !== hand
       || row.origin !== (c.model.source === 'camera' ? 'live-capture' : 'simulated'))) return null;

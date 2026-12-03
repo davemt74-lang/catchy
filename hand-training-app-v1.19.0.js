@@ -1,5 +1,7 @@
 import { TeachingSession, renderTeachingSession } from './teaching-session-v1.19.0.js';
-import { reliabilityEvidence, buildReliabilityReport, teachingConflicts, renderReliabilityReport, setReliabilityBusy } from './movement-reliability-v1.19.0.js';
+import { GuidedValidationSession } from './guided-validation-v1.19.0.js';
+import { GuidedValidationView } from './guided-validation-view-v1.19.0.js';
+import { reliabilityEvidence, validationScope, buildReliabilityReport, teachingConflicts, renderReliabilityReport, setReliabilityBusy } from './movement-reliability-v1.19.0.js';
 import { analyzeHandPractice, handPracticeProgress, handPracticeValidation } from './hand-practice-v1.19.0.js';
 import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback-v1.19.0.js';
 import { mountRecordingCountdown } from './recording-countdown-v1.19.0.js';
@@ -22,6 +24,7 @@ const prefsKey = 'pinch-personal-hand-preferences-v1';
 const store = new PersonalHandStore();
 const recorder = new HandTrainingRecorder();
 const teaching = new TeachingSession({key:'pinch-hand-teaching-session-v1'});
+const validation = new GuidedValidationSession({key:'pinch-hand-validation-session-v1'});
 let preferences = { profileId: '', source: 'camera', mirrored: true, showVideo: true, keepCamera: true, lowLightAssist: false, demoVariant: 1 };
 try {
   const saved = JSON.parse(localStorage.getItem(prefsKey) || '{}');
@@ -40,6 +43,16 @@ let recordingDelay, dataGeneration = 0, renderedModelId = null;
 const view = new PersonalHandView($('hand-view'), $('hand-video'));
 const labShell = initVisionLabShell({ workspace: 'hands', initial: location.hash === '#controls' ? 'controls' : 'capture' });
 const showStage = () => { if (window.matchMedia?.('(max-width: 900px)').matches) labShell.setSidebarOpen(false); };
+const validationView = new GuidedValidationView($('hand-validation-session'),{
+  start:options=>run(()=>{if(activity||review||recordingDelay.timer.active)throw Error('Finish or discard the current recording first.');validation.start(handValidationScope(),options);renderHandValidation();announce('Validation session ready. Start the camera, then record the prompted fresh test.');}),
+  record:()=>run(()=>requestCapture('attempt')),camera:()=>$('start-camera').click(),end:()=>endHandValidation(),
+  teach:label=>run(()=>{if(activity||review||recordingDelay.timer.active)throw Error('Finish or discard the current recording first.');validation.end();$('motion-name').value=label;labShell.select('capture');announce('Record, replay and Save a clearer example. Start a fresh retest after teaching updates.');}),
+  retest:()=>run(()=>{if(activity||review||recordingDelay.timer.active)throw Error('Finish or discard the current recording first.');const state=validation.status(handValidationScope()),scope=handValidationScope(),weak=state.movements.filter(r=>r.missed).map(r=>r.label),labels=(weak.length?weak:state.labels||[]).filter(name=>scope?.labels.includes(name));validation.start(scope,{labels:labels.length?labels:scope?.labels,takes:state.takes||3,negatives:state.negatives||3});renderHandValidation();announce('Fresh retest ready. Previous results remain in history.');}),
+  export:()=>download(JSON.parse(validation.export(handValidationScope())),'pinch-hand-validation-session.json')
+});
+function handValidationScope(){return validationScope('hand',model,$('training-hand').value);}
+function renderHandValidation(){const scope=handValidationScope(),state=validation.status(scope);if(state.active){$('expected-motion').disabled=true;if(!activity&&!recordingDelay?.timer.active)$('expected-motion').value=state.next.expected===null?'negative':'label:'+encodeURIComponent(state.next.expected);}validationView.render(state,scope,{busy:busy||!!activity||!!review||!!editorMode||!!recordingDelay?.timer.active,canRecord:storageReady&&!!profileId&&(preferences.source==='simulated'||camera.running&&camera.active),canEnd:!busy&&!review&&!editorMode,cameraRunning:camera.running||!!camera.starting});}
+function endHandValidation(){if(busy)return;const own=activity?.validation?.sessionId===validation.plan?.id;if(own)validation.noteIssue(activity.validation,'The session ended before this take finished.');validation.end();if(recordingDelay?.timer.snapshot().context?.validation)recordingDelay.timer.cancel('Validation session ended. Nothing was recorded.');if(own)interrupt('validation-session-ended');updateControls();announce('Validation session ended. Teaching and completed results are preserved.');}
 
 function announce(message, tone = '') { $('app-status').textContent = message; $('app-status').title = message; $('app-status').dataset.tone = tone; }
 function savePreferences() {
@@ -162,6 +175,7 @@ async function refreshData() {
   renderData();
 }
 function renderData() {
+  validation.reconcile(evaluations);
   $('sample-count').textContent = String(samples.length);
   $('profile-count').textContent = profileId ? `${samples.length} reviewed ${preferences.source === 'camera' ? 'camera' : 'simulated'} example${samples.length === 1 ? '' : 's'}` : 'Separate examples for each person';
   $('sample-list').replaceChildren(); $('samples-empty').hidden = samples.length > 0;
@@ -240,6 +254,7 @@ function updateControls() {
   renderPractice();
   $('practice-teach-next').disabled=busy||!!activity||!!review||!!recordingDelay?.timer.active;
   setReliabilityBusy($('hand-reliability'), locked || !ready);
+  renderHandValidation();
   if (!activity && !review && !recordingDelay?.timer.active) $('record-status').textContent = !profileId ? 'Choose or create your profile to begin.' : source === 'camera' && !captureReady ? 'Start the camera and show the selected hand channel fully.' : 'Ready. Press Start recording, wait for the countdown, then perform one movement.';
 }
 
@@ -327,10 +342,10 @@ function expectedMovement() {
 }
 recordingDelay = mountRecordingCountdown({
   isCurrent:context=>!appClosed&&context.epoch===epoch&&context.profileId===profileId&&context.source===preferences.source
-    &&(!context.modelId||context.modelId===model?.model_id)
+    &&(!context.modelId||context.modelId===model?.model_id)&&validation.isCurrent(context.validation,handValidationScope())
     &&(context.source==='simulated'||camera.running&&camera.active&&context.sessionId===camera.sessionId),
   readiness:()=>({ready:preferences.source==='simulated'||canUseCamera(),message:'Show the selected hand fully. Recording starts when tracking is clear.'}),
-  onStart:request=>begin(request.kind),
+  onStart:request=>begin(request.kind,request.context.validation||null),
   onChange:state=>{if(state.phase!=='idle')$('record-status').textContent=state.phase==='waiting'?state.message:`Recording starts in ${state.remaining} seconds. Get into position.`;updateControls();},
   onCancel:message=>{announce(message);$('record-status').textContent=message;updateControls();},
   onError:error=>{announce(error.message,'error');updateControls();},
@@ -341,10 +356,13 @@ function requestCapture(kind) {
   if(!profileId)throw new Error('Choose a profile first.');
   if(kind==='attempt'&&!model)throw new Error('Teach and save a movement before trying a fresh attempt.');
   if(preferences.source==='camera'&&(!camera.running||!camera.active))throw new Error('Start the camera first.');
-  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind,context:{epoch,profileId,source:preferences.source,sessionId:camera.sessionId,modelId:kind==='attempt'?model.model_id:null}});
+  const tag=kind==='attempt'?validation.forCapture(handValidationScope()):null;
+  if(tag){const step=validation.status(handValidationScope()).next;$('expected-motion').value=step.expected===null?'negative':'label:'+encodeURIComponent(step.expected);}
+  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind,context:{epoch,profileId,source:preferences.source,sessionId:camera.sessionId,modelId:kind==='attempt'?model.model_id:null,validation:tag}});
   showStage();announce('Countdown started. Get into position; nothing is recording yet.');
 }
-async function begin(kind) {
+async function begin(kind,tag=null) {
+  if(tag&&!validation.isCurrent(tag,handValidationScope()))throw Error('The guided session changed before recording started.');
   if (activity || review) throw new Error('Finish or discard the current recording first.');
   if (!profileId) throw new Error('Choose a profile first.');
   const consent = true; // The user's Record click requested this capture.
@@ -354,7 +372,7 @@ async function begin(kind) {
     const simulationLabel = $('demo-kind').options[$('demo-kind').selectedIndex].text;
     const packet = makeDemo($('demo-kind').value, `${simulationLabel} (simulated)`);
     if (kind === 'example') openReview(packet);
-    else { if (!model) throw new Error('Teach and save a movement first.'); await evaluate(packet, { model, profileId, epoch, ...expectedMovement(), origin: 'simulated' }); }
+    else { if (!model) throw new Error('Teach and save a movement first.'); await evaluate(packet, { model, profileId, epoch, ...expectedMovement(), origin: 'simulated',validation:tag }); }
     return;
   }
   if (!canUseCamera()) throw new Error('Show the required hand channel fully in a fresh camera frame first.');
@@ -363,7 +381,7 @@ async function begin(kind) {
     source: 'camera', sessionId: frame.sessionId, extractor: frame.extractor, imageAspect: frame.imageAspect,
     displayMirrored: frame.displayMirrored, now: performance.now() });
   activity = { kind, profileId, epoch, model: kind === 'attempt' ? structuredClone(model) : null,
-    ...expectedMovement(), origin: 'live-capture', sampleId: recorder.snapshot().sampleId };
+    ...expectedMovement(), origin: 'live-capture', sampleId: recorder.snapshot().sampleId,validation:tag };
   $('dock-title').textContent = kind === 'example' ? 'Recording example' : 'Recording fresh attempt';
   showStage();
   announce(kind === 'example' ? 'Recording your hand skeleton. Perform one movement, then Stop.' : 'Recording a separate fresh attempt. It will not become a training example.');
@@ -391,6 +409,7 @@ function invalidCapture(message) {
   captureIssue=message;reviewFeedback=null;
   const previous = activity; activity = null; recorder.discard();
   if (!previous) return;
+  if(previous.validation){captureIssue=null;validation.noteIssue(previous.validation,message);}
   if (previous.kind === 'attempt') {
     $('predicted-motion').textContent = 'Interrupted — no result'; $('recognition-detail').textContent = message;
     $('recognition-meter').value = 0; $('recognition-result').dataset.accepted = 'false';
@@ -495,12 +514,15 @@ action('save-sample', async () => {
 
 async function evaluate(packet, context) {
   if (context.profileId !== profileId || (context.epoch !== undefined && context.epoch !== epoch)) return;
+  if(context.validation&&!validation.isCurrent(context.validation,handValidationScope())){validation.noteIssue(context.validation,'The session or teaching context changed.');resetResult();renderHandValidation();return;}
+  if(context.validation){const quality=inspectTrainingRecording(packet);if(quality.status!=='clear'){validation.noteIssue(context.validation,quality.detail);resetResult();renderHandValidation();labShell.select('recognizer');announce('Guided test excluded: '+quality.detail+' Record the same step again.','warning');return;}}
   const feedback = analyzeHandPractice(context.model, packet, context);
-  const result = { ...feedback.result, expectedLabel: context.expectedLabel, expectedKind: context.expectedKind, origin: context.origin, reliability: reliabilityEvidence('hand', context.model, packet) };
+  const result = { ...feedback.result, expectedLabel: context.expectedLabel, expectedKind: context.expectedKind, origin: context.origin, reliability: reliabilityEvidence('hand', context.model, packet),...(context.validation?{validation:context.validation}:{}) };
   // Storage verifies that this frozen model is still current. Another tab may
   // have edited examples while the attempt was being captured.
   try { await store.saveEvaluation(context.profileId, result); }
   catch (error) {
+    if(context.validation)validation.noteIssue(context.validation,'The result could not be saved with the frozen teaching model.');
     resetResult(); await refreshData();
     if(['model-changed','training-changed'].includes(error.code))throw new Error('Your examples changed while testing. Learning updated automatically; record a fresh test attempt.');
     throw error;
@@ -511,11 +533,12 @@ async function evaluate(packet, context) {
   $('recognition-detail').textContent = `${Math.round(result.similarity * 100)}/100 similarity · ${explanation} ${sourceName(result.source)} attempt. This is not a calibrated probability.`;
   $('recognition-meter').value = result.similarity; $('recognition-result').dataset.accepted = String(result.accepted);
   await refreshData();
+  if(context.validation){const saved=evaluations.find(row=>row.sampleId===packet.sample_id&&row.modelId===context.model.model_id);if(saved)validation.accept(saved,{history:evaluations});renderHandValidation();}
   if(context.profileId!==profileId||context.model.model_id!==model?.model_id||(context.epoch!==undefined&&context.epoch!==epoch))return;
   practice={packet:structuredClone(packet),feedback,modelId:model.model_id,profileId,source:preferences.source,epoch};
   renderPractice(); renderPracticeProgress(); labShell.select('recognizer');
-  $('practice-coach').scrollIntoView({block:'start'});
-  announce('Practice feedback is ready. Only the result summary was saved. The skeleton stays in memory for replay until another test, a context change or reload.', 'success');
+  (context.validation?$('hand-validation-session'):$('practice-coach')).scrollIntoView({block:'start'});
+  announce(context.validation?validation.status(handValidationScope()).feedback:'Practice feedback is ready. Only the result summary was saved. The skeleton stays in memory for replay until another test, a context change or reload.', 'success');
 }
 
 
@@ -624,6 +647,7 @@ function tick() {
   // A queued animation timestamp can predate a detector result delivered
   // before this callback. The recorder and detector share the delivery clock.
   const now = performance.now();
+  if(activity?.validation&&!validation.isCurrent(activity.validation,handValidationScope()))interrupt('validation-context-changed');
   recordingDelay.timer.tick(now);
   if (activity) { recorder.tick(now); finishAutomatic(); }
   if (review && replay?.playing && !document.hidden) {
@@ -667,6 +691,7 @@ function tick() {
   }
   requestAnimationFrame(tick);
 }
+window.addEventListener('storage',event=>{if(event.key!==validation.key)return;validation.reload();const pending=recordingDelay.timer.snapshot().context?.validation;if(pending&&!validation.isCurrent(pending,handValidationScope()))recordingDelay.timer.cancel('The guided session changed in another tab. Nothing was recorded.');if(activity?.validation&&!validation.isCurrent(activity.validation,handValidationScope()))interrupt('validation-session-changed');renderHandValidation();});
 window.addEventListener('pagehide', () => { practice=null;appClosed = true; epoch += 1; recordingDelay.dispose(); labShell.dispose(); camera.dispose(); store.close(); });
 // A cached document still owns the disposed session; rebuild with the camera off.
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
@@ -701,4 +726,4 @@ run(async () => {
 });
 
 // Diagnostics use the same adapter and durable store as the visible editor.
-export const handTrainingEditor = { camera, recorder, store, get state() { return { profileId, source:preferences.source, model, samples, evaluations, activity, review, teaching:teachingState(), practice:practice?{feedback:structuredClone(practice.feedback),sampleId:practice.packet.sample_id}:null, countdown:recordingDelay.timer.snapshot() }; } };
+export const handTrainingEditor = { camera, recorder, store, get state() { return { profileId, source:preferences.source, model, samples, evaluations, activity, review, teaching:teachingState(), validation:validation.status(handValidationScope()), practice:practice?{feedback:structuredClone(practice.feedback),sampleId:practice.packet.sample_id}:null, countdown:recordingDelay.timer.snapshot() }; } };
