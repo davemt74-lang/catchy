@@ -16,7 +16,7 @@ export function workspaceMenuMarkup({ version, workspace = 'canvas' } = {}) {
   const isCanvas = workspace === 'canvas';
   const brand = isCanvas
     ? `<span class="brand-heading">pinch<span class="brand-light">canvas</span></span><span class="brand-subtitle">The whole page is yours. · v${version}</span>`
-    : '<strong>VP3 <span>Vision Lab</span></strong>';
+    : '<strong>VP3 <span>Vision Lab</span></strong>'+(accountContext.user?'<small class="workspace-account-identity" data-workspace-account-identity></small>':'');
   return `<div class="workspace-menu" data-workspace-menu="${workspace}">
     <button id="workspace-menu-trigger" class="workspace-menu-trigger ${isCanvas ? 'brand' : 'vision-brand'}" type="button" aria-expanded="false" aria-controls="workspace-menu-panel" aria-label="${isCanvas ? 'Pinch Canvas' : 'VP3 Vision Lab'} navigation" title="Switch workspace">
       <span class="${isCanvas ? 'brand-mark' : 'vision-brand-mark'}">${menuMark}</span><span class="workspace-menu-name">${brand}</span><span class="workspace-menu-chevron">${menuSvg('<path d="m7 10 5 5 5-5"/>')}</span>
@@ -31,6 +31,8 @@ export function initWorkspaceMenu({ element, document: doc = globalThis.document
   if (!element || !doc || !win) return { close() {}, dispose() {} };
   const trigger = element.querySelector('#workspace-menu-trigger');
   const panel = element.querySelector('#workspace-menu-panel');
+  const identity=element.querySelector('[data-workspace-account-identity]');
+  if(identity&&accountContext.user){identity.textContent=accountContext.user.name;identity.title=`Signed in as ${accountContext.user.name}`;trigger.setAttribute('aria-description',identity.title);}
   const links = [...panel.querySelectorAll('[data-workspace-link]')];
   const cleanup = [];
   let open = false, pinned = false, closeTimer = null, disposed = false;

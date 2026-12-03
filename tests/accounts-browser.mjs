@@ -49,6 +49,7 @@ for(const [engine,viewport]of [['chromium',{width:1440,height:1000}],['chromium'
     await editor.evaluate(async()=>{const {handTrainingEditor:e}=await import('./hand-training-app-v1.28.0.js');await e.store.ready();await e.store.createProfile('Existing guest teaching');});
     await register(customer,customerEmail);await editor.locator('#account-lock-title').waitFor();check(true,'another tab locks the editor on account change');await editor.reload();await editor.waitForFunction(()=>document.querySelector('#app-status')?.textContent&&!document.querySelector('#app-status').textContent.startsWith('Loading'));
     let profiles=await editor.evaluate(async()=>{const {handTrainingEditor:e}=await import('./hand-training-app-v1.28.0.js');await e.store.ready();return e.store.listProfiles();});check(!profiles.some(p=>p.name==='Existing guest teaching'),'signed-in account does not inherit guest teaching');
+    check(await editor.locator('[data-workspace-account-identity]').textContent()==='Test customer','editor header identifies the active account');
     await editor.evaluate(async()=>{const {handTrainingEditor:e}=await import('./hand-training-app-v1.28.0.js');await e.store.createProfile('Customer private teaching');});
     await register(trainer,trainerEmail,true);check((await api(trainer,'session')).body.session.user.roles.includes('trainer'),'trainer registration enables trainer tools');
     const denied=await api(customer,'admin_users');check(denied.status===403,'customer cannot read admin account listings');

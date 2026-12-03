@@ -45,7 +45,7 @@ Trainers can create customer invitation links. Acceptance records the relationsh
 
 This release establishes account and membership records. It does not upload training examples, recordings, profiles or live-session results. Shared progress, routine assignments and server session history are subsequent work. Administrators and venue staff receive no automatic access to local training evidence.
 
-Signed-in accounts use their own browser IndexedDB and local-summary names. Guest mode preserves the existing guest names and examples. Signing in does not automatically claim or import guest teaching. To move your own data, export a guest profile, sign in and import it. Changing devices still requires export/import. This browser storage separation prevents accidental account mixing in the application; people sharing one operating-system/browser profile should treat that device's local storage as shared device data.
+The editor header shows the signed-in account name. Signed-in accounts use their own browser IndexedDB and local-summary names. Guest mode preserves the existing guest names and examples. Signing in does not automatically claim or import guest teaching. To move your own data, export a guest profile, sign in and import it. Changing devices still requires export/import. This browser storage separation prevents accidental account mixing in the application; people sharing one operating-system/browser profile should treat that device's local storage as shared device data.
 
 Action mappings #4 remain on hold. The hand/body editor layouts, countdowns, three-finger pickup and assisted toss are retained.
 
