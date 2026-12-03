@@ -27,7 +27,15 @@ function vl_reference(mixed $value): string {
     return $value;
 }
 function vl_hash_password(string $password): string {
-    return password_hash($password, defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT);
+    return defined('PASSWORD_ARGON2ID')
+        ? password_hash($password,PASSWORD_ARGON2ID,['memory_cost'=>65536,'time_cost'=>4,'threads'=>1])
+        : password_hash($password,PASSWORD_BCRYPT,['cost'=>12]);
+}
+function vl_dummy_password_hash(): string {
+    // Valid, deliberately unusable hashes with the same work factors as real accounts.
+    return defined('PASSWORD_ARGON2ID')
+        ? '$argon2id$v=19$m=65536,t=4,p=1$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+        : '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi';
 }
 function vl_is_within(string $path, string $parent): bool {
     return $path === $parent || str_starts_with($path, rtrim($parent, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR);
@@ -233,7 +241,7 @@ SQL);
         case 'login':
             $this->limited('login.ip',$this->ip,30,900);$email=vl_email($in['email']??null);$this->limited('login.email',$email,10,900);
             $a=$this->row('SELECT * FROM users WHERE email=?',[$email]);$pass=$in['password']??'';
-            $hash=$a['password_hash']??'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi';
+            $hash=$a['password_hash']??vl_dummy_password_hash();
             $valid=is_string($pass)&&strlen($pass)<=72&&password_verify($pass,$hash);
             if(!$a||!$a['active']||!$valid)vl_fail('invalid_credentials','Email or password is incorrect.',401);
             $this->query('DELETE FROM rate_limits WHERE bucket=?',[hash('sha256','login.email:'.$email)]);

@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import {accountStorageKey,accountStorageAdapter} from '../account-scope.js';
 import {AccountClient,AccountRequestError} from '../account-api.js';
 const a='a'.repeat(32),b='b'.repeat(32);
+test('browser fetch retains its required native receiver',async()=>{
+  const client=new AccountClient({endpoint:'https://example.test/api/accounts.php',fetch:async function(){assert.equal(this,globalThis);return {ok:true,json:async()=>({ok:true,session:{csrf:'native',user:null}})};}});
+  assert.equal((await client.refresh()).csrf,'native');
+});
 test('guest storage names preserve pre-account profiles',()=>assert.equal(accountStorageKey('pinch-hand-training-v1'),'pinch-hand-training-v1'));
 test('different accounts and sources have distinct local stores',()=>{
   const names=[accountStorageKey('pinch-motion-examples-v2',a),accountStorageKey('pinch-motion-examples-v2',b),accountStorageKey('pinch-motion-practice-v2',a),accountStorageKey('pinch-motion-practice-v2')];

@@ -2,7 +2,7 @@ export class AccountRequestError extends Error {
   constructor(message, code = 'service_unavailable', status = 0) {super(message);this.code=code;this.status=status;}
 }
 export class AccountClient {
-  constructor({fetch=globalThis.fetch,endpoint=new URL('./api/accounts.php',import.meta.url),timeout=8000}={}) {this.fetch=fetch;this.endpoint=endpoint;this.timeout=timeout;this.session=null;}
+  constructor({fetch=globalThis.fetch,endpoint=new URL('./api/accounts.php',import.meta.url),timeout=8000}={}) {this.fetch=fetch.bind(globalThis);this.endpoint=endpoint;this.timeout=timeout;this.session=null;}
   async request(action, data={}, method='POST') {
     if(!/^[a-z_]+$/.test(action)||!['GET','POST'].includes(method))throw new Error('Invalid account request.');
     const url=new URL(this.endpoint);url.searchParams.set('action',action);

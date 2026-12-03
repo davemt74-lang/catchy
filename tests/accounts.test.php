@@ -26,6 +26,7 @@ function registerUser(VLAccounts $svc,string $email,bool $trainer=false):Browser
     $b=new Browser($svc,$email);$b->ok('register',['name'=>explode('@',$email)[0],'email'=>$email,'password'=>'A secure password 123!','trainer'=>$trainer]);verifyUser($b,$email);return $b;
 }
 try{
+    $dummy=password_get_info(vl_dummy_password_hash());$real=password_get_info(vl_hash_password('Work factor comparison 123!'));same($dummy['algoName'],$real['algoName'],'missing-account password check uses the current algorithm');same($dummy['options'],$real['options'],'missing-account password check uses the current work factors');
     $anon=new Browser($svc,'anonymous');same($anon->last['body']['session']['needs_setup'],true,'installer starts unclaimed');
     $anon->fail('register',['name'=>'Early','email'=>'early@example.test','password'=>'A secure password 123!'],409,'setup_required');
     $anon->fail('bootstrap',['setup_key'=>'wrong'],403,'setup_unavailable');
