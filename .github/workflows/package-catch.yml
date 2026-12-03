@@ -1,16 +1,37 @@
-name: Verify and package Vision Lab v1.28.0
+name: Verify and package Vision Lab v1.29.0
 on:
   push:
-    branches: [feature/accounts-venues-v1.28.0]
+    branches: [feature/training-history-v1.29.0]
   pull_request:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: catch-package-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  stage-deployment:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Commit the deployment ZIP to the release branch
+        run: |
+          python3 tools/build_catch_release.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Package Vision Lab v1.29.0"
+            git push origin "HEAD:$GITHUB_REF"
+          fi
   package:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -32,18 +53,18 @@ jobs:
           php -l install.php
           php -l api/accounts.php
           php -l api/accounts-core.php
+          php -l api/training-history.php
           php tests/accounts.test.php | tee /tmp/catch-build-results/accounts-unit.json
       - name: Run motion, app, physics, lifecycle and 1000-rally regressions
         run: |
           mkdir -p /tmp/catch-build-results
           node --experimental-default-type=module --test --test-reporter=tap tests/*.test.mjs | tee /tmp/catch-build-results/node-tests.tap
       - name: Check the committed deployment on the final PR revision
-        if: github.event_name == 'pull_request'
-        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.28.0-Full-Deployment.zip --source .
+        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip --source .
       - name: Build complete reproducible ZIP and verify fresh extraction
         run: |
           python3 tools/build_catch_release.py
-          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.28.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
           python3 -m unittest discover -s tests -p 'test_catch_release.py'
       - name: Benchmark source processing independently of camera inference
         run: node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
@@ -68,18 +89,22 @@ jobs:
             -v /tmp/catch-build-results:/tmp/catch-build-results \
             -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e ACCOUNTS_BROWSER_RESULTS \
             mcr.microsoft.com/playwright:v1.62.1-noble node tests/accounts-browser.mjs
-      - name: Exercise continuous hand/body practice and guided routines
+      - name: Exercise hand/body routines, account history and movement progress
         env:
           CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
           CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
           LIVE_BROWSER_RESULTS: /tmp/catch-build-results/live
+          LIVE_ACCOUNTS_URL: http://127.0.0.1:18765/pinch
         run: |
-          docker run --rm --init --ipc=host \
+          php -d sendmail_path=/tmp/vision-lab-browser/capture-mail.py -S 0.0.0.0:18765 -t /tmp/vision-lab-browser/public > /tmp/catch-build-results/training-http.log 2>&1 &
+          ACCOUNT_TEST_SERVER_PID=$!
+          trap 'kill "$ACCOUNT_TEST_SERVER_PID"' EXIT
+          docker run --rm --init --ipc=host --network=host \
             -v "$PWD:$PWD:ro" -w "$PWD" \
             -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
             -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
             -v /tmp/catch-build-results:/tmp/catch-build-results \
-            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e LIVE_BROWSER_RESULTS \
+            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e LIVE_BROWSER_RESULTS -e LIVE_ACCOUNTS_URL \
             mcr.microsoft.com/playwright:v1.62.1-noble node tests/live-practice-browser.mjs
       - name: Test the fresh ZIP in desktop and mobile Chromium and WebKit
         env:
@@ -126,18 +151,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Vision-Lab-v1.28.0-full-deployment-and-verification
+          name: Vision-Lab-v1.29.0-full-deployment-and-verification
           path: |
-            releases/Pinch-Canvas-Vision-Lab-v1.28.0-Full-Deployment.zip
+            releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip
             /tmp/catch-build-results
-      - name: Save verified ZIP and evidence on the release branch
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/Pinch-Canvas-Vision-Lab-v1.28.0-Full-Deployment.zip docs/results/v1.28.0/archive.json docs/results/v1.28.0/browser.json docs/results/v1.28.0/performance.json docs/results/v1.28.0/scorecard.json docs/results/v1.28.0/editors.json docs/results/v1.28.0/teaching.json docs/results/v1.28.0/live.json docs/results/v1.28.0/accounts.json docs/results/v1.28.0/accounts-unit.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Package verified Vision Lab v1.28.0 and software acceptance evidence"
-            git push origin HEAD:${{ github.ref_name }}
-          fi
 

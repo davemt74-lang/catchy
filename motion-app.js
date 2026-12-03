@@ -75,15 +75,16 @@ const validationView=new GuidedValidationView($('body-validation-session'),{
 });
 const livePractice=new LivePracticeClient({
   onChange:()=>refreshButtons(),
+  onFinish:state=>livePracticeView.save(state),
   isCurrent:()=>sourceMode==='camera'&&recognizerKind==='custom'&&model?.model_id===livePractice.options?.model.model_id,
   validateCurrent:async()=>{if(sourceMode!=='camera'||recognizerKind!=='custom'||!livePractice.options?.model)return false;const current=prepareCustomBodyRecognizer(await readCustomExamples());if(current.model_id!==livePractice.options.model.model_id){await refreshExamples();return false;}return true;}
 });
 const livePracticeView=new LivePracticeView($('body-live-practice'),{
   camera:()=>$('start-camera').click(),start:options=>guard(()=>requestLivePractice(options))(),resume:()=>guard(()=>requestLivePractice(livePractice.options,true))(),
-  stop:()=>{if(recordingDelay.timer.snapshot().kind==='live-practice')recordingDelay.timer.cancel('Practice countdown canceled.');livePractice.end();refreshButtons();},
+  stop:()=>{if(recordingDelay.timer.snapshot().kind==='live-practice')recordingDelay.timer.cancel('Practice countdown canceled.');else livePractice.finish();refreshButtons();},
   teach:label=>guard(()=>{if(busy()&&!livePractice.active||pendingReview||playing)throw Error('Finish the current recording first.');livePractice.end('Returning to teaching.');$('motion-label').value=label;$('model-motion-label').value=label;labShell.select('capture');status('Record, replay and Save a clearer example, then start a fresh practice session.');})(),
   export:()=>download('pinch-body-live-practice.json',livePractice.export())
-});
+},'body');
 function renderLivePractice(){const labels=recognizerKind==='custom'&&sourceMode==='camera'&&model?.source==='camera'?model.labels:[];$('body-live-practice').hidden=recognizerKind!=='custom'||sourceMode!=='camera';livePracticeView.render(livePractice.state,{key:`${model?.model_id}:${sourceMode}:${recognizerKind}`,labels,busy:saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing||recorder.state==='recording'||!!testRun||!!playing||!!pendingReview,cameraRunning:camera.isRunning||camera.isStarting,canStart:cameraReady()&&!!labels.length,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});}
 function requestLivePractice(options,resume=false){
   if(busy()||playing||pendingReview)throw Error('Finish the current recording or practice first.');
@@ -823,7 +824,7 @@ $('measure-performance').addEventListener('click',guard(()=>{if(!liveReady())ret
 $('export-performance').addEventListener('click',()=>{if(probe.result)download('pinch-motion-performance.json',JSON.stringify(probe.result,null,2));});
 $('accept-suggestion').addEventListener('click',guard(()=>{if(!suggestion||busy())return;const accepted=suggestions.accept(suggestion.suggestion_id);$('motion-label').value=accepted.label;$('recording-suggestion').hidden=true;suggestion=null;labShell.select('capture');$('record-example').focus({preventScroll:true});status('Suggested motion selected. Press Start recording when ready.');}));
 $('dismiss-suggestion').addEventListener('click',()=>{if(suggestion)suggestions.dismiss(suggestion.suggestion_id);suggestion=null;$('recording-suggestion').hidden=true;});
-$('active-stop').addEventListener('click',guard(()=>{if(recordingDelay.timer.cancel())return;if(livePractice.active){livePractice.end();refreshButtons();return;}if(videoProcessing)cancelVideoProcessing();else if(videoStarting||videoFinalizing)discardReview();else if(recorder.state==='recording'){try{recorder.finish();}finally{syncRecording();}}else if(testRun)finishTest();else stopPlayback();}));
+$('active-stop').addEventListener('click',guard(()=>{if(recordingDelay.timer.cancel())return;if(livePractice.active){livePractice.finish();refreshButtons();return;}if(videoProcessing)cancelVideoProcessing();else if(videoStarting||videoFinalizing)discardReview();else if(recorder.state==='recording'){try{recorder.finish();}finally{syncRecording();}}else if(testRun)finishTest();else stopPlayback();}));
 
 function interruptPlaybackReview() {
   if(videoStarting||videoFinalizing||recorder.state==='recording')interrupted({reason:document.hidden?'page-hidden':'focus-lost'});

@@ -1,3 +1,5 @@
+import { TrainingHistoryView } from './training-history-view.js';
+
 const node=(tag,value)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e;};
 const text=(e,value)=>{value=String(value);if(e.textContent!==value)e.textContent=value;};
 const button=(label,handler,key)=>{const e=node('button',label);e.type='button';e.dataset['live'+key]='';e.addEventListener('click',handler);return e;};
@@ -7,7 +9,7 @@ export function livePracticeCue(state){
   return {status:state.phase==='paused'?'waiting':state.status==='recognized'||state.status==='complete'?'clear':'waiting',title:state.phase==='complete'?'Routine complete':state.phase==='paused'?'Practice paused':step?`${step.label} · ${state.stepReps} / ${step.reps} reps`:state.label||'Live practice',detail:state.detail,facts:[step?`Move ${state.stepIndex+1} / ${state.routine.length}`:`${state.detections} detections`,state.label?'Observed: '+state.label:'Camera practice'],hints:[]};
 }
 export class LivePracticeView {
-  constructor(host,actions={}) {
+  constructor(host,actions={},kind) {
     this.host=host;this.actions=actions;host.classList.add('live-practice');
     host.append(node('h3','Live practice & guided routine'));
     this.note=node('p');host.append(this.note);
@@ -20,7 +22,15 @@ export class LivePracticeView {
     this.results=node('div');this.results.dataset.liveResults='';host.append(this.results);
     const teachLabel=node('label','Movement to teach more clearly');this.teachName=node('select');this.teachName.dataset.liveTeachName='';teachLabel.append(this.teachName);this.teach=button('Teach clearer',()=>actions.teach?.(this.teachName.value),'Teach');host.append(teachLabel,this.teach);
     this.export=button('Export practice summary',()=>actions.export?.(),'Export');host.append(this.export);
-    const boundary=node('p','Session-only observations. Formal validation and saved teaching are unchanged. Practice triggers no actions.');boundary.className='live-meta';host.append(boundary);this.renderMode();
+    this.history=new TrainingHistoryView(host,kind,routine=>this.useRoutine(routine));
+    const boundary=node('p',this.history.history?'Completed routines and ended practice save to Training history.':'Sign in to save sessions to Training history, or export your summary.');
+    boundary.className='live-meta';host.append(boundary);this.renderMode();
+  }
+  save(state){this.history.save(state);}
+  useRoutine(routine) {
+    this.mode.value='routine';this.steps.replaceChildren();
+    for(const step of routine)this.addStep(step.label,step.reps);
+    this.renderMode();this.mode.focus();
   }
   renderMode(){const routine=this.mode.value==='routine';this.steps.hidden=!routine;this.add.hidden=!routine;}
   addStep(label=this.labels?.[0]||'',reps=3) {
@@ -30,9 +40,10 @@ export class LivePracticeView {
     const remove=button('Remove',()=>row.remove(),'Remove');row.append(nameLabel,repLabel,remove);this.steps.append(row);
   }
   options(){return {mode:this.mode.value,routine:this.mode.value==='routine'?[...this.steps.children].map(row=>({label:row.querySelector('select').value,reps:Number(row.querySelector('input').value)})):[]};}
-  render(state,{key='',labels=[],busy=false,cameraRunning=false,canStart=false,countdown=false,error=''}={}) {
+  render(state,{key='',labels=[],channel=null,busy=false,cameraRunning=false,canStart=false,countdown=false,error=''}={}) {
     if(key!==this.key){const old=this.options().routine;this.key=key;this.labels=labels;this.steps.replaceChildren();for(const step of old.filter(s=>labels.includes(s.label)))this.addStep(step.label,step.reps);if(!this.steps.children.length&&labels.length)this.addStep(labels[0]);this.teachName.replaceChildren();for(const label of labels){const option=node('option',label);option.value=label;this.teachName.append(option);}}
     const active=state?.phase==='active',paused=state?.phase==='paused',locked=active||countdown||busy;
+    this.history.setRoutineContext(key,labels,channel,locked||paused);
     text(this.note,labels.length?'Perform one full taught movement, then relax or change pose before repeating. The coach advances only on the requested movement.':'Teach and save camera examples first. Live practice uses named movements.');
     this.setup.hidden=active||paused||countdown;for(const e of this.setup.querySelectorAll('select,input,button'))e.disabled=locked||!labels.length;
     this.add.disabled=locked||!labels.length||this.steps.children.length>=12;

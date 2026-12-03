@@ -1,7 +1,7 @@
 /** One worker/request and at most 32 time-coalesced pending observations. */
 export class LivePracticeClient {
-  constructor({onChange=()=>{},isCurrent=()=>true,validateCurrent=async()=>true,Worker=globalThis.Worker,clock=()=>performance.now()}={}) {
-    Object.assign(this,{onChange,isCurrent,validateCurrent,Worker,clock});this.state=null;this.worker=null;this.generation=0;this.serial=0;this.inflight=null;this.pending=null;this.lastTick=0;this.options=null;this.starting=false;
+  constructor({onChange=()=>{},onFinish=()=>{},isCurrent=()=>true,validateCurrent=async()=>true,Worker=globalThis.Worker,clock=()=>performance.now()}={}) {
+    Object.assign(this,{onChange,onFinish,isCurrent,validateCurrent,Worker,clock});this.state=null;this.worker=null;this.generation=0;this.serial=0;this.inflight=null;this.pending=null;this.lastTick=0;this.options=null;this.starting=false;
   }
   get active(){return this.starting||this.state?.phase==='active';}
   get resumable(){return this.state?.phase==='paused';}
@@ -41,7 +41,11 @@ export class LivePracticeClient {
     }
     if(this.starting){this.readyAt=this.clock();this.lastObservationAt=null;}
     clearTimeout(this.timeout);this.inflight=null;this.state=state;this.starting=false;this.resolveStart?.();this.resolveStart=null;this.emit();
-    if(state.phase!=='active') {this.kill();return;}
+    if(state.phase!=='active') {
+      this.kill();
+      if(state.phase==='complete'||state.phase==='ended')this.onFinish(this.snapshot());
+      return;
+    }
     const next=this.pending;this.pending=null;if(next)this.send(next);
   }
   observe(frame) {
@@ -69,6 +73,11 @@ export class LivePracticeClient {
   }
   end(reason='Practice ended.') {
     this.kill();if(this.state)this.state={...this.state,phase:'ended',status:'ended',label:null,bufferCount:0,reason:String(reason).slice(0,160),detail:reason};this.emit();
+  }
+  finish() {
+    if(!['active','paused'].includes(this.state?.phase))return;
+    this.end();
+    this.onFinish(this.snapshot());
   }
   export(){if(!this.state)throw Error('Start a practice session first.');const {bufferCount,windowMs,...summary}=this.snapshot();return JSON.stringify(summary,null,2);}
   dispose(){this.end('Page closed.');}

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/training-history.php';
+
 /* Vision Lab accounts. PHP 8.1+, PDO SQLite; private state never lives in the web root. */
 final class VLAccountError extends RuntimeException {
     public function __construct(public string $errorCode, string $message, public int $httpStatus = 400) { parent::__construct($message); }
@@ -116,6 +118,7 @@ CREATE TABLE IF NOT EXISTS action_tokens(token_hash TEXT PRIMARY KEY,user_id TEX
 CREATE TABLE IF NOT EXISTS rate_limits(bucket TEXT PRIMARY KEY,count INTEGER NOT NULL,expires_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT,actor_id TEXT,action TEXT NOT NULL,target_id TEXT,created_at INTEGER NOT NULL);
 SQL);
+        VLTrainingHistory::migrate($this->db);
     }
     private function query(string $sql, array $params = []): PDOStatement { $s=$this->db->prepare($sql);$s->execute($params);return $s; }
     private function row(string $sql, array $params = []): ?array { $r=$this->query($sql,$params)->fetch();return $r===false?null:$r; }
@@ -189,7 +192,7 @@ SQL);
     }
     private function queueMail(string $email, string $kind, string $token): void {
         $label=$kind==='verify'?'Verify your Vision Lab email':'Reset your Vision Lab password';
-        $url=$this->config['base_url'].'/accounts-v1.28.0.html#'.$kind.'='.$token;
+        $url=$this->config['base_url'].'/accounts-v1.29.0.html#'.$kind.'='.$token;
         $this->mailQueue[]=[$email,$label,$label."\n\n".$url."\n\nThis single-use link expires ".($kind==='verify'?'in 24 hours.':'in 30 minutes.')."\nIf you did not request this, you can ignore this email."];
     }
     private function clean(): void {
@@ -201,7 +204,7 @@ SQL);
         $this->ip=$ip;$this->mailQueue=[];$this->db->exec('BEGIN IMMEDIATE');$this->inTransaction=true;
         try {
             $this->limited('request',$ip,2000,600);$this->clean();$this->startSession($token);
-            $reads=['session','dashboard','venue','admin_users','admin_audit'];
+            $reads=['session','dashboard','venue','admin_users','admin_audit','training_history','training_progress'];
             if(in_array($action,$reads,true)) { if($method!=='GET')vl_fail('method_not_allowed','Use GET for this request.',405); }
             else {
                 if($method!=='POST')vl_fail('method_not_allowed','Use POST for this request.',405);
@@ -228,6 +231,17 @@ SQL);
     private function dispatch(string $action, array $in): array {
         switch($action){
         case 'session': return [];
+        case 'save_training_session':
+        case 'training_history':
+        case 'training_progress':
+            $account=$this->requireActor();
+            if(($in['account_id']??null)!==$account['id'])vl_fail('account_changed','Reload the workspace with your current account.',409);
+            $history=new VLTrainingHistory($this->db,$account['id']);
+            return match($action){
+                'save_training_session'=>$history->save($in['summary']??null),
+                'training_history'=>$history->history($in['kind']??null,$in['before']??null),
+                'training_progress'=>$history->progress($in['kind']??null,$in['offset']??'0'),
+            };
         case 'bootstrap':
             $this->limited('bootstrap',$this->ip,5,3600);
             $key=$this->config['setup_key'];
@@ -297,7 +311,7 @@ SQL);
             elseif(!in_array('trainer',$this->roles($a['id']),true))vl_fail('forbidden','Enable trainer tools to invite a customer.',403);
             $id=vl_id();$t=vl_token();$this->query('UPDATE invitations SET revoked_at=? WHERE kind=? AND creator_id=? AND email=? AND COALESCE(venue_id,\'\')=COALESCE(?,\'\') AND used_at IS NULL AND revoked_at IS NULL',[$this->now(),$kind,$a['id'],$email,$venue]);
             $this->query('INSERT INTO invitations(id,token_hash,kind,venue_id,creator_id,email,role,expires_at,created_at) VALUES(?,?,?,?,?,?,?,?,?)',[$id,hash('sha256',$t),$kind,$venue,$a['id'],$email,$role,$this->now()+604800,$this->now()]);$this->audit('invitation.create',$id);
-            return ['invitation'=>['id'=>$id,'email'=>$email,'role'=>$role,'kind'=>$kind,'expires_at'=>$this->now()+604800,'url'=>$this->config['base_url'].'/accounts-v1.28.0.html#invite='.$t]];
+            return ['invitation'=>['id'=>$id,'email'=>$email,'role'=>$role,'kind'=>$kind,'expires_at'=>$this->now()+604800,'url'=>$this->config['base_url'].'/accounts-v1.29.0.html#invite='.$t]];
         case 'invitation_preview':
         case 'accept_invitation':
             $this->limited('invite.token',$this->ip,30,900);$t=$in['token']??'';if(!is_string($t)||!preg_match('/^[a-f0-9]{64}$/D',$t))vl_fail('invalid_invite','This invitation is invalid or has expired.');
