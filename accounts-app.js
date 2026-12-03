@@ -7,10 +7,13 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const field=(label,name,type='text',extra='')=>`<label>${label}<input name="${name}" type="${type}" ${extra}></label>`;
 const date=value=>new Date(Number(value)*1000).toLocaleString();
 const roles=user=>user?.roles||[];
-let session=null,section='profile',busy=false,pending=null,notice='',adminPage=1,adminQuery='';
-const fragment=new URLSearchParams(location.hash.slice(1));
-for(const kind of ['verify','reset','invite'])if(fragment.has(kind)){pending={kind,token:fragment.get(kind)};break;}
-if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+let session=null,section='profile',busy=false,pending=null,queuedLink=null,notice='',adminPage=1,adminQuery='';
+function readIncomingLink(){
+  const fragment=new URLSearchParams(location.hash.slice(1));let link=null;
+  for(const kind of ['verify','reset','invite'])if(fragment.has(kind)){link={kind,token:fragment.get(kind)};break;}
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);return link;
+}
+pending=readIncomingLink();
 try{notice=sessionStorage.getItem('vision-lab-account-notice')||'';sessionStorage.removeItem('vision-lab-account-notice');}catch{}
 $('account-navigation').innerHTML=workspaceMenuMarkup({version,workspace:'accounts'});
 initWorkspaceMenu({element:$('account-navigation').firstElementChild});
@@ -26,12 +29,13 @@ async function run(fn){
   if(busy)return;busy=true;message('Working…');const disabled=[...document.querySelectorAll('button[type=submit],button[data-write]')].filter(control=>!control.disabled);for(const control of disabled)control.disabled=true;
   try{await fn();if($('account-status').textContent==='Working…')message('Saved.','success');}
   catch(error){message(error.message,'error');if(error.status===401){session=await api.refresh().catch(()=>null);await render();message(error.message,'error');}}
-  finally{busy=false;for(const control of disabled)if(control.isConnected)control.disabled=false;}
+  finally{busy=false;for(const control of disabled)if(control.isConnected)control.disabled=false;drainIncomingLink();}
 }
+function drainIncomingLink(){if(!busy&&session&&queuedLink){pending=queuedLink;queuedLink=null;run(async()=>{await render();message('');});}}
 async function post(action,data={}){const result=await api.request(action,data);session=result.session;updateIdentity();return result;}
 function reloadAccount(text){
   try{sessionStorage.setItem('vision-lab-account-notice',text);}catch{}
-  announceAccountChange();location.replace(location.pathname+(pending?`#${pending.kind}=${encodeURIComponent(pending.token)}`:''));
+  announceAccountChange();history.replaceState(null,'',location.pathname+(pending?`#${pending.kind}=${encodeURIComponent(pending.token)}`:''));location.reload();
 }
 function accountForm(){
   const u=session.user;
@@ -134,5 +138,12 @@ async function renderAdmin(prefix=''){
   bind('load-audit',async()=>{const r=await api.request('admin_audit',{},'GET');$('audit-results').innerHTML=`<div class="account-table-wrap"><table><thead><tr><th>When</th><th>Change</th><th>Account</th><th>Reference</th></tr></thead><tbody>${r.audit.map(row=>`<tr><td>${escape(date(row.created_at))}</td><td>${escape(row.action)}</td><td>${escape(row.actor_id?.slice(0,8)||'—')}</td><td>${escape(row.target_id?.slice(0,8)||'—')}</td></tr>`).join('')}</tbody></table></div>`;});
 }
 for(const button of document.querySelectorAll('[data-section]'))button.onclick=()=>run(async()=>{section=button.dataset.section;await render();message('');});
+window.addEventListener('hashchange',()=>{
+  const incoming=readIncomingLink();if(!incoming)return;
+  if(busy||!session){queuedLink=incoming;return;}
+  pending=incoming;run(async()=>{await render();message('');});
+});
+busy=true;
 try{session=await api.refresh();await render();if(notice)message(notice,'success');else if($('account-status').textContent==='Loading accounts…')message('');}
-catch(error){message(error.message,'error');$('account-content').innerHTML='<article class="account-card"><h1>Set up accounts</h1><p>Run the first-time installer on your PHP hosting account.</p><div class="account-actions"><a class="account-button" href="./install.php">Open installer</a><button id="retry-accounts" class="secondary">Retry connection</button></div></article>';$('retry-accounts').onclick=()=>location.reload();}
+catch(error){message(error.message,'error');$('account-content').innerHTML='<article class="account-card"><h1>Set up accounts</h1><p>Run the first-time installer on your PHP hosting account.</p><div class="account-actions"><a class="account-button" href="./install.php">Open installer</a><button id="retry-accounts" class="secondary">Retry connection</button></div></article>';$('retry-accounts').onclick=()=>run(async()=>{session=await api.refresh();await render();message('');});}
+finally{busy=false;drainIncomingLink();}

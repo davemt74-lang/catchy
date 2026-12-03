@@ -72,7 +72,7 @@ for(const [engine,viewport]of [['chromium',{width:1440,height:1000}],['chromium'
     await admin.locator('[data-edit-user]').click();await form(admin,'admin-user-form',{trainer:true,active:true,current_password:password});await admin.getByText('Account access updated.',{exact:true}).waitFor();check((await api(customer,'session')).body.session.user===null,'admin access changes revoke the target session');
     check(errors.length===0,'no browser JavaScript errors');await admin.screenshot({path:join(out,tag+'.png'),fullPage:true});
     reports.push({engine,viewport,status:'passed',checks});
-  }catch(error){await primary?.screenshot({path:join(out,tag+'-failure.png'),fullPage:true}).catch(()=>{});await writeFile(join(out,tag+'-error.txt'),String(error.stack)+'\n'+errors.join('\n'));throw error;}
+  }catch(error){let index=0;const states=[];for(const context of contexts)for(const page of context.pages()){await page.screenshot({path:join(out,tag+'-failure-'+index+'.png'),fullPage:true}).catch(()=>{});states.push({index,status:await page.locator('#account-status').textContent().catch(()=>null)});index++;}await writeFile(join(out,tag+'-error.txt'),String(error.stack)+'\n'+errors.join('\n')+'\n'+JSON.stringify(states));throw error;}
   finally{for(const c of contexts)await c.close();await browser.close();}
 }
 await writeFile(join(out,'summary.json'),JSON.stringify(reports,null,2)+'\n');console.log(JSON.stringify(reports.map(({engine,viewport,checks})=>({engine,viewport,checks:checks.length,status:'passed'}))));
