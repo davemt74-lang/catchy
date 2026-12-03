@@ -7,15 +7,16 @@ function install_escape(string $v): string { return htmlspecialchars($v,ENT_QUOT
 $error='';$locked=false;$codePath='';$configured=null;$csrf='';$suggested='';
 try{
     $public=realpath($_SERVER['DOCUMENT_ROOT']??'');if(!$public||!vl_is_within(__DIR__,$public))throw new RuntimeException('The installer must run from your public website folder.');
-    $configPath=getenv('VISION_LAB_ACCOUNTS_CONFIG')?:dirname($public).'/vision-lab-accounts.php';
+    $configPath=getenv('VISION_LAB_ACCOUNTS_CONFIG')?:vl_private_parent($public).'/vision-lab-accounts.php';
+    $configParent=realpath(dirname($configPath));if(!$configParent||vl_is_within($configParent,vl_public_boundary($public)))throw new RuntimeException('Account configuration must be outside the public website folder.');
     if(is_file($configPath)){
         $configured=vl_load_config($_SERVER);$svc=new VLAccounts($configured);
         $locked=(bool)$svc->db->query("SELECT user_id FROM roles WHERE role='admin' LIMIT 1")->fetch();
     }
     if(!$locked){
-        $setup=dirname($public).'/vision-lab-setup-'.substr(hash('sha256',__DIR__),0,12);
+        $setup=vl_private_parent($public).'/vision-lab-setup-'.substr(hash('sha256',__DIR__),0,12);
         if(!is_dir($setup)&&!mkdir($setup,0700,true)&&!is_dir($setup))throw new RuntimeException('Create a writable private folder above public_html, then retry.');
-        $private=realpath($setup);if(!$private||vl_is_within($private,$public))throw new RuntimeException('The setup folder must be outside the public website folder.');
+        $private=realpath($setup);if(!$private||vl_is_within($private,vl_public_boundary($public)))throw new RuntimeException('The setup folder must be outside the public website folder.');
         $lock=fopen($private.'/install.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Setup is busy. Retry in a moment.');
         chmod($private.'/install.lock',0600);$codePath=$private.'/setup-code.txt';
         if(!is_file($codePath)){
@@ -41,7 +42,7 @@ try{
             $name=vl_text($_POST['name']??null,80,'name');$email=vl_email($_POST['email']??null);$password=vl_password($_POST['password']??null);
             if($password!==($_POST['confirm_password']??null))throw new RuntimeException('The passwords do not match.');
             $base=vl_text($_POST['base_url']??null,300,'site URL');$from=vl_email($_POST['mail_from']??$email);
-            $config=$configured??['base_url'=>rtrim($base,'/'),'state_dir'=>dirname($public).'/vision-lab-accounts-state-'.substr(hash('sha256',__DIR__),0,12),'setup_key'=>$ownerKey,'mail_from'=>$from];
+            $config=$configured??['base_url'=>rtrim($base,'/'),'state_dir'=>vl_private_parent($public).'/vision-lab-accounts-state-'.substr(hash('sha256',__DIR__),0,12),'setup_key'=>$ownerKey,'mail_from'=>$from];
             $service=new VLAccounts($config+['document_root'=>$public]);
             if(!$configured){
                 $f=fopen($configPath,'x');if(!$f)throw new RuntimeException('Account configuration was created by another setup. Refresh this page.');chmod($configPath,0600);fwrite($f,"<?php\nreturn ".var_export($config,true).";\n");fclose($f);

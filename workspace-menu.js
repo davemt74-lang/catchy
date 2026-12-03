@@ -1,3 +1,4 @@
+import {accountContext} from './account-context.js';
 /** Shared navigation only. The owning editor controls capture and review. */
 const menuDestinations = Object.freeze([
   { key: 'canvas', label: 'Pinch Canvas', entry: 'launch', icon: '<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>' },
@@ -5,6 +6,7 @@ const menuDestinations = Object.freeze([
   { key: 'hands', label: 'Hand training', entry: 'hand-training', icon: '<path d="M8 12V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-5a2 2 0 0 1 4 0v8c0 5-3 8-7 8-3 0-5-2-7-5l-3-5a2 2 0 0 1 3-2l3 3"/>' },
   { key: 'compare', label: 'Compare movements', entry: 'compare', icon: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M6 9l3 3-3 3m12-6-3 3 3 3"/>' },
   { key: 'catch', label: 'Catch Lab', entry: 'catch', icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>' },
+  { key: 'accounts', label: 'Accounts & venues', entry: 'accounts', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>' },
 ]);
 const menuSvg = paths => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const menuMark = menuSvg('<path d="m6 18 12-12"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/>');

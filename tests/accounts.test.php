@@ -79,6 +79,8 @@ try{
     $customer->ok('change_password',['current_password'=>'A different password 456!','password'=>'A secure password 123!']);
     $inj=$admin->ok('create_venue',['name'=>"Quote '); DROP TABLE users; --",'city'=>'Phoenix','timezone'=>'UTC']);same($admin->ok('venue',['venue_id'=>$inj['venue_id']],'GET')['venue']['name'],"Quote '); DROP TABLE users; --",'prepared statements preserve quoted text');
     $admin->fail('create_venue',['name'=>'Invalid zone','city'=>'Phoenix','timezone'=>'Invented/Timezone'],400,'invalid_timezone');
+    $admin->fail('venue',['venue_id'=>['injected']],400,'invalid_reference','GET');
+    $admin->fail('admin_user',['user_id'=>$customerId,'roles'=>[['admin'],'customer'],'active'=>true,'current_password'=>'A secure password 123!'],400,'invalid_role');
     $admin->fail('admin_user',['user_id'=>$customerId,'roles'=>['customer','admin'],'active'=>true,'current_password'=>'bad'],403,'reauthentication_required');
     $admin->ok('admin_user',['user_id'=>$customerId,'roles'=>['customer','admin'],'active'=>true,'current_password'=>'A secure password 123!']);
     $customer=login($svc,'customer@example.test','customer-admin');$customer->ok('admin_users',[],'GET');
@@ -88,6 +90,7 @@ try{
     $admin->ok('logout');same($admin->ok('session',[],'GET')['session']['user'],null,'logout clears authenticated session');
     $bad=$config;$bad['state_dir']=$root.'/public/exposed';try{new VLAccounts($bad);throw new RuntimeException('public database accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public database rejected');}
     $bad=$config;$bad['base_url']='http://public.example/pinch';try{new VLAccounts($bad);throw new RuntimeException('public HTTP accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public accounts require HTTPS');}
+    mkdir($root.'/public_html/addon',0700,true);$bad=$config;$bad['document_root']=$root.'/public_html/addon';$bad['state_dir']=$root.'/public_html/exposed';try{new VLAccounts($bad);throw new RuntimeException('addon-domain public parent accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','addon-domain storage stays above public_html');}
     echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting']],JSON_PRETTY_PRINT)."\n";
 }finally{
     $it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST);foreach($it as $p){if($p->isDir())rmdir($p->getPathname());else unlink($p->getPathname());}rmdir($root);

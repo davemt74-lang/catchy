@@ -1,3 +1,4 @@
+import {localAccountKey} from './account-context-v1.19.0.js';
 import { guideBodyPractice, BodyPracticeSession } from './body-practice-v1.19.0.js';
 import { trainingReadiness, trainingLiveFeedback, inspectTrainingRecording, TrainingFeedbackView } from './training-feedback-v1.19.0.js';
 import { mountRecordingCountdown } from './recording-countdown-v1.19.0.js';
@@ -26,7 +27,7 @@ const now = () => performance.now();
 const clone = value => structuredClone(value);
 const seconds = ms => `${(ms / 1000).toFixed(2)} s`;
 const human = value => String(value || '').replaceAll('-', ' ');
-const preferenceKey = 'pinch-motion-preferences-v1';
+const preferenceKey = localAccountKey('pinch-motion-preferences-v1');
 let preferences = { mirror: true, keepCamera: true };
 try { const saved = JSON.parse(localStorage.getItem(preferenceKey) || '{}');
   for (const key of ['mirror', 'keepCamera']) if (typeof saved[key] === 'boolean') preferences[key] = saved[key];
@@ -41,9 +42,9 @@ function element(tag, content, className) { const node = document.createElement(
 function download(name, content) { const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
   const a = element('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 
-const trainingStores = { camera: new MotionStore(), simulated: new MotionStore({ allowSimulated: true }) };
-const videoStores = { camera: new MotionVideoStore(), simulated: new MotionVideoStore({ allowSimulated: true }) };
-const comparisonStores = { camera: new ComparisonStore(), simulated: new ComparisonStore({ allowSimulated: true }) };
+const trainingStores = { camera: new MotionStore({name:localAccountKey('pinch-motion-examples-v2')}), simulated: new MotionStore({ allowSimulated: true,name:localAccountKey('pinch-motion-practice-v2') }) };
+const videoStores = { camera: new MotionVideoStore({name:localAccountKey('pinch-motion-video-v1')}), simulated: new MotionVideoStore({ allowSimulated: true,name:localAccountKey('pinch-motion-video-practice-v1') }) };
+const comparisonStores = { camera: new ComparisonStore({name:localAccountKey('pinch-motion-comparisons-v1')}), simulated: new ComparisonStore({ allowSimulated: true,name:localAccountKey('pinch-motion-comparisons-practice-v1') }) };
 let recordingDelay,reviewFeedback=null,captureIssue=null,canRetryAttempt=false;
 const feedbackView=new TrainingFeedbackView();
 const practiceSession=new BodyPracticeSession();
