@@ -78,7 +78,7 @@ export class LivePracticeSession {
     if(!finite(now)||now<this.lastClock)return this.pause('clock-changed');
     this.elapsedMs+=now-this.lastClock;this.lastClock=now;
     if(this.elapsedMs>=1800000)return this.end('Session reached 30 minutes.');
-    if(now-(this.lastAt??this.captureStart)>600)return this.pause('tracking-gap');
+    if(this.lastAt!==null&&now-this.lastAt>600)return this.pause('tracking-gap');
     return this.snapshot();
   }
   pause(reason='paused') {

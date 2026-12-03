@@ -39,6 +39,7 @@ export class LivePracticeClient {
       if(generation!==this.generation)return;
       if(!valid){this.end('Saved teaching changed or could not be checked. This unfinished match was excluded. Start a new session.');return;}
     }
+    if(this.starting){this.readyAt=this.clock();this.lastObservationAt=null;}
     clearTimeout(this.timeout);this.inflight=null;this.state=state;this.starting=false;this.resolveStart?.();this.resolveStart=null;this.emit();
     if(state.phase!=='active') {this.kill();return;}
     const next=this.pending;this.pending=null;if(next)this.send(next);
@@ -46,6 +47,7 @@ export class LivePracticeClient {
   observe(frame) {
     if(!this.active||!this.worker||this.starting)return;
     const row={frame,now:this.clock()};
+    this.lastObservationAt=row.now;
     if(!this.inflight){this.send({type:'frames',frames:[row]});return;}
     this.pending??={type:'frames',frames:[],bucketAt:-Infinity};
     const rows=this.pending.frames;
@@ -56,6 +58,7 @@ export class LivePracticeClient {
   tick(now=this.clock()) {
     if(!this.active)return;
     if(!this.isCurrent()){this.end('Teaching or practice context changed. Start a new session.');return;}
+    if(!this.starting&&now-(this.lastObservationAt??this.readyAt)>600){this.pause('tracking-gap');return;}
     if(this.inflight||now-this.lastTick<200)return;this.lastTick=now;this.send({type:'tick',now});
   }
   pause(reason='Practice paused.') {

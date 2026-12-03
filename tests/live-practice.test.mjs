@@ -5,6 +5,11 @@ import {LivePracticeClient} from '../live-practice-client.js';
 import {makeHandTrainingDemo,prepareHandRecognizer} from '../personal-hand-training.js';
 import {makeMotionSample} from '../motion-fixtures.js';
 import {prepareCustomBodyRecognizer} from '../custom-body-recognition.js';
+import {Worker as NodeWorker} from 'node:worker_threads';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 const handSample=(kind='pinch',variant=1)=>({...makeHandTrainingDemo({kind,variant,label:kind,profileId:'live-profile'}),source:'camera'});
 const bodySample=(kind='waving',seed=1)=>makeMotionSample({kind,seed,label:kind,source:'camera',durationMs:2600,cycles:1});
@@ -72,6 +77,8 @@ test('pause during an asynchronous teaching check cannot commit a late rep',asyn
 test('cancel while checking teaching prevents a late worker start',async()=>{let resolve;let created=0;const c=new LivePracticeClient({Worker:class{constructor(){created++;}},validateCurrent:()=>new Promise(r=>resolve=r)});const p=c.start(options('hand'));c.pause('camera-stop');resolve(true);await p;assert.equal(created,0);assert.equal(c.active,false);});
 test('worker failure preserves completed progress as a resumable summary',async()=>{const {c,w}=await clientFixture();w.onerror();assert.equal(c.state.phase,'paused');assert.equal(c.state.detections,0);assert.equal(c.resumable,true);assert.equal(w.terminated,true);});
 test('practice export contains session summaries without skeletons or model features',async()=>{const {c}=await clientFixture();const report=JSON.parse(c.export());assert.equal(report.contract,'pinch.live-practice.v1');assert.doesNotMatch(JSON.stringify(report),/landmarks|features|frames|bufferCount|windowMs/);c.dispose();});
+test('the first tracking timeout begins after worker readiness',async()=>{const {c}=await clientFixture();c.tick(1601);assert.equal(c.state.phase,'paused');assert.equal(c.state.detections,0);});
+test('model initialization cannot make the first fresh camera observation stale',()=>{const s=session('body'),sample=bodySample();s.observe(frameFor('body',sample,0,5000),5000);assert.equal(s.phase,'active');assert.equal(s.buffer.length,1);s.tick(5601);assert.equal(s.phase,'paused');});
 
 // Real feature extraction and unchanged DTW metrics, using fresh camera-shaped input.
 for(const kind of ['hand','body'])test(`${kind}: the continuous window classifies fresh synthetic camera geometry`,()=>{
@@ -110,4 +117,17 @@ test('deferred batch observations preserve a continuous body movement across a l
  for(let offset=0;offset<rows.length;offset+=16){const chunk=rows.slice(offset,offset+16);for(let i=0;i<chunk.length;i++){const at=1000+chunk[i].t_ms;s.observe(frameFor('body',sample,offset+i,at),at,i<chunk.length-1);}}
  for(let at=3650;at<=4500;at+=50)s.observe(frameFor('body',sample,rows.length-1,at),at);
  assert.equal(s.phase,'active');assert.equal(s.counts.waving,1);assert.equal(s.interruptions,0);
+});
+test('the actual recognition worker handles 100 templates and bounded observation batches',{timeout:30000},async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'live-worker-test-')),wrapper=join(dir,'worker.mjs'),workerURL=new URL('../live-practice-worker.js',import.meta.url).href;
+ await writeFile(wrapper,`import {parentPort} from 'node:worker_threads';globalThis.self={postMessage:data=>parentPort.postMessage(data)};await import(${JSON.stringify(workerURL)});parentPort.on('message',data=>self.onmessage({data}));`);
+ class Worker{constructor(){this.inner=new NodeWorker(pathToFileURL(wrapper));this.inner.on('message',data=>this.onmessage?.({data}));this.inner.on('error',e=>this.onerror?.(e));}postMessage(v){this.inner.postMessage(v);}terminate(){return this.inner.terminate();}}
+ const model=prepareCustomBodyRecognizer(Array.from({length:100},(_,i)=>bodySample('waving',i+1))),input=bodySample('waving',999);let now=1000;
+ const c=new LivePracticeClient({Worker,clock:()=>now});const idle=async()=>{const until=performance.now()+15000;while(c.inflight&&performance.now()<until)await new Promise(r=>setTimeout(r,2));assert.equal(c.inflight,null);assert.equal(c.state.phase,'active',c.state.reason);};
+ try{
+  await c.start({kind:'body',model});
+  const timeline=Array.from({length:85},(_,i)=>Math.min(input.frames.length-1,i));
+  for(let start=0;start<timeline.length;start+=16){for(let i=start;i<Math.min(start+16,timeline.length);i++){now=1000+i*50;c.observe(frameFor('body',input,timeline[i],now));}await idle();}
+  assert.equal(c.state.detections,1);assert.equal(c.state.counts.waving,1);assert.equal(c.state.interruptions,0);assert.ok(c.state.bufferCount<=340);
+ }finally{c.dispose();await rm(dir,{recursive:true,force:true});}
 });
