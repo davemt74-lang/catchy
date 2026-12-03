@@ -12,15 +12,22 @@ const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
 const live=json('live/live.json');
 const accounts=json('accounts/summary.json'),accountUnit=json('accounts-unit.json');
-assert.equal(accountUnit.status,'passed');assert.ok(accountUnit.checks>=167);assert.equal(accountUnit.sections.length,12);
+assert.equal(accountUnit.status,'passed');assert.ok(accountUnit.checks>=215);assert.equal(accountUnit.sections.length,15);
 assert.equal(accounts.length,4);assert.ok(accounts.every(r=>r.status==='passed'&&r.checks.length>=24));
 assert.equal(live.length,4);assert.ok(live.every(r=>r.status==='passed'&&r.checks.length>=30&&!r.errors.length&&!r.missing.length));
+for(const report of live)for(const editor of ['hand','body'])for(const check of [
+  'explicit End saves the session to the signed-in account',
+  'completed routine retains a retry record after losing the server acknowledgement',
+  'retry after reload saves once, progress separates wrong movements, suggested reps stay editable',
+  'fresh browser retrieves the account sessions without local camera teaching',
+  'another signed-in account cannot read the first account history',
+])assert.ok(report.checks.includes(`${editor}: ${check}`),`Missing ${editor} verification: ${check}`);
 assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=46&&!r.errors.length&&!r.missing.length));
 assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=38&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=602); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=609); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -28,6 +35,11 @@ const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
+  'Account training history':['in-place SQLite migration preserves prior account records','hand and body End controls save private summaries','completed routines restore across devices with no camera or local teaching'],
+  'Account history boundaries':['signed-in ownership is enforced on every read and write','connected trainers and platform administrators only see their own history','old browser identity rejected on account change'],
+  'Retry-safe session saves':['lost acknowledgements keep one pending summary per account','reload retries against the same authenticated owner and idempotency key','races and repeat requests do not inflate stored progress'],
+  'Movement progress':['per-name totals separate hand channels and editor data','wrong movements contribute detections but not guided reps','untouched later targets and cursor pagination are verified'],
+  'Suggested routine':['short plans prefer unfinished reps in recent practice','choices respect the current teaching and hand channel','the existing routine fields remain editable and the camera stays off'],
   'First-time owner installer':['real PHP form creates first admin and signs in','server-generated code stays above public_html','incorrect code rejected; completed installer locked across browsers'],
   'Registration and verification':['customer plus optional trainer role; no self-admin registration','real PHP mail transport and one-use verification links','email verification required for venue and trainer connections'],
   'Password recovery':['captured PHP email opens real reset form','single-use expiring hashed token; generic response for unknown accounts','password change and reset revoke prior sessions'],
@@ -90,14 +102,14 @@ const evidence = {
   'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
   'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.28.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report = { version:'1.29.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   scope:'Software acceptance: real PHP/SQLite accounts and synthetic camera observations. Hosting/email and physical webcam acceptance pending.',
   tests, rally, archive, performance, editors, teaching, live, accounts, accountUnit,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
-  limitations:['No physical webcam/real-person gesture validation','Real hosting PHP extensions, private directory write access and inbox delivery require installation testing','Account training examples remain browser-local; shared progress and server session history are later work','Assistance and steering are game mappings; no physical depth is reconstructed',
+  limitations:['No physical webcam/real-person gesture validation','Real hosting PHP extensions, private directory write access and inbox delivery require installation testing','Only personal practice summaries sync; account teaching examples remain browser-local','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.28.0'; mkdirSync(out,{recursive:true});
+const out='docs/results/v1.29.0'; mkdirSync(out,{recursive:true});
 for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors,teaching,live,accounts,'accounts-unit':accountUnit}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));

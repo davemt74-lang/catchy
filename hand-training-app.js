@@ -56,17 +56,18 @@ const validationView = new GuidedValidationView($('hand-validation-session'),{
 });
 const livePractice=new LivePracticeClient({
   onChange:()=>updateControls(),
+  onFinish:state=>livePracticeView.save(state),
   isCurrent:()=>!appClosed&&preferences.source==='camera'&&profileId===livePractice.options?.model.profile_id&&model?.model_id===livePractice.options?.model.model_id&&$('training-hand').value===livePractice.options?.hand,
   validateCurrent:async()=>{const expected=livePractice.options?.model;if(!expected||preferences.source!=='camera'||expected.profile_id!==profileId)return false;const current=await store.getModel(profileId,'camera');if(current?.model_id!==expected.model_id){await refreshData();return false;}return true;}
 });
 const livePracticeView=new LivePracticeView($('hand-live-practice'),{
   camera:()=>$('start-camera').click(),start:options=>run(()=>requestLivePractice(options)),
   resume:()=>run(()=>requestLivePractice(livePractice.options,true)),
-  stop:()=>{if(recordingDelay.timer.snapshot().kind==='live-practice')recordingDelay.timer.cancel('Practice countdown canceled.');livePractice.end();updateControls();},
+  stop:()=>{if(recordingDelay.timer.snapshot().kind==='live-practice')recordingDelay.timer.cancel('Practice countdown canceled.');else livePractice.finish();updateControls();},
   teach:label=>run(()=>{if(activity||review||recordingDelay.timer.active)throw Error('Finish the current recording first.');livePractice.end('Returning to teaching.');$('motion-name').value=label;labShell.select('capture');announce('Record, replay and Save a clearer example, then start a fresh practice session.');}),
   export:()=>download(JSON.parse(livePractice.export()),'pinch-hand-live-practice.json')
-});
-function renderLivePractice(){const labels=model?.source==='camera'?[...new Set(model.training.filter(row=>row.hand===$('training-hand').value).map(row=>row.label))].sort():[];livePracticeView.render(livePractice.state,{key:`${model?.model_id}:${$('training-hand').value}:${preferences.source}`,labels,busy:busy||!!activity||!!review||!!editorMode,cameraRunning:camera.running||!!camera.starting,canStart:storageReady&&!!profileId&&!!labels.length&&preferences.source==='camera'&&camera.running&&camera.active,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});}
+},'hand');
+function renderLivePractice(){const channel=$('training-hand').value,labels=model?.source==='camera'?[...new Set(model.training.filter(row=>row.hand===channel).map(row=>row.label))].sort():[];livePracticeView.render(livePractice.state,{key:`${model?.model_id}:${channel}:${preferences.source}`,labels,channel,busy:busy||!!activity||!!review||!!editorMode,cameraRunning:camera.running||!!camera.starting,canStart:storageReady&&!!profileId&&!!labels.length&&preferences.source==='camera'&&camera.running&&camera.active,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});}
 function requestLivePractice(options,resume=false){
   if(activity||review||editorMode||recordingDelay.timer.active||livePractice.active)throw Error('Finish the current recording or practice first.');
   if(!model||preferences.source!=='camera'||!camera.running||!camera.active)throw Error('Teach camera movements and start the camera first.');
@@ -421,7 +422,7 @@ async function begin(kind,tag=null) {
 action('record-example', () => requestCapture('example')); action('record-attempt', () => requestCapture('attempt'));
 for (const id of ['stop-recording', 'stop-attempt', 'dock-stop']) $(id).addEventListener('click', () => finishCapture());
 function finishCapture() {
-  if(livePractice.active){livePractice.end();updateControls();return;}
+  if(livePractice.active){livePractice.finish();updateControls();return;}
   if (!activity) { recordingDelay.timer.cancel(); return; }
   recordingDelay.timer.cancel('Recording stopped.');
   let packet;

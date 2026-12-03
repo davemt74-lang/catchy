@@ -64,6 +64,69 @@ try{
     $trainer->ok('remove_member',['venue_id'=>$venue,'user_id'=>$customerId]);$customer->fail('venue',['venue_id'=>$venue],403,'forbidden','GET');
     $trainer->ok('invite_customer',['email'=>'customer@example.test']);$i=$trainer->last['body']['invitation'];parse_str(parse_url($i['url'],PHP_URL_FRAGMENT),$parts);$customer->ok('accept_invitation',['token'=>$parts['invite']]);
     same(count($customer->ok('dashboard',[],'GET')['connections']),1,'customer sees accepted trainer connection');
+    // Apply the additive migration to a populated account database without any training tables.
+    $svc->db->exec('DROP TABLE training_movements; DROP TABLE training_sessions;');
+    $updated = new VLAccounts($config, null, fn()=>$GLOBALS['time']);
+    same((int)$updated->db->query('SELECT COUNT(*) FROM training_sessions')->fetchColumn(),0,'upgrade initializes private training history');
+    same(count($customer->ok('dashboard',[],'GET')['connections']),1,'upgrade preserves existing account and venue data');
+    $ownerScope=['account_id'=>$customerId,'kind'=>'hand'];
+    $guest=new Browser($svc,'training-guest');
+    $guest->fail('training_history',$ownerScope,401,'sign_in_required','GET');
+    $guest->fail('save_training_session',['account_id'=>$customerId],401,'sign_in_required');
+    $trainer->fail('training_history',$ownerScope,409,'account_changed','GET');
+    $trainer->fail('training_progress',$ownerScope,409,'account_changed','GET');
+    $admin->fail('training_history',$ownerScope,409,'account_changed','GET');
+    $trainer->fail('save_training_session',['account_id'=>$customerId],409,'account_changed');
+    same($customer->ok('training_history',$ownerScope,'GET')['sessions'],[],'new training history is empty');
+    $save=['account_id'=>$customerId,'summary'=>[
+        'session_id'=>'d823dd20-81f0-4415-b9ce-858d2ba7cd72','kind'=>'hand','channel'=>'right','mode'=>'routine','status'=>'completed',
+        'started_at'=>'2026-12-03T12:15:20.035Z','elapsed_ms'=>24903,'interruptions'=>1,
+        'recognized'=>[['label'=>'Pinch','detections'=>3],['label'=>'Fist','detections'=>1]],
+        'routine'=>[['label'=>'Pinch','reps'=>2,'counted'=>2],['label'=>'Fist','reps'=>1,'counted'=>1]],
+    ]];
+    $customer->fail('save_training_session',$save,405,'method_not_allowed','GET');
+    same($customer->call('save_training_session',$save,'POST','stale-token')['status'],403,'training writes require the current CSRF token');
+    same($customer->ok('save_training_session',$save)['saved_session_id'],$save['summary']['session_id'],'completed training session is saved');
+    $retry=$save;$retry['summary']['recognized']=array_reverse($retry['summary']['recognized']);
+    $customer->ok('save_training_session',$retry);
+    $bad=$save;$bad['summary']['interruptions']=2;$customer->fail('save_training_session',$bad,409,'training_session_conflict');
+    $bad=$save;$bad['summary']['frames']=[];$customer->fail('save_training_session',$bad,400,'invalid_training_summary');
+    $bad=$save;$bad['summary']['started_at']='2026-11-31T12:15:20.035Z';$customer->fail('save_training_session',$bad,400,'invalid_training_summary');
+    $bad=$save;$bad['summary']['routine'][0]['counted']=1;$customer->fail('save_training_session',$bad,400,'invalid_training_summary');
+    $bad=$save;$bad['summary']['recognized'][1]['detections']=0;$customer->fail('save_training_session',$bad,400,'invalid_training_summary');
+    $own=$customer->ok('training_history',$ownerScope,'GET')['sessions'];
+    same(count($own),1,'retry retains one saved training session');
+    same($own[0]['detections'],4,'observed detections are separate from counted routine reps');
+    same($own[0]['routine'],$save['summary']['routine'],'history retains ordered rep targets and counts');
+    same($own[0]['interruptions'],1,'history retains tracking interruptions');
+    $progress=$customer->ok('training_progress',$ownerScope,'GET')['movements'];
+    $pinch=array_values(array_filter($progress,fn($row)=>$row['label']==='Pinch'))[0];
+    same(array_map('intval',[$pinch['sessions'],$pinch['detections'],$pinch['counted_reps'],$pinch['target_reps']]),[1,3,2,2],'idempotent progress separates detections and guided reps');
+    same($trainer->ok('training_history',['account_id'=>$trainerId,'kind'=>'hand'],'GET')['sessions'],[],'connected trainer receives only their own history');
+    $customer->ok('save_training_session',['account_id'=>$customerId,'summary'=>array_replace($save['summary'],[
+        'session_id'=>'d823dd20-81f0-4415-b9ce-858d2ba7cd73','channel'=>'left','mode'=>'free','status'=>'ended','routine'=>[],
+    ])]);
+    $progress=$customer->ok('training_progress',$ownerScope,'GET')['movements'];
+    same(array_column(array_values(array_filter($progress,fn($row)=>$row['label']==='Pinch')),'channel'),['left','right'],'different hand channels keep separate movement totals');
+    $bodyScope=['account_id'=>$customerId,'kind'=>'body'];
+    for($index=1;$index<=12;$index++){
+        $label='Move '.$index;
+        $customer->ok('save_training_session',['account_id'=>$customerId,'summary'=>array_replace($save['summary'],[
+            'session_id'=>sprintf('e823dd20-81f0-4415-b9ce-%012d',$index),'kind'=>'body','channel'=>null,'status'=>'ended',
+            'recognized'=>[['label'=>$label,'detections'=>1]],
+            'routine'=>[['label'=>$label,'reps'=>3,'counted'=>1],['label'=>'Next '.$index,'reps'=>3,'counted'=>0]],
+        ])]);
+    }
+    $device=login($updated,'customer@example.test','training-second-device');
+    $first=$device->ok('training_history',$bodyScope,'GET');
+    $next=$device->ok('training_history',$bodyScope+['before'=>$first['next_before']],'GET');
+    same([count($first['sessions']),count($next['sessions']),$next['next_before']],[10,2,null],'body history persists across login and paginates');
+    check(count(array_unique(array_column(array_merge($first['sessions'],$next['sessions']),'session_id')))===12,'history pages do not repeat sessions');
+    $moves=$device->ok('training_progress',$bodyScope,'GET');
+    $more=$device->ok('training_progress',$bodyScope+['offset'=>$moves['next_offset']],'GET');
+    same([count($moves['movements']),count($more['movements']),$more['next_offset']],[20,4,null],'progress pages include unrecognized routine targets');
+    $device->fail('training_progress',$bodyScope+['offset'=>'-1'],400,'invalid_training_cursor','GET');
+    $device->fail('training_history',$bodyScope+['before'=>'0'],400,'invalid_training_cursor','GET');
     same(count($admin->ok('dashboard',[],'GET')['connections']),0,'unrelated admin gets no private connection access');
     $admin->fail('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId],403,'forbidden');$customer->ok('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId]);same(count($trainer->ok('dashboard',[],'GET')['connections']),0,'customer can revoke connection');
     $expired=$trainer->ok('invite_customer',['email'=>'customer@example.test'])['invitation'];parse_str(parse_url($expired['url'],PHP_URL_FRAGMENT),$parts);$time+=604801;$customer->ok('session',[],'GET');
@@ -93,7 +156,7 @@ try{
     $bad=$config;$bad['state_dir']=$root.'/public/exposed';try{new VLAccounts($bad);throw new RuntimeException('public database accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public database rejected');}
     $bad=$config;$bad['base_url']='http://public.example/pinch';try{new VLAccounts($bad);throw new RuntimeException('public HTTP accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public accounts require HTTPS');}
     mkdir($root.'/public_html/addon',0700,true);$bad=$config;$bad['document_root']=$root.'/public_html/addon';$bad['state_dir']=$root.'/public_html/exposed';try{new VLAccounts($bad);throw new RuntimeException('addon-domain public parent accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','addon-domain storage stays above public_html');}
-    echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting']],JSON_PRETTY_PRINT)."\n";
+    echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting','private training history','training summary persistence','movement progress']],JSON_PRETTY_PRINT)."\n";
 }finally{
     $it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST);foreach($it as $p){if($p->isDir())rmdir($p->getPathname());else unlink($p->getPathname());}rmdir($root);
 }
