@@ -85,6 +85,7 @@ try{
     $admin->fail('admin_user',['user_id'=>$customerId,'roles'=>['customer','admin'],'active'=>true,'current_password'=>'bad'],403,'reauthentication_required');
     $admin->ok('admin_user',['user_id'=>$customerId,'roles'=>['customer','admin'],'active'=>true,'current_password'=>'A secure password 123!']);
     $customer=login($svc,'customer@example.test','customer-admin');$customer->ok('admin_users',[],'GET');
+    same(count($customer->ok('admin_users',['q'=>'customer@example.test'],'GET')['users']),1,'admin account search filters by email');same(count($customer->ok('admin_users',['q'=>'%'],'GET')['users']),0,'admin search escapes wildcard input');
     $newUser=registerUser($svc,'suspend@example.test');$suspendId=$newUser->id();$admin->ok('admin_user',['user_id'=>$suspendId,'roles'=>['customer'],'active'=>false,'current_password'=>'A secure password 123!']);same($newUser->ok('session',[],'GET')['session']['user'],null,'suspension takes effect on existing session');$newUser->fail('login',['email'=>'suspend@example.test','password'=>'A secure password 123!'],401,'invalid_credentials');
     check(count($admin->ok('admin_audit',[],'GET')['audit'])>10,'security changes audited without passwords or bearer tokens');
     $throttle=new Browser($svc,'throttle');for($n=0;$n<10;$n++)$throttle->fail('login',['email'=>'missing-rate@example.test','password'=>'wrong'],401,'invalid_credentials');$throttle->fail('login',['email'=>'missing-rate@example.test','password'=>'wrong'],429,'rate_limited');

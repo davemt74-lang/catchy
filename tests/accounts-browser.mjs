@@ -4,13 +4,13 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const playwright=await import(pathToFileURL(join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright/index.mjs')));
-const base='http://127.0.0.1:18765',publicRoot='/tmp/vision-lab-browser/public',out=process.env.ACCOUNTS_BROWSER_RESULTS||'/tmp/accounts-browser-results',reports=[];
+const base='http://127.0.0.1:18765/pinch',publicRoot='/tmp/vision-lab-browser/public/pinch',out=process.env.ACCOUNTS_BROWSER_RESULTS||'/tmp/accounts-browser-results',reports=[];
 const password='A secure password 123!',nextPassword='A different password 456!',ownerEmail='owner-browser@example.test';
 await mkdir(out,{recursive:true});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function ready(page){await page.waitForFunction(()=>!document.querySelector('#account-status')?.textContent.includes('Loading accounts'));}
 async function nav(page,section){await page.locator(`[data-section="${section}"]`).click();await page.waitForFunction(()=>document.querySelector('#account-status')?.textContent!=='Working…');}
-async function form(page,id,data){for(const [name,value]of Object.entries(data)){const field=page.locator(`#${id} [name="${name}"]`);if(typeof value==='boolean')await field.setChecked(value);else await field.fill(value);}await page.locator(`#${id} button[type="submit"]`).click();}
+async function form(page,id,data){for(const [name,value]of Object.entries(data)){const field=page.locator(`#${id} [name="${name}"]`);if(typeof value==='boolean')await field.setChecked(value);else await field.fill(value);}await page.locator(`#${id} button[type="submit"]`).click();await page.waitForFunction(()=>document.querySelector('#account-status')?.textContent!=='Working…');const error=page.locator('#account-status.error');if(await error.count())throw Error(id+': '+await error.textContent());}
 async function api(page,action,data={},method='GET'){
   return page.evaluate(async({action,data,method})=>{const session=await(await fetch('./api/accounts.php?action=session',{cache:'no-store'})).json();const url=new URL('./api/accounts.php',location);url.searchParams.set('action',action);if(method==='GET')for(const [k,v]of Object.entries(data))url.searchParams.set(k,String(v));const response=await fetch(url,{method,headers:method==='POST'?{'Content-Type':'application/json','X-Vision-CSRF':session.session.csrf}:{},...(method==='POST'?{body:JSON.stringify(data)}:{})});return {status:response.status,body:await response.json()};},{action,data,method});
 }
@@ -52,7 +52,7 @@ for(const [engine,viewport]of [['chromium',{width:1440,height:1000}],['chromium'
     await editor.evaluate(async()=>{const {handTrainingEditor:e}=await import('./hand-training-app-v1.28.0.js');await e.store.createProfile('Customer private teaching');});
     await register(trainer,trainerEmail,true);check((await api(trainer,'session')).body.session.user.roles.includes('trainer'),'trainer registration enables trainer tools');
     const denied=await api(customer,'admin_users');check(denied.status===403,'customer cannot read admin account listings');
-    const cookies=await customer.context().cookies();check(cookies.some(c=>c.name.startsWith('vl_account_')&&c.httpOnly&&c.sameSite==='Lax'),'account cookie is HttpOnly and SameSite=Lax');
+    const cookies=await customer.context().cookies();check(cookies.some(c=>c.name.startsWith('vl_account_')&&c.httpOnly&&c.sameSite==='Lax'&&c.path==='/pinch/'),'account cookie is HttpOnly, SameSite=Lax and installation scoped');
     const badRequests=await customer.evaluate(async()=>{const target='./api/accounts.php?action=profile';const noCsrf=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const wrongType=await fetch(target,{method:'POST',headers:{'Content-Type':'text/plain'},body:'{}'});return [noCsrf.status,wrongType.status];});check(badRequests[0]===403&&badRequests[1]===415,'real HTTP wrapper rejects missing CSRF and non-JSON writes');
     await nav(admin,'venues');await form(admin,'venue-create',{name:'Phoenix '+tag,city:'Phoenix',timezone:'America/Phoenix'});await admin.locator('#venue-invite').waitFor();
     const venues=(await api(admin,'dashboard')).body.venues,venue=venues.find(v=>v.name==='Phoenix '+tag);check(!!venue,'venue creation persists to real SQLite database');check((await api(customer,'venue',{venue_id:venue.id})).status===403,'uninvited account cannot open venue');
