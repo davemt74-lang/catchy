@@ -10,8 +10,8 @@ import subprocess
 import tempfile
 import zipfile
 
-VERSION = "1.27.0"
-ENTRY_PAGES = {"index.html", "motion.html", "vision-lab.html", "hand-training.html", "compare.html", "catch.html"}
+VERSION = "1.28.0"
+ENTRY_PAGES = {"index.html", "motion.html", "vision-lab.html", "hand-training.html", "compare.html", "catch.html", "accounts.html"}
 MODULES = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
            "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
 def release_aliases(names):
@@ -55,7 +55,7 @@ def verify_release(archive, source=None, extract_to=None):
                     "hand-training-v1.19.0.html", "compare-v1.19.0.html", f"catch-v{VERSION}.html",
                     f"motion-v{VERSION}.html", f"hand-training-v{VERSION}.html", f"recording-countdown-v{VERSION}.js",
                     "vendor/hand_landmarker.task", "vendor/pose_landmarker_lite.task",
-                    "vendor/vision_bundle.mjs", "FILES.sha256"]
+                    "vendor/vision_bundle.mjs", "FILES.sha256", "install.php", "api/accounts.php", "api/accounts-core.php", "accounts-v1.28.0.html", "accounts-app-v1.28.0.js", "accounts-v1.28.0.css", "docs/ACCOUNTS-v1.28.0.md"]
         required += [f"{m}-v{VERSION}.js" for m in MODULES]
         required += [f"{m}-v{VERSION}.js" for m in ["live-practice", "live-practice-client", "live-practice-view", "live-practice-worker"]]
         required.append(f"live-practice-v{VERSION}.css")
@@ -89,7 +89,7 @@ def verify_release(archive, source=None, extract_to=None):
         html = z.read(f"catch-v{VERSION}.html").decode()
         if f'src="./catch-app-v{VERSION}.js"' not in html or f"· v{VERSION}</span>" not in html:
             raise ValueError("Incorrect Catch entry page/version")
-        pending = [f"catch-app-v{VERSION}.js", f"motion-app-v{VERSION}.js", f"hand-training-app-v{VERSION}.js", f"compare-app-v{VERSION}.js"]
+        pending = [f"catch-app-v{VERSION}.js", f"motion-app-v{VERSION}.js", f"hand-training-app-v{VERSION}.js", f"compare-app-v{VERSION}.js", f"accounts-app-v{VERSION}.js"]
         visited = set()
         reference = re.compile(r"(?:from\s*|import\s*\(|new URL\s*\()\s*['\"](\.[^'\"]+)['\"]")
         while pending:
@@ -107,13 +107,13 @@ def verify_release(archive, source=None, extract_to=None):
             z.extractall(destination)
             script = """import {pathToFileURL} from 'node:url';
 const root = process.argv[1];
-const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.27.0.js'));
-const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.27.0.js'));
-const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.27.0.js'));
+const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.28.0.js'));
+const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.28.0.js'));
+const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.28.0.js'));
 if(new CatchMotionTracker({naturalThrow:true}).getSnapshot().fresh !== false) throw Error('motion startup');
 if(new CatchGame().getSnapshot().phase !== 'ready') throw Error('game startup');
 if(new CatchDiagnostics().report().schema !== 'pinch.catch.diagnostics.v1') throw Error('diagnostics startup');
-const {trainingReadiness, inspectTrainingRecording} = await import(pathToFileURL(root+'/training-feedback-v1.27.0.js'));
+const {trainingReadiness, inspectTrainingRecording} = await import(pathToFileURL(root+'/training-feedback-v1.28.0.js'));
 if(trainingReadiness({mode:'hand'}).title!=='Start the camera') throw Error('feedback startup');
 if(inspectTrainingRecording(null).status!=='unavailable') throw Error('feedback evidence guard');
 """
@@ -136,3 +136,4 @@ if __name__ == "__main__":
     parser.add_argument("--extract-to", type=Path)
     args = parser.parse_args()
     verify_release(args.archive, args.source, args.extract_to)
+

@@ -17,7 +17,7 @@ const server = createServer(async (req,res) => {
   catch { res.writeHead(404); res.end(); }
 });
 await new Promise(r => server.listen(0,'127.0.0.1',r));
-const url = `http://127.0.0.1:${server.address().port}/catch-v1.27.0.html`;
+const url = `http://127.0.0.1:${server.address().port}/catch-v1.28.0.html`;
 const report = [];
 await mkdir(results,{recursive:true});
 try {
@@ -38,7 +38,7 @@ try {
         try {
         await page.goto(url);
         const center = await page.evaluate(async () => {
-          const {catchLabApp:app} = await import('./catch-app-v1.27.0.js');
+          const {catchLabApp:app} = await import('./catch-app-v1.28.0.js');
           if(!app || app.disposed) throw Error('Catch did not boot');
           window.cancelAnimationFrame(app.frame);
           app.camera.dispose();
@@ -72,7 +72,7 @@ try {
           const result=app.game.getSnapshot();
           return {states,stats:result.stats,release:result.lastThrow,velocity:result.ball.velocity,
             viewport:{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
-              scrollHeight:document.documentElement.scrollHeight},version:document.body.textContent.includes('v1.27.0')};
+              scrollHeight:document.documentElement.scrollHeight},version:document.body.textContent.includes('v1.28.0')};
         },samples);
         const stationary=await exercise(gentle);
         assert.equal(stationary.stats.throws,1);assert.equal(stationary.release.power,.25);
@@ -117,3 +117,4 @@ try {
   await writeFile(join(results,'browser.json'),JSON.stringify(report,null,2));
   console.log(JSON.stringify(report.map(({engine,viewport,checks})=>({engine,viewport,checks}))));
 } finally { await new Promise(r=>server.close(r)); }
+

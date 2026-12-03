@@ -11,13 +11,16 @@ const browser = json('browser/browser.json'), archive = json('archive.json'), pe
 const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
 const live=json('live/live.json');
+const accounts=json('accounts/summary.json'),accountUnit=json('accounts-unit.json');
+assert.equal(accountUnit.status,'passed');assert.ok(accountUnit.checks>=167);assert.equal(accountUnit.sections.length,12);
+assert.equal(accounts.length,4);assert.ok(accounts.every(r=>r.status==='passed'&&r.checks.length>=24));
 assert.equal(live.length,4);assert.ok(live.every(r=>r.status==='passed'&&r.checks.length>=30&&!r.errors.length&&!r.missing.length));
 assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=46&&!r.errors.length&&!r.missing.length));
 assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=38&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=595); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=602); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -25,6 +28,18 @@ const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
+  'First-time owner installer':['real PHP form creates first admin and signs in','server-generated code stays above public_html','incorrect code rejected; completed installer locked across browsers'],
+  'Registration and verification':['customer plus optional trainer role; no self-admin registration','real PHP mail transport and one-use verification links','email verification required for venue and trainer connections'],
+  'Password recovery':['captured PHP email opens real reset form','single-use expiring hashed token; generic response for unknown accounts','password change and reset revoke prior sessions'],
+  'Account session protection':['rotated opaque session cookies; hashed server-side bearer tokens','CSRF and same-origin write checks','idle/absolute expiry, suspension and password revocation'],
+  'Platform role controls':['server-side admin checks and current-password confirmation','verified email before admin promotion','last active admin retained; account search and access history'],
+  'Venue isolation':['membership checked on every workspace read and write','uninvited account rejected even with a known venue ID','venue lists scoped to the account; member email visibility scoped to management'],
+  'Venue management':['owner and manager capabilities enforced on server','manager cannot appoint managers or remove the owner','editable venue details and bounded typed input'],
+  'Ownership continuity':['one owner per venue enforced in SQLite','atomic transfer with current-password confirmation','owner cannot leave or be suspended before transferring'],
+  'Targeted invitations':['verified recipient email required; one-use and expiry checks','revocation and sender-authority recheck on acceptance','existing memberships cannot be silently upgraded'],
+  'Trainer connections':['trainer creates a targeted customer invitation','customer explicitly accepts; either party can disconnect','other accounts and platform admins cannot inspect unrelated relationships'],
+  'Shared-station account switching':['real editor uses separate signed-in browser profiles','existing guest teaching preserved; account teaching restores on return','other-tab account change locks the editor and runs capture lifecycle cleanup'],
+  'Account layout and deployment':['desktop/mobile Chromium and WebKit over the actual PHP server','existing editor layout and Catch interactions retained','private configuration and database excluded from deployment ZIP'],
   'Continuous recognition':['fresh observed camera windows; same frozen hand/body models and metrics','bounded timing search and a freshly observed stable endpoint for every joint','unknown and ambiguous feedback; live detections never inflate formal validation'],
   'Repetition protection':['held pose counted once; independent fresh windows after detection','observed quiet reset for repeated moves; root stability and pose-shape separation','duplicate, stale, reordered and interrupted observations cannot count'],
   'Guided training routine':['1–12 taught movements, 1–30 reps each, at most 120 reps','coach presents current movement and advances only on requested reps','wrong movements stay separate; two-rep UI step before automatic progression'],
@@ -75,14 +90,15 @@ const evidence = {
   'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
   'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.27.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  scope:'Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.',
-  tests, rally, archive, performance, editors, teaching, live,
+const report = { version:'1.28.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+  scope:'Software acceptance: real PHP/SQLite accounts and synthetic camera observations. Hosting/email and physical webcam acceptance pending.',
+  tests, rally, archive, performance, editors, teaching, live, accounts, accountUnit,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
-  limitations:['No physical webcam/real-person gesture validation','Assistance and steering are game mappings; no physical depth is reconstructed',
+  limitations:['No physical webcam/real-person gesture validation','Real hosting PHP extensions, private directory write access and inbox delivery require installation testing','Account training examples remain browser-local; shared progress and server session history are later work','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.27.0'; mkdirSync(out,{recursive:true});
-for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors,teaching,live}))
+const out='docs/results/v1.28.0'; mkdirSync(out,{recursive:true});
+for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors,teaching,live,accounts,'accounts-unit':accountUnit}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));
+

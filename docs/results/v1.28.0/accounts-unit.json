@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": 171,
+  "sections": [
+    "owner bootstrap",
+    "registration and verification",
+    "password and session security",
+    "CSRF and origins",
+    "admin role boundaries",
+    "venue isolation",
+    "owner continuity",
+    "invitation lifecycle",
+    "trainer connections",
+    "recovery and revocation",
+    "input and private storage",
+    "rate limiting"
+  ]
+}

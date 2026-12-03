@@ -1,3 +1,4 @@
+import {localAccountKey} from './account-context-v1.19.0.js';
 import { LivePracticeClient } from './live-practice-client-v1.19.0.js';
 import { LivePracticeView, livePracticeCue } from './live-practice-view-v1.19.0.js';
 import { validateLiveRoutine } from './live-practice-v1.19.0.js';
@@ -23,11 +24,11 @@ const seconds = ms => `${(ms / 1000).toFixed(1)} s`;
 const sourceName = source => source === 'camera' ? 'Camera' : 'Simulated';
 const handName = hand => hand === 'both' ? 'Both hands' : hand === 'left' ? 'Left hand' : 'Right hand';
 const statusNames = { active: 'Active control', feedback: 'Feedback only', planned: 'Planned' };
-const prefsKey = 'pinch-personal-hand-preferences-v1';
-const store = new PersonalHandStore();
+const prefsKey = localAccountKey('pinch-personal-hand-preferences-v1');
+const store = new PersonalHandStore({name:localAccountKey('pinch-hand-training-v1')});
 const recorder = new HandTrainingRecorder();
-const teaching = new TeachingSession({key:'pinch-hand-teaching-session-v1'});
-const validation = new GuidedValidationSession({key:'pinch-hand-validation-session-v1'});
+const teaching = new TeachingSession({key:localAccountKey('pinch-hand-teaching-session-v1')});
+const validation = new GuidedValidationSession({key:localAccountKey('pinch-hand-validation-session-v1')});
 let preferences = { profileId: '', source: 'camera', mirrored: true, showVideo: true, keepCamera: true, lowLightAssist: false, demoVariant: 1 };
 try {
   const saved = JSON.parse(localStorage.getItem(prefsKey) || '{}');

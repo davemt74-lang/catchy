@@ -1,3 +1,4 @@
+import {localAccountKey,localAccountStorage} from './account-context-v1.19.0.js';
 import { LivePracticeClient } from './live-practice-client-v1.19.0.js';
 import { LivePracticeView, livePracticeCue } from './live-practice-view-v1.19.0.js';
 import { validateLiveRoutine } from './live-practice-v1.19.0.js';
@@ -35,7 +36,7 @@ const labShell = initVisionLabShell({workspace:'motion',initial:'capture'});
 const showEditorStage = () => {if(window.matchMedia?.('(max-width: 900px)')?.matches)labShell.setSidebarOpen(false);};
 const formatEditorTime = value => {const ms=Math.max(0,Number(value)||0),seconds=Math.floor(ms/1000);return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}.${String(Math.floor(ms%1000/10)).padStart(2,'0')}`;};
 const clone = value => structuredClone(value);
-const preferencesKey = 'pinch-motion-preferences-v1';
+const preferencesKey = localAccountKey('pinch-motion-preferences-v1');
 let preferences = { mirror:true,video:true,keepCamera:true,device:'',mode:'camera',recognizerKind:'cycles' };
 try { const saved=JSON.parse(localStorage.getItem(preferencesKey)||'{}');
   for(const key of ['mirror','video','keepCamera'])if(typeof saved[key]==='boolean')preferences[key]=saved[key];
@@ -50,16 +51,16 @@ function fail(error) { status(error?.message||String(error),'error');refreshButt
 function guard(callback) { return (...args)=>Promise.resolve().then(()=>callback(...args)).catch(fail); }
 function download(filename,content) {const blob=new Blob([content],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
-const cameraStore = new MotionStore();
-const practiceStore = new MotionStore({allowSimulated:true});
-const videoStore = new MotionVideoStore();
-const practiceVideoStore = new MotionVideoStore({allowSimulated:true});
+const cameraStore = new MotionStore({name:localAccountKey('pinch-motion-examples-v2')});
+const practiceStore = new MotionStore({allowSimulated:true,name:localAccountKey('pinch-motion-practice-v2')});
+const videoStore = new MotionVideoStore({name:localAccountKey('pinch-motion-video-v1')});
+const practiceVideoStore = new MotionVideoStore({allowSimulated:true,name:localAccountKey('pinch-motion-video-practice-v1')});
 let sourceMode=preferences.mode, rows=[], model=null, currentFrame=null, cameraStatus={state:'idle'}, pendingReview=null, reviewSaved=false, reviewComplete=false, importQueue=[];
 let recordingDelay, reviewFeedback=null, reviewCanRetry=false, captureIssue=null;
 const feedbackView=new TrainingFeedbackView();
-const teaching=new TeachingSession({key:'pinch-body-teaching-session-v1'});
-const customResults=new CustomBodyEvaluation();
-const validation=new GuidedValidationSession({key:'pinch-body-validation-session-v1'});
+const teaching=new TeachingSession({key:localAccountKey('pinch-body-teaching-session-v1')});
+const customResults=new CustomBodyEvaluation({storage:localAccountStorage(localStorage)});
+const validation=new GuidedValidationSession({key:localAccountKey('pinch-body-validation-session-v1')});
 let recognizerKind=preferences.recognizerKind,customGuideEntries=[],customGeneration=0;
 let playing=null, testRun=null, saving=false, preparing=false, switching=false, unknownAttempts=0, lastUI=0;
 let editorReviewFrame=null,editorReviewPosition=0,editorTimelineKey='';
@@ -99,7 +100,7 @@ const mediaView=new MotionView({canvas:$('review-overlay')});
 const mediaPlayer=new MotionVideoReview({video:$('review-video'),onError:error=>{stopPlayback();reviewComplete=reviewSaved;analysisReviewed=false;fail(error);}});
 const videoProcessor=new VideoMotionProcessor({onProgress:progress=>{text('video-process-status',progress.message||`${progress.state} · ${Math.round(progress.progress*100)}%`);$('video-process-progress').value=progress.progress||0;}});
 const recorder = new MotionRecorder();
-const ledger = new EvaluationLedger();
+const ledger = new EvaluationLedger({storage:localAccountStorage(localStorage)});
 const preview = new MotionEventPreview();
 const suggestions = new RecordingSuggestions({maxPending:1});
 const probe = new MotionPerformanceProbe();

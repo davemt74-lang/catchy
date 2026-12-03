@@ -46,3 +46,7 @@ Keep the three-finger pickup: bring the thumb, index and middle finger together 
 Existing profiles, examples, data formats, local model assets and reusable module versions are preserved. Starting the camera, recording, saving and importing are explicit user actions. Nothing is automatically uploaded or shared with VP3.
 
 Automated browser checks use synthetic detector observations through the real editor adapters, recorders and browser storage. Physical camera recognition and comfort still need checking on the intended device.
+
+## Accounts and venue workspaces
+
+Open Accounts & venues from the existing header menu. For first-time hosting setup, open `install.php` and complete the owner form using the private setup code shown there. See [Accounts and installation](ACCOUNTS-v1.28.0.md) for the short cPanel workflow. Signed-in users have separate local teaching profiles; guest examples remain available in guest mode. Trainer connections and venue memberships share account and membership details. Training examples and camera recordings remain local to this browser.

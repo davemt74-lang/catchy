@@ -1,0 +1,99 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../api/accounts-core.php';
+$root=sys_get_temp_dir().'/vl-accounts-test-'.bin2hex(random_bytes(6));mkdir($root.'/public',0700,true);
+$time=1796300000;$mails=[];$checks=[];
+$config=['base_url'=>'http://127.0.0.1:18932/pinch','document_root'=>$root.'/public','state_dir'=>$root.'/private','setup_key'=>str_repeat('a',64),'mail_from'=>'accounts@example.test'];
+$svc=new VLAccounts($config,function($to,$subject,$body)use(&$mails){$mails[]=compact('to','subject','body');return true;},fn()=>$GLOBALS['time']);
+function check(bool $condition,string $label):void{if(!$condition)throw new RuntimeException($label);$GLOBALS['checks'][]=$label;}
+function same(mixed $actual,mixed $expected,string $label):void{check($actual===$expected,$label.' '.json_encode(['actual'=>$actual,'expected'=>$expected]));}
+final class Browser {
+    public ?string $cookie=null;public string $csrf='';public array $last=[];
+    public function __construct(public VLAccounts $service,public string $ip){$this->call('session',[], 'GET');}
+    public function call(string $action,array $data=[],string $method='POST',?string $csrf=null,string $origin='http://127.0.0.1:18932'):array{
+        $r=$this->service->handle($method,$action,$data,$this->cookie,$csrf??$this->csrf,$origin,$this->ip);
+        if($r['cookie']!==null)$this->cookie=$r['cookie'];if(isset($r['body']['session']))$this->csrf=$r['body']['session']['csrf'];$this->last=$r;return $r;
+    }
+    public function ok(string $action,array $data=[],string $method='POST'):array{$r=$this->call($action,$data,$method);same($r['status'],200,'success '.$action);return $r['body'];}
+    public function fail(string $action,array $data,int $status,string $code, string $method='POST'):void{$r=$this->call($action,$data,$method);same($r['status'],$status,'status '.$action);same($r['body']['error']['code'],$code,'code '.$action);}
+    public function id():string{return $this->ok('session',[],'GET')['session']['user']['id'];}
+}
+function login(VLAccounts $svc,string $email,string $ip='login'):Browser{$b=new Browser($svc,$ip);$b->ok('login',['email'=>$email,'password'=>'A secure password 123!']);return $b;}
+function verifyUser(Browser $b,string $email):void{
+    $rows=array_values(array_filter($GLOBALS['mails'],fn($m)=>$m['to']===$email&&str_contains($m['body'],'#verify=')));$mail=end($rows);preg_match('/#verify=([a-f0-9]{64})/',$mail['body'],$match);$b->ok('verify',['token'=>$match[1]]);
+}
+function registerUser(VLAccounts $svc,string $email,bool $trainer=false):Browser{
+    $b=new Browser($svc,$email);$b->ok('register',['name'=>explode('@',$email)[0],'email'=>$email,'password'=>'A secure password 123!','trainer'=>$trainer]);verifyUser($b,$email);return $b;
+}
+try{
+    $dummy=password_get_info(vl_dummy_password_hash());$real=password_get_info(vl_hash_password('Work factor comparison 123!'));same($dummy['algoName'],$real['algoName'],'missing-account password check uses the current algorithm');same($dummy['options'],$real['options'],'missing-account password check uses the current work factors');
+    $anon=new Browser($svc,'anonymous');same($anon->last['body']['session']['needs_setup'],true,'installer starts unclaimed');
+    $anon->fail('register',['name'=>'Early','email'=>'early@example.test','password'=>'A secure password 123!'],409,'setup_required');
+    $anon->fail('bootstrap',['setup_key'=>'wrong'],403,'setup_unavailable');
+    $admin=$anon;$oldCookie=$admin->cookie;$r=$admin->ok('bootstrap',['setup_key'=>str_repeat('a',64),'name'=>'Owner','email'=>'owner@example.test','password'=>'A secure password 123!']);$adminId=$r['session']['user']['id'];
+    same($r['session']['user']['roles'],['admin','customer'],'bootstrap roles');check($admin->cookie!==$oldCookie,'authentication rotates session token');same($r['session']['user']['verified'],true,'hosting owner verified');same($r['session']['needs_setup'],false,'installer locks after admin creation');
+    $admin->fail('bootstrap',['setup_key'=>str_repeat('a',64)],403,'setup_unavailable');
+    $evil=new Browser($svc,'evil');$evil->fail('register',['name'=>'Evil','email'=>'evil@example.test','password'=>'A secure password 123!','roles'=>['admin']],400,'invalid_role');
+    $r=$admin->call('create_venue',['name'=>'No CSRF','city'=>'Phoenix','timezone'=>'America/Phoenix'],'POST','bad');same($r['status'],403,'writes require CSRF');
+    $r=$admin->call('profile',['name'=>'Hijack','trainer'=>true],'POST',null,'https://unrelated.example');same($r['status'],403,'foreign origins rejected');
+    $admin->fail('profile',['name'=>'Read misuse','trainer'=>true],405,'method_not_allowed','GET');
+    $customer=registerUser($svc,'customer@example.test');$customerId=$customer->id();$trainer=registerUser($svc,'trainer@example.test',true);$trainerId=$trainer->id();
+    $customer->fail('admin_users',[],403,'forbidden','GET');$customer->fail('invite_customer',['email'=>'other@example.test'],403,'forbidden');
+    $admin->fail('admin_user',['user_id'=>$adminId,'roles'=>['customer'],'active'=>true,'current_password'=>'A secure password 123!'],409,'last_admin');
+    $unverified=new Browser($svc,'unverified');$u=$unverified->ok('register',['name'=>'Unverified','email'=>'unverified@example.test','password'=>'A secure password 123!']);
+    $unverified->fail('create_venue',['name'=>'Hidden','city'=>'Phoenix','timezone'=>'UTC'],403,'verification_required');
+    $admin->fail('admin_user',['user_id'=>$u['session']['user']['id'],'roles'=>['customer','admin'],'active'=>true,'current_password'=>'A secure password 123!'],409,'verification_required');
+    $venue=$admin->ok('create_venue',['name'=>'Phoenix Lab','city'=>'Phoenix','timezone'=>'America/Phoenix'])['venue_id'];
+    $otherVenue=$trainer->ok('create_venue',['name'=>'Other Lab','city'=>'Tempe','timezone'=>'America/Phoenix'])['venue_id'];
+    $customer->fail('venue',['venue_id'=>$venue],403,'forbidden','GET');$trainer->fail('update_venue',['venue_id'=>$venue,'name'=>'Intrusion','city'=>'Tempe','timezone'=>'UTC'],403,'forbidden');
+    same(count($admin->ok('dashboard',[],'GET')['venues']),1,'venue listings are account scoped');
+    $i=$admin->ok('invite_venue',['venue_id'=>$venue,'email'=>'customer@example.test','role'=>'member'])['invitation'];parse_str(parse_url($i['url'],PHP_URL_FRAGMENT),$parts);$invite=$parts['invite'];
+    $trainer->fail('accept_invitation',['token'=>$invite],403,'wrong_account');$customer->ok('accept_invitation',['token'=>$invite]);$customer->fail('accept_invitation',['token'=>$invite],400,'invalid_invite');
+    $members=$customer->ok('venue',['venue_id'=>$venue],'GET')['members'];check(!array_key_exists('email',$members[0]),'members do not receive other member emails');
+    $customer->fail('invite_venue',['venue_id'=>$venue,'email'=>'x@example.test','role'=>'manager'],403,'forbidden');
+    $admin->ok('member_role',['venue_id'=>$venue,'user_id'=>$customerId,'role'=>'manager']);
+    $customer->fail('invite_venue',['venue_id'=>$venue,'email'=>'x@example.test','role'=>'manager'],403,'forbidden');
+    $customer->fail('remove_member',['venue_id'=>$venue,'user_id'=>$adminId],409,'owner_required');
+    $admin->fail('leave_venue',['venue_id'=>$venue],409,'owner_required');
+    $admin->fail('admin_user',['user_id'=>$trainerId,'roles'=>['customer','trainer'],'active'=>false,'current_password'=>'A secure password 123!'],409,'venue_owner');
+    $customer->fail('venue',['venue_id'=>$otherVenue],403,'forbidden','GET');
+    $rev=$admin->ok('invite_venue',['venue_id'=>$venue,'email'=>'trainer@example.test','role'=>'trainer'])['invitation'];parse_str(parse_url($rev['url'],PHP_URL_FRAGMENT),$parts);$admin->ok('revoke_invitation',['invitation_id'=>$rev['id']]);$trainer->fail('accept_invitation',['token'=>$parts['invite']],400,'invalid_invite');
+    $i=$admin->ok('invite_venue',['venue_id'=>$venue,'email'=>'trainer@example.test','role'=>'trainer'])['invitation'];parse_str(parse_url($i['url'],PHP_URL_FRAGMENT),$parts);$trainer->ok('accept_invitation',['token'=>$parts['invite']]);
+    $admin->fail('transfer_venue',['venue_id'=>$venue,'user_id'=>$trainerId,'current_password'=>'wrong'],403,'reauthentication_required');
+    $admin->ok('transfer_venue',['venue_id'=>$venue,'user_id'=>$trainerId,'current_password'=>'A secure password 123!']);same($trainer->ok('venue',['venue_id'=>$venue],'GET')['venue']['role'],'owner','ownership transferred atomically');
+    $trainer->ok('remove_member',['venue_id'=>$venue,'user_id'=>$customerId]);$customer->fail('venue',['venue_id'=>$venue],403,'forbidden','GET');
+    $trainer->ok('invite_customer',['email'=>'customer@example.test']);$i=$trainer->last['body']['invitation'];parse_str(parse_url($i['url'],PHP_URL_FRAGMENT),$parts);$customer->ok('accept_invitation',['token'=>$parts['invite']]);
+    same(count($customer->ok('dashboard',[],'GET')['connections']),1,'customer sees accepted trainer connection');
+    same(count($admin->ok('dashboard',[],'GET')['connections']),0,'unrelated admin gets no private connection access');
+    $admin->fail('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId],403,'forbidden');$customer->ok('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId]);same(count($trainer->ok('dashboard',[],'GET')['connections']),0,'customer can revoke connection');
+    $expired=$trainer->ok('invite_customer',['email'=>'customer@example.test'])['invitation'];parse_str(parse_url($expired['url'],PHP_URL_FRAGMENT),$parts);$time+=604801;$customer->ok('session',[],'GET');
+    // All old sessions expire along with the invitation; reauthenticate before acceptance.
+    $customer=login($svc,'customer@example.test','customer-new');$customer->fail('accept_invitation',['token'=>$parts['invite']],400,'invalid_invite');
+    $trainer=login($svc,'trainer@example.test','trainer-new');$admin=login($svc,'owner@example.test','admin-new');
+    $sessions=$svc->db->query('SELECT token_hash FROM sessions')->fetchAll(PDO::FETCH_COLUMN);check(!in_array($admin->cookie,$sessions,true),'session bearer tokens stored only as hashes');
+    $row=$svc->db->query("SELECT password_hash FROM users WHERE email='owner@example.test'")->fetchColumn();check($row!=='A secure password 123!'&&password_verify('A secure password 123!',$row),'passwords hashed and verified');
+    $otherLogin=login($svc,'customer@example.test','other-device');$resetClient=new Browser($svc,'recover');$known=$resetClient->ok('forgot_password',['email'=>'customer@example.test']);$unknown=$resetClient->ok('forgot_password',['email'=>'missing@example.test']);same(array_keys($known),array_keys($unknown),'recovery response shape does not disclose account');same($known['message'],$unknown['message'],'recovery response wording does not disclose account');
+    $resetMails=array_values(array_filter($mails,fn($m)=>str_contains($m['body'],'#reset=')));preg_match('/#reset=([a-f0-9]{64})/',end($resetMails)['body'],$match);$resetToken=$match[1];
+    $resetClient->ok('reset',['token'=>$resetToken,'password'=>'A different password 456!']);$resetClient->fail('reset',['token'=>$resetToken,'password'=>'One more password 789!'],400,'invalid_link');
+    same($otherLogin->ok('session',[],'GET')['session']['user'],null,'password recovery revokes other sessions');
+    $customer->ok('session',[],'GET');$customer->fail('login',['email'=>'customer@example.test','password'=>'A secure password 123!'],401,'invalid_credentials');$customer->ok('login',['email'=>'customer@example.test','password'=>'A different password 456!']);
+    $customer->ok('change_password',['current_password'=>'A different password 456!','password'=>'A secure password 123!']);
+    $inj=$admin->ok('create_venue',['name'=>"Quote '); DROP TABLE users; --",'city'=>'Phoenix','timezone'=>'UTC']);same($admin->ok('venue',['venue_id'=>$inj['venue_id']],'GET')['venue']['name'],"Quote '); DROP TABLE users; --",'prepared statements preserve quoted text');
+    $admin->fail('create_venue',['name'=>'Invalid zone','city'=>'Phoenix','timezone'=>'Invented/Timezone'],400,'invalid_timezone');
+    $admin->fail('venue',['venue_id'=>['injected']],400,'invalid_reference','GET');
+    $admin->fail('admin_user',['user_id'=>$customerId,'roles'=>[['admin'],'customer'],'active'=>true,'current_password'=>'A secure password 123!'],400,'invalid_role');
+    $admin->fail('admin_user',['user_id'=>$customerId,'roles'=>['customer','admin'],'active'=>true,'current_password'=>'bad'],403,'reauthentication_required');
+    $admin->ok('admin_user',['user_id'=>$customerId,'roles'=>['customer','admin'],'active'=>true,'current_password'=>'A secure password 123!']);
+    $customer=login($svc,'customer@example.test','customer-admin');$customer->ok('admin_users',[],'GET');
+    same(count($customer->ok('admin_users',['q'=>'customer@example.test'],'GET')['users']),1,'admin account search filters by email');same(count($customer->ok('admin_users',['q'=>'%'],'GET')['users']),0,'admin search escapes wildcard input');
+    $newUser=registerUser($svc,'suspend@example.test');$suspendId=$newUser->id();$admin->ok('admin_user',['user_id'=>$suspendId,'roles'=>['customer'],'active'=>false,'current_password'=>'A secure password 123!']);same($newUser->ok('session',[],'GET')['session']['user'],null,'suspension takes effect on existing session');$newUser->fail('login',['email'=>'suspend@example.test','password'=>'A secure password 123!'],401,'invalid_credentials');
+    check(count($admin->ok('admin_audit',[],'GET')['audit'])>10,'security changes audited without passwords or bearer tokens');
+    $throttle=new Browser($svc,'throttle');for($n=0;$n<10;$n++)$throttle->fail('login',['email'=>'missing-rate@example.test','password'=>'wrong'],401,'invalid_credentials');$throttle->fail('login',['email'=>'missing-rate@example.test','password'=>'wrong'],429,'rate_limited');
+    $admin->ok('logout');same($admin->ok('session',[],'GET')['session']['user'],null,'logout clears authenticated session');
+    $bad=$config;$bad['state_dir']=$root.'/public/exposed';try{new VLAccounts($bad);throw new RuntimeException('public database accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public database rejected');}
+    $bad=$config;$bad['base_url']='http://public.example/pinch';try{new VLAccounts($bad);throw new RuntimeException('public HTTP accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public accounts require HTTPS');}
+    mkdir($root.'/public_html/addon',0700,true);$bad=$config;$bad['document_root']=$root.'/public_html/addon';$bad['state_dir']=$root.'/public_html/exposed';try{new VLAccounts($bad);throw new RuntimeException('addon-domain public parent accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','addon-domain storage stays above public_html');}
+    echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting']],JSON_PRETTY_PRINT)."\n";
+}finally{
+    $it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST);foreach($it as $p){if($p->isDir())rmdir($p->getPathname());else unlink($p->getPathname());}rmdir($root);
+}

@@ -28,3 +28,5 @@
 .vision-header .workspace-menu-panel{max-width:calc(100vw - 64px)}
 @media(max-width:600px){.workspace-menu .workspace-menu-trigger{gap:6px;padding-right:2px}.workspace-menu .brand-heading{font-size:19px;letter-spacing:-.7px}.workspace-menu .brand-subtitle{display:none}.workspace-menu-chevron svg{width:13px;height:13px}.topbar .workspace-menu .workspace-menu-name{display:none}.workspace-menu-panel{top:calc(100% + 7px)}}
 @media(prefers-reduced-motion:reduce){.workspace-menu-chevron svg{transition:none}}
+
+.workspace-account-identity{max-width:140px;overflow:hidden;text-overflow:ellipsis;color:var(--vision-muted,#5b6c7e);font-size:14px;line-height:1.2;font-weight:500}
