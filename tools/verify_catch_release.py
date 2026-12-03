@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import zipfile
 
-VERSION = "1.25.0"
+VERSION = "1.26.0"
 ENTRY_PAGES = {"index.html", "motion.html", "vision-lab.html", "hand-training.html", "compare.html", "catch.html"}
 MODULES = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
            "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
@@ -105,13 +105,13 @@ def verify_release(archive, source=None, extract_to=None):
             z.extractall(destination)
             script = """import {pathToFileURL} from 'node:url';
 const root = process.argv[1];
-const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.25.0.js'));
-const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.25.0.js'));
-const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.25.0.js'));
+const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.26.0.js'));
+const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.26.0.js'));
+const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.26.0.js'));
 if(new CatchMotionTracker({naturalThrow:true}).getSnapshot().fresh !== false) throw Error('motion startup');
 if(new CatchGame().getSnapshot().phase !== 'ready') throw Error('game startup');
 if(new CatchDiagnostics().report().schema !== 'pinch.catch.diagnostics.v1') throw Error('diagnostics startup');
-const {trainingReadiness, inspectTrainingRecording} = await import(pathToFileURL(root+'/training-feedback-v1.25.0.js'));
+const {trainingReadiness, inspectTrainingRecording} = await import(pathToFileURL(root+'/training-feedback-v1.26.0.js'));
 if(trainingReadiness({mode:'hand'}).title!=='Start the camera') throw Error('feedback startup');
 if(inspectTrainingRecording(null).status!=='unavailable') throw Error('feedback evidence guard');
 """

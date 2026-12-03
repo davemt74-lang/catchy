@@ -10,12 +10,12 @@ const json = name => JSON.parse(readFileSync(join(directory,name),'utf8'));
 const browser = json('browser/browser.json'), archive = json('archive.json'), performance = json('performance.json');
 const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
-assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=31&&!r.errors.length&&!r.missing.length));
+assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=46&&!r.errors.length&&!r.missing.length));
 assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=38&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=372); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=483); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -23,6 +23,10 @@ const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
+  'Guided validation setup':['choose taught movements and bounded positive/other-movement counts','same frozen model, source, profile and hand','starting/restoring a session never starts a camera'],
+  'Guided validation capture':['explicit Record next test uses the existing saved countdown','valid unknown and wrong-name tests count as misses and advance','poor tracking, canceled countdowns and interrupted takes repeat the same step'],
+  'Guided validation recovery':['summary progress restores with camera off','bounded receipts survive ordinary result-history eviction','late callbacks and another-tab session changes are fenced'],
+  'Guided validation improvement loop':['session-only movement and negative outcomes; summary export without test frames','explicit targeted reteaching requires full replay and Save','fresh retests start empty; teaching changes require a new frozen session'],
   'Per-movement reliability':['scoped camera/simulation, profile and hand reports','correct, unknown, wrong-name and unwanted matches with denominators','fresh visible hand and body tests; export contains summaries only'],
   'Confusion review':['actual intended and accepted movement pairs','unknown results remain distinct from wrong learned names','nearest rejected labels never count as accepted confusion'],
   'Teaching conflict review':['bounded 24-pair DTW shortlist with disclosed coverage','saved original replay and explicit targeted recapture','no automatic relabel, deletion, promotion or threshold change'],
@@ -64,14 +68,14 @@ const evidence = {
   'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
   'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.25.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report = { version:'1.26.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   scope:'Software-verifiable synthetic acceptance only. Physical webcam acceptance pending.',
   tests, rally, archive, performance, editors, teaching,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
   limitations:['No physical webcam/real-person gesture validation','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.25.0'; mkdirSync(out,{recursive:true});
+const out='docs/results/v1.26.0'; mkdirSync(out,{recursive:true});
 for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors,teaching}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));
