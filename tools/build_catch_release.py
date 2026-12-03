@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a reproducible complete Vision Lab v1.26.0 deployment from tracked source."""
+"""Build a reproducible complete Vision Lab v1.27.0 deployment from tracked source."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.26.0"
+VERSION = "1.27.0"
 OUTPUT = ROOT / "releases" / f"Pinch-Canvas-Vision-Lab-v{VERSION}-Full-Deployment.zip"
 SKIP = {".github", "tools", "tests", "releases"}
 ORIGINAL_ZIP = "Pinch-Canvas-v1.19.0-Full-Deployment (1).zip"
@@ -61,12 +61,12 @@ def build() -> None:
         for entry in ENTRY_PAGES:
             (stage / entry).write_text(alias_text(entry, (stage / entry).read_text(encoding="utf-8"), aliases), encoding="utf-8")
         notes = (
-            "VP3 VISION LAB GUIDED VALIDATION v1.26.0\n"
+            "VP3 VISION LAB LIVE PRACTICE v1.27.0\n"
             "Extract this complete ZIP over your web-server /pinch/ directory.\n"
-            "Motion capture: /pinch/motion-v1.26.0.html\n"
-            "Hand training: /pinch/hand-training-v1.26.0.html\n"
-            "Pinch Canvas: /pinch/launch-v1.26.0.html\n"
-            "Catch Lab: /pinch/catch-v1.26.0.html (assisted toss retained)\n"
+            "Motion capture: /pinch/motion-v1.27.0.html\n"
+            "Hand training: /pinch/hand-training-v1.27.0.html\n"
+            "Pinch Canvas: /pinch/launch-v1.27.0.html\n"
+            "Catch Lab: /pinch/catch-v1.27.0.html (assisted toss retained)\n"
             "Record and test flows have a saved 1-30 second countdown, default 3.\n"
             "Press Cancel to stop a countdown; no recording has started yet.\n"
             "Hand training: Teach -> record -> review -> Save learns automatically.\n"
@@ -80,13 +80,16 @@ def build() -> None:
             "Custom body mode: named movements, fresh positive/negative tests, result summaries.\n"
             "Movement reliability: per-name outcomes, confusion pairs and original-example conflict replay.\n"
             "Compare teaching revisions using separate new positive and other-movement tests.\n"
-            "See docs/GUIDED-VALIDATION-v1.26.0.md for evidence limits and the test workflow.\n"
+            "See docs/LIVE-PRACTICE-v1.27.0.md for evidence limits and the test workflow.\n"
             "Guided validation: choose names and test counts, record fresh takes, review outcomes and retest.\n"
             "Session progress restores as summaries with the camera off; poor tracking repeats the same step.\n"
+            "Live practice: continuous named hand/body recognition with a saved countdown.\n"
+            "Guided routine: choose learned movements and reps; the coach advances on completed matches.\n"
+            "Practice observations stay separate from formal validation. Export summaries before leaving.\n"
             "Custom action mappings remain on hold. No new actions are triggered.\n"
             "Software acceptance is separate from physical webcam acceptance.\n"
         )
-        (stage / "VISION-LAB-v1.26.0.txt").write_text(notes, encoding="utf-8")
+        (stage / "VISION-LAB-v1.27.0.txt").write_text(notes, encoding="utf-8")
         (stage / "BUILD-INFO.txt").write_text(
             f"Pinch Canvas / VP3 Vision Lab full installation v{VERSION}\n"
             f"Source commit: {source_sha}\n"

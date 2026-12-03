@@ -1,3 +1,6 @@
+import { LivePracticeClient } from './live-practice-client.js';
+import { LivePracticeView, livePracticeCue } from './live-practice-view.js';
+import { validateLiveRoutine } from './live-practice.js';
 import { TeachingSession, renderTeachingSession } from './teaching-session.js';
 import { GuidedValidationSession } from './guided-validation.js';
 import { GuidedValidationView } from './guided-validation-view.js';
@@ -69,6 +72,25 @@ const validationView=new GuidedValidationView($('body-validation-session'),{
   retest:()=>guard(()=>{if(busy()||playing||pendingReview)throw Error('Finish or discard the current recording first.');const scope=bodyValidationScope(),state=validation.status(scope),weak=state.movements.filter(r=>r.missed).map(r=>r.label),labels=(weak.length?weak:state.labels||[]).filter(name=>scope?.labels.includes(name));validation.start(scope,{labels:labels.length?labels:scope?.labels,takes:state.takes||3,negatives:state.negatives||3});refreshButtons();status('Fresh retest ready. Previous results remain in history.');})(),
   export:()=>download('pinch-body-validation-session.json',validation.export(bodyValidationScope()))
 });
+const livePractice=new LivePracticeClient({
+  onChange:()=>refreshButtons(),
+  isCurrent:()=>sourceMode==='camera'&&recognizerKind==='custom'&&model?.model_id===livePractice.options?.model.model_id,
+  validateCurrent:async()=>{if(sourceMode!=='camera'||recognizerKind!=='custom'||!livePractice.options?.model)return false;const current=prepareCustomBodyRecognizer(await readCustomExamples());if(current.model_id!==livePractice.options.model.model_id){await refreshExamples();return false;}return true;}
+});
+const livePracticeView=new LivePracticeView($('body-live-practice'),{
+  camera:()=>$('start-camera').click(),start:options=>guard(()=>requestLivePractice(options))(),resume:()=>guard(()=>requestLivePractice(livePractice.options,true))(),
+  stop:()=>{if(recordingDelay.timer.snapshot().kind==='live-practice')recordingDelay.timer.cancel('Practice countdown canceled.');livePractice.end();refreshButtons();},
+  teach:label=>guard(()=>{if(busy()&&!livePractice.active||pendingReview||playing)throw Error('Finish the current recording first.');livePractice.end('Returning to teaching.');$('motion-label').value=label;$('model-motion-label').value=label;labShell.select('capture');status('Record, replay and Save a clearer example, then start a fresh practice session.');})(),
+  export:()=>download('pinch-body-live-practice.json',livePractice.export())
+});
+function renderLivePractice(){const labels=recognizerKind==='custom'&&sourceMode==='camera'&&model?.source==='camera'?model.labels:[];$('body-live-practice').hidden=recognizerKind!=='custom'||sourceMode!=='camera';livePracticeView.render(livePractice.state,{key:`${model?.model_id}:${sourceMode}:${recognizerKind}`,labels,busy:saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing||recorder.state==='recording'||!!testRun||!!playing||!!pendingReview,cameraRunning:camera.isRunning||camera.isStarting,canStart:cameraReady()&&!!labels.length,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});}
+function requestLivePractice(options,resume=false){
+  if(busy()||playing||pendingReview)throw Error('Finish the current recording or practice first.');
+  if(!cameraReady()||recognizerKind!=='custom'||!model||model.source!=='camera')throw Error('Teach named camera movements and start the camera first.');
+  const setup={kind:'body',model:clone(model),mode:options.mode,routine:options.mode==='routine'?validateLiveRoutine(options.routine,model.labels):[]};
+  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind:'live-practice',context:{sessionId:camera.sessionId,modelId:model.model_id,liveOptions:setup,resume}});showEditorStage();status('Practice starts after your saved countdown.');refreshButtons();
+}
+async function beginLivePractice(context){if(!liveReady()||testRun||pendingReview||playing||recorder.state==='recording')throw Error('Show one clear full-body track before practice starts.');await livePractice.start(context.liveOptions,{resume:context.resume});refreshButtons();}
 function bodyValidationScope(){return recognizerKind==='custom'&&sourceMode==='camera'&&model?.source==='camera'&&model?.contract===CUSTOM_BODY_VERSION?validationScope('body',model):null;}
 function renderBodyValidation(){const scope=bodyValidationScope(),state=validation.status(scope),working=saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing;$('body-validation-session').hidden=recognizerKind!=='custom'||sourceMode!=='camera';if(state.active){$('custom-expected').disabled=true;if(!testRun&&!recordingDelay?.timer.active)$('custom-expected').value=state.next.expected===null?'negative':'positive:'+encodeURIComponent(state.next.expected);}validationView.render(state,scope,{busy:busy()||!!playing||!!pendingReview,canRecord:cameraReady()&&!!scope,canEnd:!working&&!pendingReview&&!playing,cameraRunning:camera.isRunning||camera.isStarting});}
 function endBodyValidation(){if(saving||preparing||switching)return;const own=!!testRun?.validation&&testRun.validation.sessionId===validation.plan?.id;if(own)validation.noteIssue(testRun.validation,'The session ended before this take finished.');validation.end();if(recordingDelay?.timer.snapshot().context?.validation)recordingDelay.timer.cancel('Validation session ended. Nothing was recorded.');if(own)finishTest(true,'validation-session-ended');refreshButtons();status('Validation session ended. Teaching and completed results are preserved.');}
@@ -106,9 +128,9 @@ function cameraReady() {return sourceMode==='camera'&&camera.isRunning&&camera.a
 recordingDelay=mountRecordingCountdown({
   isCurrent:context=>cameraReady()&&camera.sessionId===context.sessionId&&(!context.modelId||model?.model_id===context.modelId)&&validation.isCurrent(context.validation,bodyValidationScope()),
   readiness:()=>({ready:!!liveReady(),message:currentFrame?.participant_count>1?'Keep only one person in view. Nothing is recording yet.':'Show your full body, including hands and feet. Recording starts when tracking is clear.'}),
-  onStart:request=>request.kind==='example'?beginRecording():beginTest(request.context.validation||null),
+  onStart:request=>request.kind==='live-practice'?beginLivePractice(request.context):request.kind==='example'?beginRecording():beginTest(request.context.validation||null),
   onChange:()=>refreshButtons(),
-  onCancel:message=>{if(videoStarting||videoFinalizing){cancelVideoCapture('countdown-canceled');recorder.discard();}text('record-status',message);text('test-status',message);status(message);refreshButtons();},
+  onCancel:message=>{if(livePractice.starting)livePractice.pause('Practice start canceled.');if(videoStarting||videoFinalizing){cancelVideoCapture('countdown-canceled');recorder.discard();}text('record-status',message);text('test-status',message);status(message);refreshButtons();},
   onError:fail,
 });
 function requestRecording(kind) {
@@ -123,7 +145,7 @@ function requestRecording(kind) {
   showEditorStage();status('Countdown started. Get into position; nothing is recording yet.');refreshButtons();
 }
 function unsavedReview() {return !!pendingReview&&(!reviewSaved||!!media?.analysis&&!analysisSaved);}
-function busy() {return recorder.state==='recording'||!!testRun||saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing||!!recordingDelay?.timer.pending;}
+function busy() {return livePractice.active||recorder.state==='recording'||!!testRun||saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing||!!recordingDelay?.timer.pending;}
 function refreshButtons() {
   const live=liveReady(), occupied=busy(), replaying=playing?.kind==='replay'&&!playing.scrubbed&&!playing.paused;
   $('start-camera').disabled=camera.isRunning||camera.isStarting||sourceMode==='simulated'||occupied;
@@ -188,14 +210,15 @@ function refreshButtons() {
   text('repetition-title',recognizerKind==='custom'?'Recognized attempt · 0 or 1':'Accepted full reps');
   text('capture-movement-hint',recognizerKind==='custom'?'Teach a named body movement, such as a wave, reach or squat. Record one natural take with your whole body visible.':'Jumping-jack mode: begin standing closed, open fully, then return closed.');
   renderTeachingSession($('body-teaching-session'),bodyTeachingState(),{busy:occupied||!!playing||!!pendingReview});
-  renderBodyValidation();
+  renderBodyValidation();renderLivePractice();
+  if(livePractice.active){$('active-controls').hidden=false;text('active-title','Live practice');text('active-detail',livePracticeCue(livePractice.state)?.title||'Starting live recognition');text('active-stop','End practice');}
   syncEditorState();renderTrainingFeedback();
 }
 
 function renderTrainingFeedback() {
   const readiness=trainingReadiness({mode:'body',source:sourceMode,running:camera.isRunning,active:camera.active&&!document.hidden&&document.hasFocus(),frame:currentFrame,now:time()});
   const recording=recorder.state==='recording'||!!testRun;
-  feedbackView.render('live',trainingLiveFeedback({readiness,countdown:recordingDelay?.timer.snapshot(),recording,
+  feedbackView.render('live',livePracticeCue(livePractice.state)||trainingLiveFeedback({readiness,countdown:recordingDelay?.timer.snapshot(),recording,
     snapshot:testRun?{frameCount:testRun.frameCount||0,durationMs:testRun.kind==='custom'?testRun.recorder.durationMs:time()-testRun.startedAt}:recorder.snapshot(),issue:captureIssue,reviewing:!!pendingReview}));
   feedbackView.render('review',pendingReview?reviewFeedback:null);
   $('retry-example').hidden=!pendingReview||reviewSaved||!reviewCanRetry;
@@ -238,6 +261,7 @@ function renderTracking(now) {
 function receiveCameraFrame(frame) {
   if(sourceMode!=='camera')return;
   currentFrame=frame;
+  livePractice.observe(frame);
   if(recorder.state==='recording') {
     recorder.observe(frame);syncRecording();
   }
@@ -253,6 +277,7 @@ function receiveCameraFrame(frame) {
 
 function interrupted(event) {
   const reason=event?.reason||'tracking-interrupted';
+  if(livePractice.active)livePractice.pause(reason);
   if(!['tracking-gap','ambiguous-participants','participant-discontinuity'].includes(reason))recordingDelay?.timer.cancel(`Recording canceled: ${humanReason(reason)}. Nothing was recorded.`);
   if(videoStarting||videoFinalizing){cancelVideoCapture(reason);recorder.discard();text('record-status',`Discarded: ${humanReason(reason)}. No recording was saved.`);}
   if(recorder.state==='recording'){recorder.interrupt(reason);syncRecording();}
@@ -393,6 +418,7 @@ function discardReview() {
 }
 function nextImportedReview() {if(!pendingReview&&importQueue.length){showReview(importQueue.shift(),false);text('review-status',`Imported example awaiting full replay and Save. ${importQueue.length} more in this restore queue.`);}}
 function invalidateModel(message='Examples changed. Prepare a new recognizer before evaluating again.') {
+  if(livePractice.active||livePractice.resumable)livePractice.end('Teaching changed. Start a fresh practice session.');
   if(testRun)finishTest(true,'training-set-changed');model=null;ledger.current=null;unknownAttempts=0;
   text('model-status',message);text('model-preview','No active frozen recognizer. Previous evaluation results remain available in the export.');updateLedger();refreshButtons();
 }
@@ -796,7 +822,7 @@ $('measure-performance').addEventListener('click',guard(()=>{if(!liveReady())ret
 $('export-performance').addEventListener('click',()=>{if(probe.result)download('pinch-motion-performance.json',JSON.stringify(probe.result,null,2));});
 $('accept-suggestion').addEventListener('click',guard(()=>{if(!suggestion||busy())return;const accepted=suggestions.accept(suggestion.suggestion_id);$('motion-label').value=accepted.label;$('recording-suggestion').hidden=true;suggestion=null;labShell.select('capture');$('record-example').focus({preventScroll:true});status('Suggested motion selected. Press Start recording when ready.');}));
 $('dismiss-suggestion').addEventListener('click',()=>{if(suggestion)suggestions.dismiss(suggestion.suggestion_id);suggestion=null;$('recording-suggestion').hidden=true;});
-$('active-stop').addEventListener('click',guard(()=>{if(recordingDelay.timer.cancel())return;if(videoProcessing)cancelVideoProcessing();else if(videoStarting||videoFinalizing)discardReview();else if(recorder.state==='recording'){try{recorder.finish();}finally{syncRecording();}}else if(testRun)finishTest();else stopPlayback();}));
+$('active-stop').addEventListener('click',guard(()=>{if(recordingDelay.timer.cancel())return;if(livePractice.active){livePractice.end();refreshButtons();return;}if(videoProcessing)cancelVideoProcessing();else if(videoStarting||videoFinalizing)discardReview();else if(recorder.state==='recording'){try{recorder.finish();}finally{syncRecording();}}else if(testRun)finishTest();else stopPlayback();}));
 
 function interruptPlaybackReview() {
   if(videoStarting||videoFinalizing||recorder.state==='recording')interrupted({reason:document.hidden?'page-hidden':'focus-lost'});
@@ -807,7 +833,7 @@ function interruptPlaybackReview() {
 window.addEventListener('blur',interruptPlaybackReview);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptPlaybackReview();});
 window.addEventListener('storage',event=>{if(event.key!==validation.key)return;validation.reload();const pending=recordingDelay.timer.snapshot().context?.validation;if(pending&&!validation.isCurrent(pending,bodyValidationScope()))recordingDelay.timer.cancel('The guided session changed in another tab. Nothing was recorded.');if(testRun?.validation&&!validation.isCurrent(testRun.validation,bodyValidationScope()))finishTest(true,'validation-session-changed');renderBodyValidation();});
-window.addEventListener('pagehide',()=>{recordingDelay.timer.cancel('Page closed. Nothing was recorded.');cancelVideoCapture('page-leave');cancelVideoProcessing('page-leave');mediaPlayer.dispose();videoProcessor.dispose();recorder.interrupt('page-leave');if(testRun)finishTest(true,'page-leave');camera.stop('page-leave');cameraStore.close();practiceStore.close();videoStore.close();practiceVideoStore.close();editorTimeline.dispose();labShell.dispose();});
+window.addEventListener('pagehide',()=>{livePractice.dispose();recordingDelay.timer.cancel('Page closed. Nothing was recorded.');cancelVideoCapture('page-leave');cancelVideoProcessing('page-leave');mediaPlayer.dispose();videoProcessor.dispose();recorder.interrupt('page-leave');if(testRun)finishTest(true,'page-leave');camera.stop('page-leave');cameraStore.close();practiceStore.close();videoStore.close();practiceVideoStore.close();editorTimeline.dispose();labShell.dispose();});
 // A cached document still owns the disposed session; rebuild with the camera off.
 window.addEventListener('pageshow',event=>{if(event.persisted)window.location.reload();});
 
@@ -855,7 +881,7 @@ document.addEventListener('workspacemenu:change',event=>{
 function animate() {
   const now=time();
   try {
-    camera.tick(now);recordingDelay.timer.tick(now);
+    camera.tick(now);recordingDelay.timer.tick(now);livePractice.tick(now);
     if(recorder.state==='recording'){recorder.tick(now);syncRecording();}
     if(testRun?.kind==='custom'){testRun.recorder.tick(now);if(testRun.recorder.state==='invalid')finishTest(true,testRun.recorder.reason);else if(testRun.recorder.state==='review'||testRun.recorder.durationMs>=testRun.limitMs)finishTest();}
     if(testRun) {text('attempt-time',`${((now-testRun.startedAt)/1000).toFixed(1)}s`);if(testRun.kind!=='custom'&&now-testRun.startedAt>=testRun.limitMs)finishTest();}
@@ -869,4 +895,4 @@ requestAnimationFrame(animate);
 refreshExamples().then(()=>{status(sourceMode==='simulated'?'Practice examples restored. Your camera is off. Review them or prepare a new practice recognizer.':'Ready. Your camera is off. Start tracking, or explore the separate simulated practice.');refreshButtons();}).catch(error=>{text('storage-status',error.message);fail(error);});
 
 // Read-only state and the real camera adapter support diagnostics and synthetic UI verification.
-export const motionEditor = { camera, recorder, get state() { return { sourceMode, recognizerKind, model, teaching:bodyTeachingState(), validation:validation.status(bodyValidationScope()), customValidation:customResults.summary(model), pendingReview, reviewComplete, testRun, countdown:recordingDelay.timer.snapshot() }; } };
+export const motionEditor = { camera, recorder, get state() { return { sourceMode, recognizerKind, model, teaching:bodyTeachingState(), validation:validation.status(bodyValidationScope()), livePractice:livePractice.snapshot(), customValidation:customResults.summary(model), pendingReview, reviewComplete, testRun, countdown:recordingDelay.timer.snapshot() }; } };
