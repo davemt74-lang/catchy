@@ -27,6 +27,7 @@
       "guided hand completion exports summary outcomes without training or model changes",
       "guided hand reteaching still requires full replay and Save; retest uses a new group and model",
       "ending an active guided hand test excludes the unfinished take and preserves teaching",
+      "a late hand End callback is harmless after the session is removed",
       "custom body teaching is explicit and never starts a camera automatically",
       "body teaching learns a named wave without jumping-jack cycles",
       "three body takes are distinct, reviewed, saved and followed by Test",
@@ -48,6 +49,7 @@
       "guided body summary export retains the frozen model and publishes no actions",
       "external teaching changes exclude the guided body take and require a new frozen session",
       "guided body restart uses the updated model and End preserves completed history",
+      "a late body End callback is harmless after the session is removed",
       "original jumping-jack mode remains available",
       "existing UI and saved countdown remain in use",
       "responsive layout has no page overflow, page errors or missing assets"
@@ -83,6 +85,7 @@
       "guided hand completion exports summary outcomes without training or model changes",
       "guided hand reteaching still requires full replay and Save; retest uses a new group and model",
       "ending an active guided hand test excludes the unfinished take and preserves teaching",
+      "a late hand End callback is harmless after the session is removed",
       "custom body teaching is explicit and never starts a camera automatically",
       "body teaching learns a named wave without jumping-jack cycles",
       "three body takes are distinct, reviewed, saved and followed by Test",
@@ -104,6 +107,7 @@
       "guided body summary export retains the frozen model and publishes no actions",
       "external teaching changes exclude the guided body take and require a new frozen session",
       "guided body restart uses the updated model and End preserves completed history",
+      "a late body End callback is harmless after the session is removed",
       "original jumping-jack mode remains available",
       "existing UI and saved countdown remain in use",
       "responsive layout has no page overflow, page errors or missing assets"
@@ -139,6 +143,7 @@
       "guided hand completion exports summary outcomes without training or model changes",
       "guided hand reteaching still requires full replay and Save; retest uses a new group and model",
       "ending an active guided hand test excludes the unfinished take and preserves teaching",
+      "a late hand End callback is harmless after the session is removed",
       "custom body teaching is explicit and never starts a camera automatically",
       "body teaching learns a named wave without jumping-jack cycles",
       "three body takes are distinct, reviewed, saved and followed by Test",
@@ -160,6 +165,7 @@
       "guided body summary export retains the frozen model and publishes no actions",
       "external teaching changes exclude the guided body take and require a new frozen session",
       "guided body restart uses the updated model and End preserves completed history",
+      "a late body End callback is harmless after the session is removed",
       "original jumping-jack mode remains available",
       "existing UI and saved countdown remain in use",
       "responsive layout has no page overflow, page errors or missing assets"
@@ -195,6 +201,7 @@
       "guided hand completion exports summary outcomes without training or model changes",
       "guided hand reteaching still requires full replay and Save; retest uses a new group and model",
       "ending an active guided hand test excludes the unfinished take and preserves teaching",
+      "a late hand End callback is harmless after the session is removed",
       "custom body teaching is explicit and never starts a camera automatically",
       "body teaching learns a named wave without jumping-jack cycles",
       "three body takes are distinct, reviewed, saved and followed by Test",
@@ -216,6 +223,7 @@
       "guided body summary export retains the frozen model and publishes no actions",
       "external teaching changes exclude the guided body take and require a new frozen session",
       "guided body restart uses the updated model and End preserves completed history",
+      "a late body End callback is harmless after the session is removed",
       "original jumping-jack mode remains available",
       "existing UI and saved countdown remain in use",
       "responsive layout has no page overflow, page errors or missing assets"
