@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import zipfile
 
-VERSION = "1.26.0"
+VERSION = "1.27.0"
 ENTRY_PAGES = {"index.html", "motion.html", "vision-lab.html", "hand-training.html", "compare.html", "catch.html"}
 MODULES = ["catch-game", "catch-natural-throw", "catch-feedback", "catch-motion",
            "catch-app", "catch-camera", "catch-diagnostics", "catch-assisted-toss"]
@@ -57,6 +57,8 @@ def verify_release(archive, source=None, extract_to=None):
                     "vendor/hand_landmarker.task", "vendor/pose_landmarker_lite.task",
                     "vendor/vision_bundle.mjs", "FILES.sha256"]
         required += [f"{m}-v{VERSION}.js" for m in MODULES]
+        required += [f"{m}-v{VERSION}.js" for m in ["live-practice", "live-practice-client", "live-practice-view", "live-practice-worker"]]
+        required.append(f"live-practice-v{VERSION}.css")
         for name in required:
             if name not in names: raise ValueError(f"Missing required release path {name}")
         manifest = {}
@@ -105,13 +107,13 @@ def verify_release(archive, source=None, extract_to=None):
             z.extractall(destination)
             script = """import {pathToFileURL} from 'node:url';
 const root = process.argv[1];
-const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.26.0.js'));
-const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.26.0.js'));
-const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.26.0.js'));
+const {CatchMotionTracker} = await import(pathToFileURL(root+'/catch-motion-v1.27.0.js'));
+const {CatchGame} = await import(pathToFileURL(root+'/catch-game-v1.27.0.js'));
+const {CatchDiagnostics} = await import(pathToFileURL(root+'/catch-diagnostics-v1.27.0.js'));
 if(new CatchMotionTracker({naturalThrow:true}).getSnapshot().fresh !== false) throw Error('motion startup');
 if(new CatchGame().getSnapshot().phase !== 'ready') throw Error('game startup');
 if(new CatchDiagnostics().report().schema !== 'pinch.catch.diagnostics.v1') throw Error('diagnostics startup');
-const {trainingReadiness, inspectTrainingRecording} = await import(pathToFileURL(root+'/training-feedback-v1.26.0.js'));
+const {trainingReadiness, inspectTrainingRecording} = await import(pathToFileURL(root+'/training-feedback-v1.27.0.js'));
 if(trainingReadiness({mode:'hand'}).title!=='Start the camera') throw Error('feedback startup');
 if(inspectTrainingRecording(null).status!=='unavailable') throw Error('feedback evidence guard');
 """
