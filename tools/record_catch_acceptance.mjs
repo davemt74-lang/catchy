@@ -17,7 +17,7 @@ assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=577); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=580); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -29,7 +29,7 @@ const evidence = {
   'Repetition protection':['held pose counted once; independent fresh windows after detection','stable rest or changed movement before repeating; dynamic excursion evidence','duplicate, stale, reordered and interrupted observations cannot count'],
   'Guided training routine':['1–12 taught movements, 1–30 reps each, at most 120 reps','coach presents current movement and advances only on requested reps','wrong movements remain observed but do not advance; final step completes the routine'],
   'Practice recovery':['pause keeps completed counts and discards unfinished frames','explicit Resume uses saved countdown with the same frozen teaching revision','external teaching edits exclude pending matches; reload keeps camera and practice off'],
-  'Worker and session boundaries':['one recognition worker and one in-flight request with latest-frame backpressure','generation fences for End, camera stop, focus loss and late teaching checks','bounded buffers, 100 recent events, session summary export and no actions'],
+  'Worker and session boundaries':['one recognition worker, one in-flight request and 32 coalesced pending observations','generation fences for End, camera stop, focus loss, overload and late teaching checks','bounded buffers, 100 recent events, session summary export and no actions'],
   'Guided validation setup':['choose taught movements and bounded positive/other-movement counts','same frozen model, source, profile and hand','starting/restoring a session never starts a camera'],
   'Guided validation capture':['explicit Record next test uses the existing saved countdown','valid unknown and wrong-name tests count as misses and advance','poor tracking, canceled countdowns and interrupted takes repeat the same step'],
   'Guided validation recovery':['summary progress restores with camera off','bounded receipts survive ordinary result-history eviction','late callbacks and another-tab session changes are fenced'],

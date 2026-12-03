@@ -117,7 +117,7 @@ export class LivePracticeSession {
     const signature=required.flatMap(i=>[(points[i].x-hip.x)*frame.image_aspect/scale,(points[i].y-hip.y)/scale]);
     return {at,signature,frame:{body:{landmarks:copy(points)},hands:{left:null,right:null}},context:{sessionId:frame.session_id,participant:frame.participant_ref,imageAspect:frame.image_aspect,displayMirrored:frame.display_mirrored},header:{contract:'vp3.motion.sample.v2',sample_id:id(),label:'Live practice',source:'camera',topology:'pose33',coordinates:'camera_image_normalized',image_aspect:frame.image_aspect,display_mirrored:frame.display_mirrored,extractor:copy(frame.extractor),participant_ref:frame.participant_ref,captured_at:new Date().toISOString(),consent:true}};
   }
-  observe(frame,now) {
+  observe(frame,now,deferEvaluation=false) {
     if(this.phase!=='active')return this.snapshot();this.tick(now);if(this.phase!=='active')return this.snapshot();
     let row;try{row=this.observation(frame,now);}catch(error){return this.pause(error.message);}
     if(row.at<this.captureStart)return this.snapshot();
@@ -139,6 +139,7 @@ export class LivePracticeSession {
     }
     if(this.lastSampleAt!==null&&row.at-this.lastSampleAt<45)return this.snapshot();
     this.lastSampleAt=row.at;this.buffer.push(row);while(this.buffer.length>340||row.at-this.buffer[0].at>this.maximum+400)this.buffer.shift();
+    if(deferEvaluation)return this.snapshot();
     const expected=this.routine[this.stepIndex]?.label||null;
     const durations=this.training.filter(t=>!expected||t.label===expected).map(t=>t.features.duration_ms).sort((a,b)=>a-b);
     const nominal=durations[Math.floor(durations.length/2)]||this.durationMs;

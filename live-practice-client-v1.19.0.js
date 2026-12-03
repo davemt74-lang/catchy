@@ -1,4 +1,4 @@
-/** One worker and one in-flight request. Camera frames are never queued unbounded. */
+/** One worker/request and at most 32 time-coalesced pending observations. */
 export class LivePracticeClient {
   constructor({onChange=()=>{},isCurrent=()=>true,validateCurrent=async()=>true,Worker=globalThis.Worker,clock=()=>performance.now()}={}) {
     Object.assign(this,{onChange,isCurrent,validateCurrent,Worker,clock});this.state=null;this.worker=null;this.generation=0;this.serial=0;this.inflight=null;this.pending=null;this.lastTick=0;this.options=null;this.starting=false;
@@ -45,8 +45,13 @@ export class LivePracticeClient {
   }
   observe(frame) {
     if(!this.active||!this.worker||this.starting)return;
-    const message={type:'frame',frame,now:this.clock()};
-    if(this.inflight)this.pending=message;else this.send(message);
+    const row={frame,now:this.clock()};
+    if(!this.inflight){this.send({type:'frames',frames:[row]});return;}
+    this.pending??={type:'frames',frames:[],bucketAt:-Infinity};
+    const rows=this.pending.frames;
+    if(rows.length&&row.now-this.pending.bucketAt<45){rows[rows.length-1]=row;return;}
+    if(rows.length>=32){this.pause('Recognition fell behind the live camera. The unfinished movement was excluded. Resume when the browser is ready.');return;}
+    rows.push(row);this.pending.bucketAt=row.now;
   }
   tick(now=this.clock()) {
     if(!this.active)return;
