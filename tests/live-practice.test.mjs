@@ -131,3 +131,22 @@ test('the actual recognition worker handles 100 templates and bounded observatio
   assert.equal(c.state.detections,1);assert.equal(c.state.counts.waving,1);assert.equal(c.state.interruptions,0);assert.ok(c.state.bufferCount<=340);
  }finally{c.dispose();await rm(dir,{recursive:true,force:true});}
 });
+for(const kind of ['hand','body'])for(const name of kind==='hand'?['pinch','wave']:['waving','squats'])for(const pauseMs of [600,1000])test(`${kind}: two ${name} reps with ${pauseMs} ms observed reset complete a routine`,()=>{
+ const make=seed=>kind==='hand'?handSample(name,seed):bodySample(name,seed),sample=make(99),model=kind==='hand'?prepareHandRecognizer([make(1),make(2)],{profileId:'live-profile'}):prepareCustomBodyRecognizer([make(1),make(2)]),s=new LivePracticeSession({kind,model,mode:'routine',routine:[{label:name,reps:2}],now:1000});let at=1000;
+ const duration=sample.frames.at(-1).t_ms;
+ for(let rep=0;rep<2;rep++){const start=at;for(;at-start<duration+5000;at+=50){const index=Math.min(sample.frames.length-1,Math.floor((at-start)/duration*(sample.frames.length-1)));s.observe(frameFor(kind,sample,index,at),at);if(rep===0&&at-start>=duration+pauseMs){at+=50;break;}if(rep===1&&s.phase==='complete')break;}}
+ assert.equal(s.phase,'complete',JSON.stringify({kind,name,pauseMs,status:s.status,counts:s.counts}));assert.equal(s.counts[name],2);assert.equal(s.stepIndex,1);
+});
+for(const movement of ['carry','rotate'])test(`a held static fist cannot become another rep through ${movement}`,()=>{
+ const make=seed=>handSample('fist',seed),sample=make(99),model=prepareHandRecognizer([make(1),make(2)],{profileId:'live-profile'}),s=new LivePracticeSession({kind:'hand',model,now:1000});
+ for(let t=0;t<=7000;t+=50){const frame=frameFor('hand',sample,Math.min(sample.frames.length-1,Math.floor(t/50)),1000+t),amount=Math.min(1,Math.max(0,(t-2500)/2000)),points=frame.hands.right.landmarks,wrist=points[0],angle=amount*.6;
+  frame.hands.right.landmarks=points.map(p=>{if(movement==='carry')return {...p,x:p.x+amount*.12};const x=(p.x-wrist.x)*frame.imageAspect,y=p.y-wrist.y;return {...p,x:wrist.x+(x*Math.cos(angle)-y*Math.sin(angle))/frame.imageAspect,y:wrist.y+x*Math.sin(angle)+y*Math.cos(angle)};});
+  s.observe(frame,1000+t);
+ }
+ assert.equal(s.phase,'active');assert.equal(s.counts.fist,1);assert.equal(s.detections,1);
+});
+for(const resetMs of [600,1000])test(`a fresh static fist episode counts after ${resetMs} ms of an open-hand reset`,()=>{
+ const fist=handSample('fist',99),open=handSample('open',99),model=prepareHandRecognizer([handSample('fist',1),handSample('fist',2)],{profileId:'live-profile'}),s=new LivePracticeSession({kind:'hand',model,mode:'routine',routine:[{label:'fist',reps:2}],now:1000});let at=1000;
+ for(const [sample,length]of [[fist,2300],[open,resetMs],[fist,5000]]){const start=at;for(;at-start<length;at+=50){s.observe(frameFor('hand',sample,Math.min(sample.frames.length-1,Math.floor((at-start)/50)),at),at);if(s.phase==='complete')break;}if(s.phase==='complete')break;}
+ assert.equal(s.phase,'complete',JSON.stringify(s.snapshot()));assert.equal(s.counts.fist,2);
+});

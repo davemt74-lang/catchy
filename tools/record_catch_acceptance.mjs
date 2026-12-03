@@ -11,13 +11,13 @@ const browser = json('browser/browser.json'), archive = json('archive.json'), pe
 const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
 const live=json('live/live.json');
-assert.equal(live.length,4);assert.ok(live.every(r=>r.status==='passed'&&r.checks.length>=28&&!r.errors.length&&!r.missing.length));
+assert.equal(live.length,4);assert.ok(live.every(r=>r.status==='passed'&&r.checks.length>=30&&!r.errors.length&&!r.missing.length));
 assert.equal(teaching.length,4);assert.ok(teaching.every(r=>r.status==='passed'&&r.checks.length>=46&&!r.errors.length&&!r.missing.length));
 assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&r.checks.length>=38&&!r.errors.length&&!r.missing.length));
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=583); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=595); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -26,8 +26,8 @@ const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
   'Continuous recognition':['fresh observed camera windows; same frozen hand/body models and metrics','bounded timing search and a freshly observed stable endpoint for every joint','unknown and ambiguous feedback; live detections never inflate formal validation'],
-  'Repetition protection':['held pose counted once; independent fresh windows after detection','stable rest or changed movement before repeating; dynamic excursion evidence','duplicate, stale, reordered and interrupted observations cannot count'],
-  'Guided training routine':['1–12 taught movements, 1–30 reps each, at most 120 reps','coach presents current movement and advances only on requested reps','wrong movements remain observed but do not advance; final step completes the routine'],
+  'Repetition protection':['held pose counted once; independent fresh windows after detection','observed quiet reset for repeated moves; root stability and pose-shape separation','duplicate, stale, reordered and interrupted observations cannot count'],
+  'Guided training routine':['1–12 taught movements, 1–30 reps each, at most 120 reps','coach presents current movement and advances only on requested reps','wrong movements stay separate; two-rep UI step before automatic progression'],
   'Practice recovery':['pause keeps completed counts and discards unfinished frames','explicit Resume uses saved countdown with the same frozen teaching revision','external teaching edits exclude pending matches; reload keeps camera and practice off'],
   'Worker and session boundaries':['one recognition worker, one in-flight request and 32 coalesced pending observations','generation fences for End, camera stop, focus loss, overload and late teaching checks','100-template real-worker regression; bounded buffers, summary export and no actions'],
   'Guided validation setup':['choose taught movements and bounded positive/other-movement counts','same frozen model, source, profile and hand','starting/restoring a session never starts a camera'],

@@ -59,7 +59,7 @@ export class LivePracticeSession {
     this.resetEvidence();
     if(restore)this.restore(restore);
   }
-  resetEvidence() {this.buffer=[];this.context=null;this.lastAt=null;this.lastSampleAt=null;this.lastEvaluation=-Infinity;this.candidate=null;this.clearSince=null;this.departed=false;this.departureSince=null;this.lockSignature=null;this.quietTail=null;}
+  resetEvidence() {this.buffer=[];this.context=null;this.lastAt=null;this.lastSampleAt=null;this.lastEvaluation=-Infinity;this.candidate=null;this.clearSince=null;this.departed=false;this.departureSince=null;this.lockSignature=null;this.lockShapeSignature=null;this.quietTail=null;this.motionScales={};}
   restore(value) {
     if(value?.contract!==LIVE_PRACTICE_VERSION||value.kind!==this.kind||value.modelId!==this.model.model_id||value.hand!==this.hand||value.mode!==this.mode||canonical(value.routine)!==canonical(this.routine)
       ||!text(value.sessionId,128)||!text(value.startedAt,40)||!Number.isFinite(Date.parse(value.startedAt))||!finite(value.elapsedMs)||value.elapsedMs<0||value.elapsedMs>1800000
@@ -94,16 +94,18 @@ export class LivePracticeSession {
       if(frame.participantCount>1||frame.participant_count>1||frame.ownership==='ambiguous')fail('multiple-people');
       if(canonical(frame.extractor)!==canonical(this.model.extractor))fail('extractor-changed');
       if(!text(frame.sessionId,128)||!finite(frame.imageAspect)||frame.imageAspect<.25||frame.imageAspect>4||typeof frame.displayMirrored!=='boolean')fail('camera-context-changed');
-      const hands={left:null,right:null},signature=[];
+      const hands={left:null,right:null},signature=[],shapeSignature=[];
       for(const side of selected(this.hand)) {
         const hand=frame.hands?.[side];if(!hand?.landmarks||hand.landmarks.length!==21)fail('hand-not-in-view');
         const landmarks=hand.landmarks.map(p=>{if(!finite(p?.x)||!finite(p?.y)||p.x<0||p.x>1||p.y<0||p.y>1)fail('hand-not-in-view');return {x:1-p.x,y:p.y,z:null};});
         const score=hand.handedness_score??hand.confidence??null;if(score!==null&&(!finite(score)||score<0||score>1))fail('invalid-hand-frame');
         const wrist=landmarks[0],scale=Math.hypot((wrist.x-landmarks[9].x)*frame.imageAspect,wrist.y-landmarks[9].y);if(scale<.008)fail('hand-too-small');
-        for(const p of landmarks)signature.push((p.x-wrist.x)*frame.imageAspect/scale,(p.y-wrist.y)/scale);
+        const angle=Math.atan2(landmarks[9].y-wrist.y,(landmarks[9].x-wrist.x)*frame.imageAspect),cos=Math.cos(-angle),sin=Math.sin(-angle);
+        for(const p of landmarks){const x=(p.x-wrist.x)*frame.imageAspect/scale,y=(p.y-wrist.y)/scale;signature.push(x,y);shapeSignature.push(x*cos-y*sin,x*sin+y*cos);}
+        const originScale=this.motionScales[side]??=scale;signature.push(wrist.x*frame.imageAspect/originScale,wrist.y/originScale,Math.log(scale/originScale),0);
         hands[side]={landmarks,handedness_score:score};
       }
-      return {at,signature,frame:{hands},context:{sessionId:frame.sessionId,imageAspect:frame.imageAspect,displayMirrored:frame.displayMirrored},header:{contract:'pinch.hand-training.sample.v1',sample_id:'live-'+id(),profile_id:this.model.profile_id,label:'Live practice',control_id:'live-practice',hand:this.hand,source:'camera',topology:'hand21',coordinates:'camera_image_normalized',image_aspect:frame.imageAspect,display_mirrored:frame.displayMirrored,extractor:copy(frame.extractor),session_ref:frame.sessionId,captured_at:new Date().toISOString(),consent:true}};
+      return {at,signature,shapeSignature,frame:{hands},context:{sessionId:frame.sessionId,imageAspect:frame.imageAspect,displayMirrored:frame.displayMirrored},header:{contract:'pinch.hand-training.sample.v1',sample_id:'live-'+id(),profile_id:this.model.profile_id,label:'Live practice',control_id:'live-practice',hand:this.hand,source:'camera',topology:'hand21',coordinates:'camera_image_normalized',image_aspect:frame.imageAspect,display_mirrored:frame.displayMirrored,extractor:copy(frame.extractor),session_ref:frame.sessionId,captured_at:new Date().toISOString(),consent:true}};
     }
     const at=frame?.body?.timestamp_ms;
     if(frame?.schema!=='pinch.motion.capture-frame.v1'||frame.source!=='camera'||!finite(frame.timestamp_ms)||!finite(at)||at>frame.timestamp_ms||frame.timestamp_ms>now||now-at>250)fail('stale-or-non-camera-input');
@@ -114,8 +116,9 @@ export class LivePracticeSession {
     if(required.some(i=>points[i].visibility<.55||points[i].presence<.55||points[i].x<0||points[i].x>1||points[i].y<0||points[i].y>1))fail('body-not-fully-in-view');
     const hip={x:(points[23].x+points[24].x)/2,y:(points[23].y+points[24].y)/2},shoulder={x:(points[11].x+points[12].x)/2,y:(points[11].y+points[12].y)/2};
     const scale=Math.hypot((hip.x-shoulder.x)*frame.image_aspect,hip.y-shoulder.y);if(scale<.04)fail('body-too-small');
-    const signature=required.flatMap(i=>[(points[i].x-hip.x)*frame.image_aspect/scale,(points[i].y-hip.y)/scale]);
-    return {at,signature,frame:{body:{landmarks:copy(points)},hands:{left:null,right:null}},context:{sessionId:frame.session_id,participant:frame.participant_ref,imageAspect:frame.image_aspect,displayMirrored:frame.display_mirrored},header:{contract:'vp3.motion.sample.v2',sample_id:id(),label:'Live practice',source:'camera',topology:'pose33',coordinates:'camera_image_normalized',image_aspect:frame.image_aspect,display_mirrored:frame.display_mirrored,extractor:copy(frame.extractor),participant_ref:frame.participant_ref,captured_at:new Date().toISOString(),consent:true}};
+    const shapeSignature=required.flatMap(i=>[(points[i].x-hip.x)*frame.image_aspect/scale,(points[i].y-hip.y)/scale]),signature=[...shapeSignature];
+    const originScale=this.motionScales.body??=scale;signature.push(hip.x*frame.image_aspect/originScale,hip.y/originScale,Math.log(scale/originScale),0);
+    return {at,signature,shapeSignature,frame:{body:{landmarks:copy(points)},hands:{left:null,right:null}},context:{sessionId:frame.session_id,participant:frame.participant_ref,imageAspect:frame.image_aspect,displayMirrored:frame.display_mirrored},header:{contract:'vp3.motion.sample.v2',sample_id:id(),label:'Live practice',source:'camera',topology:'pose33',coordinates:'camera_image_normalized',image_aspect:frame.image_aspect,display_mirrored:frame.display_mirrored,extractor:copy(frame.extractor),participant_ref:frame.participant_ref,captured_at:new Date().toISOString(),consent:true}};
   }
   observe(frame,now,deferEvaluation=false) {
     if(this.phase!=='active')return this.snapshot();this.tick(now);if(this.phase!=='active')return this.snapshot();
@@ -127,15 +130,18 @@ export class LivePracticeSession {
     if(this.context&&canonical(row.context)!==canonical(this.context))return this.pause('camera-or-person-changed');
     this.context??=row.context;this.lastAt=row.at;
     if(!this.quietTail||signatureDistance(this.quietTail.signature,row.signature)>.08)this.quietTail={at:row.at,signature:copy(row.signature)};
+    // A moving template may rearm after an actually observed quiet reset.
+    // Stationary windows cannot substitute for its required motion excursion.
+    if(this.locked&&this.lastMoving&&row.at-this.quietTail.at>=600){const previous=this.lastLabel;this.locked=false;this.lastLabel=null;this.clearSince=null;if(this.candidate?.label===previous)this.candidate=null;}
     // A complete matching window must finish in a stable, freshly observed
     // endpoint. Sliding that window forward must not erase a completed move.
     if(this.candidate?.signature){
       if(signatureDistance(this.candidate.signature,row.signature)>.08)this.candidate=null;
-      else if(row.at-this.candidate.since>=300){this.processMatch(this.candidate.match,{at:row.at,signature:row.signature});return this.snapshot();}
+      else if(row.at-this.candidate.since>=300){this.processMatch(this.candidate.match,{at:row.at,signature:row.signature,shapeSignature:row.shapeSignature});return this.snapshot();}
     }
     if(this.locked) {
-      this.lockSignature??=row.signature;
-      if(signatureDistance(this.lockSignature,row.signature)>.18){this.departureSince??=row.at;if(row.at-this.departureSince>=200)this.departed=true;}else this.departureSince=null;
+      this.lockShapeSignature??=row.shapeSignature;
+      if(signatureDistance(this.lockShapeSignature,row.shapeSignature)>.18){this.departureSince??=row.at;if(row.at-this.departureSince>=200)this.departed=true;}else this.departureSince=null;
     }
     if(this.lastSampleAt!==null&&row.at-this.lastSampleAt<45)return this.snapshot();
     this.lastSampleAt=row.at;this.buffer.push(row);while(this.buffer.length>340||row.at-this.buffer[0].at>this.maximum+400)this.buffer.shift();
@@ -168,9 +174,9 @@ export class LivePracticeSession {
     const threshold=this.kind==='hand'?this.model.threshold:this.model.settings.threshold,margin=this.kind==='hand'?this.model.margin:this.model.settings.margin;
     if(top&&top.similarity>=threshold){if(ranked[1]&&top.similarity-ranked[1].similarity<margin)sawAmbiguous=true;else if(top.eligible)best=top;}
     if(best&&best.endAt<row.at&&row.at-best.endAt>=300&&(!this.locked||best.label!==this.lastLabel))this.candidate={label:best.label,since:best.endAt,start:best.start,signature:copy(row.signature),match:copy(best)};
-    this.processMatch(best,{at:row.at,signature:row.signature,ambiguous:sawAmbiguous});return this.snapshot();
+    this.processMatch(best,{at:row.at,signature:row.signature,shapeSignature:row.shapeSignature,ambiguous:sawAmbiguous});return this.snapshot();
   }
-  processMatch(match,{at,signature=[],ambiguous=false}={}) {
+  processMatch(match,{at,signature=[],shapeSignature=signature,ambiguous=false}={}) {
     if(this.phase!=='active')return;
     this.label=match?.label||null;
     if(!match) {
@@ -179,6 +185,7 @@ export class LivePracticeSession {
       else this.clearSince=null;
       return;
     }
+    if(this.locked&&this.clearSince!==null&&at-this.clearSince>=600&&(this.lastMoving||this.departed)){this.locked=false;this.lastLabel=null;}
     this.clearSince=null;
     if(!this.labels.includes(match.label)||!finite(match.start)||!finite(at)||at<match.start)return;
     if(this.locked&&match.label===this.lastLabel){this.candidate=null;this.status='held';this.detail='Recognized '+match.label+'. Relax or change pose before repeating.';return;}
@@ -186,7 +193,7 @@ export class LivePracticeSession {
     if(at-this.candidate.since<300)return;
     this.detections++;this.counts[match.label]++;const expected=this.routine[this.stepIndex]?.label||null,counted=this.mode==='free'||match.label===expected;
     const event={number:this.detections,label:match.label,expected,counted,at:new Date().toISOString()};this.events.push(event);if(this.events.length>100)this.events.shift();
-    this.locked=true;this.lastLabel=match.label;this.lastMoving=!!match.moving;this.lockSignature=copy(signature);this.departed=false;this.departureSince=null;this.candidate=null;this.buffer=[];this.quietTail=null;
+    this.locked=true;this.lastLabel=match.label;this.lastMoving=!!match.moving;this.lockSignature=copy(signature);this.lockShapeSignature=copy(shapeSignature);this.departed=false;this.departureSince=null;this.candidate=null;this.buffer=[];this.quietTail??={at,signature:copy(signature)};
     this.status='recognized';this.detail='Recognized '+match.label+'. Relax before the next repetition.';
     if(this.mode==='routine') {
       if(counted) {
