@@ -17,7 +17,7 @@ assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=560); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=572); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');

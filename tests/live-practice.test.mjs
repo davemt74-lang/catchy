@@ -78,3 +78,18 @@ for(const kind of ['hand','body'])test(`${kind}: the continuous window classifie
  for(let at=0;at<=duration+4000;at+=50){const index=Math.min(sample.frames.length-1,Math.floor(at/duration*(sample.frames.length-1)));s.observe(frameFor(kind,sample,index,1000+at),1000+at);}
  assert.equal(s.phase,'active');assert.ok(s.detections>=1,JSON.stringify({kind,status:s.status,label:s.label,detail:s.detail}));assert.ok(s.counts[names[kind][0]]>=1);assert.equal(s.detections,1);
 });
+for(const kind of ['hand','body'])for(const preroll of [0,75,175,450,900])test(`${kind}: complete movement survives ${preroll} ms of pre-roll and irregular camera cadence`,()=>{
+ const sample=kind==='hand'?handSample('pinch',99):bodySample('waving',99),idle=kind==='hand'?handSample('open',99):bodySample('standing',99),s=session(kind),duration=sample.frames.at(-1).t_ms;
+ let n=0;for(let at=0;at<=preroll+duration+3000;at+=[50,51,48,60][n++%4]){const active=at>=preroll,input=active?sample:idle,index=active?Math.min(sample.frames.length-1,Math.floor((at-preroll)/duration*(sample.frames.length-1))):0;s.observe(frameFor(kind,input,index,1000+at),1000+at);}
+ assert.equal(s.phase,'active');assert.equal(s.detections,1,JSON.stringify({kind,preroll,status:s.status,label:s.label,detail:s.detail}));assert.equal(s.counts[names[kind][0]],1);
+});
+for(const kind of ['hand','body'])test(`${kind}: real continuous geometry rejects a wrong routine move then finishes the requested sequence`,()=>{
+ const [a,b]=names[kind],s=session(kind,{mode:'routine',routine:[{label:a,reps:1},{label:b,reps:1}]});let at=1000;
+ for(const [phase,label]of [b,a,b].entries()){
+  const sample=kind==='hand'?handSample(label,99+phase):bodySample(label,99+phase),duration=sample.frames.at(-1).t_ms,start=at;
+  for(;at-start<duration+6000;at+=50){const index=Math.min(sample.frames.length-1,Math.floor((at-start)/duration*(sample.frames.length-1)));s.observe(frameFor(kind,sample,index,at),at);if(s.detections===phase+1){at+=50;break;}}
+  assert.equal(s.detections,phase+1,JSON.stringify({kind,phase,label,status:s.status,detail:s.detail}));
+  if(phase===0){assert.equal(s.stepIndex,0);assert.equal(s.stepReps,0);}if(phase===1)assert.equal(s.stepIndex,1);
+ }
+ assert.equal(s.phase,'complete');assert.equal(s.stepIndex,2);assert.equal(s.events.filter(e=>e.counted).length,2);
+});

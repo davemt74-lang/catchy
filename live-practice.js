@@ -56,7 +56,7 @@ export class LivePracticeSession {
     this.resetEvidence();
     if(restore)this.restore(restore);
   }
-  resetEvidence() {this.buffer=[];this.context=null;this.lastAt=null;this.lastSampleAt=null;this.lastEvaluation=-Infinity;this.candidate=null;this.clearSince=null;this.departed=false;this.departureSince=null;this.lockSignature=null;}
+  resetEvidence() {this.buffer=[];this.context=null;this.lastAt=null;this.lastSampleAt=null;this.lastEvaluation=-Infinity;this.candidate=null;this.clearSince=null;this.departed=false;this.departureSince=null;this.lockSignature=null;this.quietTail=null;}
   restore(value) {
     if(value?.contract!==LIVE_PRACTICE_VERSION||value.kind!==this.kind||value.modelId!==this.model.model_id||value.hand!==this.hand||value.mode!==this.mode||canonical(value.routine)!==canonical(this.routine)
       ||!text(value.sessionId,128)||!text(value.startedAt,40)||!Number.isFinite(Date.parse(value.startedAt))||!finite(value.elapsedMs)||value.elapsedMs<0||value.elapsedMs>1800000
@@ -123,6 +123,7 @@ export class LivePracticeSession {
     if(this.lastAt!==null&&row.at-this.lastAt>250)return this.pause('tracking-gap');
     if(this.context&&canonical(row.context)!==canonical(this.context))return this.pause('camera-or-person-changed');
     this.context??=row.context;this.lastAt=row.at;
+    if(!this.quietTail||signatureDistance(this.quietTail.signature,row.signature)>.08)this.quietTail={at:row.at,signature:copy(row.signature)};
     // A complete matching window must finish in a stable, freshly observed
     // endpoint. Sliding that window forward must not erase a completed move.
     if(this.candidate?.signature){
@@ -141,9 +142,13 @@ export class LivePracticeSession {
     const windows=[...new Set([.85,1,1.15].map(f=>Math.min(this.maximum,Math.max(this.minimum,Math.round(nominal*f/50)*50))))];
     if(row.at-this.lastEvaluation<350||row.at-this.buffer[0].at<windows[0])return this.snapshot();this.lastEvaluation=row.at;
     let best=null;let sawAmbiguous=false;const across=new Map();
-    for(const duration of windows) {
-      const target=row.at-duration;let start=this.buffer.findIndex(item=>item.at>=target);if(start<0||this.buffer[start].at-target>75)continue;
-      const frames=this.buffer.slice(start);const actual=frames.at(-1).at-frames[0].at;if(actual<this.minimum||frames.length<3)continue;
+    const endpoints=[row.at];
+    // Keep a completed movement aligned even when the next scheduled check
+    // lands in its resting tail. Every endpoint is an actual observed sample.
+    if(row.at-this.quietTail.at>=450){const end=this.buffer.find(r=>r.at>=this.quietTail.at+100);if(end&&row.at-end.at>=300)endpoints.push(end.at);}
+    for(const endAt of endpoints)for(const duration of windows) {
+      const target=endAt-duration;let start=this.buffer.findIndex(item=>item.at>=target);if(start<0||this.buffer[start].at-target>100)continue;
+      const frames=this.buffer.slice(start).filter(r=>r.at<=endAt);if(!frames.length)continue;const actual=frames.at(-1).at-frames[0].at;if(actual<this.minimum||frames.length<3)continue;
       const packet={...frames[0].header,frames:frames.map(r=>({t_ms:r.at-frames[0].at,...copy(r.frame),...(this.kind==='body'?{body:{...copy(r.frame.body),t_ms:r.at-frames[0].at}}:{})}))};
       let features;try{features=this.kind==='hand'?handPracticeFeatures(packet):customBodyFeatures(packet);}catch{return this.pause('unusable-tracking-geometry');}
       const ranked=new Map();
@@ -151,13 +156,14 @@ export class LivePracticeSession {
         const distance=this.kind==='hand'?handPracticeDistance(template.features,features):customBodyDistance(template.features,features);
         const similarity=Math.exp(-(this.kind==='hand'?3.2:4.5)*distance);
         const motion=excursion(template.features.frames),observed=excursion(features.frames);
-        if(!ranked.has(template.label)||similarity>ranked.get(template.label).similarity)ranked.set(template.label,{label:template.label,similarity,moving:motion>.12,eligible:motion<=.12||observed>=motion*.6,start:frames[0].at});
+        if(!ranked.has(template.label)||similarity>ranked.get(template.label).similarity)ranked.set(template.label,{label:template.label,similarity,moving:motion>.12,eligible:motion<=.12||observed>=motion*.6,start:frames[0].at,endAt});
       }
       for(const [label,value]of ranked)if(!across.has(label)||value.similarity>across.get(label).similarity)across.set(label,value);
     }
     const ranked=[...across.values()].sort((a,b)=>b.similarity-a.similarity||a.label.localeCompare(b.label)),top=ranked[0];
     const threshold=this.kind==='hand'?this.model.threshold:this.model.settings.threshold,margin=this.kind==='hand'?this.model.margin:this.model.settings.margin;
     if(top&&top.similarity>=threshold){if(ranked[1]&&top.similarity-ranked[1].similarity<margin)sawAmbiguous=true;else if(top.eligible)best=top;}
+    if(best&&best.endAt<row.at&&row.at-best.endAt>=300&&(!this.locked||best.label!==this.lastLabel))this.candidate={label:best.label,since:best.endAt,start:best.start,signature:copy(row.signature),match:copy(best)};
     this.processMatch(best,{at:row.at,signature:row.signature,ambiguous:sawAmbiguous});return this.snapshot();
   }
   processMatch(match,{at,signature=[],ambiguous=false}={}) {
@@ -176,7 +182,7 @@ export class LivePracticeSession {
     if(at-this.candidate.since<300)return;
     this.detections++;this.counts[match.label]++;const expected=this.routine[this.stepIndex]?.label||null,counted=this.mode==='free'||match.label===expected;
     const event={number:this.detections,label:match.label,expected,counted,at:new Date().toISOString()};this.events.push(event);if(this.events.length>100)this.events.shift();
-    this.locked=true;this.lastLabel=match.label;this.lastMoving=!!match.moving;this.lockSignature=copy(signature);this.departed=false;this.departureSince=null;this.candidate=null;this.buffer=[];
+    this.locked=true;this.lastLabel=match.label;this.lastMoving=!!match.moving;this.lockSignature=copy(signature);this.departed=false;this.departureSince=null;this.candidate=null;this.buffer=[];this.quietTail=null;
     this.status='recognized';this.detail='Recognized '+match.label+'. Relax before the next repetition.';
     if(this.mode==='routine') {
       if(counted) {
