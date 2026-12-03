@@ -72,13 +72,20 @@ try{
  for(const engine of (process.env.LIVE_ENGINES||'chromium,webkit').split(',')){const browser=await playwright[engine].launch({headless:true,...(engine==='chromium'&&process.env.LIVE_CHROMIUM?{executablePath:process.env.LIVE_CHROMIUM}:{})});try{
   for(const viewport of [{width:1366,height:768},{width:390,height:844}]){
    const report={engine,viewport,status:'passed',checks:[],errors:[],missing:[]};reports.push(report);
+   // Use one authenticated fixture for both editors. Each fresh-device check below
+   // still signs in separately without sharing the fixture's browser storage.
+   let owner=null,cookies=[];
+   if(signedIn){
+    const fixture=await browser.newContext();
+    try{owner=await signIn(fixture,engine,viewport);cookies=await fixture.cookies();}finally{await fixture.close();}
+   }
    for(const hand of [true,false]){
     const context=await browser.newContext({viewport,acceptDownloads:true});const page=await context.newPage();page.setDefaultTimeout(15000);
     page.on('pageerror',e=>report.errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)report.missing.push(`${r.status()} ${r.url()}`);});
     const label=hand?'hand':'body',host=hand?'#hand-live-practice':'#body-live-practice',a=hand?'Pinch':'Wave',b=hand?'Fist':'Squat',kindA=hand?'pinch':'waving',kindB=hand?'fist':'squats';
     try{
      console.log(`Live practice: ${engine} ${viewport.width} ${label}`);
-     const owner=signedIn?await signIn(context,engine,viewport):null;
+     if(signedIn)await context.addCookies(cookies);
      await initialize(page,hand);await tab(page,hand);assert.equal(await page.locator(host+' [data-live-start]').isDisabled(),true);assert.equal(await page.evaluate(()=>window.editor.state.livePractice),null);report.checks.push(`${label}: loading taught movements keeps camera and practice off`);
      const before=await page.evaluate(hand=>({model:window.editor.state.model.model_id,samples:hand?window.editor.state.samples.length:null,evaluations:hand?window.editor.state.evaluations.length:window.editor.state.customValidation.rows.length}),hand);
      await page.locator('[data-vision-tab="capture"]').click();await page.locator('#start-camera').click();await wait(700);await tab(page,hand);

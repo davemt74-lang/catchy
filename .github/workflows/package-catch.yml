@@ -155,4 +155,5 @@ jobs:
           path: |
             releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip
             /tmp/catch-build-results
+            docs/results/v1.29.0/scorecard.json
 
