@@ -17,7 +17,10 @@ const required = [0,11,12,13,14,15,16,23,24,25,26,27,28];
 function excursion(rows) {
   const first=rows[0];return Math.max(...rows.map(row=>Math.sqrt(row.reduce((s,v,i)=>s+(v-first[i])**2,0)/row.length)));
 }
-function signatureDistance(a,b) {return !a||a.length!==b.length?0:Math.sqrt(a.reduce((s,v,i)=>s+(v-b[i])**2,0)/a.length);}
+function signatureDistance(a,b) {
+  if(!a||a.length!==b.length)return 0;
+  let maximum=0;for(let i=0;i<a.length;i+=2)maximum=Math.max(maximum,Math.hypot(a[i]-b[i],a[i+1]-b[i+1]));return maximum;
+}
 
 export function livePracticeSetup(kind,input,hand='right') {
   if(!['hand','body'].includes(kind))fail('Choose hand or body practice.');
@@ -139,13 +142,13 @@ export class LivePracticeSession {
     const expected=this.routine[this.stepIndex]?.label||null;
     const durations=this.training.filter(t=>!expected||t.label===expected).map(t=>t.features.duration_ms).sort((a,b)=>a-b);
     const nominal=durations[Math.floor(durations.length/2)]||this.durationMs;
-    const windows=[...new Set([.85,1,1.15].map(f=>Math.min(this.maximum,Math.max(this.minimum,Math.round(nominal*f/50)*50))))];
+    const windows=[...new Set([.85,.9,.95,1,1.05,1.1,1.15].map(f=>Math.min(this.maximum,Math.max(this.minimum,Math.round(nominal*f/50)*50))))];
     if(row.at-this.lastEvaluation<350||row.at-this.buffer[0].at<windows[0])return this.snapshot();this.lastEvaluation=row.at;
     let best=null;let sawAmbiguous=false;const across=new Map();
     const endpoints=[row.at];
     // Keep a completed movement aligned even when the next scheduled check
     // lands in its resting tail. Every endpoint is an actual observed sample.
-    if(row.at-this.quietTail.at>=450){const end=this.buffer.find(r=>r.at>=this.quietTail.at+100);if(end&&row.at-end.at>=300)endpoints.push(end.at);}
+    if(row.at-this.quietTail.at>=350){const end=this.buffer.find(r=>r.at>=this.quietTail.at);if(end&&row.at-end.at>=300)endpoints.push(end.at);}
     for(const endAt of endpoints)for(const duration of windows) {
       const target=endAt-duration;let start=this.buffer.findIndex(item=>item.at>=target);if(start<0||this.buffer[start].at-target>100)continue;
       const frames=this.buffer.slice(start).filter(r=>r.at<=endAt);if(!frames.length)continue;const actual=frames.at(-1).at-frames[0].at;if(actual<this.minimum||frames.length<3)continue;

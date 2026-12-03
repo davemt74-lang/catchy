@@ -17,7 +17,7 @@ assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=572); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=577); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -25,7 +25,7 @@ const rallyLine=tap.split('\n').find(line=>line.includes('"assistedRallies":1000
 const rally=JSON.parse(rallyLine.slice(rallyLine.indexOf('{')));
 assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); assert.equal(rally.stats.throws,1000);
 const evidence = {
-  'Continuous recognition':['fresh observed camera windows; same frozen hand/body models and metrics','complete matching window with a freshly observed stable endpoint','unknown and ambiguous feedback; live detections never inflate formal validation'],
+  'Continuous recognition':['fresh observed camera windows; same frozen hand/body models and metrics','bounded timing search and a freshly observed stable endpoint for every joint','unknown and ambiguous feedback; live detections never inflate formal validation'],
   'Repetition protection':['held pose counted once; independent fresh windows after detection','stable rest or changed movement before repeating; dynamic excursion evidence','duplicate, stale, reordered and interrupted observations cannot count'],
   'Guided training routine':['1–12 taught movements, 1–30 reps each, at most 120 reps','coach presents current movement and advances only on requested reps','wrong movements remain observed but do not advance; final step completes the routine'],
   'Practice recovery':['pause keeps completed counts and discards unfinished frames','explicit Resume uses saved countdown with the same frozen teaching revision','external teaching edits exclude pending matches; reload keeps camera and practice off'],

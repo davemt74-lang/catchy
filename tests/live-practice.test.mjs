@@ -93,3 +93,13 @@ for(const kind of ['hand','body'])test(`${kind}: real continuous geometry reject
  }
  assert.equal(s.phase,'complete');assert.equal(s.stepIndex,2);assert.equal(s.events.filter(e=>e.counted).length,2);
 });
+for(const offset of [10,30,45,70,120])test(`body routine transitions tolerate fractional cadence and ${offset} ms camera phase offset`,()=>{
+ const sample=(kind,seed)=>makeMotionSample({kind,seed,label:kind==='waving'?'Wave':'Squat',source:'camera',durationMs:2600,cycles:1});
+ const model=prepareCustomBodyRecognizer([sample('waving',10),sample('waving',11),sample('squats',30),sample('squats',31)]),s=new LivePracticeSession({kind:'body',model,mode:'routine',routine:[{label:'Wave',reps:1},{label:'Squat',reps:1}],now:1000});let at=1000,n=0;
+ for(const [phase,kind]of ['squats','waving','squats'].entries()){
+  const p=sample(kind,99),start=at-offset;let end=null;
+  for(;at-start<10000;at+=[50.4,49.2,51.5,48.8][n++%4]){const index=Math.min(p.frames.length-1,Math.floor((at-start)/2600*(p.frames.length-1)));s.observe(frameFor('body',p,index,at),at);if(s.detections===phase+1){end??=at;if(at-end>=75){at+=50;break;}}}
+  assert.equal(s.detections,phase+1,JSON.stringify({offset,phase,status:s.status,counts:s.counts}));
+ }
+ assert.equal(s.phase,'complete');assert.equal(s.stepIndex,2);
+});
