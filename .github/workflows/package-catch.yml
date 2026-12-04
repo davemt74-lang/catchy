@@ -1,7 +1,7 @@
-name: Verify and package Vision Lab v1.30.0
+name: Verify and package Vision Lab v1.31.0
 on:
   push:
-    branches: [feature/routines-contributions-v1.30.0]
+    branches: [feature/recognizer-revisions-v1.31.0]
   pull_request:
     branches: [main]
 permissions:
@@ -25,9 +25,9 @@ jobs:
           python3 tools/build_catch_release.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip
+          git add releases/Pinch-Canvas-Vision-Lab-v1.31.0-Full-Deployment.zip
           if ! git diff --cached --quiet; then
-            git commit -m "Package Vision Lab v1.30.0"
+            git commit -m "Package Vision Lab v1.31.0"
             git push origin "HEAD:$GITHUB_REF"
           fi
   archive:
@@ -55,13 +55,14 @@ jobs:
           php -l api/accounts-core.php
           php -l api/program-data.php
           php -l api/training-programs.php
+          php -l api/program-revisions.php
           php tests/accounts.test.php | tee /tmp/catch-build-results/accounts-unit.json
           node --experimental-default-type=module --test --test-reporter=tap tests/*.test.mjs | tee /tmp/catch-build-results/node-tests.tap
       - name: Verify and reproduce the committed ZIP
         run: |
-          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.31.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
           python3 tools/build_catch_release.py
-          git diff --exit-code -- releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip
+          git diff --exit-code -- releases/Pinch-Canvas-Vision-Lab-v1.31.0-Full-Deployment.zip
           python3 -m unittest discover -s tests -p 'test_catch_release.py'
           node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
       - uses: actions/upload-artifact@v4
@@ -91,7 +92,7 @@ jobs:
           coverage: none
       - name: Extract the committed ZIP and install browser test dependencies
         run: |
-          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.31.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test
           npm install --prefix /tmp/catch-browser-env --no-save --package-lock=false playwright@1.62.1
           docker pull mcr.microsoft.com/playwright:v1.62.1-noble
       - name: Run the browser suite against the extracted deployment
@@ -165,7 +166,7 @@ jobs:
         run: node tools/record_catch_acceptance.mjs /tmp/catch-build-results
       - uses: actions/upload-artifact@v4
         with:
-          name: Vision-Lab-v1.30.0-deployment-and-scorecard
+          name: Vision-Lab-v1.31.0-deployment-and-scorecard
           path: |
-            releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip
-            docs/results/v1.30.0/scorecard.json
+            releases/Pinch-Canvas-Vision-Lab-v1.31.0-Full-Deployment.zip
+            docs/results/v1.31.0/scorecard.json

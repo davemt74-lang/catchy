@@ -74,6 +74,11 @@ const livePracticeView=new LivePracticeView($('hand-live-practice'),{
     teachingStatus:announce,
     teach:async(label,channel)=>{await prepareProgram(channel);await ensureProgramProfile();$('motion-name').value=label;labShell.select('capture');announce('Record a take, play it through, then choose Submit reviewed take.');updateControls();},
     finishTeaching:()=>{closeReview();labShell.select('capture');},
+    prepareComparison:async(label,channel)=>{
+      await prepareProgram(channel);await ensureProgramProfile();$('motion-name').value=label;
+      labShell.select('capture');announce('Perform the expected reps, pause briefly, then stop and replay the whole take.');updateControls();
+    },
+    finishComparison:()=>{closeReview();labShell.select('recognizer');},
     review:async packet=>{await prepareProgram(packet.channel);await ensureProgramProfile();openReview(sampleFromContribution(packet,profileId));},
   },
 },'hand');
@@ -89,10 +94,11 @@ async function ensureProgramProfile(){
   profiles=await store.listProfiles();await switchProfile(profile.profile_id);renderProfiles();
 }
 function renderLivePractice(){
-  const program=livePracticeView.program?.current, recognition=program?.model||model, channel=$('training-hand').value;
+  const program=livePracticeView.program?.current, editing=livePracticeView.program?.editing;
+  const recognition=program?.model||editing?.model||model, channel=editing?.channel||$('training-hand').value;
   const labels=recognition?.source==='camera'?[...new Set(recognition.training.filter(row=>row.hand===channel).map(row=>row.label))].sort():[];
   livePracticeView.render(livePractice.state,{key:`${program?.version_id||recognition?.model_id}:${channel}:${preferences.source}`,labels,channel,localModel:model,
-    busy:busy||!!activity||!!review||!!editorMode||livePractice.starting,cameraRunning:camera.running||!!camera.starting,canStart:(!!program||storageReady&&!!profileId)&&!!labels.length&&preferences.source==='camera'&&camera.running&&camera.active,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});
+    busy:busy||!!activity||!!review||!!editorMode||livePractice.starting,cameraRunning:camera.running||!!camera.starting,canStart:!editing&&(!!program||storageReady&&!!profileId)&&!!labels.length&&preferences.source==='camera'&&camera.running&&camera.active,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});
   livePracticeView.program?.reviewed(review?.sample,!!review?.reviewed&&!review.saved);
 }
 function requestLivePractice(options,resume=false){
@@ -294,7 +300,7 @@ function updateControls() {
   $('record-attempt').disabled = locked || !ready || !model || !captureReady;
   $('stop-recording').disabled = activity?.kind !== 'example' && !recordingDelay?.timer.active; $('stop-attempt').disabled = activity?.kind !== 'attempt' && !recordingDelay?.timer.active;
   $('expected-motion').disabled = locked;
-  $('save-sample').disabled = busy || !review || review.saved || !review.reviewed;
+  $('save-sample').disabled = busy || !review || review.saved || !review.reviewed || livePracticeView.program?.revisions.isFreshSample(review.sample);
   $('discard-sample').disabled = busy; $('replay-sample').disabled = busy || !review; $('review-replay').disabled = busy || !review;
   for (const id of ['replay-toggle', 'replay-position', 'replay-speed']) $(id).disabled = busy || !review;
   $('replay-previous').disabled = busy || !review || review.position <= 0;
@@ -446,6 +452,7 @@ async function begin(kind,tag=null) {
     displayMirrored: frame.displayMirrored, now: performance.now() });
   activity = { kind, profileId, epoch, model: kind === 'attempt' ? structuredClone(model) : null,
     ...expectedMovement(), origin: 'live-capture', sampleId: recorder.snapshot().sampleId,validation:tag };
+  if(kind==='example')livePracticeView.program?.revisions.recordingStarted(activity.sampleId);
   $('dock-title').textContent = kind === 'example' ? 'Recording example' : 'Recording fresh attempt';
   showStage();
   announce(kind === 'example' ? 'Recording your hand skeleton. Perform one movement, then Stop.' : 'Recording a separate fresh attempt. It will not become a training example.');
@@ -568,6 +575,7 @@ action('retry-example',retryRecording);action('retry-capture',retryRecording);
 action('discard-sample', () => { const saved = review?.saved, practiceView=review?.practiceView; closeReview(); announce(practiceView ? 'Practice replay closed. Nothing was added to training.' : saved ? 'Replay closed. The saved example is unchanged.' : 'Recording discarded. No example was saved.'); });
 action('save-sample', async () => {
   if (!review?.reviewed || review.saved) throw new Error('Replay the whole recording before Save.');
+  if (livePracticeView.program?.revisions.isFreshSample(review.sample)) throw new Error('Use Compare this take to finish the fresh test.');
   const packet = review.sample, id = profileId, version = epoch;
   await store.saveSample(id, packet, { reviewed: true });
   if (version !== epoch || id !== profileId) return;

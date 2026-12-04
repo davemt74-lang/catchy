@@ -3,6 +3,10 @@ import { accountContext } from './account-context-v1.19.0.js';
 import { BODY_CONNECTIONS } from './body-pose-v1.19.0.js';
 import { MOTION_HAND_CONNECTIONS, motionDisplayPoint, motionDisplayTransform } from './motion-view-v1.19.0.js';
 import { contributionClip, programDraft, programVersionId } from './training-program-v1.19.0.js';
+import { RecognizerRevisionView } from './recognizer-revision-view-v1.19.0.js';
+
+const originName = {workout:'Workout',teaching:'Train the robot'};
+const submissionDate = take => new Date(take.created_at*1000).toLocaleDateString();
 
 function el(tag, text) {
   const node = document.createElement(tag);
@@ -97,21 +101,29 @@ export class TrainingProgramView {
     this.teachButton = control('Train the robot',()=>this.run(()=>this.teach()),'programTeach');
     this.manage = el('section');
     this.contributions = el('section');
+    this.own = el('details');
+    this.own.dataset.programSubmissions = '';
+    this.ownRows = el('div');
+    this.own.append(el('summary','Your submitted takes'),this.ownRows);
+    this.own.addEventListener('toggle',()=>{
+      if(this.own.open)this.run(()=>this.loadOwn());
+    });
     this.reviewStatus = el('p');
     this.reviewStatus.setAttribute('role','status');
     this.sendTeaching = control('Submit reviewed take',()=>this.run(()=>this.sendReviewedTeaching()),'programSubmitTeaching');
     this.sendTeaching.hidden = true;
     actions.reviewHost.append(this.sendTeaching,this.reviewStatus);
+    this.revisions = new RecognizerRevisionView(this,actions.reviewHost);
     this.details.append(el('summary','Saved routines'),this.status,field('Your routines and assignments',this.list),
       this.loadButton,this.refreshButton,this.clearButton,this.more,field('Routine name',this.name),this.saveButton,this.reviseButton,
-      this.captureField,this.teachField,this.teachButton,this.contributions,this.manage);
+      this.captureField,this.teachField,this.teachButton,this.contributions,this.own,this.manage);
     host.before(this.details);
     this.details.addEventListener('toggle', () => {
       if (this.details.open && !this.loadedList && !this.working) this.run(()=>this.refresh());
     });
     window.addEventListener('pagehide',()=>{
       this.closed=true;this.current=null;this.teaching=null;this.teachingSample=null;
-      this.contributions.replaceChildren();this.manage.replaceChildren();
+      this.contributions.replaceChildren();this.ownRows.replaceChildren();this.manage.replaceChildren();
     },{once:true});
     this.refreshOptions();
     this.renderControls();
@@ -175,7 +187,7 @@ export class TrainingProgramView {
     this.list.disabled=!!busy;
     this.name.disabled=!!busy;
     this.saveButton.disabled=!!busy||!!this.current;
-    this.clearButton.hidden=!this.current;
+    this.clearButton.hidden=!this.current&&!this.editing;
     this.clearButton.disabled=!!busy;
     this.more.hidden=!this.next;
     this.more.disabled=!!busy;
@@ -186,6 +198,7 @@ export class TrainingProgramView {
     this.teachButton.hidden=!this.current;
     this.teachButton.disabled=!!busy;
     this.sendTeaching.disabled=this.working;
+    this.revisions.keep.disabled=this.revisions.compare.disabled=!!this.working;
   }
 
   requireIdle() {
@@ -199,9 +212,12 @@ export class TrainingProgramView {
     const validated=programDraft(this.kind,program.channel,program.model,program.steps);
     await this.actions.prepare(program.channel);
     if (this.closed) return;
+    this.revisions.clear();
     this.current={...program,...validated};
     this.editing=null;
     this.teaching=null;
+    this.reviewLabel=this.reviewContributor='';
+    this.saveButton.textContent='Save routine';
     this.name.value=program.name;
     this.capture.checked=false;
     this.teachMove.replaceChildren(...[...new Set(program.steps.map(step=>step.label))].map(name=>new Option(name,name)));
@@ -219,6 +235,7 @@ export class TrainingProgramView {
 
   useLocal() {
     this.requireIdle();
+    this.revisions.clear();
     this.current=null;
     this.editing=null;
     this.teaching=null;
@@ -231,12 +248,13 @@ export class TrainingProgramView {
   revise() {
     this.requireIdle();
     const program=this.current;
+    if(!program?.owner)return;
     this.useLocal();
     this.editing=program;
     this.actions.apply(program.steps);
     this.name.value=program.name;
     this.saveButton.textContent='Publish revision';
-    this.status.textContent='Edit the steps or update your reviewed teaching, then publish a new revision.';
+    this.status.textContent='Edit the name, movements or rep targets, then publish the plan.';
   }
 
   async publish() {
@@ -246,7 +264,7 @@ export class TrainingProgramView {
     if (!name) throw Error('Name this routine.');
     const options=this.actions.options();
     if (options.mode!=='routine') throw Error('Choose Guided routine and set the movements and reps.');
-    const draft=programDraft(this.kind,this.channel,this.model,options.routine);
+    const draft=programDraft(this.kind,this.editing?this.editing.channel:this.channel,this.editing?.model||this.model,options.routine);
     const input={...draft,name,...(this.editing?{program_id:this.editing.id,base_version_id:this.editing.version_id}:{})};
     const key=JSON.stringify(input);
     if (this.pending?.key!==key) this.pending={key,version:programVersionId()};
@@ -269,24 +287,53 @@ export class TrainingProgramView {
     this.capture.checked=false;
     if (!clips.length) return;
     if (!this.contributions.children.length) this.contributions.append(el('h3','Review workout examples'),
-      el('p','Choose the motion takes to send to the routine owner.'));
+      el('p','Share the motion landmarks for one take or the whole workout. The routine owner can review them for future training.'));
+    const group=el('section');
+    const pending=new Map();
+    const submitAll=control('Submit all workout takes',()=>this.run(async()=>{
+      this.requireIdle();
+      for(const [clip,row] of pending)await submit(clip,row);
+      if(!this.closed)this.status.textContent='All selected workout takes submitted.';
+      if(this.own.open)await this.loadOwn();
+    }),'programSubmitWorkout');
+    const update=()=>{
+      submitAll.hidden=!pending.size;
+      submitAll.textContent='Submit all '+pending.size+(pending.size===1?' workout take':' workout takes');
+    };
+    const submit=async(clip,row)=>{
+      await this.send(program,clip);
+      if(this.closed)return;
+      pending.delete(clip);
+      update();
+      row.open=false;
+      row.replaceChildren(el('summary',clip.label+' · Submitted'),control('Withdraw submission',()=>this.run(async()=>{
+        await this.request('remove_example',{example_id:clip.id});
+        row.remove();
+        if(this.own.open)await this.loadOwn();
+      })));
+    };
+    group.append(submitAll);
     for (const clip of clips) {
       const row=el('details');
+      pending.set(clip,row);
       row.append(el('summary',clip.label+' · '+(clip.frames.at(-1).t/1000).toFixed(1)+' s'));
       row.addEventListener('toggle',()=>{
         if (row.open && row.children.length===1) row.append(preview(this.kind,clip),
           control('Submit this take',()=>this.run(async()=>{
-            await this.send(program,clip);
-            row.replaceChildren(el('summary',clip.label+' · Submitted'),
-              control('Withdraw submission',()=>this.run(async()=>{
-                await this.request('remove_example',{example_id:clip.id});
-                row.remove();
-              })));
+            this.requireIdle();
+            await submit(clip,row);
+            if(this.own.open)await this.loadOwn();
           }), 'programSubmitTake'),
-          control('Discard take',()=>row.remove()));
+          control('Discard take',()=>this.run(()=>{
+            pending.delete(clip);
+            update();
+            row.remove();
+          })));
       });
-      this.contributions.append(row);
+      group.append(row);
     }
+    update();
+    this.contributions.append(group);
   }
 
   async send(program, clip) {
@@ -298,15 +345,17 @@ export class TrainingProgramView {
     this.requireIdle();
     const label=this.teachMove.value;
     if (!this.current || !label) return;
+    this.revisions.fresh=null;
     await this.actions.teach(label,this.current.channel);
     this.teaching={program:this.current,label,count:0};
-    this.reviewStatus.textContent='Record one clear '+label+' take, replay it, then submit it. Aim for three separate takes.';
+    this.reviewStatus.textContent='Record and replay one clear '+label+' take at a time. Submitting sends its landmarks to the routine owner for training.';
   }
 
   reviewed(sample, ready) {
     const matches=!!this.teaching&&sample?.source==='camera'&&sample.label===this.teaching.label;
     this.teachingSample=matches&&ready?sample:null;
     this.sendTeaching.hidden=!this.teachingSample;
+    this.revisions.reviewed(sample,ready);
   }
 
   async sendReviewedTeaching() {
@@ -323,12 +372,37 @@ export class TrainingProgramView {
     this.actions.finishTeaching();
     const message=target.count>=3?'Three takes submitted. Record another take or return to your routine.':target.count+' of 3 takes submitted. Record another '+target.label+'.';
     this.reviewStatus.textContent=message;this.actions.teachingStatus(message);
+    if(this.own.open)await this.loadOwn();
   }
 
-  async loadReview(offset = '0') {
+  async loadOwn(offset='0') {
+    const {examples,next_offset:next}=await this.request('submissions',{kind:this.kind,offset},'GET');
+    if(this.closed)return;
+    this.ownRows.replaceChildren(el('p','Withdrawing removes the shared take. Published recognizers may retain derived training data.'));
+    if(!examples.length)this.ownRows.append(el('p','No takes submitted.'));
+    for(const item of examples){
+      const row=el('p',[item.label,item.routine+' v'+item.revision,originName[item.origin],submissionDate(item)].join(' · ')+' ');
+      const withdraw=control('Withdraw submission',()=>this.run(async()=>{
+        await this.request('remove_example',{example_id:item.id});
+        await this.loadOwn(offset==='0'||examples.length>1?offset:'0');
+        if(this.current?.owner)await this.loadReview();
+      }),'programWithdraw');
+      row.append(withdraw);
+      this.ownRows.append(row);
+    }
+    this.ownRows.append(control('Refresh submitted takes',()=>this.run(()=>this.loadOwn())));
+    if(offset!=='0')this.ownRows.append(control('Latest submissions',()=>this.run(()=>this.loadOwn())));
+    if(next)this.ownRows.append(control('Older submissions',()=>this.run(()=>this.loadOwn(next))));
+  }
+
+  async loadReview(offset = '0', resultsOffset = '0') {
     const program=this.current;
     if (!program?.owner) return;
-    const data=await this.request('review',{program_id:program.id,offset},'GET');
+    const [data,state]=await Promise.all([
+      this.request('review',{program_id:program.id,offset,results_offset:resultsOffset,
+        ...(this.reviewLabel?{label:this.reviewLabel}:{}),...(this.reviewContributor?{contributor_id:this.reviewContributor}:{})},'GET'),
+      this.request('revisions',{program_id:program.id},'GET'),
+    ]);
     if (this.closed || this.current!==program) return;
     this.manage.replaceChildren();
     this.manage.append(control('Refresh activity',()=>this.run(()=>this.loadReview())));
@@ -351,21 +425,40 @@ export class TrainingProgramView {
         this.manage.append(row);
       }
     }
+    const revisionPanel=el('section');
+    this.revisions.render(revisionPanel,program,state);
     this.manage.append(el('h3','Submitted motion examples'));
+    const labels=el('select'),contributors=el('select');
+    labels.dataset.programFilterMovement='';
+    contributors.dataset.programFilterContributor='';
+    labels.append(new Option('All exercises',''),...data.labels.map(label=>new Option(label,label)));
+    contributors.append(new Option('All contributors',''),...data.contributors.map(person=>new Option(person.name,person.id)));
+    labels.value=this.reviewLabel;contributors.value=this.reviewContributor;
+    for(const [select,key] of [[labels,'reviewLabel'],[contributors,'reviewContributor']]){
+      select.addEventListener('change',()=>this.run(async()=>{
+        this[key]=select.value;
+        await this.loadReview('0',resultsOffset);
+      }));
+    }
+    this.manage.append(field('Exercise',labels),field('Contributor',contributors));
+    if(!data.examples.length)this.manage.append(el('p','No submissions match this view.'));
     for (const item of data.examples) {
-      const row=el('p',item.label+' · '+item.name+' · v'+item.revision+' ');
-      row.append(control('Review in editor',()=>this.run(async()=>{
-        this.requireIdle();
-        const packet=await this.request('example',{example_id:item.id},'GET');
-        if (!this.closed) await this.actions.review(packet);
-      }), 'programReviewTake'));
+      const row=el('div');
+      row.dataset.programExample=item.id;
+      row.append(el('p',[item.label,item.name,originName[item.origin],submissionDate(item),'v'+item.revision,
+        ...(item.reviewed_at?['Kept in training memory']:[])].join(' · ')),
+        control('Review in editor',()=>this.run(()=>this.revisions.openExample(program,item.id)),'programReviewTake'));
+      this.revisions.exampleActions(row,program,item);
       this.manage.append(row);
     }
+    if(offset!=='0')this.manage.append(control('Latest examples',()=>this.run(()=>this.loadReview('0',resultsOffset))));
+    if(data.next_examples)this.manage.append(control('Older examples',()=>this.run(()=>this.loadReview(data.next_examples,resultsOffset))));
+    this.manage.append(revisionPanel);
     this.manage.append(el('h3','Shared workout results'));
     for (const {name,summary} of data.results) this.manage.append(el('p',name+' · v'+summary.program.revision+' · '+
       summary.routine.map(step=>step.label+' '+step.counted+'/'+step.reps).join(', ')));
-    if (offset!=='0') this.manage.append(control('Latest activity',()=>this.run(()=>this.loadReview())));
-    if (data.next_offset) this.manage.append(control('Older activity',()=>this.run(()=>this.loadReview(data.next_offset))));
+    if(resultsOffset!=='0')this.manage.append(control('Latest results',()=>this.run(()=>this.loadReview(offset))));
+    if(data.next_results)this.manage.append(control('Older results',()=>this.run(()=>this.loadReview(offset,data.next_results))));
   }
 
   share(session) {

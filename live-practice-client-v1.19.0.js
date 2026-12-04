@@ -22,7 +22,7 @@ export class LivePracticeClient {
     this.worker.onmessage=event=>this.receive(event.data,generation);
     this.worker.onerror=()=>{if(generation!==this.generation)return;this.pause('Recognition worker could not load. Start a fresh practice session.');};
     const promise=new Promise(resolve=>{this.resolveStart=resolve;});
-    this.send({type:'start',options:{...this.options,restore,captured:this.examples.length},now:this.clock()});this.emit();await promise;
+    this.send({type:'start',options:{...this.options,restore},now:this.clock()});this.emit();await promise;
   }
   send(message) {
     if(!this.worker||this.inflight)return;

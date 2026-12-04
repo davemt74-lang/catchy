@@ -3,7 +3,7 @@ import { validateCustomBodyModel, customBodyFeatures, customBodyDistance } from 
 import { validateLandmarks } from './motion-contract-v1.19.0.js';
 
 export const LIVE_PRACTICE_VERSION = 'pinch.live-practice.v1';
-export const LIVE_PRACTICE_LIMITS = Object.freeze({ steps:12, reps:30, totalReps:120, events:100, detections:500, minutes:30, intervalMs:350, maxGapMs:250, workoutExamples:8 });
+export const LIVE_PRACTICE_LIMITS = Object.freeze({ steps:12, reps:30, totalReps:120, events:100, detections:500, minutes:30, intervalMs:350, maxGapMs:250 });
 const finite = n => typeof n === 'number' && Number.isFinite(n);
 const copy = value => structuredClone(value);
 const canonical = value => JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
@@ -56,11 +56,11 @@ export function validateLiveRoutine(steps,labels) {
 
 /** Session-only observations. No camera ownership, persistence, actions, or test ledger. */
 export class LivePracticeSession {
-  constructor({kind,model,hand='right',mode='free',routine=[],now=0,restore=null,captureExamples=false,captured=0,program=null}={}) {
+  constructor({kind,model,hand='right',mode='free',routine=[],now=0,restore=null,captureExamples=false,program=null}={}) {
     const setup=livePracticeSetup(kind,model,hand);Object.assign(this,setup);this.model=freeze(setup.model);
     if(!['free','routine'].includes(mode)||!finite(now)||now<0)fail('Invalid practice setup.');
     this.mode=mode;this.routine=mode==='routine'?validateLiveRoutine(routine,this.labels):[];
-    this.captureExamples=captureExamples===true&&mode==='routine';this.captured=captured;this.examples=[];
+    this.captureExamples=captureExamples===true&&mode==='routine';this.examples=[];
     this.portable=!!program;
     this.sessionId=id();this.startedAt=new Date().toISOString();this.elapsedMs=0;this.lastClock=now;this.captureStart=now;
     this.phase='active';this.reason='';this.detections=0;this.counts=Object.fromEntries(this.labels.map(label=>[label,0]));
@@ -208,10 +208,10 @@ export class LivePracticeSession {
     if(this.candidate?.label!==match.label){this.candidate={label:match.label,since:at,start:match.start,signature:copy(signature),match:copy(match)};this.status='uncertain';this.detail='Checking '+match.label+'…';return;}
     if(at-this.candidate.since<300)return;
     this.detections++;this.counts[match.label]++;const expected=this.routine[this.stepIndex]?.label||null,counted=this.mode==='free'||match.label===expected;
-    if(this.captureExamples&&counted&&this.captured<LIVE_PRACTICE_LIMITS.workoutExamples){
+    if(this.captureExamples&&counted){
       const frames=this.buffer.filter(row=>row.at>=match.start&&row.at<=match.endAt);
       if(frames.length>=5&&frames.at(-1).at-frames[0].at>=this.minimum){
-        this.examples.push(this.packet(frames,match.label));this.captured++;
+        this.examples.push(this.packet(frames,match.label));
       }
     }
     const event={number:this.detections,label:match.label,expected,counted,at:new Date().toISOString()};this.events.push(event);if(this.events.length>100)this.events.shift();

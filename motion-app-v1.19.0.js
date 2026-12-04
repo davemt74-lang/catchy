@@ -91,6 +91,11 @@ const livePracticeView=new LivePracticeView($('body-live-practice'),{
     teachingStatus:status,
     teach:async label=>{await prepareProgram();await enableProgramTeaching();$('motion-label').value=label;$('model-motion-label').value=label;labShell.select('capture');status('Record a take, play it through, then choose Submit reviewed take.');refreshButtons();},
     finishTeaching:()=>{discardReview();labShell.select('capture');refreshButtons();},
+    prepareComparison:async label=>{
+      await prepareProgram();await enableProgramTeaching();$('motion-label').value=label;$('model-motion-label').value=label;$('record-video').checked=false;
+      labShell.select('capture');status('Perform the expected reps, pause briefly, then stop and replay the whole take.');refreshButtons();
+    },
+    finishComparison:()=>{discardReview();labShell.select('test');refreshButtons();},
     review:async packet=>{await prepareProgram();await enableProgramTeaching();showReview(sampleFromContribution(packet),false);},
   },
 },'body');
@@ -105,12 +110,13 @@ async function enableProgramTeaching(){
   preparing=true;try{await rebuildCustomModel();}finally{preparing=false;}
 }
 function renderLivePractice(){
-  const program=livePracticeView.program?.current,localModel=recognizerKind==='custom'&&sourceMode==='camera'?model:null,recognition=program?.model||localModel;
+  const program=livePracticeView.program?.current,editing=livePracticeView.program?.editing;
+  const localModel=recognizerKind==='custom'&&sourceMode==='camera'?model:null,recognition=program?.model||editing?.model||localModel;
   const labels=recognition?.source==='camera'?recognition.labels:[];
-  $('body-live-practice').hidden=(!program&&recognizerKind!=='custom')||sourceMode!=='camera';
+  $('body-live-practice').hidden=(!program&&!editing&&recognizerKind!=='custom')||sourceMode!=='camera';
   livePracticeView.render(livePractice.state,{key:`${program?.version_id||recognition?.model_id}:${sourceMode}:${recognizerKind}`,labels,localModel,
     busy:saving||preparing||switching||videoStarting||videoFinalizing||videoProcessing||recorder.state==='recording'||!!testRun||!!playing||!!pendingReview||livePractice.starting,
-    cameraRunning:camera.isRunning||camera.isStarting,canStart:cameraReady()&&!!labels.length,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});
+    cameraRunning:camera.isRunning||camera.isStarting,canStart:!editing&&cameraReady()&&!!labels.length,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});
   livePracticeView.program?.reviewed(pendingReview,reviewComplete&&!reviewSaved&&!playing);
 }
 function requestLivePractice(options,resume=false){
@@ -190,7 +196,7 @@ function refreshButtons() {
   $('replay-example').disabled=!pendingReview||occupied||replaying||!!media?.blob&&!mediaReady;
   $('stop-replay').disabled=!replaying||playing?.starting;
   $('restart-review').disabled=!pendingReview||occupied||!!media?.blob&&!mediaReady;
-  $('save-example').disabled=!pendingReview||!reviewComplete||reviewSaved||saving||occupied||replaying||!!media?.analysis&&!analysisReviewed&&!analysisSaved;
+  $('save-example').disabled=!pendingReview||!reviewComplete||reviewSaved||saving||occupied||replaying||!!media?.analysis&&!analysisReviewed&&!analysisSaved||livePracticeView.program?.revisions.isFreshSample(pendingReview);
   $('prepare-recognizer').disabled=!rows.length||occupied||!!playing||preparing;
   $('export-model').disabled=!model;
   $('start-test').disabled=!cameraReady()||!model||model.source!=='camera'||occupied||!!playing||!!pendingReview;
@@ -357,6 +363,7 @@ async function beginRecording() {
     recorder.begin({label:$('motion-label').value.trim(),consent:true,source:'camera',sampleId,sessionId:frame.session_id,
       participantRef:frame.participant_ref,imageAspect:frame.image_aspect,displayMirrored:preferences.mirror,extractor:frame.extractor,now:time()});
   }catch(error){cancelVideoCapture('skeleton-start-failed');throw error;}
+  livePracticeView.program?.revisions.recordingStarted(sampleId);
   reviewComplete=false;reviewSaved=false;showEditorStage();syncRecording();status(`Recording a new ${videoSession?'video and skeleton':'skeleton'} example. ${recognizerKind==='custom'?'Perform the named movement naturally, then Stop.':'Start closed, complete your movement, and return closed.'}`);
 }
 
@@ -486,6 +493,7 @@ async function refreshExamples() {
 
 async function saveReviewedExample() {
   if(!pendingReview||!reviewComplete||reviewSaved||saving) return;
+  if (livePracticeView.program?.revisions.isFreshSample(pendingReview)) throw Error('Use Compare this take to finish the fresh test.');
   saving=true;refreshButtons();
   try {const sample=clone(pendingReview);
     const existingPlain=await activeStore().get(sample.sample_id),existingVideo=await activeVideoStore().get(sample.sample_id);
