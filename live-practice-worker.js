@@ -11,6 +11,6 @@ self.onmessage=({data})=>{
     }
     else if(type==='tick')session.tick(now);
     else throw Error('Unsupported practice request.');
-    self.postMessage({request,state:session.snapshot()});
+    self.postMessage({request,state:session.snapshot(),examples:session.drainExamples()});
   }catch(error){self.postMessage({request,error:String(error.message||error).slice(0,300)});}
 };

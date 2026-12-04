@@ -18,11 +18,12 @@ function button(label, action) {
 const channels = {left: 'Left hand', right: 'Right hand', both: 'Both hands'};
 const date = new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeStyle: 'short'});
 
-function sessionRow(session) {
+function sessionRow(session, share) {
   const type = session.mode === 'free' ? 'Free practice' : session.status === 'completed' ? 'Completed routine' : 'Ended routine';
   const channel = session.channel ? ` · ${channels[session.channel]}` : '';
   const row = element('details');
   row.append(element('summary', `${date.format(new Date(session.started_at))} · ${type}${channel}`));
+  if(session.program)row.append(element('p',session.program.name+' · v'+session.program.revision));
   const seconds = Math.floor(session.elapsed_ms / 1000);
   row.append(element('p', `${Math.floor(seconds / 60)} min ${seconds % 60} sec · ${session.detections} detections · ${session.interruptions} pauses`));
   if (session.routine.length) {
@@ -31,6 +32,16 @@ function sessionRow(session) {
     row.append(steps);
   }
   if (session.recognized.length) row.append(element('p', 'Recognized movements · '+session.recognized.map(item => `${item.label} (${item.detections})`).join(', ')));
+  if(share&&session.status==='completed'&&session.program?.assignment_id){
+    const status=element('p');status.setAttribute('role','status');
+    const action=button(session.shared?'Stop sharing this result':'Share result with trainer',async()=>{
+      action.disabled=true;
+      try{const result=await share(session);session.shared=result.shared;action.textContent=session.shared?'Stop sharing this result':'Share result with trainer';status.textContent=session.shared?'Workout result shared with your trainer.':'Workout result is private.';}
+      catch(error){status.textContent=error.message;}
+      finally{action.disabled=false;}
+    });
+    row.append(action,status);
+  }
   return row;
 }
 
@@ -41,7 +52,7 @@ function movementRow(movement) {
 }
 
 export class TrainingHistoryView {
-  constructor(host, kind, onRoutine) {
+  constructor(host, kind, onRoutine, share) {
     if (!accountContext.user) return;
     const client = new AccountClient();
     client.session = accountContext;
@@ -60,7 +71,7 @@ export class TrainingHistoryView {
     this.reload = button('Refresh history', () => this.refresh());
     this.details.append(this.syncStatus, this.retry, this.reload);
     this.sections = {
-      history: this.addSection('Saved sessions', 'Load more sessions', 'sessions', 'next_before', sessionRow),
+      history: this.addSection('Saved sessions', 'Load more sessions', 'sessions', 'next_before', session=>sessionRow(session,share)),
       progress: this.addSection('Movement progress', 'Load more movements', 'movements', 'next_offset', movementRow),
     };
     this.suggestion = element('p');
@@ -125,8 +136,8 @@ export class TrainingHistoryView {
     }
   }
 
-  save(state) {
-    this.history?.enqueue(state);
+  save(state, program) {
+    this.history?.enqueue(state,program);
     this.sync();
   }
 

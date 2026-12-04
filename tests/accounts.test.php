@@ -127,8 +127,60 @@ try{
     same([count($moves['movements']),count($more['movements']),$more['next_offset']],[20,4,null],'progress pages include unrecognized routine targets');
     $device->fail('training_progress',$bodyScope+['offset'=>'-1'],400,'invalid_training_cursor','GET');
     $device->fail('training_history',$bodyScope+['before'=>'0'],400,'invalid_training_cursor','GET');
+    $trainerScope=['account_id'=>$trainerId];$version=str_repeat('d',32);$v2=str_repeat('e',32);
+    $template=['sample_id'=>'sample-one','label'=>'Pinch','control_id'=>'training','hand'=>'right','fingerprint'=>'hand-v1-'.str_repeat('1',16).'-5',
+        'geometry_fingerprint'=>'hand-v1-'.str_repeat('2',16).'-5','features'=>['sides'=>['right'],'duration_ms'=>1250,'frames'=>array_fill(0,32,array_fill(0,50,0))]];
+    $programModel=['contract'=>'pinch.hand-training.recognizer.v1','model_id'=>'portable-hand-model','profile_id'=>'fixture','source'=>'camera',
+        'created_at'=>'2026-12-03T12:15:20.035Z','extractor'=>['name'=>'fixture','version'=>'test','model'=>'hand','adapter'=>'camera'],
+        'threshold'=>.78,'margin'=>.06,'labels'=>['Pinch'],'training'=>[$template],'feature_version'=>'hand-local-shape-path-roll-dtw-v1'];
+    $saveProgram=$trainerScope+['version_id'=>$version,'kind'=>'hand','channel'=>'right','name'=>'Morning routine','model'=>$programModel,'steps'=>[['label'=>'Pinch','reps'=>1]]];
+    $guest->fail('program_list',$ownerScope,401,'sign_in_required','GET');
+    $trainer->fail('program_save',array_replace($saveProgram,['steps'=>[['label'=>'Unknown','reps'=>1]]]),400,'invalid_program_data');
+    $trainer->fail('program_save',array_replace($saveProgram,['model'=>$programModel+['recording'=>'private']]),400,'invalid_program_data');
+    $program=$trainer->ok('program_save',$saveProgram)['program'];
+    same($trainer->ok('program_save',$saveProgram)['program']['id'],$program['id'],'replaying a publish safely reuses the same version');
+    same($trainer->ok('program_load',$trainerScope+['version_id'=>$version],'GET')['program']['model'],$programModel,'portable model and training settings are preserved');
+    $customer->fail('program_load',$ownerScope+['version_id'=>$version],404,'program_unavailable','GET');
+    $admin->fail('program_load',['account_id'=>$adminId,'version_id'=>$version],404,'program_unavailable','GET');
+    $trainer->fail('program_assign',$trainerScope+['version_id'=>$version,'customer_id'=>$adminId],404,'program_unavailable');
+    $trainer->ok('program_assign',$trainerScope+['version_id'=>$version,'customer_id'=>$customerId]);
+    $assigned=$device->ok('program_list',$ownerScope,'GET')['programs'][0];
+    same([$assigned['version_id'],$assigned['owner']],[$version,false],'connected customer can discover a pinned program across sessions');
+    same($device->ok('program_load',$ownerScope+['version_id'=>$version],'GET')['program']['model'],$programModel,'new device loads assigned recognition without local teaching');
+    $ownerRead=$trainerScope+['program_id'=>$program['id']];
+    $customer->fail('program_review',$ownerScope+['program_id'=>$program['id']],404,'program_unavailable','GET');
+    $finish=array_replace($save['summary'],['session_id'=>'d823dd20-81f0-4415-b9ce-858d2ba7cd74',
+        'routine'=>[['label'=>'Pinch','reps'=>1,'counted'=>1]],'program'=>['name'=>$program['name'],'revision'=>1,'version_id'=>$version,'assignment_id'=>$assigned['assignment_id']]]);
+    $customer->ok('save_training_session',['account_id'=>$customerId,'summary'=>$finish]);
+    same($trainer->ok('program_review',$ownerRead,'GET')['results'],[],'assigned workout summaries remain private until shared');
+    $share=['account_id'=>$customerId,'session_id'=>$finish['session_id'],'assignment_id'=>$assigned['assignment_id']];
+    $customer->ok('program_share_result',$share);$customer->ok('program_share_result',$share);
+    same(count($trainer->ok('program_review',$ownerRead,'GET')['results']),1,'one explicitly shared workout becomes visible to its trainer');
+    $customer->ok('program_unshare_result',$share);
+    same($trainer->ok('program_review',$ownerRead,'GET')['results'],[],'customer can stop sharing a workout');
+    $clip=['id'=>'d823dd20-81f0-4415-b9ce-858d2ba7cd75','label'=>'Pinch','origin'=>'workout','aspect'=>1];
+    $clip['frames']=array_map(fn($t)=>['t'=>$t,'points'=>array_fill(0,21,[0.5,0.5])],range(0,1250,250));
+    $submit=['account_id'=>$customerId,'version_id'=>$version,'example'=>$clip];
+    $customer->fail('program_contribute',$submit,403,'consent_required');
+    $badClip=array_replace($clip,['frames'=>[...$clip['frames'],['t'=>1250,'points'=>array_fill(0,21,[0.5,0.5])]]]);
+    $customer->fail('program_contribute',array_replace($submit,['example'=>$badClip,'consent'=>true]),400,'invalid_program_data');
+    $customer->ok('program_contribute',$submit+['consent'=>true]);$customer->ok('program_contribute',$submit+['consent'=>true]);
+    same(count($trainer->ok('program_review',$ownerRead,'GET')['examples']),1,'example retries retain one motion take');
+    same($trainer->ok('program_example',$trainerScope+['example_id'=>$clip['id']],'GET')['example'],$clip,'owner can review a submitted motion-only example');
+    $admin->fail('program_example',['account_id'=>$adminId,'example_id'=>$clip['id']],404,'program_unavailable','GET');
+    $customer->ok('program_remove_example',['account_id'=>$customerId,'example_id'=>$clip['id']]);
+    $trainer->fail('program_example',$trainerScope+['example_id'=>$clip['id']],404,'program_unavailable','GET');
+    $new=$trainer->ok('program_save',array_replace($saveProgram,['version_id'=>$v2,'program_id'=>$program['id'],'base_version_id'=>$version,'steps'=>[['label'=>'Pinch','reps'=>2]]]))['program'];
+    same($new['revision'],2,'publishing a revision advances the immutable program version');
+    same($device->ok('program_list',$ownerScope,'GET')['programs'][0]['version_id'],$version,'previous assignment stays pinned to the revision it received');
+    $trainer->fail('program_save',array_replace($saveProgram,['version_id'=>str_repeat('f',32),'program_id'=>$program['id'],'base_version_id'=>$version]),409,'program_changed');
+    $trainer->ok('program_assign',$trainerScope+['version_id'=>$v2,'customer_id'=>$customerId]);
+    same($device->ok('program_list',$ownerScope,'GET')['programs'][0]['version_id'],$v2,'trainer explicitly assigns the updated revision');
+    same($device->ok('training_history',$ownerScope,'GET')['sessions'][0]['program']['version_id'],$version,'workout history keeps the original routine revision');
     same(count($admin->ok('dashboard',[],'GET')['connections']),0,'unrelated admin gets no private connection access');
     $admin->fail('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId],403,'forbidden');$customer->ok('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId]);same(count($trainer->ok('dashboard',[],'GET')['connections']),0,'customer can revoke connection');
+    $customer->fail('program_access',$ownerScope+['version_id'=>$v2],404,'program_unavailable','GET');
+    same($customer->ok('program_list',$ownerScope,'GET')['programs'],[],'disconnect revokes routine assignments');
     $expired=$trainer->ok('invite_customer',['email'=>'customer@example.test'])['invitation'];parse_str(parse_url($expired['url'],PHP_URL_FRAGMENT),$parts);$time+=604801;$customer->ok('session',[],'GET');
     // All old sessions expire along with the invitation; reauthenticate before acceptance.
     $customer=login($svc,'customer@example.test','customer-new');$customer->fail('accept_invitation',['token'=>$parts['invite']],400,'invalid_invite');
@@ -156,7 +208,7 @@ try{
     $bad=$config;$bad['state_dir']=$root.'/public/exposed';try{new VLAccounts($bad);throw new RuntimeException('public database accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public database rejected');}
     $bad=$config;$bad['base_url']='http://public.example/pinch';try{new VLAccounts($bad);throw new RuntimeException('public HTTP accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public accounts require HTTPS');}
     mkdir($root.'/public_html/addon',0700,true);$bad=$config;$bad['document_root']=$root.'/public_html/addon';$bad['state_dir']=$root.'/public_html/exposed';try{new VLAccounts($bad);throw new RuntimeException('addon-domain public parent accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','addon-domain storage stays above public_html');}
-    echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting','private training history','training summary persistence','movement progress']],JSON_PRETTY_PRINT)."\n";
+    echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting','private training history','training summary persistence','movement progress','portable training routines','training program revision and assignment','opt-in motion examples and results']],JSON_PRETTY_PRINT)."\n";
 }finally{
     $it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST);foreach($it as $p){if($p->isDir())rmdir($p->getPathname());else unlink($p->getPathname());}rmdir($root);
 }

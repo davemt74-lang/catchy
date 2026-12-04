@@ -1,6 +1,7 @@
 import {localAccountKey} from './account-context.js';
 import { LivePracticeClient } from './live-practice-client.js';
 import { LivePracticeView, livePracticeCue } from './live-practice-view.js';
+import { programReference, sampleFromContribution } from './training-program.js';
 import { validateLiveRoutine } from './live-practice.js';
 import { TeachingSession, renderTeachingSession } from './teaching-session.js';
 import { GuidedValidationSession } from './guided-validation.js';
@@ -56,25 +57,54 @@ const validationView = new GuidedValidationView($('hand-validation-session'),{
 });
 const livePractice=new LivePracticeClient({
   onChange:()=>updateControls(),
-  onFinish:state=>livePracticeView.save(state),
-  isCurrent:()=>!appClosed&&preferences.source==='camera'&&profileId===livePractice.options?.model.profile_id&&model?.model_id===livePractice.options?.model.model_id&&$('training-hand').value===livePractice.options?.hand,
-  validateCurrent:async()=>{const expected=livePractice.options?.model;if(!expected||preferences.source!=='camera'||expected.profile_id!==profileId)return false;const current=await store.getModel(profileId,'camera');if(current?.model_id!==expected.model_id){await refreshData();return false;}return true;}
+  onFinish:(state,result)=>livePracticeView.save(state,result),
+  isCurrent:()=>!appClosed&&preferences.source==='camera'&&$('training-hand').value===livePractice.options?.hand
+    &&(livePractice.options?.program?programIsCurrent(livePractice.options.program):profileId===livePractice.options?.model.profile_id&&model?.model_id===livePractice.options?.model.model_id),
+  validateStart:()=>!livePractice.options?.program||livePracticeView.program.authorize(livePractice.options.program.version_id),
+  validateCurrent:async()=>{if(livePractice.options?.program)return programIsCurrent(livePractice.options.program);const expected=livePractice.options?.model;if(!expected||preferences.source!=='camera'||expected.profile_id!==profileId)return false;const current=await store.getModel(profileId,'camera');if(current?.model_id!==expected.model_id){await refreshData();return false;}return true;}
 });
 const livePracticeView=new LivePracticeView($('hand-live-practice'),{
   camera:()=>$('start-camera').click(),start:options=>run(()=>requestLivePractice(options)),
   resume:()=>run(()=>requestLivePractice(livePractice.options,true)),
   stop:()=>{if(recordingDelay.timer.snapshot().kind==='live-practice')recordingDelay.timer.cancel('Practice countdown canceled.');else livePractice.finish();updateControls();},
   teach:label=>run(()=>{if(activity||review||recordingDelay.timer.active)throw Error('Finish the current recording first.');livePractice.end('Returning to teaching.');$('motion-name').value=label;labShell.select('capture');announce('Record, replay and Save a clearer example, then start a fresh practice session.');}),
-  export:()=>download(JSON.parse(livePractice.export()),'pinch-hand-live-practice.json')
+  export:()=>download(JSON.parse(livePractice.export()),'pinch-hand-live-practice.json'),
+  program:{
+    update:()=>updateControls(),reviewHost:$('review-box'),prepare:prepareProgram,
+    teachingStatus:announce,
+    teach:async(label,channel)=>{await prepareProgram(channel);await ensureProgramProfile();$('motion-name').value=label;labShell.select('capture');announce('Record a take, play it through, then choose Submit reviewed take.');updateControls();},
+    finishTeaching:()=>{closeReview();labShell.select('capture');},
+    review:async packet=>{await prepareProgram(packet.channel);await ensureProgramProfile();openReview(sampleFromContribution(packet,profileId));},
+  },
 },'hand');
-function renderLivePractice(){const channel=$('training-hand').value,labels=model?.source==='camera'?[...new Set(model.training.filter(row=>row.hand===channel).map(row=>row.label))].sort():[];livePracticeView.render(livePractice.state,{key:`${model?.model_id}:${channel}:${preferences.source}`,labels,channel,busy:busy||!!activity||!!review||!!editorMode,cameraRunning:camera.running||!!camera.starting,canStart:storageReady&&!!profileId&&!!labels.length&&preferences.source==='camera'&&camera.running&&camera.active,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});}
+function programIsCurrent(reference){return livePracticeView.program?.current?.version_id===reference.version_id;}
+async function prepareProgram(channel){
+  if(activity||review||editorMode||recordingDelay?.timer.active||livePractice.active)throw Error('Finish the current capture or workout first.');
+  if(preferences.source!=='camera')await switchTrainingSource('camera');
+  $('training-hand').value=channel;
+}
+async function ensureProgramProfile(){
+  if(profileId)return;
+  const profile=await store.createProfile('Routine teaching');
+  profiles=await store.listProfiles();await switchProfile(profile.profile_id);renderProfiles();
+}
+function renderLivePractice(){
+  const program=livePracticeView.program?.current, recognition=program?.model||model, channel=$('training-hand').value;
+  const labels=recognition?.source==='camera'?[...new Set(recognition.training.filter(row=>row.hand===channel).map(row=>row.label))].sort():[];
+  livePracticeView.render(livePractice.state,{key:`${program?.version_id||recognition?.model_id}:${channel}:${preferences.source}`,labels,channel,localModel:model,
+    busy:busy||!!activity||!!review||!!editorMode||livePractice.starting,cameraRunning:camera.running||!!camera.starting,canStart:(!!program||storageReady&&!!profileId)&&!!labels.length&&preferences.source==='camera'&&camera.running&&camera.active,countdown:recordingDelay?.timer.snapshot().kind==='live-practice',error:livePractice.error||''});
+  livePracticeView.program?.reviewed(review?.sample,!!review?.reviewed&&!review.saved);
+}
 function requestLivePractice(options,resume=false){
   if(activity||review||editorMode||recordingDelay.timer.active||livePractice.active)throw Error('Finish the current recording or practice first.');
-  if(!model||preferences.source!=='camera'||!camera.running||!camera.active)throw Error('Teach camera movements and start the camera first.');
-  const labels=[...new Set(model.training.filter(row=>row.hand===$('training-hand').value).map(row=>row.label))];
+  const program=livePracticeView.program?.current, recognition=program?.model||model;
+  if(!recognition||preferences.source!=='camera'||!camera.running||!camera.active)throw Error('Choose a ready routine and start the camera first.');
+  const labels=[...new Set(recognition.training.filter(row=>row.hand===$('training-hand').value).map(row=>row.label))];
   if(!labels.length)throw Error('Teach a movement for this hand channel first.');
-  const setup={kind:'hand',model:structuredClone(model),hand:$('training-hand').value,mode:options.mode,routine:options.mode==='routine'?validateLiveRoutine(options.routine,labels):[]};
-  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind:'live-practice',context:{epoch,profileId,source:'camera',sessionId:camera.sessionId,modelId:model.model_id,liveOptions:setup,resume}});showStage();announce('Practice starts after your saved countdown.');
+  const setup={kind:'hand',model:structuredClone(recognition),hand:$('training-hand').value,mode:program?'routine':options.mode,
+    routine:program?program.steps:options.mode==='routine'?validateLiveRoutine(options.routine,labels):[],
+    ...(program?{program:programReference(program),captureExamples:resume?options.captureExamples:livePracticeView.program.capture.checked}:{})};
+  recordingDelay.timer.request({seconds:recordingDelay.seconds,kind:'live-practice',context:{epoch,profileId,source:'camera',sessionId:camera.sessionId,modelId:program?null:recognition.model_id,liveOptions:setup,resume}});showStage();announce('Practice starts after your saved countdown.');
 }
 async function beginLivePractice(context){if(!canUseCamera()||activity||review)throw Error('Show the selected hand fully before practice starts.');await livePractice.start(context.liveOptions,{resume:context.resume});updateControls();}
 function handValidationScope(){return validationScope('hand',model,$('training-hand').value);}
@@ -154,7 +184,7 @@ function chooseControl() {
   updateControls();
 }
 $('training-control').addEventListener('change', chooseControl);
-$('training-hand').addEventListener('input',()=>{if(livePractice.state)livePractice.end('Hand channel changed. Start a fresh practice session.');});
+$('training-hand').addEventListener('input',()=>{if(livePractice.state)livePractice.end('Hand channel changed. Start a fresh practice session.');if(livePracticeView.program?.current)livePracticeView.program.useLocal();});
 for (const id of ['motion-name', 'training-hand', 'expected-motion']) $(id).addEventListener('input', updateControls);
 
 async function run(task) {
@@ -343,12 +373,13 @@ async function switchProfile(id) {
   await refreshData(); savePreferences();
 }
 $('profile-select').addEventListener('change', () => run(async () => { await switchProfile($('profile-select').value); $('profile-editor').hidden = true; editorMode = null; announce('Profile selected. Start the camera when you are ready.'); }));
-$('training-source').addEventListener('change', () => run(async () => {
+$('training-source').addEventListener('change', () => run(()=>switchTrainingSource($('training-source').value)));
+async function switchTrainingSource(source) {
   livePractice.end('Training source changed.');
   recordingDelay?.timer.cancel('Source changed. Nothing was recorded.');
-  captureIssue=null;reviewFeedback=null;epoch += 1; camera.stop('source-changed'); liveFrame = null; preferences.source = $('training-source').value;
+  captureIssue=null;reviewFeedback=null;epoch += 1; camera.stop('source-changed'); liveFrame = null; preferences.source = source;$('training-source').value=source;
   recorder.discard(); resetResult(); await refreshData(); savePreferences();
-}));
+}
 action('try-demo', async () => {
   camera.stop('simulation'); liveFrame = null; epoch += 1; preferences.source = 'simulated'; $('training-source').value = 'simulated';
   if (!profileId) { const used = new Set(profiles.map(profile => profile.name)); let name = 'My practice'; let number = 2; while (used.has(name)) name = `My practice ${number++}`;
@@ -375,6 +406,7 @@ function expectedMovement() {
 recordingDelay = mountRecordingCountdown({
   isCurrent:context=>!appClosed&&context.epoch===epoch&&context.profileId===profileId&&context.source===preferences.source
     &&(!context.modelId||context.modelId===model?.model_id)&&validation.isCurrent(context.validation,handValidationScope())
+    &&(!context.liveOptions?.program||programIsCurrent(context.liveOptions.program))
     &&(context.source==='simulated'||camera.running&&camera.active&&context.sessionId===camera.sessionId),
   readiness:()=>({ready:preferences.source==='simulated'||canUseCamera(),message:'Show the selected hand fully. Recording starts when tracking is clear.'}),
   onStart:request=>request.kind==='live-practice'?beginLivePractice(request.context):begin(request.kind,request.context.validation||null),

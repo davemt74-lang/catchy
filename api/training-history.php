@@ -59,7 +59,16 @@ SQL);
     }
 
     public function save(mixed $input): array {
-        self::fields($input, ['session_id', 'kind', 'channel', 'mode', 'status', 'started_at', 'elapsed_ms', 'interruptions', 'recognized', 'routine']);
+        $fields = ['session_id', 'kind', 'channel', 'mode', 'status', 'started_at', 'elapsed_ms', 'interruptions', 'recognized', 'routine'];
+        $program = null;
+        if (is_array($input) && array_key_exists('program',$input)) {
+            $fields[] = 'program';
+            $ref = $input['program'];
+            self::fields($ref,['name','revision','version_id','assignment_id']);
+            $program = ['name'=>vl_text($ref['name'],80,'routine name'),'revision'=>self::integer($ref['revision'],1,PHP_INT_MAX),
+                'version_id'=>vl_reference($ref['version_id']),'assignment_id'=>$ref['assignment_id']===null?null:vl_reference($ref['assignment_id'])];
+        }
+        self::fields($input, $fields);
         $id = $input['session_id'];
         if (!is_string($id) || !preg_match('/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/D', $id)) self::invalid();
         $kind = self::kind($input['kind']);
@@ -120,7 +129,7 @@ SQL);
             'session_id' => $id, 'kind' => $kind, 'channel' => $channel, 'mode' => $mode, 'status' => $status,
             'started_at' => $started, 'elapsed_ms' => $elapsed, 'interruptions' => $interruptions,
             'detections' => $detections, 'recognized' => $observations, 'routine' => $steps,
-        ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+        ] + ($program ? ['program'=>$program] : []), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
 
         // Account requests already hold a write transaction. A lost response can be
         // retried without inserting a second session or counting those reps again.
@@ -141,7 +150,7 @@ SQL);
 
     public function history(mixed $kind, mixed $before): array {
         $kind = self::kind($kind);
-        $sql = 'SELECT id, summary FROM training_sessions WHERE user_id = ? AND kind = ?';
+        $sql = 'SELECT id, summary, EXISTS(SELECT 1 FROM training_program_results r WHERE r.entry_id=training_sessions.id) AS shared FROM training_sessions WHERE user_id = ? AND kind = ?';
         $params = [$this->owner, $kind];
         if ($before !== null) {
             if (!is_string($before) || !preg_match('/^[1-9][0-9]{0,17}$/D', $before)) vl_fail('invalid_training_cursor', 'Reload training history to continue.');
@@ -152,7 +161,11 @@ SQL);
         $more = count($rows) > 10;
         if ($more) array_pop($rows);
         return [
-            'sessions' => array_map(fn(array $row): array => json_decode($row['summary'], true, 16, JSON_THROW_ON_ERROR), $rows),
+            'sessions' => array_map(function(array $row): array {
+                $summary=json_decode($row['summary'],true,16,JSON_THROW_ON_ERROR);
+                if(isset($summary['program']))$summary['shared']=(bool)$row['shared'];
+                return $summary;
+            }, $rows),
             'next_before' => $more ? (string)$rows[9]['id'] : null,
         ];
     }

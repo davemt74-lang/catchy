@@ -14,7 +14,8 @@ try {
     $input=$_GET;
     if($method==='POST'){
         if(strtolower(trim(explode(';',$_SERVER['CONTENT_TYPE']??'')[0]))!=='application/json')vl_fail('content_type','Send account requests as JSON.',415);
-        $raw=file_get_contents('php://input',false,null,0,32769);if($raw===false||strlen($raw)>32768)vl_fail('request_too_large','This account request is too large.',413);
+        $limit=match($action){'program_save'=>7600000,'program_contribute'=>1400000,default=>32768};
+        $raw=file_get_contents('php://input',false,null,0,$limit+1);if($raw===false||strlen($raw)>$limit)vl_fail('request_too_large','This account request is too large.',413);
         try{$decoded=json_decode($raw,true,32,JSON_THROW_ON_ERROR);}catch(JsonException){vl_fail('invalid_json','Send a valid account request.');}
         if(!is_array($decoded)||!str_starts_with(ltrim($raw),'{'))vl_fail('invalid_json','Send a valid account request.');$input=$decoded;
     }

@@ -1,7 +1,7 @@
 /** One worker/request and at most 32 time-coalesced pending observations. */
 export class LivePracticeClient {
-  constructor({onChange=()=>{},onFinish=()=>{},isCurrent=()=>true,validateCurrent=async()=>true,Worker=globalThis.Worker,clock=()=>performance.now()}={}) {
-    Object.assign(this,{onChange,onFinish,isCurrent,validateCurrent,Worker,clock});this.state=null;this.worker=null;this.generation=0;this.serial=0;this.inflight=null;this.pending=null;this.lastTick=0;this.options=null;this.starting=false;
+  constructor({onChange=()=>{},onFinish=()=>{},isCurrent=()=>true,validateStart=async()=>true,validateCurrent=async()=>true,Worker=globalThis.Worker,clock=()=>performance.now()}={}) {
+    Object.assign(this,{onChange,onFinish,isCurrent,validateStart,validateCurrent,Worker,clock});this.state=null;this.worker=null;this.generation=0;this.serial=0;this.inflight=null;this.pending=null;this.lastTick=0;this.options=null;this.starting=false;this.examples=[];
   }
   get active(){return this.starting||this.state?.phase==='active';}
   get resumable(){return this.state?.phase==='paused';}
@@ -12,16 +12,17 @@ export class LivePracticeClient {
     if(this.active)throw Error('Practice is already running.');
     const restore=resume&&this.resumable?this.snapshot():null;
     this.kill();this.options=structuredClone(options);this.state=restore;this.error='';this.starting=true;
+    if(!restore)this.examples=[];
     const generation=this.generation;
-    let valid=false;try{valid=await this.validateCurrent();}catch{/* Report a failed teaching check below. */}
+    let valid=false,problem;try{valid=(!options.program||await this.validateStart())&&await this.validateCurrent();}catch(error){problem=error;}
     if(generation!==this.generation)return;
-    if(!valid||!this.isCurrent()){this.starting=false;throw Error('Teaching or camera context changed. Refresh the saved examples before starting practice.');}
+    if(!valid||!this.isCurrent()){this.starting=false;throw problem||Error('Teaching or camera context changed. Refresh the saved examples before starting practice.');}
     if(!this.Worker){this.starting=false;throw Error('Live practice needs browser worker support.');}
     try{this.worker=new this.Worker(new URL('./live-practice-worker.js',import.meta.url),{type:'module'});}catch(error){this.starting=false;throw error;}
     this.worker.onmessage=event=>this.receive(event.data,generation);
     this.worker.onerror=()=>{if(generation!==this.generation)return;this.pause('Recognition worker could not load. Start a fresh practice session.');};
     const promise=new Promise(resolve=>{this.resolveStart=resolve;});
-    this.send({type:'start',options:{...this.options,restore},now:this.clock()});this.emit();await promise;
+    this.send({type:'start',options:{...this.options,restore,captured:this.examples.length},now:this.clock()});this.emit();await promise;
   }
   send(message) {
     if(!this.worker||this.inflight)return;
@@ -40,10 +41,11 @@ export class LivePracticeClient {
       if(!valid){this.end('Saved teaching changed or could not be checked. This unfinished match was excluded. Start a new session.');return;}
     }
     if(this.starting){this.readyAt=this.clock();this.lastObservationAt=null;}
+    if(this.options?.captureExamples&&message.examples?.length)this.examples.push(...message.examples);
     clearTimeout(this.timeout);this.inflight=null;this.state=state;this.starting=false;this.resolveStart?.();this.resolveStart=null;this.emit();
     if(state.phase!=='active') {
       this.kill();
-      if(state.phase==='complete'||state.phase==='ended')this.onFinish(this.snapshot());
+      if(state.phase==='complete'||state.phase==='ended')this.emitFinish();
       return;
     }
     const next=this.pending;this.pending=null;if(next)this.send(next);
@@ -77,8 +79,12 @@ export class LivePracticeClient {
   finish() {
     if(!['active','paused'].includes(this.state?.phase))return;
     this.end();
-    this.onFinish(this.snapshot());
+    this.emitFinish();
+  }
+  emitFinish() {
+    const examples=this.examples;this.examples=[];
+    this.onFinish(this.snapshot(),{program:this.options?.program,examples});
   }
   export(){if(!this.state)throw Error('Start a practice session first.');const {bufferCount,windowMs,...summary}=this.snapshot();return JSON.stringify(summary,null,2);}
-  dispose(){this.end('Page closed.');}
+  dispose(){this.examples=[];this.end('Page closed.');}
 }
