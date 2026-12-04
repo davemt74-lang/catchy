@@ -1,4 +1,7 @@
 import { TrainingHistoryView } from './training-history-view-v1.19.0.js';
+import { TrainingProgramView } from './training-program-view-v1.19.0.js';
+import { accountContext } from './account-context-v1.19.0.js';
+import { contributionClip } from './training-program-v1.19.0.js';
 
 const node=(tag,value)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e;};
 const text=(e,value)=>{value=String(value);if(e.textContent!==value)e.textContent=value;};
@@ -22,11 +25,21 @@ export class LivePracticeView {
     this.results=node('div');this.results.dataset.liveResults='';host.append(this.results);
     const teachLabel=node('label','Movement to teach more clearly');this.teachName=node('select');this.teachName.dataset.liveTeachName='';teachLabel.append(this.teachName);this.teach=button('Teach clearer',()=>actions.teach?.(this.teachName.value),'Teach');host.append(teachLabel,this.teach);
     this.export=button('Export practice summary',()=>actions.export?.(),'Export');host.append(this.export);
-    this.history=new TrainingHistoryView(host,kind,routine=>this.useRoutine(routine));
+    this.program=accountContext.user&&actions.program?new TrainingProgramView(host,kind,{
+      ...actions.program,options:()=>this.options(),apply:steps=>{actions.program.update();this.useRoutine(steps);},
+    }):null;
+    this.history=new TrainingHistoryView(host,kind,routine=>this.useRoutine(routine),this.program&& (session=>this.program.share(session)));
     const boundary=node('p',this.history.history?'Completed routines and ended practice save to Training history.':'Sign in to save sessions to Training history, or export your summary.');
     boundary.className='live-meta';host.append(boundary);this.renderMode();
   }
-  save(state){this.history.save(state);}
+  save(state,{program,examples=[]}={}){
+    this.history.save(state,program);
+    const active=this.program?.current;
+    if(!active||!program||program.version_id!==active.version_id)return;
+    const clips=[];
+    for(const sample of examples){try{clips.push(contributionClip(active,sample,'workout'));}catch{/* Incomplete tracking is excluded from contribution. */}}
+    this.program.finish(active,clips);
+  }
   useRoutine(routine) {
     this.mode.value='routine';this.steps.replaceChildren();
     for(const step of routine)this.addStep(step.label,step.reps);
@@ -40,13 +53,15 @@ export class LivePracticeView {
     const remove=button('Remove',()=>row.remove(),'Remove');row.append(nameLabel,repLabel,remove);this.steps.append(row);
   }
   options(){return {mode:this.mode.value,routine:this.mode.value==='routine'?[...this.steps.children].map(row=>({label:row.querySelector('select').value,reps:Number(row.querySelector('input').value)})):[]};}
-  render(state,{key='',labels=[],channel=null,busy=false,cameraRunning=false,canStart=false,countdown=false,error=''}={}) {
+  render(state,{key='',labels=[],channel=null,busy=false,cameraRunning=false,canStart=false,countdown=false,error='',localModel=null}={}) {
     if(key!==this.key){const old=this.options().routine;this.key=key;this.labels=labels;this.steps.replaceChildren();for(const step of old.filter(s=>labels.includes(s.label)))this.addStep(step.label,step.reps);if(!this.steps.children.length&&labels.length)this.addStep(labels[0]);this.teachName.replaceChildren();for(const label of labels){const option=node('option',label);option.value=label;this.teachName.append(option);}}
     const active=state?.phase==='active',paused=state?.phase==='paused',locked=active||countdown||busy;
+    const program=this.program?.current;
+    this.program?.setContext(localModel,channel,locked||paused);
     this.history.setRoutineContext(key,labels,channel,locked||paused);
     text(this.note,labels.length?'Perform one full taught movement, then relax or change pose before repeating. The coach advances only on the requested movement.':'Teach and save camera examples first. Live practice uses named movements.');
-    this.setup.hidden=active||paused||countdown;for(const e of this.setup.querySelectorAll('select,input,button'))e.disabled=locked||!labels.length;
-    this.add.disabled=locked||!labels.length||this.steps.children.length>=12;
+    this.setup.hidden=active||paused||countdown;for(const e of this.setup.querySelectorAll('select,input,button'))e.disabled=!!program||locked||!labels.length;
+    this.add.disabled=!!program||locked||!labels.length||this.steps.children.length>=12;
     const step=state?.routine[state.stepIndex];const prompt=state?.phase==='complete'?'Routine complete':step?`Move ${state.stepIndex+1} of ${state.routine.length}: ${step.label} · ${state.stepReps} / ${step.reps} reps`:state?`${state.detections} observed movement${state.detections===1?'':'s'} · ${state.phase==='active'?'Live practice':state.phase}`:'Ready for a fresh practice session';
     text(this.prompt,prompt);text(this.feedback,error||state?.detail||'Start the camera, then choose Start practice. Your saved countdown runs first.');
     this.camera.hidden=cameraRunning;this.camera.disabled=locked;this.start.hidden=active||paused||countdown;this.start.disabled=locked||!canStart;this.resume.hidden=!paused||countdown;this.resume.disabled=locked||!canStart;this.stop.hidden=!active&&!paused&&!countdown;this.stop.disabled=busy&&!active;

@@ -3,7 +3,7 @@ import { validateCustomBodyModel, customBodyFeatures, customBodyDistance } from 
 import { validateLandmarks } from './motion-contract-v1.19.0.js';
 
 export const LIVE_PRACTICE_VERSION = 'pinch.live-practice.v1';
-export const LIVE_PRACTICE_LIMITS = Object.freeze({ steps:12, reps:30, totalReps:120, events:100, detections:500, minutes:30, intervalMs:350, maxGapMs:250 });
+export const LIVE_PRACTICE_LIMITS = Object.freeze({ steps:12, reps:30, totalReps:120, events:100, detections:500, minutes:30, intervalMs:350, maxGapMs:250, workoutExamples:8 });
 const finite = n => typeof n === 'number' && Number.isFinite(n);
 const copy = value => structuredClone(value);
 const canonical = value => JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
@@ -14,6 +14,14 @@ const text = (value,max=160) => typeof value==='string' && value.length>0 && val
 const number = (value,min,max) => Number.isInteger(value)&&value>=min&&value<=max;
 const selected = hand => hand==='both'?['left','right']:[hand];
 const required = [0,11,12,13,14,15,16,23,24,25,26,27,28];
+export function practiceExtractorMatches(kind,actual,expected,portable=false){
+  if(portable&&kind==='body'&&actual&&expected){
+    // Named body templates use pose33. The optional hand detector can differ by device.
+    const pose=({name,version,model,adapter})=>({name,version,model,adapter});
+    return canonical(pose(actual))===canonical(pose(expected));
+  }
+  return canonical(actual)===canonical(expected);
+}
 function excursion(rows) {
   const first=rows[0];return Math.max(...rows.map(row=>Math.sqrt(row.reduce((s,v,i)=>s+(v-first[i])**2,0)/row.length)));
 }
@@ -48,10 +56,12 @@ export function validateLiveRoutine(steps,labels) {
 
 /** Session-only observations. No camera ownership, persistence, actions, or test ledger. */
 export class LivePracticeSession {
-  constructor({kind,model,hand='right',mode='free',routine=[],now=0,restore=null}={}) {
+  constructor({kind,model,hand='right',mode='free',routine=[],now=0,restore=null,captureExamples=false,captured=0,program=null}={}) {
     const setup=livePracticeSetup(kind,model,hand);Object.assign(this,setup);this.model=freeze(setup.model);
     if(!['free','routine'].includes(mode)||!finite(now)||now<0)fail('Invalid practice setup.');
     this.mode=mode;this.routine=mode==='routine'?validateLiveRoutine(routine,this.labels):[];
+    this.captureExamples=captureExamples===true&&mode==='routine';this.captured=captured;this.examples=[];
+    this.portable=!!program;
     this.sessionId=id();this.startedAt=new Date().toISOString();this.elapsedMs=0;this.lastClock=now;this.captureStart=now;
     this.phase='active';this.reason='';this.detections=0;this.counts=Object.fromEntries(this.labels.map(label=>[label,0]));
     this.events=[];this.interruptions=0;this.stepIndex=0;this.stepReps=0;this.lastLabel=null;this.locked=false;
@@ -92,7 +102,7 @@ export class LivePracticeSession {
       const at=frame?.timestamp;
       if(!finite(at)||at>now||now-at>600||frame.source!=='camera')fail('stale-or-non-camera-input');
       if(frame.participantCount>1||frame.participant_count>1||frame.ownership==='ambiguous')fail('multiple-people');
-      if(canonical(frame.extractor)!==canonical(this.model.extractor))fail('extractor-changed');
+      if(!practiceExtractorMatches(this.kind,frame.extractor,this.model.extractor,this.portable))fail('extractor-changed');
       if(!text(frame.sessionId,128)||!finite(frame.imageAspect)||frame.imageAspect<.25||frame.imageAspect>4||typeof frame.displayMirrored!=='boolean')fail('camera-context-changed');
       const hands={left:null,right:null},signature=[],shapeSignature=[];
       for(const side of selected(this.hand)) {
@@ -110,7 +120,7 @@ export class LivePracticeSession {
     const at=frame?.body?.timestamp_ms;
     if(frame?.schema!=='pinch.motion.capture-frame.v1'||frame.source!=='camera'||!finite(frame.timestamp_ms)||!finite(at)||at>frame.timestamp_ms||frame.timestamp_ms>now||now-at>250)fail('stale-or-non-camera-input');
     if(frame.participant_count!==1||!text(frame.participant_ref,128)||frame.ownership==='ambiguous')fail('multiple-or-missing-people');
-    if(canonical(frame.extractor)!==canonical(this.model.extractor))fail('extractor-changed');
+    if(!practiceExtractorMatches(this.kind,frame.extractor,this.model.extractor,this.portable))fail('extractor-changed');
     if(!text(frame.session_id,128)||!finite(frame.image_aspect)||frame.image_aspect<.25||frame.image_aspect>4||typeof frame.display_mirrored!=='boolean')fail('camera-context-changed');
     validateLandmarks(frame.body.landmarks,33);const points=frame.body.landmarks;
     if(required.some(i=>points[i].visibility<.55||points[i].presence<.55||points[i].x<0||points[i].x>1||points[i].y<0||points[i].y>1))fail('body-not-fully-in-view');
@@ -159,7 +169,7 @@ export class LivePracticeSession {
     for(const endAt of endpoints)for(const duration of windows) {
       const target=endAt-duration;let start=this.buffer.findIndex(item=>item.at>=target);if(start<0||this.buffer[start].at-target>100)continue;
       const frames=this.buffer.slice(start).filter(r=>r.at<=endAt);if(!frames.length)continue;const actual=frames.at(-1).at-frames[0].at;if(actual<this.minimum||frames.length<3)continue;
-      const packet={...frames[0].header,frames:frames.map(r=>({t_ms:r.at-frames[0].at,...copy(r.frame),...(this.kind==='body'?{body:{...copy(r.frame.body),t_ms:r.at-frames[0].at}}:{})}))};
+      const packet=this.packet(frames);
       let features;try{features=this.kind==='hand'?handPracticeFeatures(packet):customBodyFeatures(packet);}catch{return this.pause('unusable-tracking-geometry');}
       const ranked=new Map();
       for(const template of this.training) {
@@ -176,6 +186,12 @@ export class LivePracticeSession {
     if(best&&best.endAt<row.at&&row.at-best.endAt>=300&&(!this.locked||best.label!==this.lastLabel))this.candidate={label:best.label,since:best.endAt,start:best.start,signature:copy(row.signature),match:copy(best)};
     this.processMatch(best,{at:row.at,signature:row.signature,shapeSignature:row.shapeSignature,ambiguous:sawAmbiguous});return this.snapshot();
   }
+  packet(frames,label=frames[0].header.label) {
+    const start=frames[0].at;
+    return {...frames[0].header,label,frames:frames.map(row=>({t_ms:row.at-start,...copy(row.frame),
+      ...(this.kind==='body'?{body:{...copy(row.frame.body),t_ms:row.at-start}}:{})}))};
+  }
+  drainExamples() {const examples=this.examples;this.examples=[];return examples;}
   processMatch(match,{at,signature=[],shapeSignature=signature,ambiguous=false}={}) {
     if(this.phase!=='active')return;
     this.label=match?.label||null;
@@ -192,6 +208,12 @@ export class LivePracticeSession {
     if(this.candidate?.label!==match.label){this.candidate={label:match.label,since:at,start:match.start,signature:copy(signature),match:copy(match)};this.status='uncertain';this.detail='Checking '+match.label+'…';return;}
     if(at-this.candidate.since<300)return;
     this.detections++;this.counts[match.label]++;const expected=this.routine[this.stepIndex]?.label||null,counted=this.mode==='free'||match.label===expected;
+    if(this.captureExamples&&counted&&this.captured<LIVE_PRACTICE_LIMITS.workoutExamples){
+      const frames=this.buffer.filter(row=>row.at>=match.start&&row.at<=match.endAt);
+      if(frames.length>=5&&frames.at(-1).at-frames[0].at>=this.minimum){
+        this.examples.push(this.packet(frames,match.label));this.captured++;
+      }
+    }
     const event={number:this.detections,label:match.label,expected,counted,at:new Date().toISOString()};this.events.push(event);if(this.events.length>100)this.events.shift();
     this.locked=true;this.lastLabel=match.label;this.lastMoving=!!match.moving;this.lockSignature=copy(signature);this.lockShapeSignature=copy(shapeSignature);this.departed=false;this.departureSince=null;this.candidate=null;this.buffer=[];this.quietTail??={at,signature:copy(signature)};
     this.status='recognized';this.detail='Recognized '+match.label+'. Relax before the next repetition.';

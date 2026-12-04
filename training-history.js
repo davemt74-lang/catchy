@@ -1,4 +1,4 @@
-export function practiceSummary(state) {
+export function practiceSummary(state, program) {
   if (!['complete', 'ended'].includes(state?.phase)) return null;
   return {
     session_id: state.sessionId,
@@ -14,6 +14,7 @@ export function practiceSummary(state) {
     routine: state.routine.map(({label, reps}, index) => ({
       label, reps, counted: index < state.stepIndex ? reps : index === state.stepIndex ? state.stepReps : 0,
     })),
+    ...(program?{program}:{}),
   };
 }
 
@@ -56,9 +57,9 @@ export class TrainingHistory {
     } catch { /* Storage may be disabled. Keep unsent work in memory for this visit. */ }
   }
 
-  enqueue(state) {
+  enqueue(state, program) {
     if (this.closed) return;
-    const summary = practiceSummary(state);
+    const summary = practiceSummary(state,program);
     if (!summary || summary.kind !== this.kind || this.pending.has(summary.session_id)) return;
     this.pending.set(summary.session_id, summary);
     try { this.storage.setItem(this.prefix + summary.session_id, JSON.stringify(summary)); }

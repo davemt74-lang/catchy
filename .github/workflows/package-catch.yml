@@ -1,7 +1,7 @@
-name: Verify and package Vision Lab v1.29.0
+name: Verify and package Vision Lab v1.30.0
 on:
   push:
-    branches: [feature/training-history-v1.29.0]
+    branches: [feature/routines-contributions-v1.30.0]
   pull_request:
     branches: [main]
 permissions:
@@ -25,19 +25,19 @@ jobs:
           python3 tools/build_catch_release.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip
+          git add releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip
           if ! git diff --cached --quiet; then
-            git commit -m "Package Vision Lab v1.29.0"
+            git commit -m "Package Vision Lab v1.30.0"
             git push origin "HEAD:$GITHUB_REF"
           fi
-  package:
+  archive:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -47,113 +47,125 @@ jobs:
           php-version: '8.2'
           extensions: pdo_sqlite
           coverage: none
-      - name: Verify account authorization and persistence on PHP 8.2
+      - name: Verify the account service, library data and Node regressions
         run: |
           mkdir -p /tmp/catch-build-results
           php -l install.php
           php -l api/accounts.php
           php -l api/accounts-core.php
-          php -l api/training-history.php
+          php -l api/program-data.php
+          php -l api/training-programs.php
           php tests/accounts.test.php | tee /tmp/catch-build-results/accounts-unit.json
-      - name: Run motion, app, physics, lifecycle and 1000-rally regressions
-        run: |
-          mkdir -p /tmp/catch-build-results
           node --experimental-default-type=module --test --test-reporter=tap tests/*.test.mjs | tee /tmp/catch-build-results/node-tests.tap
-      - name: Check the committed deployment on the final PR revision
-        run: python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip --source .
-      - name: Build complete reproducible ZIP and verify fresh extraction
+      - name: Verify and reproduce the committed ZIP
         run: |
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
           python3 tools/build_catch_release.py
-          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test > /tmp/catch-build-results/archive.json
+          git diff --exit-code -- releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip
           python3 -m unittest discover -s tests -p 'test_catch_release.py'
-      - name: Benchmark source processing independently of camera inference
-        run: node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
-      - name: Install browser test dependency
-        timeout-minutes: 5
+          node tools/benchmark_catch.mjs > /tmp/catch-build-results/performance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vision-verification-archive
+          path: /tmp/catch-build-results
+  browsers:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [accounts-and-live, programs, catch, editors, teaching]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        if: matrix.suite == 'accounts-and-live' || matrix.suite == 'programs'
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite
+          coverage: none
+      - name: Extract the committed ZIP and install browser test dependencies
         run: |
+          python3 tools/verify_catch_release.py releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip --source . --extract-to /tmp/catch-release-test
           npm install --prefix /tmp/catch-browser-env --no-save --package-lock=false playwright@1.62.1
           docker pull mcr.microsoft.com/playwright:v1.62.1-noble
-      - name: Exercise first-time install, account UI and shared-station isolation
+      - name: Run the browser suite against the extracted deployment
         env:
-          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
-          ACCOUNTS_BROWSER_RESULTS: /tmp/catch-build-results/accounts
-        run: |
-          python3 tools/accounts_browser_server.py /tmp/catch-release-test
-          php -d sendmail_path=/tmp/vision-lab-browser/capture-mail.py -S 0.0.0.0:18765 -t /tmp/vision-lab-browser/public > /tmp/catch-build-results/accounts-http.log 2>&1 &
-          ACCOUNT_TEST_SERVER_PID=$!
-          trap 'kill "$ACCOUNT_TEST_SERVER_PID"' EXIT
-          docker run --rm --init --ipc=host --network=host \
-            -v "$PWD:$PWD:ro" -w "$PWD" \
-            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
-            -v /tmp/vision-lab-browser:/tmp/vision-lab-browser \
-            -v /tmp/catch-build-results:/tmp/catch-build-results \
-            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e ACCOUNTS_BROWSER_RESULTS \
-            mcr.microsoft.com/playwright:v1.62.1-noble node tests/accounts-browser.mjs
-      - name: Exercise hand/body routines, account history and movement progress
-        env:
+          VISION_TEST_SUITE: ${{ matrix.suite }}
           CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
           CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
+          ACCOUNTS_BROWSER_RESULTS: /tmp/catch-build-results/accounts
           LIVE_BROWSER_RESULTS: /tmp/catch-build-results/live
           LIVE_ACCOUNTS_URL: http://127.0.0.1:18765/pinch
-        run: |
-          php -d sendmail_path=/tmp/vision-lab-browser/capture-mail.py -S 0.0.0.0:18765 -t /tmp/vision-lab-browser/public > /tmp/catch-build-results/training-http.log 2>&1 &
-          ACCOUNT_TEST_SERVER_PID=$!
-          trap 'kill "$ACCOUNT_TEST_SERVER_PID"' EXIT
-          docker run --rm --init --ipc=host --network=host \
-            -v "$PWD:$PWD:ro" -w "$PWD" \
-            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
-            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
-            -v /tmp/catch-build-results:/tmp/catch-build-results \
-            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e LIVE_BROWSER_RESULTS -e LIVE_ACCOUNTS_URL \
-            mcr.microsoft.com/playwright:v1.62.1-noble node tests/live-practice-browser.mjs
-      - name: Test the fresh ZIP in desktop and mobile Chromium and WebKit
-        env:
-          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
-          CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
+          PROGRAM_BROWSER_RESULTS: /tmp/catch-build-results/programs
           CATCH_BROWSER_RESULTS: /tmp/catch-build-results/browser
-        run: |
-          docker run --rm --init --ipc=host \
-            -v "$PWD:$PWD:ro" -w "$PWD" \
-            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
-            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
-            -v /tmp/catch-build-results:/tmp/catch-build-results \
-            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e CATCH_BROWSER_RESULTS \
-            mcr.microsoft.com/playwright:v1.62.1-noble node tests/catch-browser.mjs
-      - name: Exercise motion and hand editors with countdowns and durable teaching
-        env:
-          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
-          CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
           EDITOR_BROWSER_RESULTS: /tmp/catch-build-results/editors
-        run: |
-          docker run --rm --init --ipc=host \
-            -v "$PWD:$PWD:ro" -w "$PWD" \
-            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
-            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
-            -v /tmp/catch-build-results:/tmp/catch-build-results \
-            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e EDITOR_BROWSER_RESULTS \
-            mcr.microsoft.com/playwright:v1.62.1-noble node tests/editors-browser.mjs
-      - name: Exercise guided sessions and custom body recognition
-        env:
-          CODEX_PRIMARY_RUNTIME_NODE_MODULES: /tmp/catch-browser-env/node_modules
-          CATCH_EXTRACTED_ROOT: /tmp/catch-release-test
           TEACHING_BROWSER_RESULTS: /tmp/catch-build-results/teaching
         run: |
-          docker run --rm --init --ipc=host \
-            -v "$PWD:$PWD:ro" -w "$PWD" \
-            -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
-            -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
-            -v /tmp/catch-build-results:/tmp/catch-build-results \
-            -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT -e TEACHING_BROWSER_RESULTS \
-            mcr.microsoft.com/playwright:v1.62.1-noble node tests/teaching-browser.mjs
-      - name: Record software acceptance evidence and scorecard
-        run: node tools/record_catch_acceptance.mjs /tmp/catch-build-results
-      - name: Upload complete release and verification evidence
+          mkdir -p /tmp/catch-build-results
+          if [[ "$VISION_TEST_SUITE" == accounts-and-live || "$VISION_TEST_SUITE" == programs ]]; then
+            python3 tools/accounts_browser_server.py /tmp/catch-release-test
+            if [[ "$VISION_TEST_SUITE" == programs ]]; then php tests/program-browser-fixture.php; fi
+            php -d sendmail_path=/tmp/vision-lab-browser/capture-mail.py -S 0.0.0.0:18765 -t /tmp/vision-lab-browser/public > /tmp/catch-build-results/"$VISION_TEST_SUITE"-http.log 2>&1 &
+            VISION_SERVER_PID=$!
+            trap 'kill "$VISION_SERVER_PID"' EXIT
+          else
+            mkdir -p /tmp/vision-lab-browser
+          fi
+          run_browser() {
+            docker run --rm --init --ipc=host --network=host \
+              -v "$PWD:$PWD:ro" -w "$PWD" \
+              -v /tmp/catch-browser-env:/tmp/catch-browser-env:ro \
+              -v /tmp/catch-release-test:/tmp/catch-release-test:ro \
+              -v /tmp/vision-lab-browser:/tmp/vision-lab-browser \
+              -v /tmp/catch-build-results:/tmp/catch-build-results \
+              -e CODEX_PRIMARY_RUNTIME_NODE_MODULES -e CATCH_EXTRACTED_ROOT \
+              -e ACCOUNTS_BROWSER_RESULTS -e LIVE_BROWSER_RESULTS -e LIVE_ACCOUNTS_URL \
+              -e PROGRAM_BROWSER_RESULTS -e CATCH_BROWSER_RESULTS -e EDITOR_BROWSER_RESULTS -e TEACHING_BROWSER_RESULTS \
+              mcr.microsoft.com/playwright:v1.62.1-noble node "$1"
+          }
+          case "$VISION_TEST_SUITE" in
+            accounts-and-live)
+              run_browser tests/accounts-browser.mjs
+              run_browser tests/live-practice-browser.mjs
+              ;;
+            programs) run_browser tests/programs-browser.mjs ;;
+            catch) run_browser tests/catch-browser.mjs ;;
+            editors) run_browser tests/editors-browser.mjs ;;
+            teaching) run_browser tests/teaching-browser.mjs ;;
+          esac
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: Vision-Lab-v1.29.0-full-deployment-and-verification
+          name: vision-verification-${{ matrix.suite }}
+          path: /tmp/catch-build-results
+  scorecard:
+    if: github.event_name == 'pull_request'
+    needs: [archive, browsers]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vision-verification-*
+          merge-multiple: true
+          path: /tmp/catch-build-results
+      - name: Score the software acceptance sections
+        run: node tools/record_catch_acceptance.mjs /tmp/catch-build-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vision-Lab-v1.30.0-deployment-and-scorecard
           path: |
-            releases/Pinch-Canvas-Vision-Lab-v1.29.0-Full-Deployment.zip
-            /tmp/catch-build-results
-            docs/results/v1.29.0/scorecard.json
-
+            releases/Pinch-Canvas-Vision-Lab-v1.30.0-Full-Deployment.zip
+            docs/results/v1.30.0/scorecard.json
