@@ -194,7 +194,7 @@ SQL);
     }
     private function queueMail(string $email, string $kind, string $token): void {
         $label=$kind==='verify'?'Verify your Vision Lab email':'Reset your Vision Lab password';
-        $url=$this->config['base_url'].'/accounts-v1.30.0.html#'.$kind.'='.$token;
+        $url=$this->config['base_url'].'/accounts-v1.31.0.html#'.$kind.'='.$token;
         $this->mailQueue[]=[$email,$label,$label."\n\n".$url."\n\nThis single-use link expires ".($kind==='verify'?'in 24 hours.':'in 30 minutes.')."\nIf you did not request this, you can ignore this email."];
     }
     private function clean(): void {
@@ -318,7 +318,7 @@ SQL);
             elseif(!in_array('trainer',$this->roles($a['id']),true))vl_fail('forbidden','Enable trainer tools to invite a customer.',403);
             $id=vl_id();$t=vl_token();$this->query('UPDATE invitations SET revoked_at=? WHERE kind=? AND creator_id=? AND email=? AND COALESCE(venue_id,\'\')=COALESCE(?,\'\') AND used_at IS NULL AND revoked_at IS NULL',[$this->now(),$kind,$a['id'],$email,$venue]);
             $this->query('INSERT INTO invitations(id,token_hash,kind,venue_id,creator_id,email,role,expires_at,created_at) VALUES(?,?,?,?,?,?,?,?,?)',[$id,hash('sha256',$t),$kind,$venue,$a['id'],$email,$role,$this->now()+604800,$this->now()]);$this->audit('invitation.create',$id);
-            return ['invitation'=>['id'=>$id,'email'=>$email,'role'=>$role,'kind'=>$kind,'expires_at'=>$this->now()+604800,'url'=>$this->config['base_url'].'/accounts-v1.30.0.html#invite='.$t]];
+            return ['invitation'=>['id'=>$id,'email'=>$email,'role'=>$role,'kind'=>$kind,'expires_at'=>$this->now()+604800,'url'=>$this->config['base_url'].'/accounts-v1.31.0.html#invite='.$t]];
         case 'invitation_preview':
         case 'accept_invitation':
             $this->limited('invite.token',$this->ip,30,900);$t=$in['token']??'';if(!is_string($t)||!preg_match('/^[a-f0-9]{64}$/D',$t))vl_fail('invalid_invite','This invitation is invalid or has expired.');

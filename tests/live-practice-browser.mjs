@@ -10,7 +10,7 @@ const server=createServer(async(req,res)=>{const file=resolve(root,'.'+decodeURI
 await new Promise(r=>server.listen(0,'127.0.0.1',r));await mkdir(out,{recursive:true});
 const signedIn=!!process.env.LIVE_ACCOUNTS_URL,base=process.env.LIVE_ACCOUNTS_URL||`http://127.0.0.1:${server.address().port}`,reports=[];
 const historySave='**/api/accounts.php?action=save_training_session';
-const editorURL=hand=>base+(hand?'/hand-training-v1.30.0.html':'/motion-v1.30.0.html');
+const editorURL=hand=>base+(hand?'/hand-training-v1.31.0.html':'/motion-v1.31.0.html');
 async function signIn(context,engine,viewport,role='customer'){
  const api=base+'/api/accounts.php?action=';
  const initial=await context.request.get(api+'session');assert.ok(initial.ok());
@@ -24,22 +24,22 @@ async function tab(page,hand){await page.locator(`[data-vision-tab="${hand?'reco
 async function initialize(page,hand){
  await page.goto(editorURL(hand));await page.waitForFunction(()=>!document.querySelector('#app-status').textContent.startsWith('Loading'));
  await page.evaluate(async hand=>{
-  const m=await import(hand?'./hand-training-app-v1.30.0.js':'./motion-app-v1.30.0.js');const e=hand?m.handTrainingEditor:m.motionEditor;const camera=e.camera;camera.handTracker&&(camera.handTracker.delegate='CPU');camera.tracker&&(camera.tracker.delegate='CPU');
-  const {localAccountKey}=await import('./account-context-v1.30.0.js');
+  const m=await import(hand?'./hand-training-app-v1.31.0.js':'./motion-app-v1.31.0.js');const e=hand?m.handTrainingEditor:m.motionEditor;const camera=e.camera;camera.handTracker&&(camera.handTracker.delegate='CPU');camera.tracker&&(camera.tracker.delegate='CPU');
+  const {localAccountKey}=await import('./account-context-v1.31.0.js');
   const extractor=camera.extractor();
-  if(hand){const {makeHandTrainingDemo}=await import('./personal-hand-training-v1.30.0.js');await e.store.ready();const profile=await e.store.createProfile('Live practice test');
+  if(hand){const {makeHandTrainingDemo}=await import('./personal-hand-training-v1.31.0.js');await e.store.ready();const profile=await e.store.createProfile('Live practice test');
    for(const [kind,label]of[['pinch','Pinch'],['fist','Fist']])for(let i=0;i<2;i++){const s=makeHandTrainingDemo({kind,label,profileId:profile.profile_id,variant:10+i+(kind==='fist'?20:0)});s.source='camera';s.extractor=extractor;await e.store.saveSample(profile.profile_id,s,{reviewed:true});}
    localStorage.setItem(localAccountKey('pinch-personal-hand-preferences-v1'),JSON.stringify({profileId:profile.profile_id,source:'camera'}));
-  }else{const {MotionStore}=await import('./motion-storage-v1.30.0.js');const {makeMotionSample}=await import('./motion-fixtures-v1.30.0.js');const store=new MotionStore({name:localAccountKey('pinch-motion-examples-v2')});
+  }else{const {MotionStore}=await import('./motion-storage-v1.31.0.js');const {makeMotionSample}=await import('./motion-fixtures-v1.31.0.js');const store=new MotionStore({name:localAccountKey('pinch-motion-examples-v2')});
    for(const [kind,label]of[['waving','Wave'],['squats','Squat']])for(let i=0;i<2;i++){const s=makeMotionSample({kind,label,seed:10+i+(kind==='squats'?20:0),source:'camera',durationMs:2600,cycles:1});s.extractor=extractor;await store.save(s,{reviewed:true});}store.close();localStorage.setItem(localAccountKey('pinch-motion-preferences-v1'),JSON.stringify({mode:'camera',recognizerKind:'custom'}));
   }
   localStorage.setItem('pinch-recording-countdown-seconds-v1','1');
  },hand);
- await page.reload();await page.waitForFunction(async hand=>{const m=await import(hand?'./hand-training-app-v1.30.0.js':'./motion-app-v1.30.0.js');window.editor=hand?m.handTrainingEditor:m.motionEditor;return !!window.editor.state.model;},hand);
+ await page.reload();await page.waitForFunction(async hand=>{const m=await import(hand?'./hand-training-app-v1.31.0.js':'./motion-app-v1.31.0.js');window.editor=hand?m.handTrainingEditor:m.motionEditor;return !!window.editor.state.model;},hand);
  await page.evaluate(async hand=>{
   const camera=window.editor.camera,trackers=hand?[camera.tracker]:[camera.bodyTracker,camera.handTracker];
   for(const tracker of trackers){tracker.delegate='CPU';tracker.start=async()=>tracker;for(const name of ['stop','pauseProcessing','resumeProcessing','requestFrame'])tracker[name]=()=>{};}
-  const {makeHandTrainingDemo}=await import('./personal-hand-training-v1.30.0.js'),{makeMotionSample}=await import('./motion-fixtures-v1.30.0.js');
+  const {makeHandTrainingDemo}=await import('./personal-hand-training-v1.31.0.js'),{makeMotionSample}=await import('./motion-fixtures-v1.31.0.js');
   window.liveFeedKind=hand?'open':'standing';window.liveFeedAt=performance.now();window.liveFeedEnabled=true;
   const samples=Object.fromEntries((hand?['open','pinch','fist']:['standing','waving','squats']).map(kind=>[kind,hand?makeHandTrainingDemo({kind,variant:99}):makeMotionSample({kind,seed:99,source:'camera',durationMs:2600,cycles:1})]));
   window.liveFeedTimer=setInterval(()=>{
@@ -106,9 +106,9 @@ try{
      const after=await page.evaluate(hand=>({model:window.editor.state.model.model_id,samples:hand?window.editor.state.samples.length:null,evaluations:hand?window.editor.state.evaluations.length:window.editor.state.customValidation.rows.length}),hand);assert.deepEqual(after,before);report.checks.push(`${label}: exported summaries and routine progress never become teaching or formal validation`);
      await page.locator(host+' [data-live-teach-name]').selectOption(a);await page.locator(host+' [data-live-teach]').click();assert.equal(await page.locator(hand?'#motion-name':'#motion-label').inputValue(),a);assert.equal(await page.locator('[data-vision-panel="capture"]').isVisible(),true);report.checks.push(`${label}: Teach clearer selects the movement and requires the existing explicit recording/review/Save flow`);
      await tab(page,hand);await page.locator(host+' [data-live-mode]').selectOption('free');await start(page,host);await move(page,kindA);
-     await page.evaluate(async hand=>{if(hand){const s=window.editor.state.samples[0];await window.editor.store.relabelSample(window.editor.state.profileId,s.sample_id,'Changed externally');}else{const {MotionStore}=await import('./motion-storage-v1.30.0.js'),{localAccountKey}=await import('./account-context-v1.30.0.js');const store=new MotionStore({name:localAccountKey('pinch-motion-examples-v2')}),rows=await store.list();await store.relabel(rows[0].sample_id,'Changed externally');store.close();}},hand);
+     await page.evaluate(async hand=>{if(hand){const s=window.editor.state.samples[0];await window.editor.store.relabelSample(window.editor.state.profileId,s.sample_id,'Changed externally');}else{const {MotionStore}=await import('./motion-storage-v1.31.0.js'),{localAccountKey}=await import('./account-context-v1.31.0.js');const store=new MotionStore({name:localAccountKey('pinch-motion-examples-v2')}),rows=await store.list();await store.relabel(rows[0].sample_id,'Changed externally');store.close();}},hand);
      await page.waitForFunction(()=>window.editor.state.livePractice.phase==='ended');assert.equal(await page.evaluate(()=>window.editor.state.livePractice.detections),0);report.checks.push(`${label}: external teaching edits exclude the pending match before counting`);
-     await page.reload();await page.waitForFunction(async hand=>{const m=await import(hand?'./hand-training-app-v1.30.0.js':'./motion-app-v1.30.0.js');window.editor=hand?m.handTrainingEditor:m.motionEditor;return !!window.editor.state.model;},hand);assert.equal(await page.evaluate(()=>window.editor.state.livePractice),null);assert.equal(await page.evaluate(hand=>hand?window.editor.camera.running:window.editor.camera.isRunning,hand),false);report.checks.push(`${label}: reload keeps saved teaching and returns with camera and practice off`);
+     await page.reload();await page.waitForFunction(async hand=>{const m=await import(hand?'./hand-training-app-v1.31.0.js':'./motion-app-v1.31.0.js');window.editor=hand?m.handTrainingEditor:m.motionEditor;return !!window.editor.state.model;},hand);assert.equal(await page.evaluate(()=>window.editor.state.livePractice),null);assert.equal(await page.evaluate(hand=>hand?window.editor.camera.running:window.editor.camera.isRunning,hand),false);report.checks.push(`${label}: reload keeps saved teaching and returns with camera and practice off`);
      if(signedIn){
       await tab(page,hand);await verifySavedTraining(page,hand,host,a,b);
       report.checks.push(`${label}: retry after reload saves once, progress separates wrong movements, suggested reps stay editable`);

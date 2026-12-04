@@ -52,7 +52,7 @@ try{
             if($result['status']!==200)throw new RuntimeException($result['body']['error']['message']??'Admin setup could not finish.');
             setcookie($service->config['cookie_name'],$result['cookie'],['expires'=>0,'path'=>$service->config['cookie_path'],'secure'=>$service->config['secure'],'httponly'=>true,'samesite'=>'Lax']);
             unlink($codePath);$_SESSION=[];session_destroy();flock($lock,LOCK_UN);fclose($lock);
-            header('Location: ./accounts-v1.30.0.html',true,303);exit;
+            header('Location: ./accounts-v1.31.0.html',true,303);exit;
         }
         session_write_close();flock($lock,LOCK_UN);fclose($lock);
     }
@@ -60,7 +60,7 @@ try{
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up Vision Lab</title><link rel="stylesheet" href="./accounts.css"><style>body{overflow:auto}.install-card{max-width:620px;margin:5vh auto;padding:1.5rem}.install-card form{display:grid;gap:1rem}.install-card h1{font-size:1.6rem}.install-card code{overflow-wrap:anywhere}</style></head><body>
 <main class="account-card install-card"><p class="account-eyebrow">VP3 Vision Lab</p><h1><?=$locked?'Accounts are ready':'Create your admin account'?></h1>
-<?php if($locked): ?><p>The first-time installer is locked. Sign in to manage accounts and venues.</p><a class="account-button" href="./accounts-v1.30.0.html">Open accounts</a>
+<?php if($locked): ?><p>The first-time installer is locked. Sign in to manage accounts and venues.</p><a class="account-button" href="./accounts-v1.31.0.html">Open accounts</a>
 <?php else: ?>
 <p>Open cPanel File Manager, go above <strong>public_html</strong>, and open this private file:</p><p><code><?=install_escape($codePath?:'Setup code will appear after the private folder is writable.')?></code></p><p>Copy its code into the form. This confirms you control the hosting account.</p>
 <?php if($error): ?><p class="account-message error" role="alert"><?=install_escape($error)?></p><?php endif; ?>

@@ -12,7 +12,7 @@ const editors = json('editors/editors.json');
 const teaching = json('teaching/teaching.json');
 const live=json('live/live.json');
 const accounts=json('accounts/summary.json'),accountUnit=json('accounts-unit.json');
-assert.equal(accountUnit.status,'passed');assert.ok(accountUnit.checks>=304);assert.equal(accountUnit.sections.length,18);
+assert.equal(accountUnit.status,'passed');assert.ok(accountUnit.checks>=400);assert.equal(accountUnit.sections.length,22);
 const programs=json('programs/programs.json');
 assert.equal(programs.length,4);
 for(const report of programs){
@@ -21,10 +21,15 @@ for(const report of programs){
     'trainer saves and assigns a trained routine through the editor',
     'fresh device loads the pinned recognizer with the camera off',
     'workout completes without local examples and submits only after take review',
+    'submits remaining opted-in workout takes in one action',
     'explicit result sharing keeps the completed program revision and reps',
     'dedicated teaching submits replayed takes independently of workout progress',
+    'contributor reloads and withdraws a stored take from the account archive',
     'routine owner opens a contributed take in the existing review editor',
+    'trainer filters submitted takes and keeps a reviewed take in routine memory',
+    'compares a new replay against both recognizers without saving it as teaching',
     'reviewed teaching publishes a new version while the prior assignment stays pinned',
+    'restores an older recognizer without changing saved workout history',
   ])assert.ok(report.checks.includes(editor+' '+check),'Missing '+editor+' acceptance: '+check);
 }
 assert.equal(accounts.length,4);assert.ok(accounts.every(r=>r.status==='passed'&&r.checks.length>=24));
@@ -41,7 +46,7 @@ assert.equal(editors.length,4); assert.ok(editors.every(r=>r.status==='passed'&&
 const tap = readFileSync(join(directory,'node-tests.tap'),'utf8');
 const count = name => Number(tap.match(new RegExp(`^# ${name} (\\d+)$`,'m'))?.[1]);
 const tests = { tests:count('tests'), passed:count('pass'), failed:count('fail') };
-assert.ok(tests.tests>=616); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
+assert.ok(tests.tests>=620); assert.equal(tests.failed,0); assert.equal(tests.passed,tests.tests);
 assert.equal(browser.length,4); assert.ok(browser.every(r=>r.stationary?.release?.power===.25 && r.boosted?.release?.power>.25)); assert.ok(browser.every(r=>r.checks==='passed' && !r.errors.length && !r.missing.length));
 assert.equal(archive.freshExtraction,'passed'); assert.ok(archive.sourceFilesMatched>400);
 assert.ok(performance.microsecondsPerObservation<1000, 'mean source processing must stay under 1ms on this runner');
@@ -51,9 +56,13 @@ assert.equal(rally.assistedRallies,1000); assert.equal(rally.phantomDrops,0); as
 const evidence = {
   'Portable trained routines':['hand and body editor save and reload complete trained camera recognizers','an assigned workout runs with empty local teaching storage','camera starts only through the existing controls and countdown'],
   'Routine revisions and trainer assignments':['server validates the model shape, labels, channels and rep bounds','connected trainers assign an immutable version; old workout references persist','retry-safe publishing, stale revision checks and revocable assignment access'],
-  'Reviewed workout contributions':['capture is off initially and uses only completed counted rep excerpts','selected takes require an explicit submission; the owner sees no takes before submission','motion-only frame data, bounded capture and idempotent submission'],
+  'Reviewed workout contributions':['optional capture retains counted rep takes across the full guided workout','single take review and whole-workout submission both use explicit sharing','motion landmarks and idempotent submission receipts'],
   'Train the robot':['camera countdown, named movement capture and full replay in both editors','per-take approval and progress toward three submitted examples','dedicated training retains the prior workout count'],
-  'Owner review and publication':['owner opens submitted takes in the normal teaching review flow','private contribution detail and an explicit new pinned revision','fresh validation remains available before an author publishes new templates'],
+  'Owner review and publication':['owner opens submitted takes in the normal teaching review flow','trainer keeps individual reviewed takes for selected drafts','publishing a new revision preserves pinned assignments'],
+  'Exercise and contributor archive':['all submitted workout and direct teaching takes persist across revisions','owner filters by exercise and contributor identity and can page through older takes','contributors can reopen their own archive and withdraw a take'],
+  'Curated routine training memory':['replayed takes can be kept without changing a local profile or the published recognizer','only kept takes from the routine can be staged as new templates','forgetting keeps the shared take available, and withdrawal invalidates a dependent draft'],
+  'Paired recognizer replay':['the same newly captured take runs through both real recognizers','teaching geometry and duplicate comparisons are rejected','positive and other-movement results separate misses, extra counts and wrong movement'],
+  'Draft publication and restoration':['new teaching requires fresh named movement coverage','published comparison summaries persist without fresh landmarks','owner can restore an older revision while assignments and workout history keep their original version'],
   'Explicit trainer result sharing':['shared workouts require a completed personal session and a matching assignment','the trainer sees the chosen result with its original version and counts','customer can unshare the session or disconnect'],
   'Account training history':['in-place SQLite migration preserves prior account records','hand and body End controls save private summaries','completed routines restore across devices with no camera or local teaching'],
   'Account history boundaries':['signed-in ownership is enforced on every read and write','connected trainers and platform administrators only see their own history','old browser identity rejected on account change'],
@@ -122,15 +131,15 @@ const evidence = {
   'Diagnostics and performance':['base assistance and optional boost labeled separately','bounded metadata; no video or landmark coordinates','source processing under 1ms per observation'],
   'Deployment quality':['complete source, local models and vendor assets','CRC and complete SHA256 manifest','source equality, fresh extraction/imports and tamper tests'],
 };
-const report = { version:'1.30.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report = { version:'1.31.0', sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   scope:'Software acceptance: real PHP/SQLite accounts and synthetic camera observations. Hosting/email and physical webcam acceptance pending.',
   tests, rally, archive, performance, editors, teaching, live, accounts, accountUnit, programs,
   browsers:browser.map(({engine,viewport,checks})=>({engine,viewport,checks})),
   scores:Object.entries(evidence).map(([section,evidence])=>({section,score:10,outOf:10,evidence})),
   limitations:['No physical webcam/real-person gesture validation','Real hosting PHP extensions, private directory write access and inbox delivery require installation testing','Routine recognizers sync with their revisions; selected motion takes sync after submission','Assistance and steering are game mappings; no physical depth is reconstructed',
     'Benchmark excludes camera inference, GPU, rendering, real webcam throughput and physical fatigue'] };
-const out='docs/results/v1.30.0'; mkdirSync(out,{recursive:true});
-for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors,teaching,live,accounts,'accounts-unit':accountUnit}))
+const out='docs/results/v1.31.0'; mkdirSync(out,{recursive:true});
+for(const [name,value] of Object.entries({scorecard:report,archive,browser,performance,editors,teaching,live,accounts,programs,'accounts-unit':accountUnit}))
   writeFileSync(join(out,`${name}.json`),JSON.stringify(value,null,2)+'\n');
 console.log(JSON.stringify({tests,scores:report.scores.map(s=>({section:s.section,score:s.score})),rally}));
 

@@ -177,10 +177,82 @@ try{
     $trainer->ok('program_assign',$trainerScope+['version_id'=>$v2,'customer_id'=>$customerId]);
     same($device->ok('program_list',$ownerScope,'GET')['programs'][0]['version_id'],$v2,'trainer explicitly assigns the updated revision');
     same($device->ok('training_history',$ownerScope,'GET')['sessions'][0]['program']['version_id'],$version,'workout history keeps the original routine revision');
+    $mine=['account_id'=>$customerId,'kind'=>'hand'];
+    $ownTeaching=array_replace($clip,['id'=>'d823dd20-81f0-4415-b9ce-858d2ba7cd76','origin'=>'teaching']);
+    $trainer->ok('program_contribute',$trainerScope+['version_id'=>$version,'example'=>$ownTeaching,'consent'=>true]);
+    for($index=100;$index<=120;$index++){
+        $take=array_replace($clip,['id'=>sprintf('d823dd20-81f0-4415-b9ce-%012x',$index),'origin'=>$index===100?'teaching':'workout']);
+        $customer->ok('program_contribute',$mine+['version_id'=>$v2,'example'=>$take,'consent'=>true]);
+        if($index===100)$incoming=$take;
+    }
+    $filter=$ownerRead+['contributor_id'=>$customerId,'label'=>'Pinch'];
+    $reviewPage=$trainer->ok('program_review',$filter,'GET');
+    $reviewNext=$trainer->ok('program_review',$filter+['offset'=>$reviewPage['next_examples']],'GET');
+    same([count($reviewPage['examples']),count($reviewNext['examples']),$reviewNext['next_examples']],[20,1,null],'all opt-in workout and direct teaching takes survive pagination');
+    same(array_unique(array_column($reviewPage['examples'],'contributor_id')),[$customerId],'owner can filter by contributor identity');
+    same($trainer->ok('program_review',$ownerRead+['label'=>'Unsubmitted exercise'],'GET')['examples'],[],'training collection filters by exercise');
+    same(count($reviewPage['contributors']),2,'separate contributor accounts and earlier revisions share the owner review queue');
+    $ownPage=$device->ok('program_submissions',$mine,'GET');
+    $ownNext=$device->ok('program_submissions',$mine+['offset'=>$ownPage['next_offset']],'GET');
+    same([count($ownPage['examples']),count($ownNext['examples'])],[20,1],'contributor can reopen every take in another login');
+    same($admin->ok('program_submissions',['account_id'=>$adminId,'kind'=>'hand'],'GET')['examples'],[],'other accounts receive no submissions');
+    $admin->fail('program_submissions',$mine,409,'account_changed','GET');
+    $memory=$ownerRead+['example_id'=>$incoming['id']];
+    $customer->fail('program_keep_example',array_replace($memory,['account_id'=>$customerId])+['keep'=>true],404,'program_unavailable');
+    $customer->fail('program_revisions',$mine+['program_id'=>$program['id']],404,'program_unavailable','GET');
+    $teaching=array_replace($template,['sample_id'=>$incoming['id'],'geometry_fingerprint'=>'hand-v1-'.str_repeat('3',16).'-5']);
+    $draftModel=array_replace($programModel,['model_id'=>'portable-hand-draft','training'=>[$template,$teaching]]);
+    $draftId=str_repeat('5',32);
+    $draft=$ownerRead+['base_version_id'=>$v2,'draft_id'=>$draftId,'examples'=>[$incoming['id']],'model'=>$draftModel];
+    $trainer->fail('program_prepare_draft',$draft,409,'unreviewed_example');
+    $trainer->ok('program_keep_example',$memory+['keep'=>true]);
+    $trainer->ok('program_keep_example',$memory+['keep'=>true]);
+    check($trainer->ok('program_review',$filter,'GET')['examples'][0]['reviewed_at']!==null,'approved take is marked as training memory');
+    $trainer->fail('program_save',array_replace($saveProgram,['version_id'=>str_repeat('f',32),'program_id'=>$program['id'],'base_version_id'=>$v2,'model'=>$draftModel]),409,'validation_required');
+    $trainer->ok('program_prepare_draft',$draft);
+    same($trainer->ok('program_prepare_draft',$draft)['draft_id'],$draftId,'draft retries preserve the same candidate');
+    same($trainer->ok('program_draft_model',$ownerRead+['draft_id'=>$draftId],'GET')['model'],$draftModel,'draft is independently retrievable');
+    same($trainer->ok('program_load',$trainerScope+['version_id'=>$v2],'GET')['program']['model'],$programModel,'live model remains frozen while the draft is staged');
+    $publish=$ownerRead+['draft_id'=>$draftId];
+    $trainer->fail('program_publish_draft',$publish,409,'validation_required');
+    $compare=$publish+['take_id'=>str_repeat('6',32),'geometry'=>'hand-v1-'.str_repeat('4',16).'-5','label'=>'Pinch','expected'=>2,
+        'current'=>['detected'=>1,'wrong'=>1],'candidate'=>['detected'=>2,'wrong'=>0]];
+    $trainer->fail('program_pair_take',array_replace($compare,['geometry'=>$teaching['geometry_fingerprint']]),409,'used_for_teaching');
+    $negative=array_replace($compare,['take_id'=>str_repeat('7',32),'geometry'=>'hand-v1-'.str_repeat('5',16).'-5','label'=>null,'expected'=>0,
+        'current'=>['detected'=>2,'wrong'=>0],'candidate'=>['detected'=>1,'wrong'=>0]]);
+    same($trainer->ok('program_pair_take',$negative)['comparison']['remaining'],['Pinch'],'negative takes do not satisfy named movement coverage');
+    $paired=$trainer->ok('program_pair_take',$compare)['comparison'];
+    same($trainer->ok('program_pair_take',$compare)['comparison'],$paired,'retry after acknowledgement loss does not count a comparison twice');
+    $trainer->fail('program_pair_take',array_replace($compare,['take_id'=>str_repeat('8',32)]),409,'duplicate_take');
+    same($paired['remaining'],[],'held-out take covers the updated movement');
+    same($paired['rows'],[
+        ['label'=>'Pinch','takes'=>1,'expected'=>2,'current_missed'=>1,'current_extra'=>0,'current_wrong'=>1,'candidate_missed'=>0,'candidate_extra'=>0,'candidate_wrong'=>0],
+        ['label'=>null,'takes'=>1,'expected'=>0,'current_missed'=>0,'current_extra'=>2,'current_wrong'=>0,'candidate_missed'=>0,'candidate_extra'=>1,'candidate_wrong'=>0],
+    ],'paired observations report separate misses, extra and wrong detections');
+    $published=$trainer->ok('program_publish_draft',$publish)['program'];
+    same([$published['version_id'],$published['revision']],[$draftId,3],'a tested draft creates its own immutable revision');
+    same($trainer->ok('program_publish_draft',$publish)['program'],$published,'publish retry returns the immutable new version');
+    same($trainer->ok('program_revisions',$ownerRead,'GET')['published']['rows'],$paired['rows'],'published revision retains the comparison summary');
+    same($device->ok('program_list',$ownerScope,'GET')['programs'][0]['version_id'],$v2,'publishing keeps existing assignments pinned');
+    $switch=$ownerRead+['base_version_id'=>$draftId,'version_id'=>$version];
+    $trainer->ok('program_choose_revision',$switch);
+    same($trainer->ok('program_list',$trainerScope+['kind'=>'hand'],'GET')['programs'][0]['version_id'],$version,'older published revision can become current again');
+    $trainer->fail('program_choose_revision',array_replace($switch,['version_id'=>$v2]),409,'program_changed');
+    $newDraft=array_replace($draft,['base_version_id'=>$version,'draft_id'=>str_repeat('9',32)]);
+    $trainer->ok('program_prepare_draft',$newDraft);
+    $trainer->ok('program_keep_example',$memory+['keep'=>false]);
+    same($trainer->ok('program_revisions',$ownerRead,'GET')['draft'],null,'forgetting memory discards drafts that use it');
+    same($trainer->ok('program_example',$trainerScope+['example_id'=>$incoming['id']],'GET')['example'],$incoming,'forgetting memory keeps the submitted take for review');
+    $trainer->ok('program_keep_example',$memory+['keep'=>true]);
+    $trainer->ok('program_prepare_draft',$newDraft);
+    $customer->ok('program_remove_example',$mine+['example_id'=>$incoming['id']]);
+    same($trainer->ok('program_revisions',$ownerRead,'GET')['draft'],null,'contributor withdrawal removes an unpublished draft that used the take');
+    $trainer->fail('program_example',$trainerScope+['example_id'=>$incoming['id']],404,'program_unavailable','GET');
     same(count($admin->ok('dashboard',[],'GET')['connections']),0,'unrelated admin gets no private connection access');
     $admin->fail('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId],403,'forbidden');$customer->ok('disconnect',['trainer_id'=>$trainerId,'customer_id'=>$customerId]);same(count($trainer->ok('dashboard',[],'GET')['connections']),0,'customer can revoke connection');
     $customer->fail('program_access',$ownerScope+['version_id'=>$v2],404,'program_unavailable','GET');
     same($customer->ok('program_list',$ownerScope,'GET')['programs'],[],'disconnect revokes routine assignments');
+    same(count($customer->ok('program_submissions',$mine,'GET')['examples']),20,'contributor keeps access to their submitted takes after disconnect');
     $expired=$trainer->ok('invite_customer',['email'=>'customer@example.test'])['invitation'];parse_str(parse_url($expired['url'],PHP_URL_FRAGMENT),$parts);$time+=604801;$customer->ok('session',[],'GET');
     // All old sessions expire along with the invitation; reauthenticate before acceptance.
     $customer=login($svc,'customer@example.test','customer-new');$customer->fail('accept_invitation',['token'=>$parts['invite']],400,'invalid_invite');
@@ -208,7 +280,7 @@ try{
     $bad=$config;$bad['state_dir']=$root.'/public/exposed';try{new VLAccounts($bad);throw new RuntimeException('public database accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public database rejected');}
     $bad=$config;$bad['base_url']='http://public.example/pinch';try{new VLAccounts($bad);throw new RuntimeException('public HTTP accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','public accounts require HTTPS');}
     mkdir($root.'/public_html/addon',0700,true);$bad=$config;$bad['document_root']=$root.'/public_html/addon';$bad['state_dir']=$root.'/public_html/exposed';try{new VLAccounts($bad);throw new RuntimeException('addon-domain public parent accepted');}catch(VLAccountError $e){same($e->errorCode,'configuration_required','addon-domain storage stays above public_html');}
-    echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting','private training history','training summary persistence','movement progress','portable training routines','training program revision and assignment','opt-in motion examples and results']],JSON_PRETTY_PRINT)."\n";
+    echo json_encode(['status'=>'passed','checks'=>count($checks),'sections'=>['owner bootstrap','registration and verification','password and session security','CSRF and origins','admin role boundaries','venue isolation','owner continuity','invitation lifecycle','trainer connections','recovery and revocation','input and private storage','rate limiting','private training history','training summary persistence','movement progress','portable training routines','training program revision and assignment','opt-in motion examples and results','per-exercise and contributor archive','curated teaching memory','paired draft comparison','tested publication and revision selection']],JSON_PRETTY_PRINT)."\n";
 }finally{
     $it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST);foreach($it as $p){if($p->isDir())rmdir($p->getPathname());else unlink($p->getPathname());}rmdir($root);
 }
